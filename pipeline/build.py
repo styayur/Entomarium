@@ -123,7 +123,7 @@ def normalize_media(media: list[dict], resolved: dict, order_zh: dict) -> list[d
         m2 = dict(m)
         m2["order_zh"] = order_zh.get(order, order)
         m2["common_zh"] = r.get("common_zh")
-        m2["common_en"] = r.get("common_en") or m.get("common_en")
+        m2["common_en"] = r.get("common_en", m.get("common_en"))
         m2["family"] = family_node.get("scientific_name")
         m2.setdefault("fetched_at", BASE_TIME)
         m2.setdefault("review", {

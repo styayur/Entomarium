@@ -1,0 +1,230 @@
+[
+  {
+    "receipt": {
+      "url": "https://api.inaturalist.org/v1/taxa/194690,197079,199451,233558,244226,335483?all_names=true&locale=zh-CN",
+      "checked": "2026-12-26T17:53:10+00:00",
+      "sha256": "a77927fe4a5652b0bdd0d5fc9953d28721b2baa44dd7c31d8b6b330ee674e497"
+    },
+    "rows": [
+      {
+        "taxon": "inat:194690",
+        "app": "红胡须蚁",
+        "preferred": "红胡须蚁",
+        "entries": [
+          {
+            "name": "红胡须蚁",
+            "locale": "zh-CN",
+            "lexicon": "chinese-simplified",
+            "is_valid": true
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:197079",
+        "app": "敏捷眼蛺蝶",
+        "preferred": "敏捷眼蛺蝶",
+        "entries": [
+          {
+            "name": "敏捷眼蛺蝶",
+            "locale": "zh",
+            "lexicon": "chinese-traditional",
+            "is_valid": true
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:199451",
+        "app": "黑额红蜻",
+        "preferred": "黑额红蜻",
+        "entries": [
+          {
+            "name": "黑额红蜻",
+            "locale": "zh-CN",
+            "lexicon": "chinese-simplified",
+            "is_valid": true
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:233558",
+        "app": "重黃胡蜂",
+        "preferred": "重黃胡蜂",
+        "entries": [
+          {
+            "name": "重黃胡蜂",
+            "locale": "zh",
+            "lexicon": "chinese-traditional",
+            "is_valid": true
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:244226",
+        "app": "黃斑慧眼蝶",
+        "preferred": "黃斑慧眼蝶",
+        "entries": [
+          {
+            "name": "黃斑慧眼蝶",
+            "locale": "zh",
+            "lexicon": "chinese-traditional",
+            "is_valid": true
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:335483",
+        "app": "双带矛螋",
+        "preferred": "双带矛螋",
+        "entries": [
+          {
+            "name": "雙帶矛螋",
+            "locale": "zh",
+            "lexicon": "chinese-traditional",
+            "is_valid": true
+          },
+          {
+            "name": "双带矛螋",
+            "locale": "zh-CN",
+            "lexicon": "chinese-simplified",
+            "is_valid": false
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "receipt": {
+      "url": "https://api.inaturalist.org/v1/taxa/194690,197079,199451,233558,244226,335483?all_names=true&locale=en",
+      "checked": "2026-12-26T17:53:12+00:00",
+      "sha256": "def042abb4a9396e8a04743bf5e8dc312ca2862c14b815491026dd6543cd066f"
+    },
+    "rows": [
+      {
+        "taxon": "inat:194690",
+        "app": "Red Harvester Ant",
+        "preferred": "Red Harvester Ant",
+        "entries": [
+          {
+            "name": "Red Harvester Ant",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": false
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:197079",
+        "app": "Meadow Argus",
+        "preferred": "Meadow Argus",
+        "entries": [
+          {
+            "name": "Meadow Argus",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          },
+          {
+            "name": "Meadow Argus Butterfly",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          },
+          {
+            "name": "Australian Meadow Argus",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:199451",
+        "app": "Black-headed Skimmer",
+        "preferred": "Black-headed Skimmer",
+        "entries": [
+          {
+            "name": "Blackheaded Skimmer",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          },
+          {
+            "name": "Black-headed Skimmer",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": false
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:233558",
+        "app": "Downy Yellowjacket",
+        "preferred": "Downy Yellowjacket",
+        "entries": [
+          {
+            "name": "Downy Yellowjacket",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:244226",
+        "app": "Brown Ringlet",
+        "preferred": "Brown Ringlet",
+        "entries": [
+          {
+            "name": "Brown Ringlet",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          },
+          {
+            "name": "Common Brown Ringlet",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          }
+        ],
+        "media_count": 2,
+        "evidence": []
+      },
+      {
+        "taxon": "inat:335483",
+        "app": "Lined Earwig",
+        "preferred": "Lined Earwig",
+        "entries": [
+          {
+            "name": "Lined Earwig",
+            "locale": "en",
+            "lexicon": "english",
+            "is_valid": true
+          }
+        ],
+        "media_count": 3,
+        "evidence": []
+      }
+    ]
+  }
+]

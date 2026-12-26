@@ -12,90 +12,90 @@
   "samples": [
     {
       "version": "Entomarium · v0.4.0 — Discernment",
-      "navigationLoad": 39.5,
-      "transfer": 561587,
+      "navigationLoad": 48.80000001192093,
+      "transfer": 624711,
       "jsDecoded": 101081,
-      "ready": 178,
+      "ready": 226.5,
       "search": [
         {
           "q": "Apis",
-          "ms": 25.899999976158142,
+          "ms": 31.69999998807907,
           "tiles": 4
         },
         {
           "q": "Lepidoptera",
-          "ms": 34.10000002384186,
+          "ms": 35.19999998807907,
           "tiles": 60
         },
         {
           "q": "",
-          "ms": 34.299999952316284,
+          "ms": 32.19999998807907,
           "tiles": 60
         }
       ],
-      "lcp": 168,
-      "cls": 0,
-      "maxInteraction": 16,
-      "heap": 12700000,
-      "offlineBytes": 5349480
-    },
-    {
-      "version": "Entomarium · v0.4.0 — Discernment",
-      "navigationLoad": 37.80000001192093,
-      "transfer": 494887,
-      "jsDecoded": 101081,
-      "ready": 183.5999999642372,
-      "search": [
-        {
-          "q": "Apis",
-          "ms": 29.599999964237213,
-          "tiles": 4
-        },
-        {
-          "q": "Lepidoptera",
-          "ms": 33.30000001192093,
-          "tiles": 60
-        },
-        {
-          "q": "",
-          "ms": 34.69999998807907,
-          "tiles": 60
-        }
-      ],
-      "lcp": 172,
+      "lcp": 232,
       "cls": 0,
       "maxInteraction": 16,
       "heap": 14300000,
-      "offlineBytes": 5349480
+      "offlineBytes": 5357081
     },
     {
       "version": "Entomarium · v0.4.0 — Discernment",
-      "navigationLoad": 43,
-      "transfer": 478603,
+      "navigationLoad": 41.5,
+      "transfer": 516897,
       "jsDecoded": 101081,
-      "ready": 224.5,
+      "ready": 168,
       "search": [
         {
           "q": "Apis",
-          "ms": 18.19999998807907,
+          "ms": 17.399999976158142,
           "tiles": 4
         },
         {
           "q": "Lepidoptera",
-          "ms": 32.60000002384186,
+          "ms": 35.90000003576279,
           "tiles": 60
         },
         {
           "q": "",
-          "ms": 33.60000002384186,
+          "ms": 30,
           "tiles": 60
         }
       ],
-      "lcp": 204,
+      "lcp": 156,
       "cls": 0,
       "maxInteraction": 16,
       "heap": 14300000,
-      "offlineBytes": 5349480
+      "offlineBytes": 5357081
+    },
+    {
+      "version": "Entomarium · v0.4.0 — Discernment",
+      "navigationLoad": 47.30000001192093,
+      "transfer": 561371,
+      "jsDecoded": 101081,
+      "ready": 237.20000004768372,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 19.30000001192093,
+          "tiles": 4
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 33.19999998807907,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 34.59999996423721,
+          "tiles": 60
+        }
+      ],
+      "lcp": 240,
+      "cls": 0,
+      "maxInteraction": 16,
+      "heap": 14300000,
+      "offlineBytes": 5357081
     }
   ]
 }

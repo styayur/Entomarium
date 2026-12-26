@@ -1,7 +1,7 @@
 {
   "project": "Entomarium",
   "version": "0.4.0",
-  "generated_at": "2026-12-26T17:16:22+00:00",
+  "generated_at": "2026-12-26T17:52:10+00:00",
   "images": [
     {
       "media_id": "med:777993806",
@@ -587,34 +587,6 @@
         "fetched large.jpg (243099B, 1024x768)",
         "webp full<=1100 q84 (66548B)",
         "webp thumb<=420 q78 (16798B)"
-      ],
-      "verified_at": "2026-12-26T15:44:02+00:00",
-      "attribution_required": true
-    },
-    {
-      "media_id": "med:777939133",
-      "type": "Image",
-      "work": "Acherontia atropos",
-      "creator": "Jess Devine",
-      "credit_text": "(c) Jess Devine, some rights reserved (CC BY)",
-      "source": "iNaturalist",
-      "source_record_id": "421861422",
-      "observation_license": "cc-by",
-      "observer": "jessdevine",
-      "source_page_url": "https://www.inaturalist.org/observations/421861422",
-      "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/777939133/original.jpg",
-      "license": "CC BY 4.0",
-      "license_code": "cc-by",
-      "photo_id": "777939133",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/777939133/large.jpg",
-      "sha256_download": "d5364fc6c275239d63cae4aa0f0c477b5be2d47233102004553e6962e501f54b",
-      "full_sha256": "d7da0d3fd5a04f1efb3e9a6068a787134362be89979d9d0913596483aaef5370",
-      "thumb_sha256": "4042d471bedf70840c313086050fbd07ff53fdfcc82d4f3fb670d7f095c74333",
-      "changes": [
-        "fetched large.jpg (443937B, 768x1024)",
-        "webp full<=1100 q84 (88848B)",
-        "webp thumb<=420 q78 (15506B)"
       ],
       "verified_at": "2026-12-26T15:44:02+00:00",
       "attribution_required": true
@@ -21645,6 +21617,34 @@
         "webp thumb<=420 q78 (9762B)"
       ],
       "verified_at": "2026-12-26T17:09:55+00:00",
+      "attribution_required": true
+    },
+    {
+      "media_id": "med:778073048",
+      "type": "Image",
+      "work": "Acherontia atropos",
+      "creator": "Jess Devine",
+      "credit_text": "(c) Jess Devine, some rights reserved (CC BY)",
+      "source": "iNaturalist",
+      "source_record_id": "421861422",
+      "observation_license": "cc-by",
+      "observer": "jessdevine",
+      "source_page_url": "https://www.inaturalist.org/observations/421861422",
+      "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/778073048/original.jpg",
+      "license": "CC BY 4.0",
+      "license_code": "cc-by",
+      "photo_id": "778073048",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/778073048/large.jpg",
+      "sha256_download": "96ed60aeb7e893a29f16b5ae2437173b88fdf569a1513ea87065b49d811b44c4",
+      "full_sha256": "b0ab0d82884d05496382f567374bdf8efb538446c9425447544e83ff6b0f15d9",
+      "thumb_sha256": "947faa88feaaa64a822557d0ed332571344202a90ce372df9e05ff575827f3e0",
+      "changes": [
+        "fetched large.jpg (248832B, 957x688)",
+        "webp full<=1100 q84 (94974B)",
+        "webp thumb<=420 q78 (20240B)"
+      ],
+      "verified_at": "2026-12-26T17:52:07+00:00",
       "attribution_required": true
     }
   ]

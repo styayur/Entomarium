@@ -818,6 +818,50 @@
       "photo": 776108687,
       "reason": "Visible third-party photograph and text on a screen, independent rights unverified",
       "since": "0.2.0"
+    },
+    {
+      "photo": 777939133,
+      "reason": "Image no longer listed by the source observation. Current crop replaces the former photo in this record.",
+      "since": "0.4.0",
+      "replacement": 778073048
+    }
+  ],
+  "withheld_names": [
+    {
+      "taxon": "194690",
+      "field": "common_en",
+      "value": "Red Harvester Ant",
+      "reason": "name_unlisted_en"
+    },
+    {
+      "taxon": "197079",
+      "field": "common_zh",
+      "value": "敏捷眼蛺蝶",
+      "reason": "name_locale_zh-CN"
+    },
+    {
+      "taxon": "199451",
+      "field": "common_en",
+      "value": "Black-headed Skimmer",
+      "reason": "name_unlisted_en"
+    },
+    {
+      "taxon": "233558",
+      "field": "common_zh",
+      "value": "重黃胡蜂",
+      "reason": "name_locale_zh-CN"
+    },
+    {
+      "taxon": "244226",
+      "field": "common_zh",
+      "value": "黃斑慧眼蝶",
+      "reason": "name_locale_zh-CN"
+    },
+    {
+      "taxon": "335483",
+      "field": "common_zh",
+      "value": "双带矛螋",
+      "reason": "name_unlisted_zh-CN"
     }
   ]
 }

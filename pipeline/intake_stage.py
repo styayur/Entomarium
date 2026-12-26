@@ -100,7 +100,9 @@ class Session:
 
 
 def recheck(session, verify_bytes=False):
-    photos = rows(ROOT / "photos.jsonl")
+    history = json.loads((ROOT / "quarantine.json").read_bytes())
+    withdrawn = {q["photo"] for q in history["withdrawn"]}
+    photos = [p for p in rows(ROOT / "photos.jsonl") if p["photo"] not in withdrawn]
     taxa = index(rows(ROOT / "taxa.jsonl"), "id")
     session.verify_terms()
     for t in session.records("taxa", taxa):
