@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Entomarium">
+  <rect width="64" height="64" rx="10" fill="#f8faf6"/>
+  <g stroke="#243632" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <line x1="32" y1="16" x2="32" y2="52"/>
+    <ellipse cx="32" cy="30" rx="9" ry="13" fill="#315b50" stroke="#243632"/>
+    <circle cx="32" cy="15" r="4.5" fill="#243632"/>
+    <path d="M28 12 L22 6 M36 12 L42 6"/>
+    <path d="M23 24 L12 20 M23 32 L11 32 M23 40 L12 46"/>
+    <path d="M41 24 L52 20 M41 32 L53 32 M41 40 L52 46"/>
+  </g>
+</svg>

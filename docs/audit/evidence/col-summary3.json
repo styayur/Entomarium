@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "status": 200,
+    "title": "Catalogue of Life",
+    "license": "cc by",
+    "size": 5470051,
+    "version": "project",
+    "issued": null,
+    "keys": [
+      "alias",
+      "attempt",
+      "citation",
+      "completeness",
+      "confidence",
+      "contact",
+      "contributor",
+      "created",
+      "createdBy",
+      "creator",
+      "description",
+      "gbifPublisherKey",
+      "geographicScope",
+      "imported",
+      "issn",
+      "key",
+      "label",
+      "lastImportAttempt",
+      "license",
+      "modified",
+      "modifiedBy",
+      "origin",
+      "private",
+      "publisher",
+      "size",
+      "taxonomicGroupScope",
+      "taxonomicScope",
+      "title",
+      "type",
+      "url",
+      "version"
+    ]
+  },
+  "insecta_search": {
+    "status": 200,
+    "total": 63,
+    "rows": [
+      {
+        "name": null,
+        "rank": null,
+        "key": null,
+        "status": null
+      },
+      {
+        "name": null,
+        "rank": null,
+        "key": null,
+        "status": null
+      },
+      {
+        "name": null,
+        "rank": null,
+        "key": null,
+        "status": null
+      }
+    ]
+  },
+  "children": {
+    "status": 404,
+    "insecta_key": null,
+    "total_children": null,
+    "n_returned": 0,
+    "rank_counts": {},
+    "order_names": [],
+    "sample_licenses": []
+  }
+}

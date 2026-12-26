@@ -1,0 +1,107 @@
+"""Generate open-data notice artifacts from the release media corpus.
+
+Writes: ATTRIBUTIONS.json (per-image credit), THIRD-PARTY-NOTICES.md,
+DATA-SOURCES.md. All entries derive from actual media.json records — no manual
+attribution that could drift from the data.
+
+Run: python -m scripts.gen-notices   (or)  python scripts/gen-notices.py
+"""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MEDIA = ROOT / "app" / "public" / "data" / "media.json"
+MANIFEST = ROOT / "data" / "manifests" / "dataset.manifest.json"
+
+
+def main() -> int:
+    if not MEDIA.exists():
+        print("release media.json not found; run pipeline.build first")
+        return 2
+    media = json.loads(MEDIA.read_text(encoding="utf-8"))
+    man = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+
+    attributions = []
+    for m in media:
+        attributions.append({
+            "media_id": m["media_id"],
+            "type": "Image",
+            "work": m["species"],
+            "creator": m["attribution"].get("creator") or m["attribution"].get("credit_text"),
+            "credit_text": m["attribution"].get("credit_text"),
+            "source": "iNaturalist",
+            "source_record_id": m["source_record_id"],
+            "source_page_url": m["source_page_url"],
+            "original_url": m["source_original_url"],
+            "license": f'{m["license"]["name"]} {m["license"]["version"]}'.strip(),
+            "license_code": m["license"]["code"],
+            "license_url": m["license"].get("url"),
+            "sha256_original": m["integrity"]["sha256_original"],
+            "attribution_required": m["attribution"].get("required", True),
+        })
+    (ROOT / "ATTRIBUTIONS.json").write_text(
+        json.dumps({"project": "Entomarium", "version": man.get("version", "0.1.0"),
+                    "generated_at": man.get("generated_at"), "images": attributions},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
+
+    by_license: dict[str, int] = {}
+    for a in attributions:
+        by_license[a["license_code"]] = by_license.get(a["license_code"], 0) + 1
+
+    tp = [
+        "# Third-Party Notices",
+        "",
+        "Entomarium is an independent, original project. It contains **no assets from any third-party",
+        "game** (including the work that inspired its concept). All insect photographs are contributed by",
+        "iNaturalist community members under their own Creative Commons licenses and remain their property.",
+        "",
+        "## Insect photographs",
+        "",
+        f"- Total redistributable images in this release: **{len(attributions)}**",
+        f"- License distribution: " + ", ".join(f"{k}: {v}" for k, v in sorted(by_license.items())),
+        "- Every image's creator, source record, original URL and SHA256 are listed in `ATTRIBUTIONS.json`.",
+        "- CC-BY images require the attribution shown; CC0 images are public-domain.",
+        "- Derived WebP files preserve the full frame (no cropping of diagnostic structures).",
+        "",
+        "## Fonts",
+        "",
+        "System fonts only (Segoe UI / system-ui sans, Georgia / Songti serif). No bundled webfonts.",
+        "",
+        "## Software dependencies",
+        "",
+        "See `app/package.json` (MIT-licensed Vite/TypeScript/Vitest/Playwright) and the Python pipeline",
+        "(requests/Pillow/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
+        "",
+    ]
+    (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8")
+
+    ds = [
+        "# Data Sources",
+        "",
+        "## Primary release source",
+        "- **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo",
+        "  license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.",
+        f"  Release build: {man.get('generated_at','n/a')} · v{man.get('version','0.1.0')}.",
+        "",
+        "## How compliance is enforced",
+        "1. Server coarse filter `photo_license=cc0,cc-by` (does not replace client check).",
+        "2. Client verifies each photo's own `license_code` ∈ {cc0, cc-by}; anything else is dropped.",
+        "3. License, author, source URL, retrieval time and SHA256 recorded per image (schema-enforced).",
+        "4. Build gate rejects any release record with a non-allow-listed license or missing provenance.",
+        "",
+        "## Audited-but-not-released sources (v0.1)",
+        "Registered with measured/estimated tiering in `docs/audit/`. Reasons vary: name-only backbones",
+        "(GBIF, Catalogue of Life, ITIS), no redistributable images (GBIF occurrences), key-required",
+        "(Smithsonian bulk), share-alike or NC/ND terms, or access restrictions (AntWeb/Plazi).",
+        "",
+    ]
+    (ROOT / "DATA-SOURCES.md").write_text("\n".join(ds), encoding="utf-8")
+
+    print(f"wrote ATTRIBUTIONS.json ({len(attributions)} images), THIRD-PARTY-NOTICES.md, DATA-SOURCES.md")
+    print("license distribution:", by_license)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

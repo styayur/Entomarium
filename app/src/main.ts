@@ -1,0 +1,143 @@
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/app.css';
+import { load, getDataset } from './core/store';
+import { setMode, getMode, s, type I18nMode } from './core/i18n';
+import { renderHome } from './views/home';
+import { renderTaxonomy } from './views/taxonomy';
+import { renderMorphology } from './views/morphology';
+import { renderComparison } from './views/comparison';
+import { renderDichotomy } from './views/dichotomy';
+import { renderCollection } from './views/collection';
+import { renderAbout } from './views/about';
+import { registerSW } from './core/sw';
+
+const ROUTES = ['home', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
+type Route = (typeof ROUTES)[number];
+const NAV: { route: Route; key: string }[] = [
+  { route: 'taxonomy', key: 'navTaxonomy' },
+  { route: 'morphology', key: 'navMorphology' },
+  { route: 'comparison', key: 'navComparison' },
+  { route: 'key', key: 'navKey' },
+  { route: 'collection', key: 'navCollection' },
+  { route: 'about', key: 'navAbout' },
+];
+const NAV_KEY_BY_ROUTE: Record<string, string> = Object.fromEntries(NAV.map((n) => [n.route, n.key]));
+
+const app = document.getElementById('app')!;
+let currentRoute: Route = 'home';
+
+function routeFromHash(): Route {
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  return (ROUTES.includes(h as Route) ? h : 'home') as Route;
+}
+
+function go(route: Route) {
+  currentRoute = route;
+  if (location.hash !== `#/${route}`) location.hash = `#/${route}`;
+  render();
+}
+
+function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLElement; themeBtn: HTMLElement } {
+  app.innerHTML = '';
+  const shell = document.createElement('div'); shell.className = 'shell';
+
+  const top = document.createElement('header'); top.className = 'topbar';
+  const tw = document.createElement('div'); tw.className = 'wrap';
+  const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
+  brand.innerHTML = `<b>Entomarium</b><span>Specimen · 标本</span>`;
+  brand.addEventListener('click', () => go('home'));
+  tw.appendChild(brand);
+
+  const nav = document.createElement('nav'); nav.className = 'nav';
+  for (const item of NAV) {
+    const b = document.createElement('button'); b.textContent = s(item.key as never); b.dataset.route = item.route;
+    b.addEventListener('click', () => go(item.route));
+    nav.appendChild(b);
+  }
+  tw.appendChild(nav);
+
+  const langSeg = document.createElement('div'); langSeg.className = 'seg lang-seg';
+  const langs: { id: I18nMode; label: string }[] = [{ id: 'zh-CN', label: '中' }, { id: 'both', label: '中/EN' }, { id: 'en', label: 'EN' }];
+  for (const L of langs) {
+    const b = document.createElement('button'); b.textContent = L.label; b.dataset.lang = L.id;
+    b.setAttribute('aria-pressed', String(getMode() === L.id));
+    b.addEventListener('click', () => { setMode(L.id); syncLang(langSeg); render(); });
+    langSeg.appendChild(b);
+  }
+  tw.appendChild(langSeg);
+
+  const themeBtn = document.createElement('button'); themeBtn.className = 'icon-btn'; themeBtn.textContent = '☾';
+  themeBtn.setAttribute('aria-label', 'toggle theme');
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    localStorage.setItem('ema.theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? '☾' : '☀';
+  });
+  tw.appendChild(themeBtn);
+
+  top.appendChild(tw); shell.appendChild(top);
+  const main = document.createElement('main'); const mw = document.createElement('div'); mw.className = 'wrap'; main.appendChild(mw);
+  shell.appendChild(main);
+  app.appendChild(shell);
+  return { nav, main: mw, langSeg, themeBtn };
+}
+
+let shellParts: ReturnType<typeof buildShell> | null = null;
+
+function syncLang(seg: HTMLElement) {
+  seg.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getMode())));
+}
+
+function render() {
+  if (!shellParts) shellParts = buildShell();
+  // active nav + refresh labels so a language switch updates the chrome, not just the view body
+  shellParts.nav.querySelectorAll<HTMLElement>('button').forEach((b) => {
+    const k = NAV_KEY_BY_ROUTE[b.dataset.route || ''];
+    if (k) b.textContent = s(k as never);
+    b.setAttribute('aria-current', String(b.dataset.route === currentRoute));
+  });
+  shellParts.themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☀';
+  shellParts.main.innerHTML = '';
+  try {
+    switch (currentRoute) {
+      case 'home': renderHome(shellParts.main, (r) => go(r as Route)); break;
+      case 'taxonomy': renderTaxonomy(shellParts.main); break;
+      case 'morphology': renderMorphology(shellParts.main); break;
+      case 'comparison': renderComparison(shellParts.main); break;
+      case 'key': renderDichotomy(shellParts.main); break;
+      case 'collection': renderCollection(shellParts.main); break;
+      case 'about': renderAbout(shellParts.main); break;
+    }
+    shellParts.main.scrollIntoView({ block: 'start' });
+  } catch (err) {
+    console.error(err);
+    shellParts.main.innerHTML = `<p class="error">渲染出错 render error: ${String(err)}</p>`;
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('ema.theme');
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+  document.documentElement.dataset.lang = getMode() === 'both' ? 'zh-CN' : getMode();
+}
+
+async function boot() {
+  initTheme();
+  registerSW();
+  try {
+    await load();
+  } catch (e) {
+    app.innerHTML = `<div class="boot-error"><h2>加载失败 / Load failed</h2><p>${String(e)}</p>
+      <button class="btn btn--primary" onclick="location.reload()">重试 Retry</button></div>`;
+    return;
+  }
+  getDataset();
+  window.addEventListener('hashchange', () => { currentRoute = routeFromHash(); render(); });
+  currentRoute = routeFromHash();
+  render();
+}
+
+boot();

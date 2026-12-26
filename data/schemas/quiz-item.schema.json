@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entomarium.example/schemas/quiz-item.schema.json",
+  "title": "Entomarium QuizItem",
+  "description": "A playable question. Answers must not exceed the evidence tier of the underlying media.",
+  "type": "object",
+  "required": ["quiz_id", "mode", "type", "prompt", "answer", "evidence", "split", "review"],
+  "additionalProperties": false,
+  "properties": {
+    "quiz_id": { "type": "string", "pattern": "^q:[0-9A-Za-z_.:-]+$" },
+    "mode": { "enum": ["taxonomy", "morphology", "comparison", "dichotomy"] },
+    "type": { "enum": ["order_identify", "family_identify", "trait_select", "pair_discriminate", "key_step"] },
+    "media_ids": { "type": "array", "items": { "type": "string" }, "minItems": 0, "description": "referenced specimens; empty for image-free concept items (e.g. morphology trait_select)" },
+    "prompt": {
+      "type": "object",
+      "required": ["zh-CN", "en"],
+      "additionalProperties": { "type": "string" }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["option_id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "option_id": { "type": "string" },
+          "label": { "type": "object", "required": ["zh-CN", "en"], "additionalProperties": { "type": "string" } }
+        }
+      }
+    },
+    "answer": { "type": "string" },
+    "explanation": {
+      "type": "object",
+      "required": ["zh-CN", "en", "diagnostic_basis"],
+      "additionalProperties": false,
+      "properties": {
+        "zh-CN": { "type": "string" },
+        "en": { "type": "string" },
+        "diagnostic_basis": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["tier"],
+      "additionalProperties": false,
+      "properties": {
+        "tier": { "enum": ["research_grade", "needs_id", "curated-teaching"] },
+        "answer_rank": { "type": "string", "description": "rank the answer is asserted at (order/family/...)" }
+      }
+    },
+    "confusable_group": { "type": "string" },
+    "split": { "enum": ["train", "test"] },
+    "review": { "type": "string", "enum": ["auto", "pending", "approved", "rejected"] }
+  }
+}

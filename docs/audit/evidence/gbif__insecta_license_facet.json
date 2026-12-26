@@ -1,0 +1,26 @@
+{
+  "offset": 0,
+  "limit": 0,
+  "endOfRecords": false,
+  "count": 348862926,
+  "results": [],
+  "facets": [
+    {
+      "field": "LICENSE",
+      "counts": [
+        {
+          "name": "CC_BY_4_0",
+          "count": 154306931
+        },
+        {
+          "name": "CC_BY_NC_4_0",
+          "count": 152106658
+        },
+        {
+          "name": "CC0_1_0",
+          "count": 42449337
+        }
+      ]
+    }
+  ]
+}

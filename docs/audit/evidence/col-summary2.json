@@ -1,0 +1,22 @@
+{
+  "backbone_candidates": [],
+  "total_checklists": 65722,
+  "insecta_ds_7DDF6D3D-D5B": {
+    "status": 404,
+    "snippet": "{\"code\":404,\"message\":\"HTTP 404 Not Found\"}"
+  },
+  "insecta_ds_3": {
+    "status": 404,
+    "snippet": "{\"code\":404,\"message\":\"Taxon 3:Insecta does not exist\"}"
+  },
+  "ds_detail": {
+    "status": 404,
+    "keys": [
+      "code",
+      "message"
+    ],
+    "license_field": null,
+    "etiquette": null,
+    "snippet": "{\"code\":404,\"message\":\"HTTP 404 Not Found\"}"
+  }
+}

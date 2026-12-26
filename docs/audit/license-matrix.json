@@ -1,0 +1,259 @@
+{
+  "_method": "All figures below are MEASURED from live API responses during this audit or explicitly marked SAMPLED/UNKNOWN. No license totals were inferred from a source's marketing claim of 'open access'.",
+  "inaturalist": {
+    "tier": "MEASURED",
+    "resolution_field": "GET /v1/observations results[].photos[].license_code (per-photo), re-checked at fetch",
+    "release_counts": {
+      "images": 389,
+      "cc0": 71,
+      "cc_by": 318,
+      "orders": 12,
+      "species": 270,
+      "quizzes": 291,
+      "confusable_groups": 12
+    },
+    "verification": "server coarse filter photo_license=cc0,cc-by THEN client re-verifies each photo.license_code ∈ {cc0, cc-by}; non-allow-listed (NC/ND/SA/PD-ambiguous) are dropped or quarantined",
+    "commercial_use_verdict": "clean — CC0 + CC BY 4.0 only; per-image attribution + source URL + SHA256 recorded",
+    "notes": "the only source released into v0.1. All shipped media are observation photographs (kind=observation); no AI-generated or redrawn animals."
+  },
+  "wikimedia_commons": {
+    "tier": "SAMPLED",
+    "resolution_field": "query.pages[].imageinfo[].extmetadata.LicenseShortName (plus UsageTerms, AttributionRequired, CCNonCommercial, CCNoDerivs)",
+    "measured_literals": [
+      "CC0",
+      "Public domain",
+      "CC BY 2.0",
+      "CC BY 4.0",
+      "CC BY-SA 3.0",
+      "CC BY-SA 4.0"
+    ],
+    "samples": {
+      "Category:Coleoptera_images_n8": {
+        "CC BY-SA 4.0": 4,
+        "CC BY-SA 2.0": 1,
+        "CC BY-SA 3.0": 1,
+        "MISSING_extmetadata": 2
+      },
+      "Category:Diptera_images_n10": {
+        "CC BY 4.0": 5,
+        "CC BY-SA 4.0": 3,
+        "Public domain": 1,
+        "CC BY 2.0": 1
+      }
+    },
+    "cc0_count": "unknown (not measured at scale)",
+    "cc_by_count": "unknown at scale; 6 in the two bounded samples",
+    "cc_by_sa_count": "7 in the two bounded samples — Share-Alike present and material",
+    "nc_count": "0 observed in samples; CCNonCommercial field returned null for every sampled file",
+    "nd_count": "0 observed; CCNoDerivs returned null for every sampled file",
+    "pd_count": "1 observed (Diptera sample)",
+    "unlicensed_or_unresolvable": "2 of 15 files inspected had extmetadata with no license keys at all",
+    "commercial_use_verdict": "mixed — PD/CC0/CC-BY usable; CC-BY-SA imposes share-alike on derivatives; missing-license files must be quarantined"
+  },
+  "gbif_occurrence_dataset_licenses": {
+    "tier": "MEASURED",
+    "resolution_field": "GET /v1/occurrence/search?limit=0&facet=license&taxonKey=<key> -> facets[0].counts[{name,count}] (shape is field/counts, NOT key/values)",
+    "insecta_class_216": {
+      "total_occurrences": 348862926,
+      "CC_BY_4_0": 154306931,
+      "CC_BY_NC_4_0": 152106658,
+      "CC0_1_0": 42449337,
+      "other": 0,
+      "reconciliation": "facet sum equals reported total exactly for Insecta and for all 12 orders",
+      "nc_share_percent": 43.6
+    },
+    "per_order": {
+      "Coleoptera": {
+        "total": 41682595,
+        "CC0_1_0": 8348044,
+        "CC_BY_4_0": 19981327,
+        "NC": 13353224
+      },
+      "Lepidoptera": {
+        "total": 175304486,
+        "CC0_1_0": 17249761,
+        "CC_BY_4_0": 59731858,
+        "NC": 98322867
+      },
+      "Hymenoptera": {
+        "total": 32578496,
+        "CC0_1_0": 5368265,
+        "CC_BY_4_0": 17297448,
+        "NC": 9912783
+      },
+      "Diptera": {
+        "total": 46270256,
+        "CC0_1_0": 4964705,
+        "CC_BY_4_0": 32583728,
+        "NC": 8721823
+      },
+      "Hemiptera": {
+        "total": 14929703,
+        "CC0_1_0": 2522788,
+        "CC_BY_4_0": 5962063,
+        "NC": 6444852
+      },
+      "Orthoptera": {
+        "total": 8815209,
+        "CC0_1_0": 786270,
+        "CC_BY_4_0": 4332987,
+        "NC": 3695952
+      },
+      "Odonata": {
+        "total": 17610190,
+        "CC0_1_0": 1086438,
+        "CC_BY_4_0": 8066812,
+        "NC": 8456940
+      },
+      "Blattodea": {
+        "total": 592833,
+        "CC0_1_0": 47120,
+        "CC_BY_4_0": 316206,
+        "NC": 229507
+      },
+      "Mantodea": {
+        "total": 555084,
+        "CC0_1_0": 27674,
+        "CC_BY_4_0": 167795,
+        "NC": 359615
+      },
+      "Thysanoptera": {
+        "total": 380063,
+        "CC0_1_0": 137438,
+        "CC_BY_4_0": 207317,
+        "NC": 35308
+      },
+      "Trichoptera": {
+        "total": 3912385,
+        "CC0_1_0": 850891,
+        "CC_BY_4_0": 2274821,
+        "NC": 786673
+      },
+      "Ephemeroptera": {
+        "total": 2095208,
+        "CC0_1_0": 242605,
+        "CC_BY_4_0": 1261732,
+        "NC": 590871
+      }
+    },
+    "media_level_licenses": {
+      "tier": "SAMPLED",
+      "note": "media[].license does NOT reliably follow the dataset license. Observed literals: 'Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-1230653773.', 'http://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0 (Creative Commons Attribution ...)', 'http://creativecommons.org/licenses/by-nc/4.0/', None.",
+      "stillimage_occurrences_per_order": {
+        "Coleoptera": 9746071,
+        "Lepidoptera": 36746398,
+        "Hymenoptera": 9230199,
+        "Diptera": 11175481,
+        "Hemiptera": 6431295,
+        "Orthoptera": 2484410,
+        "Odonata": 5309725,
+        "Blattodea": 218798,
+        "Mantodea": 415873,
+        "Thysanoptera": 141577,
+        "Trichoptera": 393081,
+        "Ephemeroptera": 101947
+      },
+      "preserved_specimen_stillimage_insecta": 6481484,
+      "warning": "hasMedia=true|false is ignored by the API and returns the unfiltered count; only mediaType filters actually narrow results."
+    },
+    "commercial_use_verdict": "restricted — NC datasets (~43.6% of insect occurrences) excluded; per-media license verification mandatory; sampled media traced to iNaturalist CC BY-NC 4.0"
+  },
+  "zenodo": {
+    "tier": "MEASURED + SAMPLED",
+    "resolution_field": "hits.hits[].metadata.license.id ; aggregations.resource_type / file_type / access_status (no 'license' aggregation available)",
+    "totals_measured": {
+      "q=insects_all_resource_types": 225384,
+      "q=insects_resource_type_image": 9791,
+      "access_status": {
+        "open": 204616,
+        "restricted": 20321,
+        "embargoed": 447
+      },
+      "resource_type": {
+        "publication": 132694,
+        "image": 44766,
+        "dataset": 34679,
+        "software": 7654
+      },
+      "file_type": {
+        "html": 49717,
+        "pdf": 21591,
+        "png": 6120,
+        "jpg": 3781,
+        "zip": 1356,
+        "csv": 1274
+      }
+    },
+    "license_counts_sampled_n20_insect_images": {
+      "cc-by-4.0": 17,
+      "notspecified": 3
+    },
+    "other_observed_literals": [
+      "cc-by-nc-3.0 (entomology article record)"
+    ],
+    "cc0_count": "UNKNOWN — a cc0+image query returned HTTP 200 with total 0, so no CC0 insect image set was confirmed",
+    "commercial_use_verdict": "usable with attribution — CC-BY deposits are redistributable commercially; 'notspecified' and any *-nc records must be filtered out; raster-photo volume is modest (png 6,120 / jpg 3,781 across the wider result set)"
+  },
+  "catalogue_of_life": {
+    "tier": "MEASURED",
+    "dataset_license_literal": "cc by",
+    "media_available": false,
+    "evidence": "nameusage detail keys = [created, createdBy, datasetKey, extinct, id, label, labelHtml, modified, modifiedBy, name, origin, parentId, scrutinizer, scrutinizerDate, status]; no media field, no image/figure mentions",
+    "commercial_use_verdict": "names allowed under CC-BY attribution; no media to license"
+  },
+  "smithsonian_open_access": {
+    "tier": "UNKNOWN",
+    "reason": "DEMO_KEY rate-limited (HTTP 429 OVER_RATE_LIMIT) before record-level inspection could complete; api_key mandatory (403 without).",
+    "observed_row_fields": [
+      "id",
+      "title",
+      "unitCode",
+      "type",
+      "url",
+      "content",
+      "hash",
+      "docSignature",
+      "timestamp",
+      "lastTimeUpdated",
+      "version"
+    ],
+    "license_field_present": false,
+    "cc0_count": "UNKNOWN",
+    "commercial_use_verdict": "unverified — no license string was ever returned by the API in this session"
+  },
+  "bhl": {
+    "tier": "UNKNOWN",
+    "reason": "TLS handshake failure via requests and curl; zero responses",
+    "commercial_use_verdict": "unverified"
+  },
+  "nhm_london": {
+    "tier": "UNKNOWN",
+    "reason": "HTTP 403 Cloudflare bot challenge",
+    "commercial_use_verdict": "unverified"
+  },
+  "naturalis": {
+    "tier": "UNKNOWN",
+    "reason": "TLS handshake failure incl. site root",
+    "commercial_use_verdict": "unverified"
+  },
+  "antweb": {
+    "tier": "UNKNOWN",
+    "reason": "HTTP 403 Cloudflare 'Just a moment...'",
+    "commercial_use_verdict": "unverified"
+  },
+  "plazi": {
+    "tier": "UNKNOWN",
+    "reason": "Plazi GBIF publisher/datasets never identified (search matched plant genus 'Plazia')",
+    "commercial_use_verdict": "unverified"
+  },
+  "itis": {
+    "tier": "UNKNOWN",
+    "reason": "intermittent TLS failure; attempted REST paths returned 404; no payload retrieved",
+    "commercial_use_verdict": "unverified"
+  },
+  "orthoptera_species_file": {
+    "tier": "UNKNOWN",
+    "reason": "site reachable via curl HTTP 200 but no JSON API/export found; terms unread",
+    "commercial_use_verdict": "unverified"
+  }
+}

@@ -1,0 +1,47 @@
+// Tiny modal + toast helpers (no framework).
+
+let scrim: HTMLElement | null = null;
+
+export function openModal(content: HTMLElement, opts: { title?: string; wide?: boolean } = {}) {
+  closeModal();
+  scrim = document.createElement('div');
+  scrim.className = 'modal-scrim';
+  const modal = document.createElement('div');
+  modal.className = 'modal' + (opts.wide ? ' modal--wide' : '');
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  const head = document.createElement('div');
+  head.className = 'modal-head';
+  head.innerHTML = `<h3>${opts.title || ''}</h3>`;
+  const close = document.createElement('button');
+  close.className = 'modal-close'; close.setAttribute('aria-label', 'close'); close.textContent = '✕';
+  close.addEventListener('click', closeModal);
+  head.appendChild(close);
+  const body = document.createElement('div'); body.className = 'modal-body'; body.appendChild(content);
+  modal.appendChild(head); modal.appendChild(body);
+  scrim.appendChild(modal);
+  scrim.addEventListener('click', (e) => { if (e.target === scrim) closeModal(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(scrim);
+  requestAnimationFrame(() => scrim?.classList.add('open'));
+  close.focus();
+}
+
+function onKey(e: KeyboardEvent) { if (e.key === 'Escape') closeModal(); }
+
+export function closeModal() {
+  if (scrim) {
+    const s = scrim; scrim = null;
+    document.removeEventListener('keydown', onKey);
+    s.classList.remove('open');
+    setTimeout(() => s.remove(), 160);
+  }
+}
+
+export function toast(msg: string) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2200);
+}

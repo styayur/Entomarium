@@ -1,0 +1,153 @@
+{
+  "order_categoryinfo": {
+    "rows": [
+      {
+        "title": "Category:Lepidoptera",
+        "files": 23,
+        "subcats": 54
+      },
+      {
+        "title": "Category:Coleoptera",
+        "files": 13,
+        "subcats": 62
+      },
+      {
+        "title": "Category:Hymenoptera",
+        "files": 110,
+        "subcats": 46
+      },
+      {
+        "title": "Category:Orthoptera",
+        "files": 168,
+        "subcats": 45
+      },
+      {
+        "title": "Category:Diptera",
+        "files": 125,
+        "subcats": 49
+      },
+      {
+        "title": "Category:Hemiptera",
+        "files": 108,
+        "subcats": 44
+      },
+      {
+        "title": "Category:Odonata",
+        "files": 61,
+        "subcats": 41
+      },
+      {
+        "title": "Category:Mantodea",
+        "files": 1,
+        "subcats": 61
+      },
+      {
+        "title": "Category:Blattodea",
+        "files": 62,
+        "subcats": 32
+      },
+      {
+        "title": "Category:Ephemeroptera",
+        "files": 13,
+        "subcats": 28
+      },
+      {
+        "title": "Category:Trichoptera",
+        "files": 49,
+        "subcats": 46
+      },
+      {
+        "title": "Category:Thysanoptera",
+        "files": 17,
+        "subcats": 15
+      }
+    ],
+    "note": "direct files only; subcats indicate deeper media trees"
+  },
+  "diptera_license_sample": {
+    "status": 200,
+    "counts": {
+      "Public domain": 1,
+      "CC BY-SA 4.0": 3,
+      "CC BY 4.0": 5,
+      "CC BY 2.0": 1
+    },
+    "detail": [
+      {
+        "title": "File:Collecting Bay Flies (11235997706).jpg",
+        "LicenseShortName": "Public domain",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "false"
+      },
+      {
+        "title": "File:Bilderreihe rund um St. Jakob in Defereggen 22082018 037.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:Close look on fly with macro mode.jpg",
+        "LicenseShortName": "CC BY 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:Big fly 1.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:A fly on the edge - Flickr - conall...jpg",
+        "LicenseShortName": "CC BY 2.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:A Sentinel in Microcosm (houseflies).jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:0butterfly1 up-09068.jpg",
+        "LicenseShortName": "CC BY 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:0butterfly1 up-08681.jpg",
+        "LicenseShortName": "CC BY 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:0butterfly1 up-08565.jpg",
+        "LicenseShortName": "CC BY 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      },
+      {
+        "title": "File:Common House Mosquito culex pipiens.jpg",
+        "LicenseShortName": "CC BY 4.0",
+        "NC": null,
+        "ND": null,
+        "AttrReq": "true"
+      }
+    ]
+  },
+  "diptera_members": {
+    "status": 200,
+    "n": 20,
+    "n_images": 10
+  }
+}

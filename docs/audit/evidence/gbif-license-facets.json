@@ -1,0 +1,193 @@
+{
+  "order_license_facets": [
+    {
+      "order": "Coleoptera",
+      "usageKey": "1470",
+      "total_occurrences": 41682595,
+      "facet_sum": 41682595,
+      "licenses": {
+        "CC_BY_4_0": 19981327,
+        "CC_BY_NC_4_0": 13353224,
+        "CC0_1_0": 8348044
+      },
+      "nc_total": 13353224,
+      "nd_total": 0,
+      "cc_by_only": 19981327,
+      "cc0": 8348044
+    },
+    {
+      "order": "Lepidoptera",
+      "usageKey": "797",
+      "total_occurrences": 175304486,
+      "facet_sum": 175304486,
+      "licenses": {
+        "CC_BY_NC_4_0": 98322867,
+        "CC_BY_4_0": 59731858,
+        "CC0_1_0": 17249761
+      },
+      "nc_total": 98322867,
+      "nd_total": 0,
+      "cc_by_only": 59731858,
+      "cc0": 17249761
+    },
+    {
+      "order": "Hymenoptera",
+      "usageKey": "1457",
+      "total_occurrences": 32578496,
+      "facet_sum": 32578496,
+      "licenses": {
+        "CC_BY_4_0": 17297448,
+        "CC_BY_NC_4_0": 9912783,
+        "CC0_1_0": 5368265
+      },
+      "nc_total": 9912783,
+      "nd_total": 0,
+      "cc_by_only": 17297448,
+      "cc0": 5368265
+    },
+    {
+      "order": "Diptera",
+      "usageKey": "811",
+      "total_occurrences": 46270256,
+      "facet_sum": 46270256,
+      "licenses": {
+        "CC_BY_4_0": 32583728,
+        "CC_BY_NC_4_0": 8721823,
+        "CC0_1_0": 4964705
+      },
+      "nc_total": 8721823,
+      "nd_total": 0,
+      "cc_by_only": 32583728,
+      "cc0": 4964705
+    },
+    {
+      "order": "Hemiptera",
+      "usageKey": "809",
+      "total_occurrences": 14929703,
+      "facet_sum": 14929703,
+      "licenses": {
+        "CC_BY_NC_4_0": 6444852,
+        "CC_BY_4_0": 5962063,
+        "CC0_1_0": 2522788
+      },
+      "nc_total": 6444852,
+      "nd_total": 0,
+      "cc_by_only": 5962063,
+      "cc0": 2522788
+    },
+    {
+      "order": "Orthoptera",
+      "usageKey": "1458",
+      "total_occurrences": 8815209,
+      "facet_sum": 8815209,
+      "licenses": {
+        "CC_BY_4_0": 4332987,
+        "CC_BY_NC_4_0": 3695952,
+        "CC0_1_0": 786270
+      },
+      "nc_total": 3695952,
+      "nd_total": 0,
+      "cc_by_only": 4332987,
+      "cc0": 786270
+    },
+    {
+      "order": "Odonata",
+      "usageKey": "789",
+      "total_occurrences": 17610190,
+      "facet_sum": 17610190,
+      "licenses": {
+        "CC_BY_NC_4_0": 8456940,
+        "CC_BY_4_0": 8066812,
+        "CC0_1_0": 1086438
+      },
+      "nc_total": 8456940,
+      "nd_total": 0,
+      "cc_by_only": 8066812,
+      "cc0": 1086438
+    },
+    {
+      "order": "Blattodea",
+      "usageKey": "800",
+      "total_occurrences": 592833,
+      "facet_sum": 592833,
+      "licenses": {
+        "CC_BY_4_0": 316206,
+        "CC_BY_NC_4_0": 229507,
+        "CC0_1_0": 47120
+      },
+      "nc_total": 229507,
+      "nd_total": 0,
+      "cc_by_only": 316206,
+      "cc0": 47120
+    },
+    {
+      "order": "Mantodea",
+      "usageKey": "788",
+      "total_occurrences": 555084,
+      "facet_sum": 555084,
+      "licenses": {
+        "CC_BY_NC_4_0": 359615,
+        "CC_BY_4_0": 167795,
+        "CC0_1_0": 27674
+      },
+      "nc_total": 359615,
+      "nd_total": 0,
+      "cc_by_only": 167795,
+      "cc0": 27674
+    },
+    {
+      "order": "Thysanoptera",
+      "usageKey": "1228",
+      "total_occurrences": 380063,
+      "facet_sum": 380063,
+      "licenses": {
+        "CC_BY_4_0": 207317,
+        "CC0_1_0": 137438,
+        "CC_BY_NC_4_0": 35308
+      },
+      "nc_total": 35308,
+      "nd_total": 0,
+      "cc_by_only": 207317,
+      "cc0": 137438
+    },
+    {
+      "order": "Trichoptera",
+      "usageKey": "1003",
+      "total_occurrences": 3912385,
+      "facet_sum": 3912385,
+      "licenses": {
+        "CC_BY_4_0": 2274821,
+        "CC0_1_0": 850891,
+        "CC_BY_NC_4_0": 786673
+      },
+      "nc_total": 786673,
+      "nd_total": 0,
+      "cc_by_only": 2274821,
+      "cc0": 850891
+    },
+    {
+      "order": "Ephemeroptera",
+      "usageKey": "1225",
+      "total_occurrences": 2095208,
+      "facet_sum": 2095208,
+      "licenses": {
+        "CC_BY_4_0": 1261732,
+        "CC_BY_NC_4_0": 590871,
+        "CC0_1_0": 242605
+      },
+      "nc_total": 590871,
+      "nd_total": 0,
+      "cc_by_only": 1261732,
+      "cc0": 242605
+    }
+  ],
+  "insecta_license_facet": {
+    "status": 200,
+    "total": 348862926,
+    "counts": {
+      "CC_BY_4_0": 154306931,
+      "CC_BY_NC_4_0": 152106658,
+      "CC0_1_0": 42449337
+    }
+  }
+}

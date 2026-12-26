@@ -1,0 +1,98 @@
+[
+  {
+    "order": "Blattodea",
+    "order_zh": "蜚蠊目",
+    "species": 20,
+    "media": 30,
+    "cc0": 6,
+    "cc_by": 24
+  },
+  {
+    "order": "Coleoptera",
+    "order_zh": "鞘翅目",
+    "species": 22,
+    "media": 28,
+    "cc0": 4,
+    "cc_by": 24
+  },
+  {
+    "order": "Dermaptera",
+    "order_zh": "革翅目",
+    "species": 17,
+    "media": 31,
+    "cc0": 3,
+    "cc_by": 28
+  },
+  {
+    "order": "Diptera",
+    "order_zh": "双翅目",
+    "species": 24,
+    "media": 29,
+    "cc0": 9,
+    "cc_by": 20
+  },
+  {
+    "order": "Hemiptera",
+    "order_zh": "半翅目",
+    "species": 19,
+    "media": 25,
+    "cc0": 2,
+    "cc_by": 23
+  },
+  {
+    "order": "Hymenoptera",
+    "order_zh": "膜翅目",
+    "species": 38,
+    "media": 52,
+    "cc0": 14,
+    "cc_by": 38
+  },
+  {
+    "order": "Lepidoptera",
+    "order_zh": "鳞翅目",
+    "species": 39,
+    "media": 41,
+    "cc0": 13,
+    "cc_by": 28
+  },
+  {
+    "order": "Mantodea",
+    "order_zh": "螳螂目",
+    "species": 19,
+    "media": 30,
+    "cc0": 8,
+    "cc_by": 22
+  },
+  {
+    "order": "Neuroptera",
+    "order_zh": "脉翅目",
+    "species": 19,
+    "media": 27,
+    "cc0": 4,
+    "cc_by": 23
+  },
+  {
+    "order": "Odonata",
+    "order_zh": "蜻蜓目",
+    "species": 19,
+    "media": 34,
+    "cc0": 0,
+    "cc_by": 34
+  },
+  {
+    "order": "Orthoptera",
+    "order_zh": "直翅目",
+    "species": 16,
+    "media": 30,
+    "cc0": 2,
+    "cc_by": 28
+  },
+  {
+    "order": "Phasmatodea",
+    "order_zh": "竹节虫目",
+    "species": 18,
+    "media": 32,
+    "cc0": 6,
+    "cc_by": 26
+  }
+]

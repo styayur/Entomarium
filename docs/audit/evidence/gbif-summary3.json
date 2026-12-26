@@ -1,0 +1,189 @@
+{
+  "hasmedia_control": {
+    "total": 41682595,
+    "has_media_true": 41682595,
+    "has_media_false": 41682595,
+    "honoured": false,
+    "statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "stillimage_rows": {
+    "status": 200,
+    "count_reported": 9746071,
+    "n_rows": 5,
+    "rows_with_media_array": 5,
+    "media_license_counts": {
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-1230653773.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-1854523855.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=2098915419.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-580862652.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=757612430.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-439568260.": 1,
+      "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=1861328025.": 1,
+      "http://creativecommons.org/licenses/by/4.0/": 1
+    },
+    "media_type_counts": {
+      "StillImage": 8
+    },
+    "sample": [
+      {
+        "key": 5937962437,
+        "basisOfRecord": "HUMAN_OBSERVATION",
+        "n_media": 3,
+        "licenses": [
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-1230653773.",
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-1854523855.",
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=2098915419."
+        ],
+        "types": [
+          "StillImage",
+          "StillImage",
+          "StillImage"
+        ],
+        "identifiers": [
+          "https://live.staticflickr.com/65535/55023388038_71c2d9f892_b.jpg",
+          "https://live.staticflickr.com/65535/55023387743_53f0b82192_b.jpg"
+        ],
+        "publishingOrg": null,
+        "datasetKey": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "dataGeneralizations": null,
+        "informationWithheld": null,
+        "occLicenses_field": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": 5937964259,
+        "basisOfRecord": "HUMAN_OBSERVATION",
+        "n_media": 1,
+        "licenses": [
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-580862652."
+        ],
+        "types": [
+          "StillImage"
+        ],
+        "identifiers": [
+          "https://live.staticflickr.com/65535/55016279622_1b50953ea3_b.jpg"
+        ],
+        "publishingOrg": null,
+        "datasetKey": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "dataGeneralizations": null,
+        "informationWithheld": null,
+        "occLicenses_field": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": 5937973137,
+        "basisOfRecord": "HUMAN_OBSERVATION",
+        "n_media": 1,
+        "licenses": [
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=757612430."
+        ],
+        "types": [
+          "StillImage"
+        ],
+        "identifiers": [
+          "https://live.staticflickr.com/65535/55023461349_0896d670bc_b.jpg"
+        ],
+        "publishingOrg": null,
+        "datasetKey": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "dataGeneralizations": null,
+        "informationWithheld": null,
+        "occLicenses_field": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": 5937976444,
+        "basisOfRecord": "HUMAN_OBSERVATION",
+        "n_media": 2,
+        "licenses": [
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=-439568260.",
+          "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=1861328025."
+        ],
+        "types": [
+          "StillImage",
+          "StillImage"
+        ],
+        "identifiers": [
+          "https://live.staticflickr.com/65535/55020402245_7e79891390_b.jpg",
+          "https://live.staticflickr.com/65535/55020346449_53d55c21ed_b.jpg"
+        ],
+        "publishingOrg": null,
+        "datasetKey": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+        "dataGeneralizations": null,
+        "informationWithheld": null,
+        "occLicenses_field": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": 5938027336,
+        "basisOfRecord": "HUMAN_OBSERVATION",
+        "n_media": 1,
+        "licenses": [
+          "http://creativecommons.org/licenses/by/4.0/"
+        ],
+        "types": [
+          "StillImage"
+        ],
+        "identifiers": [
+          "https://inaturalist-open-data.s3.amazonaws.com/photos/604651399/origin"
+        ],
+        "publishingOrg": null,
+        "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+        "dataGeneralizations": null,
+        "informationWithheld": null,
+        "occLicenses_field": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ]
+  },
+  "plain_insecta": {
+    "status": 200,
+    "count": 348862926,
+    "n_rows": 5,
+    "rows_with_media": 1,
+    "sample": [
+      {
+        "key": 1826325281,
+        "basis": "PRESERVED_SPECIMEN",
+        "n_media": 1,
+        "licenses": [
+          "http://creativecommons.org/licenses/by/4.0/"
+        ],
+        "occ_license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "mediaType": [
+          "StillImage"
+        ]
+      },
+      {
+        "key": 5899807411,
+        "basis": "MATERIAL_SAMPLE",
+        "n_media": 0,
+        "licenses": [],
+        "occ_license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "mediaType": []
+      },
+      {
+        "key": 5936513419,
+        "basis": "HUMAN_OBSERVATION",
+        "n_media": 0,
+        "licenses": [],
+        "occ_license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "mediaType": []
+      },
+      {
+        "key": 5936630064,
+        "basis": "HUMAN_OBSERVATION",
+        "n_media": 0,
+        "licenses": [],
+        "occ_license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+        "mediaType": []
+      },
+      {
+        "key": 5936630418,
+        "basis": "HUMAN_OBSERVATION",
+        "n_media": 0,
+        "licenses": [],
+        "occ_license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+        "mediaType": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "col_dataset": {
+    "status": 200,
+    "snippet": "{\"offset\":0,\"limit\":10,\"total\":65722,\"result\":[{\"created\":\"2019-11-20T11:07:46.123046\",\"modified\":\"2026-12-18T23:25:14.195536\",\"key\":3,\"type\":\"taxonomic\",\"origin\":\"project\",\"attempt\":675,\"imported\":\"2026-12-20T08:48:13.604473\",\"lastImportAttempt\":\"2024-02-22T15:39:23.834177\",\"gbifPublisherKey\":\"f4ce"
+  },
+  "col_insecta": {
+    "status": 404,
+    "key": null,
+    "rank": null,
+    "scientificName": null,
+    "count": null,
+    "snippet": "{\"code\":404,\"message\":\"HTTP 404 Not Found\"}"
+  },
+  "col_children": {
+    "status": 404,
+    "names": [],
+    "ranks": [],
+    "total": null,
+    "snippet": "{\"code\":404,\"message\":\"HTTP 404 Not Found\"}"
+  },
+  "col_coleoptera": {
+    "status": 404,
+    "has_media_field": false,
+    "keys": [
+      "code",
+      "message"
+    ],
+    "snippet": "{\"code\":404,\"message\":\"HTTP 404 Not Found\"}"
+  },
+  "bhl_search": {
+    "status": "ERROR",
+    "n_results_top": 0,
+    "top_keys": [],
+    "requestid": null,
+    "snippet": "SSLError: HTTPSConnectionPool(host='api.biodiversitylibrary.org', port=443): Max retries exceeded with url: /api2/search?type=text&term=Coleoptera&format=json&pages=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "bhl_browse": {
+    "status": "ERROR",
+    "snippet": "SSLError: HTTPSConnectionPool(host='api.biodiversitylibrary.org', port=443): Max retries exceeded with url: /api2/browse/titles?searchText=insects&format=json&pageSize=3 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))",
+    "top_keys": []
+  },
+  "bhl_biblio": {
+    "status": "ERROR",
+    "mentions_license": false,
+    "mentions_usage_rights": false,
+    "snippet": "SSLError: HTTPSConnectionPool(host='api.biodiversitylibrary.org', port=443): Max retries exceeded with url: /api2/bibliographic/22597?format=json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  }
+}

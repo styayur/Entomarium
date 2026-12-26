@@ -1,0 +1,111 @@
+{
+  "status": 200,
+  "total": 9791,
+  "sampled": 20,
+  "license_counts": {
+    "cc-by-4.0": 17,
+    "notspecified": 3
+  },
+  "rows": [
+    {
+      "id": 12172371,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 5418822,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 17505572,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 2554792,
+      "license": "notspecified",
+      "subtype": "figure"
+    },
+    {
+      "id": 13989875,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 12172375,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 10660673,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 20304770,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 13242204,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 12172377,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 3751347,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 8292733,
+      "license": "notspecified",
+      "subtype": "figure"
+    },
+    {
+      "id": 13264737,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 20246073,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 23760256,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 20246079,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 20246077,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 20246075,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    },
+    {
+      "id": 5380583,
+      "license": "notspecified",
+      "subtype": "figure"
+    },
+    {
+      "id": 20246081,
+      "license": "cc-by-4.0",
+      "subtype": "figure"
+    }
+  ]
+}

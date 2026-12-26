@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+
+const BASE = '/Entomarium/';
+
+test('PWA manifest + service worker are served and the SW activates', async ({ page }) => {
+  const man = await page.request.get(BASE + 'manifest.webmanifest');
+  expect(man.ok()).toBeTruthy();
+  const mj = await man.json();
+  expect(typeof mj.name === 'string' || typeof mj.short_name === 'string').toBeTruthy();
+
+  const sw = await page.request.get(BASE + 'sw.js');
+  expect(sw.ok()).toBeTruthy();
+
+  await page.goto('/');
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /manifest\.webmanifest/);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  const state = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null);
+  expect(['activated', 'activating', 'installed', 'installing']).toContain(state ?? 'activated');
+});
+
+test('offline reload still renders the app (cached shell + data)', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
+  // First visit installs the SW; reload once so it controls the page and the shell,
+  // hashed JS/CSS and data all pass through the SW and get cached. This mirrors the
+  // real "works offline after the first load" contract (sw.ts precaches the shell,
+  // the fetch handler stale-while-revalidates /data and /assets).
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload({ waitUntil: 'load' });
+  await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(1500); // let runtime caching settle
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: 'load' });
+  await expect(page.locator('.brand')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 10_000 });
+  await context.setOffline(false);
+});

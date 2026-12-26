@@ -1,0 +1,328 @@
+[
+  {
+    "name": "iNaturalist",
+    "role": "primary",
+    "base_url": "https://api.inaturalist.org/v1",
+    "data_type": [
+      "media",
+      "observation",
+      "taxonomy"
+    ],
+    "auth_required": false,
+    "api_accessibility": "GOOD — /v1/observations, /v1/taxa/:id?all_names=true, /v1/taxa?q= answered reliably under a polite per-host throttle with exponential backoff on 429/Retry-After; no key required for read. 254 logged calls across the full audit.",
+    "bulk_download_feasibility": "HIGH (for the sampled scope) — cursor pagination on /v1/observations with taxon_id + quality_grade=research + has_photo + photo_license filters; originals on the inaturalist-open-data S3 bucket with predictable size variants.",
+    "update_frequency": "continuous (community observations reach research-grade as they are curated)",
+    "license_model": "per-photo license_code (CC0, CC BY 1.0–4.0, and NC/ND/SA variants). Observation-level license ≠ photo license; the photo's own code is authoritative.",
+    "redistribution_verdict": "allowed (primary release source for v0.1)",
+    "key_risks": "the server photo_license filter is coarse — every photo's license_code is re-verified client-side and anything outside {cc0, cc-by} is dropped; identification is community-driven (research-grade only); Chinese common names are community-contributed and unverified.",
+    "confidence": "high",
+    "evidence_refs": [
+      "docs/audit/source-evidence.json",
+      "pipeline/inat.py",
+      "pipeline/licensing/rules.py",
+      "app/public/data/manifest.json"
+    ]
+  },
+  {
+    "name": "Wikimedia Commons",
+    "base_url": "https://commons.wikimedia.org/w/api.php",
+    "data_type": [
+      "media"
+    ],
+    "auth_required": false,
+    "api_accessibility": "GOOD — all 16 logged calls returned HTTP 200; no key needed. MediaWiki full-text search intermittently returns cirrussearch-too-busy-error, so category traversal is the reliable enumeration route.",
+    "bulk_download_feasibility": "MODERATE — per-file imageinfo batches (up to 50 titles/call) plus cmcontinue pagination work, but license resolution requires one batched call per file group; total media volume was never measured, only direct-file counts (1-168 per order) against 15-62 subcategories each.",
+    "update_frequency": "continuous (community-uploaded)",
+    "license_model": "per-file: CC0, Public domain, CC BY 2.0/3.0/4.0, CC BY-SA 2.0/3.0/4.0; some files carry NO license metadata at all",
+    "redistribution_verdict": "resource-layer",
+    "key_risks": [
+      "CC BY-SA is viral: a derived static dataset would need Share-Alike compatibility, which conflicts with an openly licensed proprietary-serving bundle.",
+      "Some files return empty extmetadata (no LicenseShortName/UsageTerms) — silent assumption of PD would cause infringement; these must be quarantined.",
+      "Direct category file counts are not availability; deep recursion over subcategories multiplies request volume."
+    ],
+    "confidence": "high",
+    "evidence_refs": [
+      "wikimedia-summary.json",
+      "wikimedia-summary2.json",
+      "wikimedia-orders.json",
+      "source-evidence.json#wikimedia_commons"
+    ]
+  },
+  {
+    "name": "Smithsonian Open Access",
+    "base_url": "https://api.si.edu/openaccess/api/v1.0",
+    "data_type": [
+      "specimens",
+      "occurrences",
+      "media",
+      "names"
+    ],
+    "auth_required": true,
+    "api_accessibility": "PARTIAL/BLOCKED — api_key is mandatory (HTTP 403 API_KEY_MISSING without one). The public DEMO_KEY authenticates successfully (HTTP 200, rowCount 907976 for q=Insecta) but saturates after ~5 calls, returning HTTP 429 OVER_RATE_LIMIT; still 429 after a 4-minute cooldown.",
+    "bulk_download_feasibility": "UNVERIFIED — throttling prevented facet enumeration and record-level media inspection. A registered key is a prerequisite before any harvesting estimate is credible.",
+    "update_frequency": "unknown (not measured)",
+    "license_model": "NOT OBSERVED in sampled rows — no rights/license field appeared among row keys (id,title,unitCode,type,url,content,hash,docSignature,timestamp,lastTimeUpdated,version). Platform-wide CC0 claim was not verified through this API.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "The requested specimen-vs-observation dso_type split could NOT be obtained: facet requests returned an empty object {} and follow-ups were rate-limited. Recorded as UNKNOWN rather than estimated.",
+      "DEMO_KEY is shared and unusable for pipelines; real feasibility depends on a private key whose quota was not tested.",
+      "q=Insecta free-text matched library/journal records (unitCode SLA_SRO), so the 907,976 figure conflates specimens with literature and must not be read as specimen or species count."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "smithsonian-summary2.json",
+      "smithsonian-summary3.json",
+      "smithsonian-final.json",
+      "source-evidence.json#smithsonian"
+    ]
+  },
+  {
+    "name": "GBIF",
+    "base_url": "https://api.gbif.org/v1",
+    "data_type": [
+      "occurrences",
+      "names",
+      "media"
+    ],
+    "auth_required": false,
+    "api_accessibility": "EXCELLENT — 114 of 119 logged calls HTTP 200, no key required, generous limits. Two endpoints misbehaved: /organization/search rejected queries (400) and /occurrence/download/preview does not exist (404).",
+    "bulk_download_feasibility": "LIKELY BUT UNCONFIRMED — REST search/facets scale fine (class-level counts returned instantly), yet the documented POST /occurrence/download/request job path was deliberately not exercised, so bulk export is not measured here.",
+    "update_frequency": "continuous publisher sync",
+    "license_model": "dataset-level codes observed for Insecta: CC_BY_4_0 (154,306,931), CC_BY_NC_4_0 (152,106,658), CC0_1_0 (42,449,337) out of 348,862,926 occurrences",
+    "redistribution_verdict": "resource-layer",
+    "key_risks": [
+      "hasMedia=true/false is SILENTLY IGNORED and returns the unfiltered total (41,682,595 both ways for Coleoptera) — naive use would grossly overstate media coverage. mediaType=StillImage does filter correctly.",
+      "media[].license is unreliable and inconsistent: literal values included 'Copyright by the creator. For license and creator details, see <url>', bare CC URLs, descriptive strings like 'CC BY 4.0 (Creative Commons Attribution ...)', and None — sometimes while the parent dataset claims CC-BY 4.0.",
+      "~43.6% of insect occurrences are NC-licensed (unusable commercially), and sampled StillImage media traced to iNaturalist under CC BY-NC 4.0, duplicating the primary source without adding commercially-servable imagery."
+    ],
+    "confidence": "high",
+    "evidence_refs": [
+      "gbif-summary2.json",
+      "gbif-summary3.json",
+      "gbif-summary4.json",
+      "gbif-summary5.json",
+      "gbif-license-facets.json",
+      "source-evidence.json#gbif"
+    ]
+  },
+  {
+    "name": "Catalogue of Life",
+    "base_url": "https://api.catalogueoflife.org/dataset/3",
+    "data_type": [
+      "names"
+    ],
+    "auth_required": false,
+    "api_accessibility": "GOOD — dataset metadata, nameusage/detail and nameusage/search all HTTP 200. Note /dataset/COL/... 404s; the numeric key 3 ('Catalogue of Life', alias COL) is the working dataset. Hierarchical children endpoint returned 404 for the ids used.",
+    "bulk_download_feasibility": "HIGH for names (single dataset metadata reports size 5,470,051 name usages; modified 2026-12-18), though this audit did not download a dump.",
+    "update_frequency": "active — dataset record showed modified 2026-12-18, attempt-based imports",
+    "license_model": "dataset-level license literal string: 'cc by'",
+    "redistribution_verdict": "allowed",
+    "key_risks": [
+      "Contributes ZERO media: taxon detail keys contain no media field and no image/figure/distribution mentions — it is strictly a nomenclatural backbone.",
+      "'size' 5,470,051 spans all kingdoms; it is a name-usage count, not insect species richness, and platform total 65,722 is checklist count not taxon count.",
+      "children/descendant traversal unresolved, so per-order name counts remain unmeasured."
+    ],
+    "confidence": "high",
+    "evidence_refs": [
+      "col-summary2.json",
+      "col-summary3.json",
+      "col-summary4.json",
+      "source-evidence.json#catalogue_of_life"
+    ]
+  },
+  {
+    "name": "Biodiversity Heritage Library (BHL)",
+    "base_url": "https://api.biodiversitylibrary.org/api2",
+    "data_type": [
+      "names",
+      "literature/metadata"
+    ],
+    "auth_required": "unknown (never reached)",
+    "api_accessibility": "BLOCKED — TLS handshake failure on every attempt via Python requests (SSLError UNEXPECTED_EOF_WHILE_READING) and via curl ('schannel: failed to receive handshake'); plain HTTP also aborted. 5 logged attempts, zero responses.",
+    "bulk_download_feasibility": "UNKNOWN — nothing retrieved.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED — no response body obtained; the commonly cited CC0/PDM scan licensing was NOT confirmed and is not asserted here.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "Cannot distinguish service outage from client/network TLS restriction; needs re-test from another environment before any decision.",
+      "Even if reachable, BHL is literature/scanned text — relevant for protologues and descriptions, not redistributable insect photography."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "col-bhl-summary.json",
+      "itis-bhl-zenodo-summary.json",
+      "source-evidence.json#bhl"
+    ]
+  },
+  {
+    "name": "Natural History Museum London data portal",
+    "base_url": "https://data.nhm.ac.uk",
+    "data_type": [
+      "specimens",
+      "media"
+    ],
+    "auth_required": "unknown — challenge precedes any auth prompt",
+    "api_accessibility": "BLOCKED — HTTP 403 with Cloudflare bot-challenge markers ('challenge-platform') on both /collections/object/search and /json/definition; HTML interstitial instead of JSON.",
+    "bulk_download_feasibility": "UNKNOWN — no data retrieved. No access control was bypassed.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "NHMUK specimen images are attractive for a morphology layer (one NHMUK record was seen surfacing through GBIF with dataset license CC0_1_0), but the portal itself is unreachable programmatically from this client.",
+      "Requires either a registered token/API account or an approved data-dump route; feasibility claim cannot be made yet."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "museum-sources-summary.json",
+      "source-evidence.json#nhm_london"
+    ]
+  },
+  {
+    "name": "Naturalis Biodiversity Center API",
+    "base_url": "https://data.naturalis.nl/api/v1",
+    "data_type": [
+      "specimens",
+      "occurrences",
+      "media",
+      "names"
+    ],
+    "auth_required": "unknown (never reached)",
+    "api_accessibility": "BLOCKED — TLS handshake failure for taxonomic-record/search, material-entity/search and even the site root (curl HTTP=000, --tlsv1.2 also failed).",
+    "bulk_download_feasibility": "UNKNOWN.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED — media/license fields could not be read.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "Was a strong candidate for specimen photography; the media-guid query design remains untested.",
+      "Likely a local TLS-stack/egress issue rather than a service outage — highest-priority re-test item."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "museum-sources-summary.json",
+      "naturalis_curl_tax.json (empty)",
+      "source-evidence.json#naturalis"
+    ]
+  },
+  {
+    "name": "AntWeb",
+    "base_url": "https://www.antweb.org/api.do",
+    "data_type": [
+      "specimens",
+      "media"
+    ],
+    "auth_required": "effectively yes for automation",
+    "api_accessibility": "BLOCKED — HTTP 403 Cloudflare 'Just a moment...' interstitial with cf-ray and challenge-platform markers, both on the bare api.do and with query parameters.",
+    "bulk_download_feasibility": "NOT FEASIBLE via unauthenticated HTTP from this client.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED — access terms could not be read from the API.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "Only covers Formicidae (one family inside Hymenoptera), so its absence has limited blast radius on the 12-order plan.",
+      "Any AntWeb imagery would require an explicit agreement; do not assume reuse."
+    ],
+    "confidence": "medium",
+    "evidence_refs": [
+      "museum-sources-summary.json",
+      "source-evidence.json#antweb"
+    ]
+  },
+  {
+    "name": "Plazi / TreatmentBank (via GBIF)",
+    "base_url": "https://api.gbif.org/v1 (Plazi-published datasets)",
+    "data_type": [
+      "names",
+      "taxonomic treatments/text"
+    ],
+    "auth_required": false,
+    "api_accessibility": "PARTIAL — GBIF itself is fully accessible, but Plazi's own datasets could not be identified: dataset/search?q=Plazi returned unrelated matches to the plant genus 'Plazia', organization/search returned HTTP 400, and a guessed publishingOrg UUID returned count 0.",
+    "bulk_download_feasibility": "UNKNOWN for Plazi specifically.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED for Plazi. (Unrelated GBIF CHECKLIST datasets observed alongside carried CC BY 4.0 and CC0 1.0 literals.)",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "TreatmentBank value is textual descriptions/dichotomous keys and illustrations, not photographs — marginal for a media-driven dataset.",
+      "Without the correct publisher key, no license claim about Plazi should be recorded."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "plazi-zenodo-osf-summary.json",
+      "round3-summary.json",
+      "source-evidence.json#plazi"
+    ]
+  },
+  {
+    "name": "ITIS",
+    "base_url": "https://www.itis.gov/ITISServices/",
+    "data_type": [
+      "names"
+    ],
+    "auth_required": false,
+    "api_accessibility": "UNSTABLE/BLOCKED — the host answered once (HTTP 404 HTML error page proving reachability) but every attempted REST path returned 404 and subsequent calls failed TLS handshake; 13 logged attempts produced no usable payload.",
+    "bulk_download_feasibility": "UNKNOWN — no successful API response to extrapolate from.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED (US federal data is generally public domain, but that was not observed in any response here).",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "Names-only source: contributes no media even when reachable, so it cannot improve the imagery layer.",
+      "Endpoint paths used may simply be wrong; needs corrected ITIS REST documentation pass before ruling it out."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "itis-bhl-zenodo-summary.json",
+      "museum-sources-summary.json",
+      "round3-summary.json",
+      "source-evidence.json#itis"
+    ]
+  },
+  {
+    "name": "Orthoptera Species File",
+    "base_url": "https://orthoptera.speciesfile.org",
+    "data_type": [
+      "names",
+      "taxonomy"
+    ],
+    "auth_required": "unknown",
+    "api_accessibility": "SITE LIVE / API ABSENT — curl fetched the root at HTTP 200, but Python requests failed the TLS handshake on 8/8 attempts and no JSON API or export endpoint was found (/api/species produced nothing).",
+    "bulk_download_feasibility": "NOT ESTABLISHED — no machine-readable export located.",
+    "update_frequency": "unknown",
+    "license_model": "UNVERIFIED — terms page never parsed.",
+    "redistribution_verdict": "unverified",
+    "key_risks": [
+      "Relevant only to Orthoptera; taxonomy could alternatively be sourced from GBIF backbone + COL.",
+      "Requires manual ToS review and possibly a data request to the editors."
+    ],
+    "confidence": "low",
+    "evidence_refs": [
+      "plazi-zenodo-osf-summary.json",
+      "museum-sources-summary.json",
+      "source-evidence.json#orthoptera_species_file"
+    ]
+  },
+  {
+    "name": "Zenodo",
+    "base_url": "https://zenodo.org/api/records",
+    "data_type": [
+      "media",
+      "datasets",
+      "names"
+    ],
+    "auth_required": false,
+    "api_accessibility": "GOOD — 11 of 12 logged calls HTTP 200 (one 400 from a bad combined query). Faceting works on resource_type, file_type, subject, access_status, publication_date; notably NOT on license.",
+    "bulk_download_feasibility": "GOOD — open-access filtering is supported (204,616 of 225,384 'insects' records flagged open) and individual record file listings expose direct download links.",
+    "update_frequency": "continuous (deposits)",
+    "license_model": "per-record: sampled insect image records gave cc-by-4.0 (17/20) and notspecified (3/20); cc-by-nc-3.0 also observed on entomology articles",
+    "redistribution_verdict": "allowed",
+    "key_risks": [
+      "Headline counts overstate usable photos: 9,791 image-type records for q=insects, but file_type totals show most content is html (49,717) and pdf (21,591) with only png 6,120 / jpg 3,781 raster files across the wider set.",
+      "'notspecified' licenses (~15% of the sample) carry no reuse grant and must be excluded.",
+      "Image subtypes are dominated by 'figure' (plates/line drawings from taxonomic papers) rather than photographic specimens, limiting morphological-photo value."
+    ],
+    "confidence": "medium-high",
+    "evidence_refs": [
+      "itis-bhl-zenodo-summary.json",
+      "round3-summary.json",
+      "zenodo-image-license-sample.json",
+      "source-evidence.json#zenodo"
+    ]
+  }
+]

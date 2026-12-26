@@ -1,0 +1,51 @@
+{
+  "zenodo_insect_images": {
+    "status": 200,
+    "total": 9791,
+    "license_buckets": [],
+    "params": {
+      "q": "insects",
+      "size": "1",
+      "facets": "license",
+      "resource_type": "image"
+    }
+  },
+  "zenodo_rtype_query": {
+    "status": 200,
+    "total": 0,
+    "rows": []
+  },
+  "plazi_via_guess": {
+    "status": 200,
+    "count": 0
+  },
+  "gbif_dataset_search": {
+    "status": 200,
+    "rows": [
+      {
+        "key": "49d42f33-175e-47b7-9059-60d5b7da5f2a",
+        "title": "Listado de las especies de Haliplidae (Coleoptera: Adephaga) de Colombia",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": "41f480ee-28da-45ae-a4f2-a6d9d2be1e4e",
+        "title": "Listado de las especies de Eumolpinae (Coleoptera: Chrysomelidae) de Colombia",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "key": "7569e919-e368-470e-8b80-5ffb8e52a957",
+        "title": "(Coleoptera: Cerambycidae, Lamiinae, Acanthocinini)",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+      }
+    ]
+  },
+  "datasetkey_retest": {
+    "key": "49d42f33-175e-47b7-9059-60d5b7da5f2a",
+    "count": 0,
+    "unfiltered_total_ref": 3922273859
+  },
+  "itis_final": {
+    "status": "ERROR",
+    "error": "SSLError: HTTPSConnectionPool(host='www.itis.gov', port=443): Max retries exceeded with url: /ITISServices/rest/services/TaxonCatalogue/GetTaxonomicRankNameList.html (Caused by SSLError(SSLEOFError(8,"
+  }
+}

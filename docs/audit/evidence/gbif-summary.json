@@ -1,0 +1,153 @@
+{
+  "taxon_lookup": {
+    "status": 200,
+    "results": [
+      {
+        "key": 216,
+        "canonicalName": "Insecta",
+        "rank": "CLASS",
+        "nubKey": 216
+      },
+      {
+        "key": 100039524,
+        "canonicalName": "Insecta",
+        "rank": "CLASS",
+        "nubKey": 216
+      },
+      {
+        "key": 100046684,
+        "canonicalName": "Insecta",
+        "rank": "CLASS",
+        "nubKey": 216
+      }
+    ]
+  },
+  "occ_hasmedia": {
+    "status": 200,
+    "count_reported": 0,
+    "sample": []
+  },
+  "occ_total": {
+    "status": 200,
+    "count": 0
+  },
+  "license_facet_media": {
+    "status": 200,
+    "facets": [
+      {
+        "field": "LICENSE",
+        "counts": []
+      }
+    ]
+  },
+  "order_coverage": [
+    {
+      "order": "Coleoptera",
+      "usageKey": 1470,
+      "rank": "ORDER",
+      "occ_total": 41682595,
+      "occ_total_status": 200,
+      "occ_with_media": 41682595,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Lepidoptera",
+      "usageKey": 797,
+      "rank": "ORDER",
+      "occ_total": 175304486,
+      "occ_total_status": 200,
+      "occ_with_media": 175304486,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Hymenoptera",
+      "usageKey": 1457,
+      "rank": "ORDER",
+      "occ_total": 32578496,
+      "occ_total_status": 200,
+      "occ_with_media": 32578496,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Diptera",
+      "usageKey": 811,
+      "rank": "ORDER",
+      "occ_total": 46270256,
+      "occ_total_status": 200,
+      "occ_with_media": 46270256,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Hemiptera",
+      "usageKey": 809,
+      "rank": "ORDER",
+      "occ_total": 14929703,
+      "occ_total_status": 200,
+      "occ_with_media": 14929703,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Orthoptera",
+      "usageKey": 1458,
+      "rank": "ORDER",
+      "occ_total": 8815209,
+      "occ_total_status": 200,
+      "occ_with_media": 8815209,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Odonata",
+      "usageKey": 789,
+      "rank": "ORDER",
+      "occ_total": 17610190,
+      "occ_total_status": 200,
+      "occ_with_media": 17610190,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Blattodea",
+      "usageKey": 800,
+      "rank": "ORDER",
+      "occ_total": 592833,
+      "occ_total_status": 200,
+      "occ_with_media": 592833,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Mantodea",
+      "usageKey": 788,
+      "rank": "ORDER",
+      "occ_total": 555084,
+      "occ_total_status": 200,
+      "occ_with_media": 555084,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Thysanoptera",
+      "usageKey": 1228,
+      "rank": "ORDER",
+      "occ_total": 380063,
+      "occ_total_status": 200,
+      "occ_with_media": 380063,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Trichoptera",
+      "usageKey": 1003,
+      "rank": "ORDER",
+      "occ_total": 3912385,
+      "occ_total_status": 200,
+      "occ_with_media": 3912385,
+      "occ_with_media_status": 200
+    },
+    {
+      "order": "Ephemeroptera",
+      "usageKey": 1225,
+      "rank": "ORDER",
+      "occ_total": 2095208,
+      "occ_total_status": 200,
+      "occ_with_media": 2095208,
+      "occ_with_media_status": 200
+    }
+  ]
+}

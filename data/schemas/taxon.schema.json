@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://entomarium.example/schemas/taxon.schema.json",
+  "title": "Entomarium Taxon",
+  "description": "A classification unit in the Entomarium taxonomy index. Taxonomy provenance is recorded; unverified common names are flagged.",
+  "type": "object",
+  "required": ["taxon_id", "scientific_name", "rank", "lineage", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "taxon_id": { "type": "string", "pattern": "^[a-z0-9]+:[0-9A-Za-z_.-]+$" },
+    "scientific_name": { "type": "string", "minLength": 2 },
+    "authorship": { "type": ["string", "null"] },
+    "rank": { "enum": ["kingdom", "subkingdom", "phylum", "subphylum", "class", "subclass", "infraclass", "superorder", "order", "suborder", "infraorder", "parvorder", "superfamily", "family", "subfamily", "tribe", "subtribe", "genus", "subgenus", "species", "subspecies", "variety", "form", "complex"] },
+    "rank_level": { "type": "integer" },
+    "lineage": {
+      "type": "object",
+      "description": "Accepted lineage from kingdom down to the taxon's own rank. Each node carries id + scientific_name.",
+      "required": ["class", "order"],
+      "additionalProperties": false,
+      "properties": {
+        "kingdom": { "$ref": "#/$defs/lineageNode" },
+        "phylum": { "$ref": "#/$defs/lineageNode" },
+        "class": { "$ref": "#/$defs/lineageNode" },
+        "order": { "$ref": "#/$defs/lineageNode" },
+        "family": { "$ref": "#/$defs/lineageNode" },
+        "genus": { "$ref": "#/$defs/lineageNode" },
+        "species": { "$ref": "#/$defs/lineageNode" }
+      }
+    },
+    "common_names": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/commonName" }
+    },
+    "synonyms": { "type": "array", "items": { "type": "string" } },
+    "is_accepted": { "type": "boolean", "default": true },
+    "provenance": { "$ref": "#/$defs/provenance" }
+  },
+  "$defs": {
+    "lineageNode": {
+      "type": "object",
+      "required": ["taxon_id", "scientific_name"],
+      "additionalProperties": false,
+      "properties": {
+        "taxon_id": { "type": "string" },
+        "scientific_name": { "type": "string" },
+        "rank": { "type": "string" },
+        "zh": { "type": ["string", "null"], "description": "resolved Chinese label for this rank, if any" }
+      }
+    },
+    "commonName": {
+      "type": "object",
+      "required": ["value", "verification"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "string" },
+        "verification": { "enum": ["expert", "literature", "community-unverified", "placeholder"] },
+        "source": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "source_record_id", "retrieved_at"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "enum": ["inaturalist", "gbif", "catalogue_of_life", "wikimedia", "smithsonian", "entomarium-curated"] },
+        "source_record_id": { "type": "string" },
+        "source_url": { "type": "string" },
+        "backbone": { "type": "string" },
+        "backbone_version": { "type": "string" },
+        "retrieved_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

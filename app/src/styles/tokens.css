@@ -1,0 +1,92 @@
+/* Entomarium design tokens — original "ink on paper / natural-history specimen"
+   system inspired by the Pearlite minimal-paper aesthetic, NOT copied.
+   Warm-white paper, deep ink-green text, low-saturation accent, serif for
+   scientific names, generous whitespace, borderless controls. */
+:root {
+  /* Paper & ink (light, default) — two-layer ground per Pearlite brief:
+     a slightly darker "desk" sits behind lighter "paper" surfaces. */
+  --desk: #e4e8e2;           /* the surface the sheet rests on */
+  --paper: #f8faf6;          /* warm-white page/panel */
+  --paper-raised: #fffdf7;   /* floating control face */
+  --paper-sunken: #efe9dc;   /* wells / slots */
+  --ink: #243632;            /* deep ink-green, primary text */
+  --ink-soft: #556760;       /* green-tinted secondary text */
+  --ink-faint: #8a948a;      /* tertiary / micro-labels */
+  --line: #c5cdc6;           /* green-tinted hairline */
+  --line-soft: #d7ddd4;
+
+  /* Low-saturation accent family (all cool green unless noted) */
+  --accent: #315b50;         /* primary ink-green accent (links, controls) */
+  --accent-ink: #24463c;
+  --accent-wash: #dce8e0;    /* button hover fill */
+  --ochre: #9c623e;          /* dried-plant ochre (data/secondary) */
+  --rust: #99381e;           /* burnt sienna — errors / caution */
+  --correct: #4c7a4a;        /* verified green */
+  --incorrect: #99381e;      /* warm sienna error */
+
+  /* Semantic */
+  --bg: var(--desk);
+  --fg: var(--ink);
+  --focus: #367b6a;          /* green focus ring */
+
+  /* Typography — system stacks only (Pearlite ships no webfonts; keeps offline + fast) */
+  --font-serif: Georgia, "Songti SC", "STSong", "Times New Roman", serif;
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.12rem;
+  --fs-lg: 1.35rem;
+  --fs-xl: 1.7rem;
+  --fs-2xl: 2.15rem;
+  --fs-display: clamp(2rem, 5.2vw, 3.4rem);
+
+  /* Spacing scale (4px base) */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  --shadow-float: 0 1px 2px rgba(33,52,44,0.06), 0 6px 24px rgba(33,52,44,0.06);
+  --shadow-pop: 0 2px 4px rgba(33,52,44,0.08), 0 12px 40px rgba(33,52,44,0.10);
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur: 180ms;
+
+  --maxw: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+/* Inverted "specimen-lamp" dark mode — deep green ink sheet, paper still warm */
+[data-theme="dark"] {
+  --desk: #10150f;
+  --paper: #171d18;
+  --paper-raised: #20271f;
+  --paper-sunken: #10140f;
+  --ink: #e8e6d6;
+  --ink-soft: #b3bcae;
+  --ink-faint: #7c857a;
+  --line: #2f3a30;
+  --line-soft: #26302a;
+  --accent: #8fb59a;
+  --accent-ink: #cfe0c8;
+  --accent-wash: #26312a;
+  --ochre: #c08a52;
+  --rust: #c97a55;
+  --correct: #7fb37a;
+  --incorrect: #c97a55;
+  --bg: var(--desk);
+  --fg: var(--ink);
+  --focus: #6fae90;
+  --shadow-float: 0 1px 2px rgba(0,0,0,.4), 0 8px 30px rgba(0,0,0,.35);
+  --shadow-pop: 0 2px 6px rgba(0,0,0,.5), 0 16px 44px rgba(0,0,0,.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

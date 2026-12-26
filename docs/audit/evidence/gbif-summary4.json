@@ -1,0 +1,93 @@
+{
+  "facets": {
+    "status": 200,
+    "insecta_count": 348862926,
+    "facets": []
+  },
+  "download_preview": {
+    "status": 404,
+    "snippet": "Entity not found for uri: /occurrence/download/preview",
+    "total_records": null,
+    "downloaders": 0
+  },
+  "specimen_media": {
+    "status": 200,
+    "count": 6481484,
+    "sample": [
+      {
+        "key": 1826325281,
+        "n_media": 1,
+        "media_licenses": [
+          "http://creativecommons.org/licenses/by/4.0/"
+        ],
+        "occ_license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "identifiers": [
+          "https://data.nhm.ac.uk/media/36d1592b-d6a7-4ffc-a00a-aed4e040e2ed"
+        ],
+        "formats": [
+          "image/jpeg"
+        ],
+        "publishingOrg": "None",
+        "datasetName": null,
+        "institutionCode": "NHMUK"
+      },
+      {
+        "key": 6044306361,
+        "n_media": 4,
+        "media_licenses": [
+          "CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecomm",
+          "CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecomm",
+          "CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecomm",
+          "CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecomm"
+        ],
+        "occ_license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "identifiers": [
+          "https://static.antweb.org/images/casent0840886/casent0840886_d_1_med.j",
+          "https://static.antweb.org/images/casent0840886/casent0840886_h_1_med.j"
+        ],
+        "formats": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/jpeg"
+        ],
+        "publishingOrg": "None",
+        "datasetName": null,
+        "institutionCode": "CAS"
+      },
+      {
+        "key": 6158831090,
+        "n_media": 1,
+        "media_licenses": [
+          "None"
+        ],
+        "occ_license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "identifiers": [
+          "https://images.ala.org.au/image/proxyImageThumbnailLarge?imageId=a3f79"
+        ],
+        "formats": [
+          "image/jpeg"
+        ],
+        "publishingOrg": "None",
+        "datasetName": null,
+        "institutionCode": "AM"
+      },
+      {
+        "key": 6181342342,
+        "n_media": 1,
+        "media_licenses": [
+          "None"
+        ],
+        "occ_license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+        "identifiers": [
+          "https://images.ala.org.au/image/proxyImageThumbnailLarge?imageId=12a5c"
+        ],
+        "formats": [
+          "image/jpeg"
+        ],
+        "publishingOrg": "None",
+        "datasetName": null,
+        "institutionCode": "QVMAG"
+      }
+    ]
+  }
+}

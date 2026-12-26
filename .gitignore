@@ -1,0 +1,39 @@
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# --- Node ---
+node_modules/
+app/dist/
+app/.vite/
+*.local
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# --- Raw / cache data (never committed; large + license-sensitive) ---
+data/raw/
+data/cache/
+data/derived/_tmp/
+*.sqlite
+*.db
+
+# --- Audit scratch: raw third-party HTTP response captures (non-redistributable,
+#     noisy, often Cloudflare challenge HTML). Durable evidence stays in the parsed
+#     docs/audit/*.json + reports. ---
+docs/audit/evidence/*.resp
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# NOTE: data/manifests, data/taxonomy, data/morphology, data/quizzes and
+# app/public/assets/optimized ARE committed — they are the versioned release dataset.
+# Original-resolution downloads stay out of git under data/raw and data/cache.

@@ -1,0 +1,15 @@
+{
+  "name": "Entomarium · Specimen",
+  "short_name": "Entomarium",
+  "description": "Open insect taxonomy & specimen game built on real, license-clean data.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4e8e2",
+  "theme_color": "#f8faf6",
+  "lang": "zh-CN",
+  "categories": ["education", "games", "science"],
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

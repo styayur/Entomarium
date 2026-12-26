@@ -1,0 +1,12 @@
+{
+  "final_facet": {
+    "status": 429,
+    "facets": null,
+    "rowCount": null,
+    "error": "{'code': 'OVER_RATE_LIMIT', 'message': 'You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443'}"
+  },
+  "final_rows": {
+    "skipped": true,
+    "reason": "still rate limited"
+  }
+}

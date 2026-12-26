@@ -1,0 +1,288 @@
+{
+  "plazi_org": {
+    "status": 400,
+    "count": null,
+    "keys": []
+  },
+  "gbif_datasetkey_semantics": {
+    "filtered": 0,
+    "unfiltered_total": 3922273859
+  },
+  "zenodo_insecta": {
+    "status": 200,
+    "total": 699704,
+    "license_counts": {
+      "notspecified": 1,
+      "cc-by-4.0": 3,
+      "cc-by-nc-3.0": 1
+    },
+    "rows": [
+      {
+        "id": 17017229,
+        "title": "FIGURE 10 in Palaeochiridiinae subfam. nov. (Arachnida: Pseudoscorpion",
+        "license": "notspecified",
+        "rtype": "figure",
+        "n_files": 1
+      },
+      {
+        "id": 20386325,
+        "title": "Fig. 5 in A vascular filarial nematode in sika deer (Cervus nippon): M",
+        "license": "cc-by-4.0",
+        "rtype": "figure",
+        "n_files": 1
+      },
+      {
+        "id": 25459775,
+        "title": "A review of the fruit flies (Tephritidae) (Insecta: Diptera) of the Te",
+        "license": "cc-by-4.0",
+        "rtype": "article",
+        "n_files": 1
+      },
+      {
+        "id": 5161518,
+        "title": "Vespidae (Insecta: Hymenoptera) of Puerto Rico, West Indies",
+        "license": "cc-by-nc-3.0",
+        "rtype": "article",
+        "n_files": 1
+      },
+      {
+        "id": 4532555,
+        "title": "Insecta Mundi: procedures, production, and publication",
+        "license": "cc-by-4.0",
+        "rtype": "article",
+        "n_files": 1
+      }
+    ]
+  },
+  "zenodo_category_image": {
+    "status": 200,
+    "total": 0,
+    "snippet": "{\"hits\": {\"hits\": [], \"total\": 0}, \"aggregations\": {\"publication_date\": {\"buckets\": [], \"label\": \"Publication date\"}, \"access_status\": {\"buckets\": [], \"label\": \"Access status\"}, \"resource_type\": {\"buckets\": [], \"label\": \"Resource types\"}, \"subject\": "
+  },
+  "zenodo_facets": {
+    "status": 200,
+    "total": 225384,
+    "aggregations": {
+      "publication_date": [
+        [
+          "2000",
+          3458
+        ],
+        [
+          "2001",
+          161
+        ],
+        [
+          "2002",
+          2763
+        ],
+        [
+          "2003",
+          2868
+        ],
+        [
+          "2004",
+          2487
+        ],
+        [
+          "2005",
+          1657
+        ],
+        [
+          "2006",
+          1809
+        ],
+        [
+          "2007",
+          1534
+        ],
+        [
+          "2008",
+          2498
+        ],
+        [
+          "2009",
+          2216
+        ]
+      ],
+      "access_status": [
+        [
+          "open",
+          204616
+        ],
+        [
+          "restricted",
+          20321
+        ],
+        [
+          "embargoed",
+          447
+        ]
+      ],
+      "resource_type": [
+        [
+          "publication",
+          132694
+        ],
+        [
+          "image",
+          44766
+        ],
+        [
+          "dataset",
+          34679
+        ],
+        [
+          "software",
+          7654
+        ],
+        [
+          "other",
+          1382
+        ],
+        [
+          "presentation",
+          1360
+        ],
+        [
+          "poster",
+          1026
+        ],
+        [
+          "model",
+          526
+        ],
+        [
+          "video",
+          515
+        ],
+        [
+          "physicalobject",
+          294
+        ]
+      ],
+      "subject": [
+        [
+          "Biodiversity",
+          97981
+        ],
+        [
+          "Taxonomy",
+          95491
+        ],
+        [
+          "Animalia",
+          90337
+        ],
+        [
+          "Arthropoda",
+          82431
+        ],
+        [
+          "Insecta",
+          72808
+        ],
+        [
+          "biodiversity",
+          20589
+        ],
+        [
+          "Hymenoptera",
+          19814
+        ],
+        [
+          "Coleoptera",
+          17797
+        ],
+        [
+          "bioimages",
+          16240
+        ],
+        [
+          "Hemiptera",
+          10784
+        ]
+      ],
+      "file_type": [
+        [
+          "pdf",
+          65689
+        ],
+        [
+          "html",
+          54361
+        ],
+        [
+          "jpg",
+          29469
+        ],
+        [
+          "zip",
+          25639
+        ],
+        [
+          "png",
+          20883
+        ],
+        [
+          "txt",
+          5998
+        ],
+        [
+          "md",
+          4703
+        ],
+        [
+          "csv",
+          4526
+        ],
+        [
+          "glb",
+          3607
+        ],
+        [
+          "xlsx",
+          3240
+        ]
+      ]
+    }
+  },
+  "osf_tries": [
+    {
+      "url": "https://orthoptera.speciesfile.org/Common/QuerySpecies.aspx",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /Common/QuerySpecies.aspx (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    },
+    {
+      "url": "https://orthoptera.speciesfile.org/Common/QuerySpecies.aspx",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /Common/QuerySpecies.aspx (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    },
+    {
+      "url": "https://orthoptera.speciesfile.org/Common/QuerySpecies.aspx",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /Common/QuerySpecies.aspx (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    },
+    {
+      "url": "https://orthoptera.speciesfile.org/",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    },
+    {
+      "url": "https://orthoptera.speciesfile.org/",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    },
+    {
+      "url": "https://orthoptera.speciesfile.org/",
+      "status": "ERROR",
+      "bytes": null,
+      "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+    }
+  ]
+}

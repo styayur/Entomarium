@@ -1,0 +1,6 @@
+# Entomarium data pipeline — offline-reproducible Python dependencies.
+# Pinned to the versions the v0.1.0 release was verified against (CPython 3.12).
+# Re-run scripts/acceptance.py after any bump.
+requests==2.34.2
+Pillow==13.0.0
+jsonschema==4.26.0

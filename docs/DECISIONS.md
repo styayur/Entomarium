@@ -1,0 +1,23 @@
+# Entomarium — Decision Log
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| D1 | iNaturalist is the primary (and v0.1 sole-release) media source | It is the only audited source exposing **per-photo** license codes + research-grade IDs + full lineage in one API; enables 100% license-explicit, provenance-traceable release. |
+| D2 | Filter with `photo_license=cc0,cc-by` **and** re-verify each photo's `license_code` | Observed that observation-level `license=` leaks `cc-by-nc` photos; compliance must be photo-level. |
+| D3 | Release allow-list = {cc0, cc-by} only; CC-BY-SA → audit-only | Keeps a mixed redistribution corpus free of share-alike entanglement for a static, commercial-servable site. |
+| D4 | Quiz answers asserted at **order** rank, never species-from-one-photo | A correctly-identified species guarantees its order; asserting species from a single photo risks lookalikes → would exceed evidence tier. |
+| D5 | Chinese names taken from iNaturalist community names, flagged `community-unverified`; scientific name used when absent | Spec forbids fabricating 俗名. Honest fallback. |
+| D6 | Single monorepo (app + pipeline + data) for v0.1 | Spec P6; defers multi-repo Corpus/Assets split to avoid governance cost now. |
+| D7 | Vanilla TS + Vite (no framework) | Spec P4 recommends lightweight; reduces dependency surface, keeps Pages build simple. |
+| D8 | Runtime-fetch release JSON from `app/public/data` + IndexedDB fallback + SW (SWR) | Enables lazy loading + offline base without bundling the whole corpus; no login (spec 7.5). |
+| D9 | Original design tokens (Pearlite-inspired, not copied); system fonts only | Avoids webfont payload, honors minimal paper/ink aesthetic (spec P5); no third-party game assets. |
+| D10 | Python 3.12 (uv) not 3.15 for the pipeline venv | Pillow had no prebuilt wheel / was compiling from source on 3.15; 3.12 installs wheels fast. |
+| D11 | Source: AGPL-3.0; data: CC0; original content: CC BY 4.0; third-party media: retain original | Spec P9. |
+| D12 | Media download `large.jpg` only (derive thumb by resize), raw not persisted | Cuts fetches ~2×; keeps C/E from holding originals; WebP derived only. |
+| D13 | Confusable groups expanded 6 → **12** with real Batesian/confusion pairs; acceptance threshold raised to `>=12` | The label read `min_confusable(12)` but compared `>=6` — a fabrication risk. Fixed honestly by adding 6 genuine cross-order pairs and matching the threshold to the label, never by lowering the bar. |
+| D14 | Extended the JSON Schemas to declare the enrichment fields already present in data (media `pair`/`pair_side`/`order`/…; taxon `lineageNode.zh` + full iNat rank vocabulary; quiz `media_ids.minItems:0` for concept questions) | `additionalProperties:false` must not be satisfied by deleting legitimate data; the correct move is to document the fields actually shipped. |
+| D15 | Canonicalize the order lineage name by iNaturalist `taxon_id` (Phasmida → Phasmatodea, id 47198) | Hierarchy-consistency gate caught a genuine synonym; canonicalizing by id (not string) keeps taxon identity stable while the surface name reads canonically. |
+| D16 | Data-side acceptance is authoritative offline: `scripts/verify-release.py` recomputes all gates from committed `app/public/data` | Proves the corpus without a browser or network; independent of the (environment-sensitive) e2e run. |
+| D17 | e2e reuses a freshly-built `dist/` via a preview on an env-configurable port (`PW_PORT`), `reuseExistingServer` in non-CI | The Playwright `webServer` had been re-running a ~4-minute `vite build` near its timeout; a port collision with an unrelated project's preview on 4173 also caused a 404. Reusing a prebuilt dist on a free port makes the run fast and hermetic. |
+| D18 | Refresh nav labels inside `render()`, not only at shell build | Real bug surfaced by e2e: language switch updated `aria-pressed` and the view body but not the frozen nav chrome. Fixed the app; did not weaken the assertion. |
+| D19 | Register the SW robustly (ready-state aware, before the data fetch) and use `Cache.add()` in `sw.js` install | The expanded e2e surfaced two real offline/PWA bugs: (a) `boot()` awaited the data load before attaching a `load` listener that had already fired, so `registerSW()` never ran and `navigator.serviceWorker.ready` hung; (b) the install handler called the non-existent `Cache.cache()`, so the worker stayed in `installing` and never activated. Fixed both at the source (register earlier + `Cache.add`); the PWA/offline tests then passed on their merits. Also set the e2e `webServer` to preview a prebuilt `dist/` rather than rebuild inside the readiness timeout. |

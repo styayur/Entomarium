@@ -1,0 +1,169 @@
+{
+  "nofilter_check": {
+    "status": 200,
+    "rows": [
+      {
+        "title": "File:Coleoptera icon.svg",
+        "em_keys": [
+          "Artist",
+          "Assessments",
+          "AttributionRequired",
+          "Categories",
+          "CommonsMetadataExtension",
+          "Copyrighted",
+          "Credit",
+          "DateTime",
+          "DateTimeOriginal",
+          "ImageDescription",
+          "License",
+          "LicenseShortName",
+          "LicenseUrl",
+          "ObjectName",
+          "Restrictions",
+          "UsageTerms"
+        ],
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "mime": "image/svg+xml"
+      },
+      {
+        "title": "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 194944.jpg",
+        "em_keys": [
+          "Assessments",
+          "Categories",
+          "CommonsMetadataExtension",
+          "DateTime",
+          "ObjectName"
+        ],
+        "LicenseShortName": null,
+        "UsageTerms": null,
+        "mime": "image/jpeg"
+      }
+    ]
+  },
+  "category_sample": {
+    "status": 200,
+    "n_returned": 13,
+    "extensions": {
+      "pdf": 3,
+      "jpg": 8,
+      "svg": 2
+    },
+    "jpg_subset": [
+      "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 194944.jpg",
+      "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 195004.jpg",
+      "File:Escarabajo, ronron. Coleccion vida Dr Milton Alfredo Herrera 4.jpg",
+      "File:Kumbang Badak Cokelat.jpg",
+      "File:Short 2017 Water-beetles.jpg",
+      "File:TV-009-0595 (16401584861).jpg",
+      "File:Yemen, gente 1987 19.jpg",
+      "File:Young potted citrus plant hosting a red leaf beetle.jpg"
+    ]
+  },
+  "license_sample": {
+    "status": 200,
+    "counts": {
+      "CC BY-SA 2.0": 1,
+      "CC BY-SA 4.0": 4,
+      "CC BY-SA 3.0": 1,
+      "MISSING_extmetadata": 2
+    },
+    "detail": [
+      {
+        "title": "File:TV-009-0595 (16401584861).jpg",
+        "LicenseShortName": "CC BY-SA 2.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 2.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Yemen, gente 1987 19.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Short 2017 Water-beetles.jpg",
+        "LicenseShortName": "CC BY-SA 3.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 3.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Escarabajo, ronron. Coleccion vida Dr Milton Alfredo Herrera 4.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Young potted citrus plant hosting a red leaf beetle.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Kumbang Badak Cokelat.jpg",
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 194944.jpg",
+        "LicenseShortName": null,
+        "UsageTerms": null,
+        "AttributionRequired": null,
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 195004.jpg",
+        "LicenseShortName": null,
+        "UsageTerms": null,
+        "AttributionRequired": null,
+        "CCNonCommercial": null,
+        "mime": "image/jpeg"
+      }
+    ]
+  },
+  "insecta_subcats": {
+    "status": 200,
+    "subcats": [
+      "Category:Audio files of Insecta",
+      "Category:Insecta STLs - scanned",
+      "Category:Insects by order",
+      "Category:Videos of Insecta",
+      "Category:Insecta paleoecology",
+      "Category:Insecta STLs",
+      "Category:Featured pictures of Insecta",
+      "Category:Quality images of insects",
+      "Category:Valued images of insects",
+      "Category:Insects",
+      "Category:Insect-related signs",
+      "Category:Orders of Insecta",
+      "Category:Families of Insecta",
+      "Category:Unidentified insects",
+      "Category:Archaeognatha",
+      "Category:Insecta distribution maps",
+      "Category:Insecta eating",
+      "Category:Phylogenetic trees of Insecta",
+      "Category:Pterygota",
+      "Category:Insecta type specimens"
+    ]
+  },
+  "search_retry": {
+    "status": 200,
+    "totalhits": null,
+    "error_code": null,
+    "snippet": "{\"batchcomplete\":true,\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}"
+  }
+}

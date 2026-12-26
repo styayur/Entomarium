@@ -1,0 +1,39 @@
+{
+  "facet_dso_type": {
+    "status": 429,
+    "rowCount": null,
+    "facets": null,
+    "n_rows": 0,
+    "message": "None",
+    "error": "{'code': 'OVER_RATE_LIMIT', 'message': 'You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443'}"
+  },
+  "group_dso_type": {
+    "status": 429,
+    "rowCount": null,
+    "facets": null,
+    "n_rows": 0,
+    "message": "None",
+    "error": "{'code': 'OVER_RATE_LIMIT', 'message': 'You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443'}"
+  },
+  "search_dso_field": {
+    "status": 429,
+    "rowCount": null,
+    "facets": null,
+    "n_rows": 0,
+    "message": "None",
+    "error": "{'code': 'OVER_RATE_LIMIT', 'message': 'You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443'}"
+  },
+  "search_contentmode": {
+    "status": 429,
+    "rowCount": null,
+    "facets": null,
+    "n_rows": 0,
+    "message": "None",
+    "error": "{'code': 'OVER_RATE_LIMIT', 'message': 'You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443'}"
+  },
+  "row_media_check": {
+    "status": 429,
+    "rows": [],
+    "rowCount": null
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "itis_GetTaxonV2": {
+    "status": "ERROR",
+    "content_type": "",
+    "snippet": "",
+    "error": null
+  },
+  "itis_hierarchydown": {
+    "status": "ERROR",
+    "content_type": "",
+    "snippet": "",
+    "error": null
+  },
+  "itis_commonnames": {
+    "status": "ERROR",
+    "content_type": "",
+    "snippet": "",
+    "error": null
+  },
+  "nhm_object_search": {
+    "status": 403,
+    "error": null,
+    "ctype": "text/html; charset=UTF-8",
+    "snippet": "<!doctype html> <html lang=\"en\">   <head>     <meta charset=\"UTF-8\" />     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />     <meta name=\"robots\" content=\"noindex, nofollow\" />     <meta name=\"googlebot\" content=\"noindex, nofollow\" />     <title>Security check</title>     <style>:root {   /* Colours */   --color-bg-page: #"
+  },
+  "nhm_definition": {
+    "status": 403,
+    "snippet": "<!doctype html> <html lang=\"en\">   <head>     <meta charset=\"UTF-8\" />     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />     <meta name=\"robots\" content=\"noindex, nofollow\" />     <meta name=\"googlebot\" content=\"noindex, nofollow\" />     <title>Security check</title>     <style>:root {   /* Colours */   --color-bg-page: #"
+  },
+  "nat_taxonomic": {
+    "status": "ERROR",
+    "total_hits": null,
+    "snippet": "SSLError: HTTPSConnectionPool(host='data.naturalis.nl', port=443): Max retries exceeded with url: /api/v1/taxonomic-record/search?q=Insecta&size=3&format=json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "nat_material_media": {
+    "status": "ERROR",
+    "total_hits": null,
+    "sample": []
+  },
+  "plazi_datasets": {
+    "status": 200,
+    "rows": [
+      {
+        "key": "c48170cc-25f9-47e5-a638-628c3c4665bf",
+        "title": "Synopsis of Plazia Ruiz & Pav. (Onoserideae, Asteraceae), including a new species from northern Peru",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "type": "CHECKLIST",
+        "pubKey": "7ce8aef0-9e92-11dc-8738-b8a03c50a862"
+      },
+      {
+        "key": "3e8822f0-6db7-4831-a370-c0cdd3d05538",
+        "title": "Banco de germoplasma de  conservación a largo plazo (banco base) del Jardín Botánico Atlántico",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "type": "OCCURRENCE",
+        "pubKey": "797b2594-278e-421d-88c1-0925d122d611"
+      },
+      {
+        "key": "22e105eb-447a-494b-932b-3a60a31488d6",
+        "title": "Proyecto interno ejecutado por la CONABIO: Los manglares de México: estado actual y establecimiento de un programa de monitoreo a largo plazo: 2a y 3era etapas",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "type": "OCCURRENCE",
+        "pubKey": "ff90b050-c256-11db-b71b-b8a03c50a862"
+      }
+    ]
+  },
+  "plazi_occ": {
+    "status": 200,
+    "count": 0,
+    "snippet": "{\"offset\":0,\"limit\":2,\"endOfRecords\":true,\"count\":0,\"results\":[],\"facets\":[]}"
+  },
+  "antweb_api": {
+    "status": 403,
+    "error": null,
+    "ctype": "text/html; charset=UTF-8",
+    "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" co"
+  },
+  "antweb_query": {
+    "status": 403,
+    "error": null,
+    "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" co"
+  },
+  "osf_page": {
+    "status": "ERROR",
+    "bytes": null,
+    "ctype": "",
+    "snippet": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /HomePage/Orthoptera/SpeciesIndex.aspx (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "osf_api": {
+    "status": "ERROR",
+    "error": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /api/species (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))",
+    "ctype": "",
+    "snippet": "SSLError: HTTPSConnectionPool(host='orthoptera.speciesfile.org', port=443): Max retries exceeded with url: /api/species (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  }
+}

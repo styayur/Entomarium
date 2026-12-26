@@ -1,0 +1,138 @@
+{
+  "categorymembers": {
+    "status": 200,
+    "titles": [
+      "File:Beitrag zur Gruppe der Malacodermata (IA biostor-196442).pdf",
+      "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 194944.jpg",
+      "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 195004.jpg",
+      "File:Coleoptera icon.svg",
+      "File:Escarabajo, ronron. Coleccion vida Dr Milton Alfredo Herrera 4.jpg"
+    ],
+    "has_continue_token": true,
+    "continue": {
+      "cmcontinue": "file|46414d494c592d47524f5550204e414d455320494e20434f4c454f50544552412028494e5345435441292e504446|144983313",
+      "continue": "-||"
+    },
+    "snippet": "{\"batchcomplete\":true,\"continue\":{\"cmcontinue\":\"file|46414d494c592d47524f5550204e414d455320494e20434f4c454f50544552412028494e5345435441292e504446|144983313\",\"continue\":\"-||\"},\"query\":{\"categorymembers\":[{\"pageid\":99146633,\"ns\":6,\"title\":\"File:Beitrag zur Gruppe der Malacodermata (IA biostor-196442).pdf\"},{\"pageid\":205414513,\"ns\":6,\"title\":\"File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN ob"
+  },
+  "extmetadata": {
+    "status": 200,
+    "rows": [
+      {
+        "title": "File:Coleoptera icon.svg",
+        "pageid": 91122743,
+        "LicenseShortName": "CC0",
+        "License": "cc0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "CCNonCommercial": null,
+        "CCNoDerivs": null,
+        "LicenseURL": null,
+        "thumburl": null,
+        "width": 1063,
+        "height": 1063,
+        "mime": "image/svg+xml"
+      },
+      {
+        "title": "File:Beitrag zur Gruppe der Malacodermata (IA biostor-196442).pdf",
+        "pageid": 99146633,
+        "LicenseShortName": "Public domain",
+        "License": "pd",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "CCNonCommercial": null,
+        "CCNoDerivs": null,
+        "LicenseURL": null,
+        "thumburl": null,
+        "width": 802,
+        "height": 1379,
+        "mime": "application/pdf"
+      },
+      {
+        "title": "File:Escarabajo, ronron. Coleccion vida Dr Milton Alfredo Herrera 4.jpg",
+        "pageid": 179392669,
+        "LicenseShortName": "CC BY-SA 4.0",
+        "License": "cc-by-sa-4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "CCNonCommercial": null,
+        "CCNoDerivs": null,
+        "LicenseURL": null,
+        "thumburl": null,
+        "width": 1508,
+        "height": 1600,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 194944.jpg",
+        "pageid": 205414513,
+        "LicenseShortName": null,
+        "License": null,
+        "UsageTerms": null,
+        "AttributionRequired": null,
+        "CCNonCommercial": null,
+        "CCNoDerivs": null,
+        "LicenseURL": null,
+        "thumburl": null,
+        "width": 1017,
+        "height": 1082,
+        "mime": "image/jpeg"
+      },
+      {
+        "title": "File:Coleoptera - Magny-les-Hameaux - 2022-03-27 - INPN obs 455338 - 20220327 195004.jpg",
+        "pageid": 205414522,
+        "LicenseShortName": null,
+        "License": null,
+        "UsageTerms": null,
+        "AttributionRequired": null,
+        "CCNonCommercial": null,
+        "CCNoDerivs": null,
+        "LicenseURL": null,
+        "thumburl": null,
+        "width": 1026,
+        "height": 1257,
+        "mime": "image/jpeg"
+      }
+    ],
+    "license_counts": {
+      "CC0": 1,
+      "Public domain": 1,
+      "CC BY-SA 4.0": 1,
+      "None": 2
+    },
+    "snippet": "{\"batchcomplete\":true,\"query\":{\"pages\":[{\"pageid\":91122743,\"ns\":6,\"title\":\"File:Coleoptera icon.svg\",\"imagerepository\":\"local\",\"imageinfo\":[{\"size\":35496,\"width\":1063,\"height\":1063,\"url\":\"https://upload.wikimedia.org/wikipedia/commons/9/9c/Coleoptera_icon.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\",\"descriptionurl\":\"https://commons.wikimedia.org/wiki/File:Cole"
+  },
+  "search_file_ns": {
+    "status": 200,
+    "totalhits": null,
+    "titles": [],
+    "snippet": "{\"error\":{\"code\":\"cirrussearch-too-busy-error\",\"info\":\"Search is currently too busy. Please try again later.\",\"docref\":\"See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.\"},\"servedby\":\"mw"
+  },
+  "categoryinfo": {
+    "status": 200,
+    "rows": [
+      {
+        "title": "Category:Lepidoptera",
+        "files": 23,
+        "subcats": null,
+        "size": 78,
+        "members": null
+      },
+      {
+        "title": "Category:Insecta",
+        "files": 6,
+        "subcats": null,
+        "size": 34,
+        "members": null
+      },
+      {
+        "title": "Category:Coleoptera",
+        "files": 13,
+        "subcats": 0,
+        "size": 75,
+        "members": null
+      }
+    ],
+    "snippet": "{\"warnings\":{\"main\":{\"warnings\":\"Unrecognized parameter: clshow.\"}},\"batchcomplete\":true,\"query\":{\"pages\":[{\"pageid\":9658,\"ns\":14,\"title\":\"Category:Lepidoptera\",\"categoryinfo\":{\"size\":78,\"pages\":1,\"files\":23,\"subcats\":54,\"hidden\":false}},{\"pageid\":9661,\"ns\":14,\"title\":\"Category:Insecta\",\"categoryinfo\":{\"size\":34,\"pages\":1,\"files\":6,\"subcats\":27,\"hidden\":false}},{\"pageid\":10362,\"ns\":14,\"title\":\"Cat"
+  }
+}

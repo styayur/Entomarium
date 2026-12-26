@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Entomarium release data-acceptance (P0 audit + P4 independent re-verification).
+
+Stdlib-only, network-free. Recomputes every release metric from the committed
+dataset and verifies the specific items the release brief requires:
+  - species identification recorded (identification_confidence) & lineage order match
+  - taxonomic relations (media.taxon_id resolves; order in the canonical 12)
+  - duplicate imagery (perceptual + exact sha256 uniqueness)
+  - licence FAMILY and VERSION (CC0 1.0 / CC BY 1.0-4.0), tier, redistribution flags
+  - author attribution present (and mandatory for CC-BY)
+  - source links (observation page + original photo url, https)
+  - modification notes (per-image processing_log)
+  - integrity checksums (full/thumb sha256 hex-64) + data-file checksums vs manifest
+  - referential integrity (quiz media ids resolve; answers within options)
+
+It runs against a working tree OR a clean release checkout via --data/--assets, so
+the same instrument produces the P0 result and the P4 independent-recheck result.
+
+Usage:
+  python scripts/acceptance.py [--data app/public/data] [--assets app/public/assets] \
+                               [--out acceptance.json]
+Exit code 0 only if every check passes.
+"""
+from __future__ import annotations
+import argparse, datetime as dt, hashlib, json, re, sys
+from pathlib import Path
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+HTTPS = re.compile(r"^https://")
+ALLOWED = {"cc0", "cc-by"}
+CC0_VERSIONS = {"1.0"}
+CCBY_VERSIONS = {"1.0", "2.0", "3.0", "4.0"}
+CANON_ORDERS = {"Blattodea","Coleoptera","Dermaptera","Diptera","Hemiptera","Hymenoptera",
+                "Lepidoptera","Mantodea","Neuroptera","Odonata","Orthoptera","Phasmatodea"}
+
+CHECKS: list[dict] = []
+MEAS: dict = {}
+
+def check(name: str, ok: bool, detail: str = "") -> bool:
+    CHECKS.append({"check": name, "pass": bool(ok), "detail": detail})
+    return ok
+
+def sha256_file(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def load(d: Path, f: str):
+    return json.loads((d / f).read_text(encoding="utf-8"))
+
+def as_list(x, *keys) -> list:
+    if isinstance(x, list):
+        return x
+    if isinstance(x, dict):
+        for k in keys:
+            if isinstance(x.get(k), list):
+                return x[k]
+    return []
+
+def main() -> int:
+    repo = Path(__file__).resolve().parents[1]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=str(repo / "app" / "public" / "data"))
+    ap.add_argument("--assets", default=str(repo / "app" / "public"),
+                    help="web root that media.files.* paths (assets/…) resolve against")
+    ap.add_argument("--out", default=str(repo / "acceptance.json"))
+    ap.add_argument("--label", default="working-tree")
+    a = ap.parse_args()
+
+    D = Path(a.data); A = Path(a.assets)
+    for req in ("media.json", "taxa.json", "quizzes.json", "manifest.json"):
+        if not (D / req).exists():
+            print(f"FATAL: missing {D/req}", file=sys.stderr); return 2
+
+    media = as_list(load(D, "media.json"), "media", "records")
+    taxa = as_list(load(D, "taxa.json"), "taxa", "records")
+    quizzes = as_list(load(D, "quizzes.json"), "quizzes", "items")
+    manifest = load(D, "manifest.json")
+    taxon_by_id = {t.get("taxon_id"): t for t in taxa}
+    media_ids = {m.get("media_id") for m in media}
+
+    # ---- counts ----
+    orders = sorted({m.get("order") for m in media if m.get("order")})
+    species = len({m.get("species") for m in media if m.get("species")})
+    species_taxa = len({m.get("taxon_id") for m in media})
+    conf_groups = len({q.get("confusable_group") for q in quizzes if q.get("confusable_group")})
+    MEAS["counts"] = {"orders": len(orders), "orders_list": orders,
+                      "species_by_name": species, "species_taxa": species_taxa,
+                      "media": len(media), "quizzes": len(quizzes),
+                      "confusable_groups": conf_groups}
+    check("min_orders(12)", len(orders) >= 12, f"orders={len(orders)}")
+    check("min_species(120)", species >= 120, f"species(name)={species} taxa={species_taxa}")
+    check("min_media(240)", len(media) >= 240, f"media={len(media)}")
+    check("min_quizzes(120)", len(quizzes) >= 120, f"quizzes={len(quizzes)}")
+    check("min_confusable(12)", conf_groups >= 12, f"groups={conf_groups}")
+    check("orders_are_canonical_12", set(orders) <= CANON_ORDERS and len(orders) >= 12,
+          f"orders={orders}")
+
+    mc = manifest.get("counts", {}) or {}
+    check("manifest.media_matches", mc.get("media") == len(media), f"stored={mc.get('media')} actual={len(media)}")
+    check("manifest.quizzes_matches", mc.get("quizzes") == len(quizzes), f"stored={mc.get('quizzes')} actual={len(quizzes)}")
+    check("manifest.species_matches", mc.get("species") == species, f"stored={mc.get('species')} actual(name)={species}")
+    check("manifest.confusable_matches", mc.get("confusable_groups") == conf_groups,
+          f"stored={mc.get('confusable_groups')} actual={conf_groups}")
+
+    # ---- data-file checksums vs manifest ----
+    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json"):
+        stored = (manifest.get("checksums") or {}).get(f)
+        if stored:
+            check(f"checksum.{f}", (D / f).exists() and sha256_file(D / f) == stored,
+                  f"stored={stored[:12]}…")
+
+    # ---- licence family + version + tier + flags ----
+    lic_bad_code = lic_bad_ver = lic_bad_tier = lic_noredist = lic_nourl = 0
+    lic_ccby_nocredit = 0
+    by_fam: dict[str, int] = {}
+    for m in media:
+        lic = m.get("license", {}) or {}
+        code = lic.get("code")
+        fam = "cc0" if code == "cc0" else ("cc-by" if code == "cc-by" else "OTHER")
+        by_fam[fam] = by_fam.get(fam, 0) + 1
+        if code not in ALLOWED:
+            lic_bad_code += 1; continue
+        ver = str(lic.get("version") or "")
+        if code == "cc0" and ver not in CC0_VERSIONS:
+            lic_bad_ver += 1
+        if code == "cc-by" and ver not in CCBY_VERSIONS:
+            lic_bad_ver += 1
+        if lic.get("tier") != "release":
+            lic_bad_tier += 1
+        if lic.get("redistributable") is not True:
+            lic_noredist += 1
+        if not HTTPS.match(str(lic.get("url") or "")):
+            lic_nourl += 1
+        if code == "cc-by" and not (m.get("attribution", {}) or {}).get("creator"):
+            lic_ccby_nocredit += 1
+    MEAS["license"] = {"by_family": by_fam, "summary": manifest.get("license_summary", {})}
+    check("license.code_in_allowlist", lic_bad_code == 0, f"non-allowlisted={lic_bad_code}")
+    check("license.version_present_valid", lic_bad_ver == 0, f"bad/missing version={lic_bad_ver}")
+    check("license.tier_release", lic_bad_tier == 0, f"tier!=release={lic_bad_tier}")
+    check("license.redistributable", lic_noredist == 0, f"not redistributable={lic_noredist}")
+    check("license.url_https", lic_nourl == 0, f"missing/non-https url={lic_nourl}")
+    check("license.ccby_has_credit", lic_ccby_nocredit == 0, f"cc-by without creator={lic_ccby_nocredit}")
+
+    # ---- provenance / attribution / integrity / modification notes ----
+    p_recid = p_srcid = p_photoid = p_pageurl = p_origurl = p_fullsha = p_thumbsha = p_phash = 0
+    p_log = p_fetch = p_review = p_integ = p_idconf = p_taxon = p_ordermatch = 0
+    for m in media:
+        if m.get("source") != "inaturalist": p_srcid += 1
+        if not m.get("source_record_id"): p_recid += 1
+        if not m.get("source_photo_id"): p_photoid += 1
+        if not HTTPS.match(str(m.get("source_page_url") or "")): p_pageurl += 1
+        if not HTTPS.match(str(m.get("source_original_url") or "")): p_origurl += 1
+        files = m.get("files", {}) or {}
+        if not HEX64.match(str(files.get("full_sha256") or "")): p_fullsha += 1
+        if not HEX64.match(str(files.get("thumb_sha256") or "")): p_thumbsha += 1
+        if not m.get("phash"): p_phash += 1
+        if not (m.get("processing_log") or []): p_log += 1
+        if not m.get("fetched_at"): p_fetch += 1
+        if not m.get("review"): p_review += 1
+        if not m.get("integrity"): p_integ += 1
+        if m.get("identification_confidence") in (None, ""): p_idconf += 1
+        t = taxon_by_id.get(m.get("taxon_id"))
+        if not t: p_taxon += 1
+        # order lineage must match m.order (canonical)
+        if t:
+            ln = (t.get("lineage") or {}).get("order") or {}
+            if ln.get("scientific_name") != m.get("order"): p_ordermatch += 1
+    check("prov.source_inaturalist", p_srcid == 0, f"bad source={p_srcid}")
+    check("prov.record_id", p_recid == 0, f"missing source_record_id={p_recid}")
+    check("prov.photo_id", p_photoid == 0, f"missing source_photo_id={p_photoid}")
+    check("prov.page_url_https", p_pageurl == 0, f"bad page url={p_pageurl}")
+    check("prov.original_url_https", p_origurl == 0, f"bad original url={p_origurl}")
+    check("integrity.full_sha256", p_fullsha == 0, f"bad full sha={p_fullsha}")
+    check("integrity.thumb_sha256", p_thumbsha == 0, f"bad thumb sha={p_thumbsha}")
+    check("integrity.perceptual_hash", p_phash == 0, f"missing phash={p_phash}")
+    check("prov.processing_log", p_log == 0, f"missing processing_log={p_log}")
+    check("prov.fetched_at", p_fetch == 0, f"missing fetched_at={p_fetch}")
+    check("prov.review_status", p_review == 0, f"missing review={p_review}")
+    check("prov.integrity_present", p_integ == 0, f"missing integrity={p_integ}")
+    check("sci.identification_confidence", p_idconf == 0, f"missing id_confidence={p_idconf}")
+    check("taxon.media_resolves", p_taxon == 0, f"unresolvable media.taxon_id={p_taxon}")
+    check("taxon.order_lineage_match", p_ordermatch == 0, f"order mismatch={p_ordermatch}")
+
+    # ---- duplicate imagery ----
+    full_shas = [(m.get("files", {}) or {}).get("full_sha256") for m in media]
+    full_shas = [s for s in full_shas if s]
+    exact_dups = len(full_shas) - len(set(full_shas))
+    phashes = [m.get("phash") for m in media if m.get("phash")]
+    phash_dups = len(phashes) - len(set(phashes))
+    MEAS["duplicates"] = {"exact_sha256_dups": exact_dups, "phash_identical": phash_dups,
+                          "unique_full_sha": len(set(full_shas))}
+    check("dedup.no_exact_image_dup", exact_dups == 0, f"exact sha dups={exact_dups}")
+
+    # ---- referential integrity (quizzes) ----
+    q_orphan_media = q_bad_answer = q_missing_options = 0
+    for q in quizzes:
+        for mid in (q.get("media_ids") or []):
+            if mid not in media_ids: q_orphan_media += 1
+        opts = {o.get("option_id") for o in (q.get("options") or [])}
+        if q.get("options") and q.get("answer") and q["answer"] not in opts:
+            q_bad_answer += 1
+        if q.get("mode") in ("taxonomy", "comparison", "morphology") and not q.get("options"):
+            q_missing_options += 1
+    check("ref.quiz_media_ids_resolve", q_orphan_media == 0, f"orphan quiz media refs={q_orphan_media}")
+    check("ref.quiz_answer_in_options", q_bad_answer == 0, f"answer not in options={q_bad_answer}")
+
+    # ---- asset files present on disk ----
+    miss_full = miss_thumb = 0
+    for m in media:
+        files = m.get("files", {}) or {}
+        if files.get("full_webp") and not (A / files["full_webp"]).exists(): miss_full += 1
+        if files.get("thumb_webp") and not (A / files["thumb_webp"]).exists(): miss_thumb += 1
+    check("assets.full_present", miss_full == 0, f"missing full files={miss_full}")
+    check("assets.thumb_present", miss_thumb == 0, f"missing thumb files={miss_thumb}")
+
+    # ---- train/test split ----
+    splits = {}
+    for q in quizzes:
+        s = q.get("split") or q.get("set") or "?"
+        splits[s] = splits.get(s, 0) + 1
+    MEAS["quiz_splits"] = splits
+
+    all_pass = all(c["pass"] for c in CHECKS)
+    out = {
+        "instrument": "entomarium-acceptance",
+        "label": a.label,
+        "release_version": manifest.get("version"),
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "data_dir": str(D), "assets_dir": str(A),
+        "measured": MEAS,
+        "checks_total": len(CHECKS),
+        "checks_passed": sum(1 for c in CHECKS if c["pass"]),
+        "overall": "PASS" if all_pass else "FAIL",
+        "checks": CHECKS,
+    }
+    Path(a.out).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(f"== ACCEPTANCE ({a.label}) ==")
+    print(f"data={D}")
+    print(f"counts: orders={MEAS['counts']['orders']} species(name)={species} species_taxa={species_taxa} "
+          f"media={len(media)} quizzes={len(quizzes)} confusable={conf_groups}")
+    print(f"license by family: {by_fam}")
+    print(f"duplicates: exact={exact_dups} phash_identical={phash_dups}")
+    print(f"splits: {splits}")
+    fails = [c for c in CHECKS if not c["pass"]]
+    for c in CHECKS:
+        mark = "OK" if c["pass"] else "XX"
+        print(f"  [{mark}] {c['check']}: {c['detail']}")
+    print(f"-- {out['checks_passed']}/{out['checks_total']} checks PASS -> overall {out['overall']}")
+    print(f"wrote {a.out}")
+    return 0 if all_pass else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

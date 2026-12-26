@@ -1,0 +1,125 @@
+{
+  "insecta_children": {
+    "status": 404,
+    "total": null,
+    "n_returned": 0,
+    "rank_counts": {},
+    "order_names": [],
+    "sample_keys_present": []
+  },
+  "coleoptera_detail": {
+    "status": 200,
+    "keys": [
+      "created",
+      "createdBy",
+      "datasetKey",
+      "extinct",
+      "id",
+      "label",
+      "labelHtml",
+      "modified",
+      "modifiedBy",
+      "name",
+      "origin",
+      "parentId",
+      "scrutinizer",
+      "scrutinizerDate",
+      "status"
+    ],
+    "has_media_field": false,
+    "mentions_image": false,
+    "mentions_distribution": false
+  },
+  "coleoptera_children": {
+    "status": 404,
+    "total": null,
+    "rank_counts": {}
+  },
+  "target_order_presence": {
+    "Coleoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Lepidoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Hymenoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Diptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Hemiptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Orthoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Odonata": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Blattodea": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Mantodea": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Thysanoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Trichoptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    },
+    "Ephemeroptera": {
+      "status": 200,
+      "found": true,
+      "name": null,
+      "rank": null,
+      "total_hits": 1
+    }
+  },
+  "orders_resolved": 12
+}

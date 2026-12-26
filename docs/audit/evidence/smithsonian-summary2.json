@@ -1,0 +1,74 @@
+{
+  "search_shape": {
+    "status": 200,
+    "keys": [
+      "rows",
+      "facets",
+      "rowCount",
+      "message"
+    ],
+    "rowCount": 907976,
+    "message": "content found"
+  },
+  "count_insecta": {
+    "status": 404,
+    "body": "{\"status\": 404, \"responseCode\": 0, \"response\": {\"error\": \"not found: the resource you were acting on could not be found\"}, \"timestamp\": \"Sat Dec 26 06:24:43 EST 2026\"}",
+    "q": "taxon:\"Insecta\""
+  },
+  "count_insects_free": {
+    "status": 404,
+    "body": "{\"status\": 404, \"responseCode\": 0, \"response\": {\"error\": \"not found: the resource you were acting on could not be found\"}, \"timestamp\": \"Sat Dec 26 06:24:46 EST 2026\"}",
+    "q": "Insecta"
+  },
+  "count_coleoptera": {
+    "status": 404,
+    "body": "{\"status\": 404, \"responseCode\": 0, \"response\": {\"error\": \"not found: the resource you were acting on could not be found\"}, \"timestamp\": \"Sat Dec 26 06:24:49 EST 2026\"}",
+    "q": "Coleoptera"
+  },
+  "count_lepidoptera": {
+    "status": 404,
+    "body": "{\"status\": 404, \"responseCode\": 0, \"response\": {\"error\": \"not found: the resource you were acting on could not be found\"}, \"timestamp\": \"Sat Dec 26 06:24:52 EST 2026\"}",
+    "q": "Lepidoptera"
+  },
+  "rows_sample": {
+    "status": 200,
+    "n": 5,
+    "types": {
+      "edanmdm": 5
+    },
+    "units": {
+      "SLA_SRO": 3,
+      "NMNHENTO": 2
+    },
+    "dso_entries": [],
+    "http_content_items": 3,
+    "first_row_keys": [
+      "id",
+      "title",
+      "unitCode",
+      "type",
+      "url",
+      "content",
+      "hash",
+      "docSignature",
+      "timestamp",
+      "lastTimeUpdated",
+      "version"
+    ]
+  },
+  "type_dso": {
+    "status": 200,
+    "rows": 0,
+    "rowCount": 0,
+    "snippet": "{   \"status\": 200,   \"responseCode\": 1,   \"response\": {     \"rows\": [],     \"facets\": {},     \"rowCount\": 0,     \"message\": \"no results found\"   } }"
+  },
+  "record_detail": {
+    "status": 429,
+    "snippet": "{   \"error\": {     \"code\": \"OVER_RATE_LIMIT\",     \"message\": \"You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443\"   } }"
+  },
+  "media_rows": {
+    "status": 429,
+    "rows": 0,
+    "snippet": "{   \"error\": {     \"code\": \"OVER_RATE_LIMIT\",     \"message\": \"You have exceeded your rate limit. Try again later or contact us for assistance: https://api.si.edu:443\"   } }"
+  }
+}

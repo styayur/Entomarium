@@ -1,0 +1,34 @@
+{
+  "itis_taxon": {
+    "status": "ERROR",
+    "snippet": "SSLError: HTTPSConnectionPool(host='www.itis.gov', port=443): Max retries exceeded with url: /ITISServices/jaxrs/TaxonCatalogue/GetTaxonV2.html?q=Coleoptera (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "itis_common": {
+    "status": "ERROR",
+    "snippet": "SSLError: HTTPSConnectionPool(host='www.itis.gov', port=443): Max retries exceeded with url: /ITISServices/jaxrs/TaxonCatalogue/GetCommonNames.html?tsn=100433 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "itis_hierarchy": {
+    "status": "ERROR",
+    "snippet": "SSLError: HTTPSConnectionPool(host='www.itis.gov', port=443): Max retries exceeded with url: /ITISServices/jaxrs/TaxonCatalogue/GetHierarchyDownward.html?tsn=100433&rank=Order (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)'"
+  },
+  "bhl_https": {
+    "status": "ERROR",
+    "error": "SSLError: HTTPSConnectionPool(host='api.biodiversitylibrary.org', port=443): Max retries exceeded with url: /api2/search?type=text&term=Coleoptera&format=json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))",
+    "snippet": "SSLError: HTTPSConnectionPool(host='api.biodiversitylibrary.org', port=443): Max retries exceeded with url: /api2/search?type=text&term=Coleoptera&format=json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))"
+  },
+  "bhl_http": {
+    "status": "ERROR",
+    "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "snippet": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  },
+  "zenodo_cc0_image": {
+    "status": 200,
+    "total": [],
+    "rows": []
+  },
+  "zenodo_entomology": {
+    "status": 400,
+    "total": null,
+    "rows": []
+  }
+}
