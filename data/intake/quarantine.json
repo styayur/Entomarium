@@ -579,6 +579,238 @@
     {
       "photo": 777975080,
       "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 12142405,
+      "reason": "Subject obscured by grass"
+    },
+    {
+      "photo": 17939564,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 53441601,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 80322772,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 102353967,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 104070127,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 106760848,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 106761089,
+      "reason": "Habitat only"
+    },
+    {
+      "photo": 106761097,
+      "reason": "Habitat only"
+    },
+    {
+      "photo": 117664622,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 117664641,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 117664659,
+      "reason": "Distant subject"
+    },
+    {
+      "photo": 148138785,
+      "reason": "Termites too distant for morphology"
+    },
+    {
+      "photo": 202943025,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 213180228,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 213180250,
+      "reason": "Two different phenotypes, sex annotation ambiguous"
+    },
+    {
+      "photo": 213180274,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 213180304,
+      "reason": "Two different phenotypes, sex annotation ambiguous"
+    },
+    {
+      "photo": 237248448,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 243995205,
+      "reason": "Only needles and white deposits visible"
+    },
+    {
+      "photo": 255611418,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 256806298,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 257193007,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 257195913,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 257195935,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 330142444,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 330142472,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 348358105,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 438495167,
+      "reason": "Same scene and subject as earlier photo, different crop"
+    },
+    {
+      "photo": 450077612,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 460270156,
+      "reason": "No individual insect distinguishable on branch"
+    },
+    {
+      "photo": 460282244,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 465881890,
+      "reason": "ineligible dimensions or format"
+    },
+    {
+      "photo": 466845914,
+      "reason": "Galls only"
+    },
+    {
+      "photo": 496112827,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 513231357,
+      "reason": "Leaf mine only"
+    },
+    {
+      "photo": 543250628,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 568609797,
+      "reason": "Leaf galls only"
+    },
+    {
+      "photo": 587968123,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 591071758,
+      "reason": "Subject obscured in cavity"
+    },
+    {
+      "photo": 608451244,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 608469040,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 614274947,
+      "reason": "No individual insect discernible in distant branch view"
+    },
+    {
+      "photo": 618783447,
+      "reason": "White deposits only, adult not discernible"
+    },
+    {
+      "photo": 625186375,
+      "reason": "White deposits only, adults obscured"
+    },
+    {
+      "photo": 648745162,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 662733101,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 679241811,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 682178773,
+      "reason": "Gall only"
+    },
+    {
+      "photo": 688088175,
+      "reason": "Habitat only"
+    },
+    {
+      "photo": 697136026,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 698103719,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 706767160,
+      "reason": "Gall only"
+    },
+    {
+      "photo": 711012978,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 765763914,
+      "reason": "Distant subject"
+    },
+    {
+      "photo": 777372257,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 777751303,
+      "reason": "near duplicate"
+    },
+    {
+      "photo": 777751317,
+      "reason": "near duplicate"
     }
   ],
   "withdrawn": [

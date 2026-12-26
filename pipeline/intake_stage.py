@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import tempfile
 import time
 from pathlib import Path
 
@@ -38,7 +39,8 @@ def encode(p, raw, fetched, root):
     im = quality.decode(raw)
     require(im and im.format == "JPEG" and quality.dimension_ok(im), f"invalid or small image {pid}")
     files = {}
-    log = [f"fetched large.jpg ({len(raw)}B, {im.width}x{im.height})"]
+    ext = p.get("file_ext", "jpg")
+    log = [f"fetched large.{ext} ({len(raw)}B, {im.width}x{im.height})"]
     for label, folder, side, q in (("full", "full", config.FULL_LONG_SIDE, config.WEBP_FULL_Q),
                                   ("thumb", "thumbs", config.THUMB_LONG_SIDE, config.WEBP_THUMB_Q)):
         path = Path("assets") / folder / f"med_{pid}.webp"
@@ -50,7 +52,7 @@ def encode(p, raw, fetched, root):
         log.append(f"webp {label}<={side} q{q} ({len(b)}B)")
     return {"media_id": f"med:{pid}", "source": "inaturalist", "kind": "observation",
             "source_photo_id": str(pid), "source_record_id": str(oid),
-            "source_original_url": inat.photo_size_url(pid, "original"),
+            "source_original_url": inat.photo_size_url(pid, "original", ext),
             "source_page_url": f"https://www.inaturalist.org/observations/{oid}",
             "license": decision.to_dict(),
             "attribution": {"creator": credit(p), "required": decision.attribution_required,
@@ -113,7 +115,7 @@ def recheck(session, verify_bytes=False):
             require(current == {k: v for k, v in p.items() if k not in ("checked", "sha256_large")},
                     f"source changed {p['photo']}")
             if verify_bytes:
-                b = session.get(inat.photo_size_url(p["photo"], "large")).content
+                b = session.get(inat.photo_size_url(p["photo"], "large", p.get("file_ext", "jpg"))).content
                 require(quality.sha256_bytes(b) == p["sha256_large"], f"changed bytes {p['photo']}")
     print(f"Rechecked {len(photos)} photo records and {len(taxa)} taxa. Remote bytes: {verify_bytes}")
 
@@ -126,6 +128,8 @@ def stage(session, plan):
         "expected 1–400 positive integer pairs")
     existing = index(rows(ROOT / "photos.jsonl"), "photo")
     require(not existing.keys() & selected.keys(), "duplicate photo ID")
+    denied = {q["photo"] for q in json.loads((ROOT / "quarantine.json").read_bytes())["excluded"]}
+    require(not denied.intersection(selected), "quarantined photo ID")
     target = config.CACHE / "staged" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     target.mkdir(parents=True, exist_ok=False)
     session.verify_terms()
@@ -145,7 +149,7 @@ def stage(session, plan):
                 and t["ancestors"]["order"][0] == p["order"] and not p["disagreements"]
                 and p["observation_license"] in config.ALLOWED_RELEASE_LICENSES, f"review required {pid}")
         credit(p)
-        raw = session.get(inat.photo_size_url(pid, "large")).content
+        raw = session.get(inat.photo_size_url(pid, "large", p.get("file_ext", "jpg"))).content
         fetched = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         sha = quality.sha256_bytes(raw)
         require(sha not in shas, f"duplicate bytes {pid}")
@@ -161,14 +165,43 @@ def stage(session, plan):
     print(f"Staged for review only: {target}")
 
 
+def check_multiview_bytes(source: Path):
+    """Offline replay with local source renditions. Only temporary files are written."""
+    records = index(rows(ROOT / "additions.jsonl"), "source_photo_id")
+    evidence = index(rows(ROOT / "photos.jsonl"), "photo")
+    links = json.loads((ROOT / "multiview-v0.3.json").read_bytes())
+    count = 0
+    with tempfile.TemporaryDirectory() as work:
+        for link in links:
+            pid = link["candidate"]
+            if pid is None:
+                continue
+            p, m = evidence[pid], records[str(pid)]
+            ext = p.get("file_ext", "jpg")
+            require(ext in inat.JPEG_EXTENSIONS and type(pid) is int, "invalid source name")
+            raw = (source / f"{pid}.{ext}").read_bytes()
+            require(quality.sha256_bytes(raw) == p["sha256_large"], f"changed input {pid}")
+            replay = encode(p, raw, m["fetched_at"], Path(work))
+            require(replay == m, f"processing drift {pid}")
+            for key in ("full_webp", "thumb_webp"):
+                rel = replay["files"][key]
+                require((Path(work)/rel).read_bytes() == (config.APP_ASSETS.parent/rel).read_bytes(),
+                        f"derived image drift {pid}")
+            count += 1
+    print(f"Verified {count} multiview inputs and {2 * count} derived WebP images.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--stage", type=Path)
     mode.add_argument("--recheck", action="store_true")
     mode.add_argument("--recheck-bytes", action="store_true")
+    mode.add_argument("--check-multiview-bytes", type=Path, metavar="JPEG_DIR")
     args = parser.parse_args()
     if args.stage:
         stage(Session(), args.stage)
+    elif args.check_multiview_bytes:
+        check_multiview_bytes(args.check_multiview_bytes)
     else:
         recheck(Session(), args.recheck_bytes)
