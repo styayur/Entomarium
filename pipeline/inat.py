@@ -8,8 +8,21 @@ from . import config
 from .http import Client
 
 
-def photo_size_url(photo_id: int, size: str = "large") -> str:
-    return f"{config.INAT_PHOTO_BASE}/{photo_id}/{size}.jpg"
+JPEG_EXTENSIONS = ("jpg", "jpeg")
+
+
+def photo_size_url(photo_id: int, size: str = "large", file_ext: str = "jpg") -> str:
+    if file_ext not in JPEG_EXTENSIONS:
+        raise ValueError(f"unsupported iNaturalist photo extension: {file_ext}")
+    return f"{config.INAT_PHOTO_BASE}/{photo_id}/{size}.{file_ext}"
+
+
+def photo_extension(photo_id: int, size: str, url: str) -> str:
+    """Accept only the exact open-data URL for the stated photo and rendition."""
+    for ext in JPEG_EXTENSIONS:
+        if url == photo_size_url(photo_id, size, ext):
+            return ext
+    raise ValueError(f"photo reference mismatch for {photo_id}: unexpected host, rendition or ID")
 
 
 def best_compliant_photo(obs: dict) -> Optional[dict]:

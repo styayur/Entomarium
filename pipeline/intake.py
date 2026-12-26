@@ -71,7 +71,7 @@ def project_photo(obs, pid):
     """Produce the minimum evidence projection. Reject unavailable or changed terms."""
     p = index(obs["photos"], "id").get(pid)
     require(p and not (p["hidden"] or p["flags"] or p["moderator_actions"]), f"hidden/flagged {pid}")
-    require(p["url"] == inat.photo_size_url(pid, "square"), f"unexpected photo host or ID {pid}")
+    ext = inat.photo_extension(pid, "square", p["url"])
     require(p["license_code"] in config.ALLOWED_RELEASE_LICENSES, f"restricted photo {pid}")
     require(not (obs["flags"] or obs["spam"] or obs["captive"] or obs["user"]["suspended"]
                  or obs["user"]["spam"]), f"observation flagged {pid}")
@@ -92,7 +92,8 @@ def project_photo(obs, pid):
             "rank": t["rank"], "order": order, "grade": obs["quality_grade"],
             "disagreements": obs["num_identification_disagreements"],
             "stage": term(obs, 1, STAGES) if allow else None,
-            "sex": term(obs, 9, SEX) if allow else None}
+            "sex": term(obs, 9, SEX) if allow else None,
+            **({"file_ext": ext} if ext != "jpg" else {})}
 
 
 def credit(p):
@@ -136,6 +137,29 @@ def merge_lineages(resolved, taxa):
     return out
 
 
+def check_multiview(links, evidence, media, excluded):
+    """Check the frozen v0.3 links without treating two observations as one specimen."""
+    seen = set()
+    for tid, link in index(links, "taxon").items():
+        first = evidence[link["photo"]]
+        require(first["taxon"] == tid and first["observation"] == link["observation"]
+                and first["name"] == link["name"] and ORDERS[first["order"]] == link["order"]
+                and dt.datetime.fromisoformat(link["taxon_checked"]).tzinfo, f"invalid reference {tid}")
+        pid = link["candidate"]
+        if pid is None:
+            require(link["reason"], f"unexplained gap {tid}")
+            continue
+        p = evidence[pid]
+        m = media[str(pid)]
+        require(pid != link["photo"] and pid not in seen and p["taxon"] == tid
+                and p["observation"] == link["candidate_observation"]
+                and link["same_observation"] is (p["observation"] == first["observation"])
+                and p.get("file_ext", "jpg") == link["extension"], f"invalid photo link {pid}")
+        require(m["review"]["approved_for"] == ["index", "collection"]
+                and excluded.get(m["media_id"]), f"unreviewed multiview use {pid}")
+        seen.add(pid)
+
+
 def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     """Validate the frozen snapshot against legacy records and all new bytes."""
     taxa = index(rows(ROOT / "taxa.jsonl"), "id")
@@ -154,11 +178,14 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     all_media = [*media, *additions]
     by_id = index(all_media, "source_photo_id")
     require(set(map(int, by_id)) == evidence.keys(), "evidence/media set mismatch")
+    check_multiview(json.loads((ROOT / "multiview-v0.3.json").read_bytes()), evidence, by_id,
+                    json.loads((config.DERIVED / "adult-exclusions.json").read_bytes()))
     output, phashes, original, files = [], [], set(), []
     for m in all_media:
         pid = int(m["source_photo_id"])
         p = evidence[pid]
         oid = p["observation"]
+        ext = p.get("file_ext", "jpg")
         t = taxa[p["taxon"]]
         require(p["grade"] == "research" and (p["name"], p["rank"]) == (t["name"], t["rank"])
                 and p["order"] == t["ancestors"]["order"][0]
@@ -167,7 +194,7 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
         require(m["media_id"] == f"med:{pid}" and m["source"] == "inaturalist"
                 and m["source_record_id"] == str(oid)
                 and m["source_page_url"] == f"https://www.inaturalist.org/observations/{oid}"
-                and m["source_original_url"] == inat.photo_size_url(pid, "original"),
+                and m["source_original_url"] == inat.photo_size_url(pid, "original", ext),
                 f"source conflict {pid}")
         dec = classify_photo_license(p["license"])
         require(dec.allowed and m["license"] == dec.to_dict()
@@ -201,7 +228,7 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
         row = dict(m, license=dict(m["license"], verified_at=p["checked"]),
                    attribution={"creator": name, "required": dec.attribution_required,
                                 "credit_text": p["credit"] if dec.attribution_required else f"{name} · CC0"},
-                   source_download_url=inat.photo_size_url(pid, "large"),
+                   source_download_url=inat.photo_size_url(pid, "large", ext),
                    life_stage=STAGES.get(p["stage"]), sex=SEX.get(p["sex"]),
                    observation_license=p["observation_license"],
                    annotation_source=f"{config.INAT_BASE}/observations/{oid}"

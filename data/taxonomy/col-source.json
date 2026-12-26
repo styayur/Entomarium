@@ -1,0 +1,26 @@
+{
+  "release": "2026-08-26 XR",
+  "doi": "10.48580/dgyy9",
+  "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-12-26T16:34:59.822+00:00",
+  "source": "https://api.gbif.org/v2/species/match",
+  "dataset": "7ddf754f-d193-4cc9-b351-99906754a03b",
+  "synonyms": "https://api.checklistbank.org/dataset/316165/taxon/{key}/synonyms",
+  "changes": "Selected names, parent usage keys and references. Crosswalk status assigned by Entomarium.",
+  "backbone": "iNaturalist / Phasmida harmonised to Phasmatodea",
+  "history": [
+    {
+      "id": "inat:47198",
+      "source": "Phasmida",
+      "display": "Phasmatodea"
+    }
+  ],
+  "synonym_retrieved": "2026-12-26T17:07:24.073638+00:00",
+  "checked_keys": 261,
+  "sha256": {
+    "col-match.jsonl": "790f57c332107916599778229051d89916186a1f77e79b9e9505cd0624170f61",
+    "col-synonyms.json": "4d8a3ec4873f66a280c81aa34074f128d81cde42947a3d1e4d095e50192226ea",
+    "family-key.json": "665d67684a4b9770cbf18a816195e0ef070b8e059a86bc6ce789f39abec9d4cb"
+  }
+}

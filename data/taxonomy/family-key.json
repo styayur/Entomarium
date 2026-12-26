@@ -1,0 +1,297 @@
+[
+  {
+    "id": "family:lepidoptera",
+    "order": "Lepidoptera",
+    "left": {
+      "family": "Sphingidae",
+      "media_id": "med:777935456",
+      "features": {
+        "zh-CN": "看前翅和腹部。前翅狭长，向端部渐窄，翅面布满褐色斑纹。胸部粗壮多毛，腹部向末端逐渐收尖，整体呈纺锤形。",
+        "en": "Look at the forewings and abdomen. Long forewings taper towards the tips and carry brown markings. A thick, hairy thorax and tapering abdomen give the body a spindle shape."
+      },
+      "image_sha256": "4a0c3e026a2b5aa710b8546cccd17dae87afec5b2a21d7e36dd1a55ddcd2b7ea"
+    },
+    "right": {
+      "family": "Sesiidae",
+      "media_id": "med:775003097",
+      "features": {
+        "zh-CN": "看狭窄前翅下方，后翅有能透见背景的透明区。腹部偏圆筒形，浅黄与深色横带相间，外形像蜂。",
+        "en": "Look beneath the narrow forewings for clear panels in the hindwings through which the background shows. The cylindrical abdomen has contrasting pale yellow and dark bands, giving a wasp-like appearance."
+      },
+      "image_sha256": "57ca05709e36645a8f616684845adfff979dd2ebaad50df23a1136fffc40305c"
+    },
+    "limit": {
+      "zh-CN": "仅比较这两种蛾的成虫。部分天蛾也有透明翅，蜂形外观也见于其他昆虫。若未确认鳞翅目，先退回上一步。翅面被遮挡或体形不符时保留在目级。",
+      "en": "Compare only these two adult moths. Some hawkmoths also have transparent wings, and many insects resemble wasps. Go back if Lepidoptera is uncertain. Keep the order if the wings are hidden or the body shape conflicts."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State University · ENT 425 · Family Sphingidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sphingidae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Sesiidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sesiidae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Kwik-Key to Lepidoptera, step 13",
+        "url": "https://genent.cals.ncsu.edu/kwik-key-lepidoptera13/"
+      }
+    ]
+  },
+  {
+    "id": "family:coleoptera",
+    "order": "Coleoptera",
+    "left": {
+      "family": "Mordellidae",
+      "media_id": "med:777983242",
+      "features": {
+        "zh-CN": "从前胸向后看，隆起的背部逐渐变窄，轮廓呈楔形。鞘翅末端后方还有一段明显突出的尖长腹端。",
+        "en": "Follow the raised back from the thorax towards the rear. The outline narrows into a wedge. A long, pointed abdominal tip projects well beyond the ends of the elytra."
+      },
+      "image_sha256": "b80709fa24826e799d3701bee2edefef9a9681db94e2e90992809c3cbae98ffe"
+    },
+    "right": {
+      "family": "Coccinellidae",
+      "media_id": "med:777824369",
+      "features": {
+        "zh-CN": "放大叶片中央的小甲虫。背部隆起，轮廓短而近椭圆形，鞘翅后缘圆钝。这只个体的橙红色鞘翅上有独立的黑斑。",
+        "en": "Enlarge the small beetle near the centre of the leaves. Its back is domed, with a short oval outline and rounded ends to the elytra. This individual has separate black spots on orange-red elytra."
+      },
+      "image_sha256": "881875224e8982463a06c248c151f99eb5a193d357cd485e5471177e7467ea4a"
+    },
+    "limit": {
+      "zh-CN": "仅比较这两种成虫。瓢虫的斑纹变化很大，也有无斑个体。腹端被花瓣或叶片遮住时，不能凭颜色或是否看见尖突判科。",
+      "en": "Compare only these two adults. Spot patterns vary across lady beetles and some are spotless. If foliage or petals hide the abdominal tip, leave the family open even if the colours match."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State University · ENT 425 · Family Mordellidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-mordellidae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Coccinellidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-coccinellidae/"
+      },
+      {
+        "title": "NC State Extension · Lady Beetles",
+        "url": "https://content.ces.ncsu.edu/lady-beetles"
+      }
+    ]
+  },
+  {
+    "id": "family:hymenoptera",
+    "order": "Hymenoptera",
+    "left": {
+      "family": "Formicidae",
+      "media_id": "med:777830432",
+      "features": {
+        "zh-CN": "沿头部左上方的触角看，较长的柄节之后有明显肘折。沿背部向后看，细腰处有结节，连接膨大的橙红色腹部。",
+        "en": "Trace the antenna towards the upper left. It bends sharply after the long basal segment. A small node is visible at the narrow waist leading to the swollen orange-red gaster."
+      },
+      "image_sha256": "487f4986426009c1f4005eb2fbf41248f738917ba32a15b6fdc7284ef523e482"
+    },
+    "right": {
+      "family": "Halictidae",
+      "media_id": "med:777771300",
+      "features": {
+        "zh-CN": "这只有翅蜂的头部和胸背闪着金属绿光。向翅下看，深色腹部横贯数道浅色条带。",
+        "en": "The head and thorax of this winged bee have a metallic green sheen. Look below the wings for pale crossbands on a dark abdomen."
+      },
+      "image_sha256": "3dee85fd838d5eb7230285835e42d7a6f1e5e408fb3c97a4941d82b2092b181d"
+    },
+    "limit": {
+      "zh-CN": "只比较图中的无翅蚁型与 Agapostemon virescens 成虫。繁殖蚁可有翅，隧蜂科也有暗色种。蜂的腹纹因种类和性别而变，只有金属光泽时保留在目级。",
+      "en": "Compare the wingless ant form shown with the adult Agapostemon virescens example. Reproductive ants can have wings and many sweat bees are dark. Abdominal markings vary with species and sex. A metallic sheen alone leaves the family unresolved."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "Australian Museum · What do ants look like?",
+        "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-ants-look-like/"
+      },
+      {
+        "title": "Tufts Pollinator Initiative · Field guide to common summer bees · Agapostemon",
+        "url": "https://sites.tufts.edu/pollinators/files/2020/09/091520_NicksBeeFieldTips_tiny.pdf#page=25"
+      }
+    ]
+  },
+  {
+    "id": "family:diptera",
+    "order": "Diptera",
+    "left": {
+      "family": "Asilidae",
+      "media_id": "med:777689872",
+      "features": {
+        "zh-CN": "看向两侧伸出的长足，足上有突出的粗刚毛。沿着合拢的翅看，腹部细长而后端收窄，尖细的末端伸出翅外。",
+        "en": "Examine the long, outstretched legs for conspicuous stiff bristles. Follow the folded wings along the slender abdomen. It tapers to a narrow tip projecting beyond the wings."
+      },
+      "image_sha256": "dc34f0fa121200582f0975a8ac1ff9beb56fb92c8a209e6fbd7b9dd46e1b8027"
+    },
+    "right": {
+      "family": "Syrphidae",
+      "media_id": "med:777948807",
+      "features": {
+        "zh-CN": "看胸背，深色斑块向两侧展开，轮廓像张开的蝠翼。腹部较宽，成对的黄色斑块被黑色纹路隔开。",
+        "en": "Look for a dark, bat-shaped patch across the thorax. The broader abdomen bears paired yellow areas separated by black markings."
+      },
+      "image_sha256": "6d9576bf8941712c36edd3bffdc3c2103586a64580e22a44c4dd6d41bfae3474"
+    },
+    "limit": {
+      "zh-CN": "仅比较这两种双翅目成虫。胸背图案是本例 Myathropa florea 的线索，食虫虻也有拟蜂种。若只有黄黑斑纹，先停在目级，可另查翅上的假脉和口器周围的长毛。",
+      "en": "Compare only these two adult flies. The thoracic pattern is specific to the Myathropa florea example here. Some robber flies mimic bees. If only yellow and black markings match, keep the order and seek a closer view of the wing for a spurious vein or the mouthparts for a beard."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State Extension · Robber Flies",
+        "url": "https://entomology.ces.ncsu.edu/biological-control-information-center/beneficial-predators/robber-fly/"
+      },
+      {
+        "title": "University of Georgia · Robber Fly",
+        "url": "https://bees.caes.uga.edu/content/dam/caes-subsite/bee-program/images/ga-master-beekeeper-program/RobberFly.pdf"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Syrphidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-syrphidae/"
+      },
+      {
+        "title": "NatureSpot · Myathropa florea",
+        "url": "https://www.naturespot.org.uk/species/myathropa-florea"
+      }
+    ]
+  },
+  {
+    "id": "family:hemiptera",
+    "order": "Hemiptera",
+    "left": {
+      "family": "Pentatomidae",
+      "media_id": "med:777968673",
+      "features": {
+        "zh-CN": "背面轮廓宽阔，前胸两侧像盾的肩角。前胸后方有一块大型三角形小盾片，尖端伸到两片前翅之间。",
+        "en": "The broad outline has shield-like shoulders. Behind the pronotum, a large triangular scutellum projects between the forewings."
+      },
+      "image_sha256": "86d04b34d302e0c31fe7ec011d02672bb330d088a4ca43b6052b20f6c10a71a9"
+    },
+    "right": {
+      "family": "Miridae",
+      "media_id": "med:777563855",
+      "features": {
+        "zh-CN": "身体狭长，背中央的小盾片较小。放大前翅外缘，沿边缘向后看，在深色膜区前有一块由斜线分出的楔形区，称为楔片。",
+        "en": "The body is slender with a small central scutellum. Zoom in and trace the outer forewing edge towards the tip. An oblique line marks off a wedge, the cuneus, just before the dark membrane."
+      },
+      "image_sha256": "4acb1531835be70acf4898c35507a8adaa987f0543b6876caf80012d1662666a"
+    },
+    "limit": {
+      "zh-CN": "只适用于这两种前翅发育完整的异翅亚目成虫。部分盲蝽体形较圆。遇到若虫、短翅型，或看不清楔片边界与小盾片时，停在已确认的层级。",
+      "en": "Use only for these two fully winged adult true bugs. Some plant bugs have an oval outline. For nymphs, short-winged forms or unclear views of the cuneus and scutellum, retain the last confirmed rank."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State University · ENT 425 · Family Pentatomidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-pentatomidae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Miridae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-miridae/"
+      },
+      {
+        "title": "University of California, Riverside · Miridae",
+        "url": "https://faculty.ucr.edu/~legneref/identify/miridae.htm"
+      }
+    ]
+  },
+  {
+    "id": "family:orthoptera",
+    "order": "Orthoptera",
+    "left": {
+      "family": "Acrididae",
+      "media_id": "med:777705839",
+      "features": {
+        "zh-CN": "两根触角都明显短于身体。看翅两旁的后足，腿节近基部宽厚，向膝部逐渐变窄。",
+        "en": "Both antennae are much shorter than the body. Alongside the wings, each hind femur is thick near its base and narrows towards the knee."
+      },
+      "image_sha256": "6b049fb0abc0120b81bde8947a16cb269e284f5fb49cf75bbd81c1551d8029c5"
+    },
+    "right": {
+      "family": "Tettigoniidae",
+      "media_id": "med:777882261",
+      "features": {
+        "zh-CN": "丝状触角极细，图中向左上方伸出的一根可见部分已约等于体长。后足长而纤细，腿节靠近膝部的一段很细。",
+        "en": "The antennae are threadlike. Even the visible part of the one extending towards the upper left is about as long as the body. The long hind legs have slender femora, especially towards the knees."
+      },
+      "image_sha256": "ba87d878da58e6d1a17a7a069aea788d416085d2e12a8a96a13500fc0253144e"
+    },
+    "limit": {
+      "zh-CN": "仅比较这两种直翅目成虫。两者后足都适于跳跃。触角折断时不能按短触角选科。可补看听器位置，本组蝗科在腹部第一节两侧，螽斯科在前足胫节。",
+      "en": "Compare only these two adults. Both have jumping legs. Broken antennae can mimic short ones. For a second check, look for the tympanum on each side of the first abdominal segment in the grasshopper or on the fore tibiae in the katydid."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State University · ENT 425 · Family Acrididae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-acrididae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Tettigoniidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tettigoniidae/"
+      },
+      {
+        "title": "University of Wisconsin–Madison Extension · Katydids",
+        "url": "https://hort.extension.wisc.edu/articles/katydids/"
+      },
+      {
+        "title": "Lucid · Order Orthoptera",
+        "url": "https://keys.lucidcentral.org/keys/v3/TFI/start%20key/key/hexapoda%20key/Media/HTML/Orthoptera.html"
+      }
+    ]
+  },
+  {
+    "id": "family:odonata",
+    "order": "Odonata",
+    "left": {
+      "family": "Gomphidae",
+      "media_id": "med:777782775",
+      "features": {
+        "zh-CN": "从头顶看，两只蓝绿色复眼之间隔着明显的间隙。细长腹部在接近末端的几节突然加宽，形成棒状轮廓。",
+        "en": "Viewed from above, the blue-green compound eyes have a distinct gap between them. The narrow abdomen expands abruptly in the last few segments to form a club."
+      },
+      "image_sha256": "7009ac1d2f9595bd92e0b983a89ceac813179f9883f72626aeb66390997bfd22"
+    },
+    "right": {
+      "family": "Libellulidae",
+      "media_id": "med:777777676",
+      "features": {
+        "zh-CN": "放大头顶，可见两只复眼有一小段相接。沿胸部向后看，这只个体的腹背带红色，末端仍较细，没有明显的棒状膨大。",
+        "en": "Magnify the top of the head. The compound eyes meet along a short section. Follow the reddish abdomen towards the tip. It stays relatively narrow, without a pronounced club."
+      },
+      "image_sha256": "2df2364bf8758b3d27e46a14ec06290d8b1c936f4321b10524c5e441d633f011"
+    },
+    "limit": {
+      "zh-CN": "只比较图中两种差翅亚目成虫。部分春蜓腹端不膨大，其他蜻蜓也可双眼相接。若头顶不可见，请停在上一级。可补拍后翅基部，核查蜻科的足形臀环。",
+      "en": "Compare only these two adult dragonflies. Some clubtails lack a club, and several other dragonfly families have touching eyes. If the top of the head is hidden, retain the previous rank. A close-up of the hindwing base can show the foot-shaped anal loop characteristic of skimmers."
+    },
+    "confidence": "moderate",
+    "sources": [
+      {
+        "title": "NC State University · ENT 425 · Family Gomphidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-gomphidae/"
+      },
+      {
+        "title": "NC State University · ENT 425 · Family Libellulidae",
+        "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-libellulidae/"
+      },
+      {
+        "title": "Illinois Natural History Survey · Dragonflies · Skimmers",
+        "url": "https://tsc.inhs.illinois.edu/dragonflies/"
+      },
+      {
+        "title": "Field Guide to Migratory Dragonflies · Sympetrum corruptum",
+        "url": "https://northinlet.sc.edu/wp-content/uploads/2022/03/Dragonfly-field-guide.pdf#page=7"
+      }
+    ]
+  }
+]

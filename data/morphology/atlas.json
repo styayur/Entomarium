@@ -112,6 +112,134 @@
     "nc": {
       "title": "Orthoptera of North Carolina · Phyllopalpus pulchellus",
       "url": "https://auth1.dpr.ncparks.gov/orth/view.php?checklist_number=163.0"
+    },
+    "sphinx03": {
+      "title": "NC State University · ENT 425 · Family Sphingidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sphingidae/"
+    },
+    "sesiid03": {
+      "title": "NC State University · ENT 425 · Family Sesiidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sesiidae/"
+    },
+    "clear03": {
+      "title": "NC State University · ENT 425 · Kwik-Key to Lepidoptera, step 13",
+      "url": "https://genent.cals.ncsu.edu/kwik-key-lepidoptera13/"
+    },
+    "mord03": {
+      "title": "NC State University · ENT 425 · Family Mordellidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-mordellidae/"
+    },
+    "lady03": {
+      "title": "NC State University · ENT 425 · Family Coccinellidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-coccinellidae/"
+    },
+    "ladycolor03": {
+      "title": "NC State Extension · Lady Beetles",
+      "url": "https://content.ces.ncsu.edu/lady-beetles"
+    },
+    "robber03": {
+      "title": "NC State Extension · Robber Flies",
+      "url": "https://entomology.ces.ncsu.edu/biological-control-information-center/beneficial-predators/robber-fly/"
+    },
+    "robberleg03": {
+      "title": "University of Georgia · Robber Fly",
+      "url": "https://bees.caes.uga.edu/content/dam/caes-subsite/bee-program/images/ga-master-beekeeper-program/RobberFly.pdf"
+    },
+    "syrph03": {
+      "title": "NC State University · ENT 425 · Family Syrphidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-syrphidae/"
+    },
+    "pent03": {
+      "title": "NC State University · ENT 425 · Family Pentatomidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-pentatomidae/"
+    },
+    "mirid03": {
+      "title": "NC State University · ENT 425 · Family Miridae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-miridae/"
+    },
+    "ucrmir03": {
+      "title": "University of California, Riverside · Miridae",
+      "url": "https://faculty.ucr.edu/~legneref/identify/miridae.htm"
+    },
+    "acr03": {
+      "title": "NC State University · ENT 425 · Family Acrididae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-acrididae/"
+    },
+    "tett03": {
+      "title": "NC State University · ENT 425 · Family Tettigoniidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tettigoniidae/"
+    },
+    "uwkaty03": {
+      "title": "University of Wisconsin–Madison Extension · Katydids",
+      "url": "https://hort.extension.wisc.edu/articles/katydids/"
+    },
+    "gom03": {
+      "title": "NC State University · ENT 425 · Family Gomphidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-gomphidae/"
+    },
+    "lib03": {
+      "title": "NC State University · ENT 425 · Family Libellulidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-libellulidae/"
+    },
+    "ileyes03": {
+      "title": "Illinois Natural History Survey · Dragonflies · Skimmers",
+      "url": "https://tsc.inhs.illinois.edu/dragonflies/"
+    },
+    "nymph03": {
+      "title": "NC State University · ENT 425 · Family Nymphalidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-nymphalidae/"
+    },
+    "weevil03": {
+      "title": "NC State University · ENT 425 · Family Curculionidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-curculionidae/"
+    },
+    "asil03": {
+      "title": "NC State University · ENT 425 · Family Asilidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-asilidae/"
+    },
+    "dragon03": {
+      "title": "North Dakota State University · Odonata · Wing characters",
+      "url": "https://lamp.ndsu.edu/~rider/Pentatomoidea/Teaching%20Systematics/Lecture%20Notes/lecture%2007%20Odonata.pdf#page=1"
+    },
+    "beetle03": {
+      "title": "University of Nebraska State Museum · Generic Guide to New World Scarab Beetles · Glossary",
+      "url": "https://unsm-ento.unl.edu/Guide/Guide-introduction/key%20tools/Glossary/Glossary.html"
+    },
+    "antparts03": {
+      "title": "Arizona State University · Ant Anatomy",
+      "url": "https://askabiologist.asu.edu/explore/ant-anatomy"
+    },
+    "bee03": {
+      "title": "University of New Hampshire · Wild Bees of New England · Pollen collection",
+      "url": "https://www.uvm.edu/d10-files/documents/2024-08/Wild_Bees_of_New_England-UNH.pdf#page=16"
+    },
+    "pollen03": {
+      "title": "University of Wisconsin–Madison · Identifying Non-Bee Flower Visitors",
+      "url": "https://pollinators.wisc.edu/bee-identification/non-bee-pollinators/"
+    },
+    "eye03": {
+      "title": "Florida Museum · Butterflies and Moths · Camouflage",
+      "url": "https://www.floridamuseum.ufl.edu/educators/resource/butterflies-and-moths-camouflage/"
+    },
+    "truewing03": {
+      "title": "North Dakota State University · Hemiptera · Wing morphology",
+      "url": "https://lamp.ndsu.edu/~rider/Pentatomoidea/Teaching%20Systematics/Lecture%20Notes/lecture%2019%20Hemiptera.pdf#page=2"
+    },
+    "abbott03": {
+      "title": "Princeton University Press · Abbott · Dragonfly wing anatomy",
+      "url": "https://assets.press.princeton.edu/chapters/i7940.pdf#page=14"
+    },
+    "irri03": {
+      "title": "IRRI · Illustrated glossary of rice insects",
+      "url": "https://keys.lucidcentral.org/keys/v4/irri-rice-insects-and-spiders/en/glossary.html"
+    },
+    "antkey03": {
+      "title": "Mississippi Entomological Museum · Key to subfamilies of Formicidae · Fig. 1",
+      "url": "https://www.mem.org.msstate.edu/Researchtaxapages/Formicidaepages/ant.publications/Ant_Key_subfamilies_USA.pdf#page=1"
+    },
+    "antgloss03": {
+      "title": "Mississippi Entomological Museum · Glossary of ant morphology",
+      "url": "https://mem.org.msstate.edu/Researchtaxapages/Formicidaepages/Glossary.ant.html"
     }
   },
   "traits": [
@@ -3516,6 +3644,1479 @@
       ],
       "verification": "source-checked",
       "confidence": "teaching"
+    },
+    {
+      "id": "eye_gap",
+      "name": {
+        "zh-CN": "复眼间距",
+        "en": "Eye separation"
+      },
+      "aliases": [
+        "眼距",
+        "interocular distance"
+      ],
+      "group": "head",
+      "scope": {
+        "zh-CN": "差翅亚目成虫的头顶视图",
+        "en": "Dorsal view of an adult dragonfly head"
+      },
+      "definition": {
+        "zh-CN": "从头顶观察两只复眼的内缘，比较它们之间的距离与眼宽。",
+        "en": "Viewed from above, compare the gap between the inner edges of the compound eyes with the width of an eye."
+      },
+      "limit": {
+        "zh-CN": "侧视容易把间隙遮住。豆娘也常有宽眼距，应先确认亚目。",
+        "en": "A side view can hide the gap. Establish the suborder first because damselflies also have widely spaced eyes."
+      },
+      "positive": {
+        "zh-CN": "春蜓的两眼之间露出一段头顶",
+        "en": "A strip of head cuticle separates a clubtail’s eyes"
+      },
+      "negative": {
+        "zh-CN": "蜻科代表的复眼在头顶相接",
+        "en": "The eyes meet on top of a skimmer’s head"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "gom03",
+        "ileyes03",
+        "drag"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "tail_club",
+      "name": {
+        "zh-CN": "腹末棒状膨大",
+        "en": "Abdominal club"
+      },
+      "aliases": [
+        "clubbed abdomen"
+      ],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "部分春蜓科成虫",
+        "en": "Some adult clubtails"
+      },
+      "definition": {
+        "zh-CN": "腹部中段细长，末端数节明显变宽，腹部轮廓像棒槌。",
+        "en": "Several segments near the end widen abruptly relative to the narrow middle of the abdomen."
+      },
+      "limit": {
+        "zh-CN": "部分春蜓没有显著膨大。腹末附器要与腹节分开观察。",
+        "en": "Some clubtails lack a conspicuous club. Trace the segments separately from their terminal appendages."
+      },
+      "positive": {
+        "zh-CN": "接近腹末的几个体节向两侧扩展",
+        "en": "Several terminal segments flare outwards"
+      },
+      "negative": {
+        "zh-CN": "仅有末端附器向两侧张开",
+        "en": "Only the terminal appendages spread apart"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "gom03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "nodus",
+      "name": {
+        "zh-CN": "翅结",
+        "en": "Nodus"
+      },
+      "aliases": [
+        "结节",
+        "nodal vein"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "蜻蜓目成虫",
+        "en": "Adult dragonflies and damselflies"
+      },
+      "definition": {
+        "zh-CN": "沿翅前缘向外找，约在中段有一处加固的横脉，前缘常在这里略微弯折。",
+        "en": "Trace the leading edge to a reinforced crossvein near midwing. The edge often bends slightly at this point."
+      },
+      "limit": {
+        "zh-CN": "褶痕和破损也能产生缺口。需核实横脉与前缘相连。",
+        "en": "A fold or tear may also notch the edge. Check the connection with the crossvein."
+      },
+      "positive": {
+        "zh-CN": "翅前缘与粗横脉形成的小折角",
+        "en": "A slight angle where a stout crossvein meets the leading edge"
+      },
+      "negative": {
+        "zh-CN": "靠近翅尖的有色翅痣",
+        "en": "A pigmented pterostigma near the wing tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "dragon03",
+        "abbott03",
+        "irri03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "antenodal",
+      "name": {
+        "zh-CN": "结前横脉",
+        "en": "Antenodal crossveins"
+      },
+      "aliases": [
+        "Ax"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "蜻蜓目成虫展开的翅",
+        "en": "Spread wings of adult odonates"
+      },
+      "definition": {
+        "zh-CN": "在翅基和翅结之间，沿翅前缘排列的一组短横脉。",
+        "en": "These short crossveins line the leading edge between the wing base and the nodus."
+      },
+      "limit": {
+        "zh-CN": "应先定位翅结，前翅和后翅分开记录。模糊图上不计数。",
+        "en": "Locate the nodus first and record forewings and hindwings separately. Avoid counts on blurred wings."
+      },
+      "positive": {
+        "zh-CN": "翅结靠胸部一侧的前缘小横脉",
+        "en": "Short crossveins on the basal side of the nodus"
+      },
+      "negative": {
+        "zh-CN": "翅结到翅痣之间的横脉",
+        "en": "Crossveins between the nodus and the pterostigma"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "dragon03",
+        "irri03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "wing_triangle",
+      "name": {
+        "zh-CN": "翅三角室",
+        "en": "Wing triangle"
+      },
+      "aliases": [
+        "三角室",
+        "discoidal triangle"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "差翅亚目成虫近翅基处",
+        "en": "Near the wing bases of adult dragonflies"
+      },
+      "definition": {
+        "zh-CN": "几条脉在翅基附近围出三角区域。可比较前后翅三角室的形状和朝向。",
+        "en": "Veins enclose a triangular area near the wing base. Compare its outline and orientation in the forewing and hindwing."
+      },
+      "limit": {
+        "zh-CN": "三角室内部还可能被横脉分隔。需同时看清两翅的基部。",
+        "en": "Crossveins can divide the triangle. Both wing bases need to be visible."
+      },
+      "positive": {
+        "zh-CN": "春蜓科代表的两对翅有相似三角室",
+        "en": "Comparable triangles in the forewing and hindwing of a clubtail"
+      },
+      "negative": {
+        "zh-CN": "翅尖附近偶然形成的小三角形网格",
+        "en": "A small triangular space in the mesh near the tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "dragon03",
+        "lib03",
+        "gom03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "anal_loop",
+      "name": {
+        "zh-CN": "臀环",
+        "en": "Anal loop"
+      },
+      "aliases": [],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "部分差翅亚目成虫后翅",
+        "en": "Hindwings of some adult dragonflies"
+      },
+      "definition": {
+        "zh-CN": "后翅基部靠后缘处，一组翅室被脉围成环状区域。蜻科的典型轮廓像有跟和趾的脚。",
+        "en": "Near the trailing side of the hindwing base, veins outline a group of cells. In typical skimmers the outline resembles a foot with a heel and toes."
+      },
+      "limit": {
+        "zh-CN": "其他类群可有圆形或长形臀环。翅基被腹部遮住时无法判断。",
+        "en": "Other groups can have rounded or elongate loops. An abdomen covering the wing base prevents assessment."
+      },
+      "positive": {
+        "zh-CN": "蜻科后翅的足形臀环",
+        "en": "The foot-shaped loop in a skimmer hindwing"
+      },
+      "negative": {
+        "zh-CN": "春蜓科的后翅缺少这一脉环",
+        "en": "Clubtail hindwings lack this loop"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "dragon03",
+        "abbott03",
+        "lib03",
+        "gom03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "wedge_body",
+      "name": {
+        "zh-CN": "楔形体态",
+        "en": "Wedge-shaped body"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "花蚤科成虫",
+        "en": "Adult tumbling flower beetles"
+      },
+      "definition": {
+        "zh-CN": "前半身隆起较宽，从侧上方看，背部轮廓向后逐渐收窄。",
+        "en": "The front half is high and broad, and the back narrows towards the rear in oblique view."
+      },
+      "limit": {
+        "zh-CN": "透视会使远端显得更小。应同时观察腹端是否突出。",
+        "en": "Perspective can narrow the far end. Check for a projecting abdominal tip as well."
+      },
+      "positive": {
+        "zh-CN": "花蚤宽胸与渐窄的鞘翅",
+        "en": "A tumbling flower beetle with broad thorax and narrowing elytra"
+      },
+      "negative": {
+        "zh-CN": "瓢虫短而近圆的外形",
+        "en": "The short rounded outline of a lady beetle"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "mord03",
+        "lady03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "pointed_abdomen",
+      "name": {
+        "zh-CN": "伸出鞘翅的尖形腹端",
+        "en": "Projecting abdominal point"
+      },
+      "aliases": [],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "典型花蚤科成虫",
+        "en": "Typical adult Mordellidae"
+      },
+      "definition": {
+        "zh-CN": "腹末延伸成细长的尖突，从合拢的鞘翅后方露出。",
+        "en": "The abdominal tip forms a slender point extending beyond the closed elytra."
+      },
+      "limit": {
+        "zh-CN": "必须能看清尖突与腹部相连。不要据此推断有螫针或判断性别。",
+        "en": "Confirm the projection joins the abdomen. Its presence alone says nothing about a sting or sex."
+      },
+      "positive": {
+        "zh-CN": "花蚤鞘翅后方的长尖突",
+        "en": "The tapering extension behind a tumbling flower beetle’s elytra"
+      },
+      "negative": {
+        "zh-CN": "从身体一侧伸到腹后方的后足",
+        "en": "A hind leg extending behind the body from one side"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "mord03",
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "oval_dome",
+      "name": {
+        "zh-CN": "卵圆拱背体形",
+        "en": "Domed oval body"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "常见瓢虫科成虫",
+        "en": "Many adult lady beetles"
+      },
+      "definition": {
+        "zh-CN": "从上方看轮廓近卵圆形，侧面看背部像低矮的圆顶。",
+        "en": "The outline is oval from above. In profile the back rises into a low dome."
+      },
+      "limit": {
+        "zh-CN": "其他甲虫也会拱背，瓢虫有些没有斑点。应另查跗节结构。",
+        "en": "Other beetles are convex too, and some lady beetles lack spots. Examine the tarsi as a further check."
+      },
+      "positive": {
+        "zh-CN": "短圆而隆起的瓢虫",
+        "en": "A short, convex lady beetle"
+      },
+      "negative": {
+        "zh-CN": "腹端收成尖突的花蚤",
+        "en": "A tumbling flower beetle tapering to a point"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "lady03",
+        "ladycolor03",
+        "mord03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "elytral_suture",
+      "name": {
+        "zh-CN": "鞘翅缝",
+        "en": "Elytral suture"
+      },
+      "aliases": [
+        "鞘翅缝合线"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "鞘翅闭合的甲虫成虫",
+        "en": "Adult beetles with closed elytra"
+      },
+      "definition": {
+        "zh-CN": "左右鞘翅的内缘沿背中线相接，形成一条接缝。",
+        "en": "The inner margins of the two elytra meet along the midline of the back."
+      },
+      "limit": {
+        "zh-CN": "中央的色带可能与接缝重合。先从小盾片后方向翅端追踪。",
+        "en": "A colour stripe may coincide with the seam. Trace it from behind the scutellum to the tip."
+      },
+      "positive": {
+        "zh-CN": "合拢鞘翅的直线交界",
+        "en": "The straight joint between closed wing covers"
+      },
+      "negative": {
+        "zh-CN": "一片鞘翅表面的纵沟",
+        "en": "A groove within one elytron"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "stria",
+      "name": {
+        "zh-CN": "鞘翅刻纹",
+        "en": "Elytral stria"
+      },
+      "aliases": [
+        "鞘翅纵沟",
+        "striae"
+      ],
+      "group": "surface",
+      "scope": {
+        "zh-CN": "有纵向刻纹的甲虫成虫",
+        "en": "Adult beetles with striated wing covers"
+      },
+      "definition": {
+        "zh-CN": "鞘翅表面沿纵向下陷形成狭沟，沟内有时还排列着刻点。",
+        "en": "A narrow groove runs lengthwise along an elytron. It may also contain a row of pits."
+      },
+      "limit": {
+        "zh-CN": "光线太平时难分凸脊和凹沟。侧光下先检查高低变化。",
+        "en": "Flat lighting can obscure relief. Use oblique light to distinguish grooves from ridges."
+      },
+      "positive": {
+        "zh-CN": "单片鞘翅上的一列纵向凹沟",
+        "en": "A longitudinal furrow in one wing cover"
+      },
+      "negative": {
+        "zh-CN": "两片鞘翅相接的中缝",
+        "en": "The seam joining the two wing covers"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "interval",
+      "name": {
+        "zh-CN": "鞘翅行间",
+        "en": "Elytral interval"
+      },
+      "aliases": [
+        "interstria"
+      ],
+      "group": "surface",
+      "scope": {
+        "zh-CN": "具纵沟的甲虫成虫",
+        "en": "Adult beetles with longitudinal grooves"
+      },
+      "definition": {
+        "zh-CN": "在同一片鞘翅上，相邻两条纵沟之间的长条状表面。",
+        "en": "The strip of surface between two neighbouring grooves on the same wing cover."
+      },
+      "limit": {
+        "zh-CN": "两条边界都能辨清时才比较宽度。彩色纵条未必与行间重合。",
+        "en": "Compare widths only when both borders are visible. Colour stripes can cross intervals."
+      },
+      "positive": {
+        "zh-CN": "两条刻纹之间的长条",
+        "en": "A strip between adjacent striae"
+      },
+      "negative": {
+        "zh-CN": "刻纹本身的凹陷部分",
+        "en": "The depressed part of a stria"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "puncture",
+      "name": {
+        "zh-CN": "刻点",
+        "en": "Puncture"
+      },
+      "aliases": [
+        "punctation"
+      ],
+      "group": "surface",
+      "scope": {
+        "zh-CN": "甲虫成虫的硬化体表",
+        "en": "Hardened surfaces of adult beetles"
+      },
+      "definition": {
+        "zh-CN": "体表上细小的点状凹陷，可能散布，也可能沿鞘翅排成行。",
+        "en": "A small pit in the surface. Pits may be scattered or arranged in rows on the wing covers."
+      },
+      "limit": {
+        "zh-CN": "单张照片中的亮点可能只是反光。需看清凹陷轮廓。",
+        "en": "A bright speck may be a reflection. Check that a depression is visible."
+      },
+      "positive": {
+        "zh-CN": "前胸背板表面的针尖状小凹点",
+        "en": "A pin-sized pit on the pronotum"
+      },
+      "negative": {
+        "zh-CN": "平坦的黑色斑点",
+        "en": "A flat black pigment spot"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "elytral_shoulder",
+      "name": {
+        "zh-CN": "鞘翅肩角",
+        "en": "Elytral humerus"
+      },
+      "aliases": [
+        "肩部",
+        "humeral angle"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "甲虫成虫的背面",
+        "en": "Dorsal view of an adult beetle"
+      },
+      "definition": {
+        "zh-CN": "单片鞘翅基部最外侧的角，位于前胸背板后方。",
+        "en": "The outer basal corner of each elytron lies behind the pronotum."
+      },
+      "limit": {
+        "zh-CN": "肩角可圆钝或不突出。先找前胸背板与鞘翅交界。",
+        "en": "The corner may be rounded or inconspicuous. Locate the boundary with the pronotum first."
+      },
+      "positive": {
+        "zh-CN": "鞘翅前外角的隆起",
+        "en": "A prominence at the outer front corner of a wing cover"
+      },
+      "negative": {
+        "zh-CN": "前胸背板的后外角",
+        "en": "The outer hind corner of the pronotum"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "rostrum",
+      "name": {
+        "zh-CN": "象甲的吻",
+        "en": "Weevil rostrum"
+      },
+      "aliases": [
+        "喙状头突",
+        "weevil snout"
+      ],
+      "group": "head",
+      "scope": {
+        "zh-CN": "象甲科成虫",
+        "en": "Adult weevils"
+      },
+      "definition": {
+        "zh-CN": "头部向前延伸，尖端带咀嚼口器，触角常从吻的两侧伸出。",
+        "en": "The head extends forwards and bears chewing mouthparts at the tip. Antennae often arise on its sides."
+      },
+      "limit": {
+        "zh-CN": "有些吻短而宽。应检查触角的着生位置和末端口器。",
+        "en": "Some rostra are short and broad. Check where the antennae arise and which mouthparts are at the tip."
+      },
+      "positive": {
+        "zh-CN": "象甲头部延长形成的吻",
+        "en": "The extended snout of a weevil"
+      },
+      "negative": {
+        "zh-CN": "蝽类的刺吸式喙",
+        "en": "The piercing beak of a true bug"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "weevil03",
+        "mouth"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "tarsomere",
+      "name": {
+        "zh-CN": "跗分节",
+        "en": "Tarsomere"
+      },
+      "aliases": [
+        "跗小节"
+      ],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "甲虫等成虫的足末端",
+        "en": "Feet of beetles and other adult insects"
+      },
+      "definition": {
+        "zh-CN": "跗节可分为若干短节，其中每一节叫跗分节。观察时从胫节末端向爪的方向数。",
+        "en": "Each unit of a divided tarsus is a tarsomere. Count from the end of the tibia towards the claws."
+      },
+      "limit": {
+        "zh-CN": "瓢虫的第三跗分节很小，藏在第二节内，外观节数可能偏少。",
+        "en": "The tiny third tarsomere of a lady beetle sits within the second and can escape a surface count."
+      },
+      "positive": {
+        "zh-CN": "瓢虫跗节里隐蔽的小节",
+        "en": "The concealed unit in a lady beetle’s tarsus"
+      },
+      "negative": {
+        "zh-CN": "足末成对的跗爪",
+        "en": "The pair of claws at the end of the foot"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03",
+        "lady03",
+        "leg"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "fusiform",
+      "name": {
+        "zh-CN": "纺锤形体态",
+        "en": "Spindle-shaped body"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "典型天蛾科成虫",
+        "en": "Typical adult hawkmoths"
+      },
+      "definition": {
+        "zh-CN": "身体在胸部附近最粗，向头端和腹端逐渐收细，展开翅时容易比较。",
+        "en": "The body is stoutest near the thorax and tapers towards the head and abdominal tip. Spread wings expose the outline."
+      },
+      "limit": {
+        "zh-CN": "部分天蛾翅面透明。收翅时要区分体形和翅缘形成的轮廓。",
+        "en": "Some hawkmoths have clear wings. Folded wings can hide the true outline of the body."
+      },
+      "positive": {
+        "zh-CN": "天蛾粗壮胸部后接渐尖的腹部",
+        "en": "A hawkmoth’s thick thorax leading into a tapering abdomen"
+      },
+      "negative": {
+        "zh-CN": "侧缘接近平行的筒状腹部",
+        "en": "A cylindrical abdomen with nearly parallel sides"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "sphinx03",
+        "clear03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "spindle_antenna",
+      "name": {
+        "zh-CN": "纺锤状触角",
+        "en": "Fusiform antenna"
+      },
+      "aliases": [],
+      "group": "antennae",
+      "scope": {
+        "zh-CN": "部分天蛾科成虫",
+        "en": "Some adult hawkmoths"
+      },
+      "definition": {
+        "zh-CN": "触角从基部逐渐变粗，在中段附近最粗，向末端又收细。",
+        "en": "The antenna thickens gradually towards the middle and then narrows towards its tip."
+      },
+      "limit": {
+        "zh-CN": "细小侧枝或景深不足会干扰轮廓。应在对焦清晰的触角上比较。",
+        "en": "Small side branches and shallow focus can distort the profile. Compare sections of a sharply focused antenna."
+      },
+      "positive": {
+        "zh-CN": "天蛾触角中段的加粗部分",
+        "en": "The thickened middle of a hawkmoth antenna"
+      },
+      "negative": {
+        "zh-CN": "仅末端膨大的棒状触角",
+        "en": "A clubbed antenna swollen only at the tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "sphinx03",
+        "ant"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "clear_patch",
+      "name": {
+        "zh-CN": "翅上透明区",
+        "en": "Clear wing panel"
+      },
+      "aliases": [
+        "透明翅斑",
+        "hyaline area"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "部分透翅蛾科和天蛾科成虫",
+        "en": "Some adult clearwing moths and hawkmoths"
+      },
+      "definition": {
+        "zh-CN": "局部翅膜少有色鳞片，透过脉间区域可以看见背景。",
+        "en": "A patch with few pigmented scales lets the background show through the membrane between veins."
+      },
+      "limit": {
+        "zh-CN": "透明区在多个科出现。鳞片磨损也可能造成局部透光。",
+        "en": "Clear patches occur in several families. Scale loss through wear can also expose the membrane."
+      },
+      "positive": {
+        "zh-CN": "透翅蛾后翅可透见花朵的部分",
+        "en": "A clear panel showing flowers through a clearwing moth’s hindwing"
+      },
+      "negative": {
+        "zh-CN": "白色鳞片密布的不透明斑块",
+        "en": "An opaque patch densely covered with white scales"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "sesiid03",
+        "clear03",
+        "lep"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "brush_legs",
+      "name": {
+        "zh-CN": "蛱蝶的退化前足",
+        "en": "Reduced brush-footed forelegs"
+      },
+      "aliases": [
+        "brush feet"
+      ],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "蛱蝶科成虫",
+        "en": "Adult brush-footed butterflies"
+      },
+      "definition": {
+        "zh-CN": "第一对足明显缩短，常贴在胸前。行走主要靠中足和后足。",
+        "en": "The first pair of legs is short and often folded against the front of the thorax. The other two pairs support walking."
+      },
+      "limit": {
+        "zh-CN": "单张侧影只露出四条足，可能是相互遮挡。需补看胸部腹面。",
+        "en": "Four legs in a profile view can reflect overlap. A ventral view helps confirm shortened forelegs."
+      },
+      "positive": {
+        "zh-CN": "胸前可辨认出缩短的前足",
+        "en": "Short forelegs visible against the thorax"
+      },
+      "negative": {
+        "zh-CN": "长度正常而暂时抬起的前足",
+        "en": "Full-sized forelegs lifted off the perch"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "nymph03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "eyespot",
+      "name": {
+        "zh-CN": "翅眼斑",
+        "en": "Wing eyespot"
+      },
+      "aliases": [
+        "眼状斑"
+      ],
+      "group": "surface",
+      "scope": {
+        "zh-CN": "部分蝶类成虫",
+        "en": "Some adult butterflies"
+      },
+      "definition": {
+        "zh-CN": "翅面上近圆形的眼状斑纹，常有深浅相间的环和中央斑点。",
+        "en": "An eye-like round marking on the wing, often with contrasting rings around a central spot."
+      },
+      "limit": {
+        "zh-CN": "这是翅面花纹。不能由眼斑数量推断感光器官数量或独立判科。",
+        "en": "These are markings. Their number gives no count of visual organs and does not establish family identity."
+      },
+      "positive": {
+        "zh-CN": "翅面上深色圆心外套浅色环的斑",
+        "en": "A dark central spot surrounded by a pale ring"
+      },
+      "negative": {
+        "zh-CN": "头顶的感光单眼",
+        "en": "A light-sensitive ocellus on the head"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "eye03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "mystax",
+      "name": {
+        "zh-CN": "颜面须丛",
+        "en": "Mystax"
+      },
+      "aliases": [
+        "面须",
+        "facial beard"
+      ],
+      "group": "head",
+      "scope": {
+        "zh-CN": "典型食虫虻科成虫",
+        "en": "Typical adult robber flies"
+      },
+      "definition": {
+        "zh-CN": "口器上方的下脸部聚集着向前伸出的长刚毛，侧看像一撮胡须。",
+        "en": "A tuft of long bristles projects from the lower face above the mouthparts, forming a conspicuous beard in profile."
+      },
+      "limit": {
+        "zh-CN": "背面照片往往看不到脸部。足上的硬毛不能代替这一特征。",
+        "en": "Dorsal photographs often hide the face. Leg bristles provide no evidence for a facial tuft."
+      },
+      "positive": {
+        "zh-CN": "食虫虻口器上方的一簇刚毛",
+        "en": "A tuft above a robber fly’s mouthparts"
+      },
+      "negative": {
+        "zh-CN": "从口器两旁伸出的分节口须",
+        "en": "Jointed palps at the sides of the mouth"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "asil03",
+        "robber03",
+        "robberleg03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "vertex_hollow",
+      "name": {
+        "zh-CN": "两眼间的头顶凹陷",
+        "en": "Vertex depression"
+      },
+      "aliases": [],
+      "group": "head",
+      "scope": {
+        "zh-CN": "典型食虫虻科成虫正面或斜上方",
+        "en": "Front or oblique view of an adult robber fly"
+      },
+      "definition": {
+        "zh-CN": "两只复眼之间的头顶表面低于两侧的眼缘，从正面看形成凹形轮廓。",
+        "en": "The crown sits below the inner edges of the compound eyes and forms a hollow in frontal view."
+      },
+      "limit": {
+        "zh-CN": "仅见两眼分离不能判定凹陷。需能观察头顶的实际起伏。",
+        "en": "Eye separation alone does not demonstrate a hollow. Inspect the contour of the crown."
+      },
+      "positive": {
+        "zh-CN": "食虫虻眼间向下凹的头顶",
+        "en": "A depressed crown between a robber fly’s eyes"
+      },
+      "negative": {
+        "zh-CN": "两眼之间平坦的头顶",
+        "en": "A flat surface separating the eyes"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "asil03",
+        "robber03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "spurious_vein",
+      "name": {
+        "zh-CN": "食蚜蝇的假脉",
+        "en": "Spurious vein"
+      },
+      "aliases": [
+        "伪脉",
+        "vena spuria"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "许多食蚜蝇科成虫",
+        "en": "Many adult hoverflies"
+      },
+      "definition": {
+        "zh-CN": "翅膜局部加厚成纵向细线，经过径中横脉处，看上去像多出一条翅脉。",
+        "en": "A line of thickened wing membrane runs lengthwise across the radio-medial crossvein and resembles an extra vein."
+      },
+      "limit": {
+        "zh-CN": "翅重叠时，另一片翅的脉和反光可能形成假象。需单翅近照。",
+        "en": "Overlapping wings and reflections can create stray lines. Inspect one wing in close-up."
+      },
+      "positive": {
+        "zh-CN": "食蚜蝇翅中穿过径中横脉的细线",
+        "en": "A faint longitudinal line crossing the r–m crossvein of a hoverfly"
+      },
+      "negative": {
+        "zh-CN": "正常连接径脉和中脉的横脉",
+        "en": "The crossvein joining the radial and medial veins"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "syrph03",
+        "wing"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "bristled_legs",
+      "name": {
+        "zh-CN": "具粗刚毛的长足",
+        "en": "Long bristled legs"
+      },
+      "aliases": [],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "食虫虻等成虫",
+        "en": "Adult robber flies and other insects"
+      },
+      "definition": {
+        "zh-CN": "长足表面散生或成排长出显眼的粗刚毛，从侧面可见毛尖突出于足的轮廓。",
+        "en": "Stout bristles stand out from the long legs, individually or in rows. Their tips project beyond the leg outline in profile."
+      },
+      "limit": {
+        "zh-CN": "多种双翅目都有足刚毛，需再看脸部和腹部。低分辨率下不要区分毛与刺。",
+        "en": "Many flies have leg bristles. Check the face and abdomen as well. Low resolution can obscure the distinction from spines."
+      },
+      "positive": {
+        "zh-CN": "食虫虻长足上清楚突出的硬毛",
+        "en": "Prominent bristles projecting from a robber fly’s long legs"
+      },
+      "negative": {
+        "zh-CN": "贴伏于足表面的短细毛",
+        "en": "Short fine hairs lying flat on a leg"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "robberleg03",
+        "robber03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "corium",
+      "name": {
+        "zh-CN": "革片",
+        "en": "Corium"
+      },
+      "aliases": [],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "异翅亚目成虫的半鞘翅",
+        "en": "Hemelytra of adult true bugs"
+      },
+      "definition": {
+        "zh-CN": "半鞘翅基部较厚的外侧区域，内侧与爪片相邻，向后延伸至膜区附近。",
+        "en": "The thick outer basal part of the forewing borders the clavus internally and extends towards the membrane."
+      },
+      "limit": {
+        "zh-CN": "颜色不一定沿结构边界变化。先找分开革片和爪片的斜缝。",
+        "en": "Colour boundaries may cross structural borders. Locate the oblique seam with the clavus first."
+      },
+      "positive": {
+        "zh-CN": "蝽类前翅基部外侧的厚区",
+        "en": "The thick outer basal region of a true bug forewing"
+      },
+      "negative": {
+        "zh-CN": "翅尖薄而柔软的膜片",
+        "en": "The thin membrane at the wing tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "truewing03",
+        "hem"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "clavus",
+      "name": {
+        "zh-CN": "爪片",
+        "en": "Clavus"
+      },
+      "aliases": [],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "异翅亚目成虫合拢的前翅",
+        "en": "Folded forewings of adult true bugs"
+      },
+      "definition": {
+        "zh-CN": "半鞘翅内侧靠近小盾片的一片狭长区域，外缘有缝与革片相隔。",
+        "en": "An elongated inner area of the forewing lies beside the scutellum. A seam separates it from the corium."
+      },
+      "limit": {
+        "zh-CN": "小盾片特别发达时会遮住爪片。不能仅凭看不见断定缺失。",
+        "en": "A large scutellum can cover the clavus. A hidden structure cannot be scored as absent."
+      },
+      "positive": {
+        "zh-CN": "贴近小盾片两侧的前翅内区",
+        "en": "The inner forewing regions flanking the scutellum"
+      },
+      "negative": {
+        "zh-CN": "两翅之间属于胸背的小盾片",
+        "en": "The thoracic scutellum between the wings"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "truewing03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "cuneus",
+      "name": {
+        "zh-CN": "楔片",
+        "en": "Cuneus"
+      },
+      "aliases": [],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "盲蝽等异翅亚目成虫",
+        "en": "Adult plant bugs and some other true bugs"
+      },
+      "definition": {
+        "zh-CN": "半鞘翅靠外缘处，革片的末段被斜缝分出一小块三角形区域，紧邻膜片。",
+        "en": "An oblique seam divides off a small triangular area near the outer tip of the corium, adjacent to the membrane."
+      },
+      "limit": {
+        "zh-CN": "先找斜缝，再核查膜片翅室。单独的三角形色斑容易误判。",
+        "en": "Locate the seam and examine the cells in the membrane. A triangle of colour alone can mislead."
+      },
+      "positive": {
+        "zh-CN": "盲蝽前翅外侧近末端的三角区",
+        "en": "The triangular outer section near the tip of a mirid forewing"
+      },
+      "negative": {
+        "zh-CN": "靠近翅基的三角形小盾片",
+        "en": "The triangular scutellum near the wing bases"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "truewing03",
+        "mirid03",
+        "ucrmir03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "hemelytral_membrane",
+      "name": {
+        "zh-CN": "半鞘翅膜片",
+        "en": "Hemelytral membrane"
+      },
+      "aliases": [
+        "膜片"
+      ],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "具完整半鞘翅的异翅亚目成虫",
+        "en": "Adult true bugs with full hemelytra"
+      },
+      "definition": {
+        "zh-CN": "半鞘翅末端较薄的膜质部分，合翅时左右膜片常在腹部上方重叠。",
+        "en": "The thin distal region of a hemelytron often overlaps its counterpart above the abdomen when the wings are closed."
+      },
+      "limit": {
+        "zh-CN": "深色膜片也能呈膜质。短翅型的膜区可能缩小。",
+        "en": "Membranes can be darkly pigmented and may be reduced in short-winged forms."
+      },
+      "positive": {
+        "zh-CN": "蝽类前翅末端较薄、有脉的区域",
+        "en": "The thin veined tip of a true bug forewing"
+      },
+      "negative": {
+        "zh-CN": "整片由薄膜组成的后翅",
+        "en": "An entirely membranous hindwing"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "truewing03",
+        "hem"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "closed_cell",
+      "name": {
+        "zh-CN": "膜片闭室",
+        "en": "Closed cell in the wing membrane"
+      },
+      "aliases": [],
+      "group": "wings",
+      "scope": {
+        "zh-CN": "异翅亚目成虫的半鞘翅膜片",
+        "en": "Membrane of the adult true bug forewing"
+      },
+      "definition": {
+        "zh-CN": "翅脉将一小块膜区完全围住，形成边界封闭、不通到翅缘的翅室。",
+        "en": "Veins completely enclose a patch of membrane, forming a cell that does not open onto the wing margin."
+      },
+      "limit": {
+        "zh-CN": "盲蝽常有两个闭室，但不能把重叠的左右翅脉合在一起计数。",
+        "en": "Many mirids have two closed cells. Avoid counting a pattern made by overlapping left and right wings."
+      },
+      "positive": {
+        "zh-CN": "膜片基部各边都由脉围住的翅室",
+        "en": "A cell enclosed on all sides by veins near the base of the membrane"
+      },
+      "negative": {
+        "zh-CN": "两条脉之间一直通到翅缘的区域",
+        "en": "A space between veins that opens onto the wing margin"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "truewing03",
+        "ucrmir03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "shield_outline",
+      "name": {
+        "zh-CN": "盾形轮廓",
+        "en": "Shield-shaped outline"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "典型蝽科成虫背面",
+        "en": "Dorsal view of a typical adult stink bug"
+      },
+      "definition": {
+        "zh-CN": "前胸两侧形成明显的肩部，身体较宽，合翅后的后半身向尾端收窄。",
+        "en": "Distinct shoulders flank a broad pronotum. Behind them the outline of the folded wings narrows towards the tip."
+      },
+      "limit": {
+        "zh-CN": "其他蝽类也会有类似轮廓。再看小盾片大小和触角节数。",
+        "en": "Other true bugs can share this outline. Examine scutellum size and antennal segment count as well."
+      },
+      "positive": {
+        "zh-CN": "蝽科成虫宽肩、后端收窄的轮廓",
+        "en": "A stink bug with broad shoulders and a tapered rear outline"
+      },
+      "negative": {
+        "zh-CN": "体侧接近平行的狭长型盲蝽",
+        "en": "An elongate mirid with nearly parallel sides"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "pent03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "petiole",
+      "name": {
+        "zh-CN": "腹柄节",
+        "en": "Ant petiole"
+      },
+      "aliases": [
+        "腰节"
+      ],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "蚁科成虫，主要观察工蚁",
+        "en": "Adult ants, especially workers"
+      },
+      "definition": {
+        "zh-CN": "蚁的中躯和腹锤之间，靠前的腰节常隆起成结或呈鳞片状。它对应腹部第二节。",
+        "en": "The first waist segment behind the mesosoma often forms a node or scale. It corresponds to abdominal segment two."
+      },
+      "limit": {
+        "zh-CN": "部分蚁的结节扁平，背面容易被腹锤挡住。应另看侧面。",
+        "en": "A low node can be hidden by the gaster in dorsal view. Check the side as well."
+      },
+      "positive": {
+        "zh-CN": "工蚁腰部最靠前的结节",
+        "en": "The first waist node of a worker ant"
+      },
+      "negative": {
+        "zh-CN": "腹锤表面的节间缝",
+        "en": "A joint between two segments of the gaster"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "ants",
+        "antparts03",
+        "antkey03",
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "postpetiole",
+      "name": {
+        "zh-CN": "后腹柄节",
+        "en": "Ant postpetiole"
+      },
+      "aliases": [
+        "post-petiole"
+      ],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "具有两节腰的蚁科成虫",
+        "en": "Adult ants with a two-segmented waist"
+      },
+      "definition": {
+        "zh-CN": "在腹柄节之后、腹锤之前另有一个独立的腰节，对应腹部第三节。",
+        "en": "A distinct second waist segment lies between the petiole and gaster. It corresponds to abdominal segment three."
+      },
+      "limit": {
+        "zh-CN": "只有部分蚁有这一节的分化。腹锤基部的横沟可能造成错觉。",
+        "en": "Only some ants have this separate waist segment. A groove near the base of the gaster can resemble one."
+      },
+      "positive": {
+        "zh-CN": "两个分明腰节中靠后的那一节",
+        "en": "The rear segment of a clearly divided two-part waist"
+      },
+      "negative": {
+        "zh-CN": "单节腰蚁的腹锤第一节",
+        "en": "The first gastral segment of a one-node ant"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antparts03",
+        "antkey03",
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "gaster",
+      "name": {
+        "zh-CN": "腹锤",
+        "en": "Ant gaster"
+      },
+      "aliases": [
+        "腹锤部"
+      ],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "蚁科成虫",
+        "en": "Adult ants"
+      },
+      "definition": {
+        "zh-CN": "细腰之后较膨大的体段由若干腹节组成。确定腰节数后，再找腹锤的起点。",
+        "en": "Several abdominal segments form the expanded region behind the waist. Count the waist segments to locate its front margin."
+      },
+      "limit": {
+        "zh-CN": "有无后腹柄节会改变腹锤从哪一腹节开始。不能把整个腹部都算作腹锤。",
+        "en": "Its starting segment varies with the presence of a postpetiole. Earlier abdominal segments lie outside the gaster."
+      },
+      "positive": {
+        "zh-CN": "工蚁细腰后方成块膨大的部分",
+        "en": "The expanded region behind a worker ant’s waist"
+      },
+      "negative": {
+        "zh-CN": "形成腰部结节的腹柄节",
+        "en": "The petiole forming a waist node"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "ants",
+        "antparts03",
+        "antkey03",
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "scopa",
+      "name": {
+        "zh-CN": "携粉毛丛",
+        "en": "Scopa"
+      },
+      "aliases": [
+        "采粉毛",
+        "scopae"
+      ],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "多种采粉蜂的成虫",
+        "en": "Adults of many pollen-collecting bees"
+      },
+      "definition": {
+        "zh-CN": "成片特化的长毛夹持花粉，常长在后足上，有些种类则长在腹部下方或两侧。",
+        "en": "A patch of specialized long hairs holds pollen. It often sits on the hind legs, or in some species on the underside or sides of the abdomen."
+      },
+      "limit": {
+        "zh-CN": "全身散落花粉不能证明存在携粉毛丛。需辨明密毛的位置。",
+        "en": "Loose pollen on the body does not demonstrate a scopa. Locate the specialized hair patch."
+      },
+      "positive": {
+        "zh-CN": "后足上能夹持花粉的长毛束",
+        "en": "A brush of pollen-holding hairs on a hind leg"
+      },
+      "negative": {
+        "zh-CN": "蜜蜂后足承放粉团的平坦花粉篮",
+        "en": "The smooth pollen basket on a honey bee hind leg"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "bee03",
+        "pollen03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "corbicula",
+      "name": {
+        "zh-CN": "花粉篮",
+        "en": "Corbicula"
+      },
+      "aliases": [
+        "pollen basket",
+        "corbiculae"
+      ],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "蜜蜂和熊蜂等的采粉个体",
+        "en": "Pollen collectors in honey bees, bumble bees and related groups"
+      },
+      "definition": {
+        "zh-CN": "后足上有一块较平展的区域，采集后花粉团可贴附在这里运输。",
+        "en": "A flattened area on the hind leg supports a packed load of pollen during transport."
+      },
+      "limit": {
+        "zh-CN": "空篮不易辨认。后足只有散粉时，应检查承载表面的形态。",
+        "en": "An empty basket can be inconspicuous. Inspect the supporting surface when only scattered pollen is visible."
+      },
+      "positive": {
+        "zh-CN": "蜜蜂后足上承载紧实粉团的平坦区",
+        "en": "The flat area carrying a packed pollen load on a honey bee’s hind leg"
+      },
+      "negative": {
+        "zh-CN": "腹部下方的一片携粉毛",
+        "en": "A patch of pollen-carrying hairs under the abdomen"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "bee03",
+        "pollen03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "antenna_ratio",
+      "name": {
+        "zh-CN": "触角与体长之比",
+        "en": "Antenna-to-body length ratio"
+      },
+      "aliases": [
+        "相对触角长度"
+      ],
+      "group": "antennae",
+      "scope": {
+        "zh-CN": "典型蝗科与螽斯科成虫",
+        "en": "Typical adult short-horned grasshoppers and katydids"
+      },
+      "definition": {
+        "zh-CN": "从触角基部沿弯曲路线量到尖端，与从头前端到腹末的长度比较。",
+        "en": "Trace the antenna along its curve from base to tip. Compare it with the distance from the front of the head to the abdominal tip."
+      },
+      "limit": {
+        "zh-CN": "折断、伸出画面或朝向镜头的触角不能判短。不要把翅尖算入体长。",
+        "en": "A broken, cropped or foreshortened antenna cannot be scored as short. Exclude wing tips from body length."
+      },
+      "positive": {
+        "zh-CN": "螽斯的完整触角常达到或超过体长",
+        "en": "An intact katydid antenna often equals or exceeds body length"
+      },
+      "negative": {
+        "zh-CN": "蝗科代表的触角明显短于体长",
+        "en": "A typical acridid antenna falls well short of body length"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "acr03",
+        "tett03",
+        "uwkaty03",
+        "ort"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "foreleg_tympanum",
+      "name": {
+        "zh-CN": "前足胫节听器",
+        "en": "Foretibial tympanum"
+      },
+      "aliases": [
+        "tibial ear"
+      ],
+      "group": "legs",
+      "scope": {
+        "zh-CN": "典型螽斯科成虫",
+        "en": "Typical adult katydids"
+      },
+      "definition": {
+        "zh-CN": "在前足胫节上寻找鼓膜听器。检索时需记录听器所在的足和分节。",
+        "en": "Look for a tympanal hearing organ on the fore tibia. Record which leg and segment bear it."
+      },
+      "limit": {
+        "zh-CN": "足表的暗色纹路容易误导。需要能看清胫节表面的近照。",
+        "en": "Dark leg markings may mislead. A close view of the tibial surface is needed."
+      },
+      "positive": {
+        "zh-CN": "螽斯前足胫节上的鼓膜听器",
+        "en": "A katydid’s tympanal organ on its fore tibia"
+      },
+      "negative": {
+        "zh-CN": "蝗科腹部第一节上的听器",
+        "en": "A tympanum on the first abdominal segment of an acridid"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "tett03",
+        "uwkaty03",
+        "acr03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "abdominal_tympanum",
+      "name": {
+        "zh-CN": "腹部鼓膜听器",
+        "en": "Abdominal tympanum"
+      },
+      "aliases": [],
+      "group": "abdomen",
+      "scope": {
+        "zh-CN": "典型蝗科成虫",
+        "en": "Typical adult acridid grasshoppers"
+      },
+      "definition": {
+        "zh-CN": "第一腹节的两侧各有鼓膜听器。先定位后胸，再看紧邻其后的腹部侧面。",
+        "en": "A tympanal organ lies on each side of the first abdominal segment. Inspect the flank immediately behind the metathorax."
+      },
+      "limit": {
+        "zh-CN": "翅和后足常挡住腹侧。不能仅凭一个暗点判断听器位置。",
+        "en": "The wings or hind legs can block the flanks. A dark spot alone cannot establish the position of the organ."
+      },
+      "positive": {
+        "zh-CN": "蝗虫第一腹节侧面的鼓膜",
+        "en": "A membrane on the side of the first abdominal segment in a grasshopper"
+      },
+      "negative": {
+        "zh-CN": "螽斯前足胫节上的听器",
+        "en": "A hearing organ on a katydid’s foreleg"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "acr03",
+        "tett03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
     }
   ],
   "hotspots": [
@@ -5828,6 +7429,721 @@
       "verification": "visual-checked",
       "full_sha256": "f17c9c79c9c4b50ac6eccb82342c25f7fd2a026835ebc95da8bdf003b8449fe2",
       "order": "Dermaptera"
+    },
+    {
+      "id": "spot.777935456.fusiform",
+      "media_id": "med:777935456",
+      "trait_id": "fusiform",
+      "x": 0.4603,
+      "y": 0.5417,
+      "r": 0.21,
+      "verification": "visual-checked",
+      "full_sha256": "4a0c3e026a2b5aa710b8546cccd17dae87afec5b2a21d7e36dd1a55ddcd2b7ea",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777830432.gaster",
+      "media_id": "med:777830432",
+      "trait_id": "gaster",
+      "x": 0.7213,
+      "y": 0.5483,
+      "r": 0.111,
+      "verification": "visual-checked",
+      "full_sha256": "487f4986426009c1f4005eb2fbf41248f738917ba32a15b6fdc7284ef523e482",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777971834.gaster",
+      "media_id": "med:777971834",
+      "trait_id": "gaster",
+      "x": 0.3685,
+      "y": 0.583,
+      "r": 0.097,
+      "verification": "visual-checked",
+      "full_sha256": "4f78b88dbef7d8cbcaed82fc11ec5425201a9827e709acd6d34df19390486fce",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777983242.pointed_abdomen",
+      "media_id": "med:777983242",
+      "trait_id": "pointed_abdomen",
+      "x": 0.244,
+      "y": 0.481,
+      "r": 0.119,
+      "verification": "visual-checked",
+      "full_sha256": "b80709fa24826e799d3701bee2edefef9a9681db94e2e90992809c3cbae98ffe",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777983242.wedge_body",
+      "media_id": "med:777983242",
+      "trait_id": "wedge_body",
+      "x": 0.5404,
+      "y": 0.3593,
+      "r": 0.22,
+      "verification": "visual-checked",
+      "full_sha256": "b80709fa24826e799d3701bee2edefef9a9681db94e2e90992809c3cbae98ffe",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777882261.antenna_ratio",
+      "media_id": "med:777882261",
+      "trait_id": "antenna_ratio",
+      "x": 0.5101,
+      "y": 0.326,
+      "r": 0.036,
+      "verification": "visual-checked",
+      "full_sha256": "ba87d878da58e6d1a17a7a069aea788d416085d2e12a8a96a13500fc0253144e",
+      "order": "Orthoptera"
+    },
+    {
+      "id": "spot.777968673.corium",
+      "media_id": "med:777968673",
+      "trait_id": "corium",
+      "x": 0.4454,
+      "y": 0.446,
+      "r": 0.054,
+      "verification": "visual-checked",
+      "full_sha256": "86d04b34d302e0c31fe7ec011d02672bb330d088a4ca43b6052b20f6c10a71a9",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777968673.hemelytral_membrane",
+      "media_id": "med:777968673",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.3555,
+      "y": 0.6071,
+      "r": 0.057,
+      "verification": "visual-checked",
+      "full_sha256": "86d04b34d302e0c31fe7ec011d02672bb330d088a4ca43b6052b20f6c10a71a9",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777968673.shield_outline",
+      "media_id": "med:777968673",
+      "trait_id": "shield_outline",
+      "x": 0.5791,
+      "y": 0.4215,
+      "r": 0.173,
+      "verification": "visual-checked",
+      "full_sha256": "86d04b34d302e0c31fe7ec011d02672bb330d088a4ca43b6052b20f6c10a71a9",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.775003097.clear_patch",
+      "media_id": "med:775003097",
+      "trait_id": "clear_patch",
+      "x": 0.8261,
+      "y": 0.645,
+      "r": 0.024,
+      "verification": "visual-checked",
+      "full_sha256": "57ca05709e36645a8f616684845adfff979dd2ebaad50df23a1136fffc40305c",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777689872.bristled_legs",
+      "media_id": "med:777689872",
+      "trait_id": "bristled_legs",
+      "x": 0.2456,
+      "y": 0.871,
+      "r": 0.056,
+      "verification": "visual-checked",
+      "full_sha256": "dc34f0fa121200582f0975a8ac1ff9beb56fb92c8a209e6fbd7b9dd46e1b8027",
+      "order": "Diptera"
+    },
+    {
+      "id": "spot.777782775.eye_gap",
+      "media_id": "med:777782775",
+      "trait_id": "eye_gap",
+      "x": 0.4465,
+      "y": 0.3235,
+      "r": 0.04,
+      "verification": "visual-checked",
+      "full_sha256": "7009ac1d2f9595bd92e0b983a89ceac813179f9883f72626aeb66390997bfd22",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777782775.tail_club",
+      "media_id": "med:777782775",
+      "trait_id": "tail_club",
+      "x": 0.6244,
+      "y": 0.8009,
+      "r": 0.048,
+      "verification": "visual-checked",
+      "full_sha256": "7009ac1d2f9595bd92e0b983a89ceac813179f9883f72626aeb66390997bfd22",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777777676.eye_gap",
+      "media_id": "med:777777676",
+      "trait_id": "eye_gap",
+      "x": 0.5,
+      "y": 0.5921,
+      "r": 0.035,
+      "verification": "visual-checked",
+      "full_sha256": "2df2364bf8758b3d27e46a14ec06290d8b1c936f4321b10524c5e441d633f011",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777824369.oval_dome",
+      "media_id": "med:777824369",
+      "trait_id": "oval_dome",
+      "x": 0.5385,
+      "y": 0.5204,
+      "r": 0.041,
+      "verification": "visual-checked",
+      "full_sha256": "881875224e8982463a06c248c151f99eb5a193d357cd485e5471177e7467ea4a",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777563855.hemelytral_membrane",
+      "media_id": "med:777563855",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.2756,
+      "y": 0.4174,
+      "r": 0.043,
+      "verification": "visual-checked",
+      "full_sha256": "4acb1531835be70acf4898c35507a8adaa987f0543b6876caf80012d1662666a",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777705839.antenna_ratio",
+      "media_id": "med:777705839",
+      "trait_id": "antenna_ratio",
+      "x": 0.3524,
+      "y": 0.1519,
+      "r": 0.061,
+      "verification": "visual-checked",
+      "full_sha256": "6b049fb0abc0120b81bde8947a16cb269e284f5fb49cf75bbd81c1551d8029c5",
+      "order": "Orthoptera"
+    },
+    {
+      "id": "spot.777927772.eyespot",
+      "media_id": "med:777927772",
+      "trait_id": "eyespot",
+      "x": 0.5056,
+      "y": 0.1154,
+      "r": 0.108,
+      "verification": "visual-checked",
+      "full_sha256": "d1295af4b1f1fd3b0b70c49d404183daa165d26514595f97f065b195830c75e4",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777563855.cuneus",
+      "media_id": "med:777563855",
+      "trait_id": "cuneus",
+      "x": 0.3344,
+      "y": 0.4154,
+      "r": 0.034,
+      "verification": "visual-checked",
+      "full_sha256": "4acb1531835be70acf4898c35507a8adaa987f0543b6876caf80012d1662666a",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777563855.corium",
+      "media_id": "med:777563855",
+      "trait_id": "corium",
+      "x": 0.4072,
+      "y": 0.4627,
+      "r": 0.028,
+      "verification": "visual-checked",
+      "full_sha256": "4acb1531835be70acf4898c35507a8adaa987f0543b6876caf80012d1662666a",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777866033.hemelytral_membrane",
+      "media_id": "med:777866033",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.2798,
+      "y": 0.6867,
+      "r": 0.043,
+      "verification": "visual-checked",
+      "full_sha256": "e62d92d214379b5f3a17f3f5e39f4f7e7e591ade88dd355dcdb34cc72cb1a4ce",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777865308.hemelytral_membrane",
+      "media_id": "med:777865308",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.5996,
+      "y": 0.4917,
+      "r": 0.043,
+      "verification": "visual-checked",
+      "full_sha256": "3990d2d23beb624988ee677c7fceb7dd68340b50cebed76b60e82b70f875fdf9",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777978710.puncture",
+      "media_id": "med:777978710",
+      "trait_id": "puncture",
+      "x": 0.5726,
+      "y": 0.5111,
+      "r": 0.041,
+      "verification": "visual-checked",
+      "full_sha256": "ef56029f3114dab759c1f58b7923bda0f3c0ae8cca39dabf65fdcf9dec751301",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777978710.elytral_shoulder",
+      "media_id": "med:777978710",
+      "trait_id": "elytral_shoulder",
+      "x": 0.5954,
+      "y": 0.5722,
+      "r": 0.042,
+      "verification": "visual-checked",
+      "full_sha256": "ef56029f3114dab759c1f58b7923bda0f3c0ae8cca39dabf65fdcf9dec751301",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777983263.pointed_abdomen",
+      "media_id": "med:777983263",
+      "trait_id": "pointed_abdomen",
+      "x": 0.1971,
+      "y": 0.3923,
+      "r": 0.091,
+      "verification": "visual-checked",
+      "full_sha256": "a056f7a82debda53ffb4433bd4446276ece951270b3740f422292f85bd486ca4",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777983222.pointed_abdomen",
+      "media_id": "med:777983222",
+      "trait_id": "pointed_abdomen",
+      "x": 0.3921,
+      "y": 0.5884,
+      "r": 0.081,
+      "verification": "visual-checked",
+      "full_sha256": "6b8362516cb0a636a22b21949cecd62e38e85a678c4a6c87cde6b2b52314086f",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777983222.wedge_body",
+      "media_id": "med:777983222",
+      "trait_id": "wedge_body",
+      "x": 0.5892,
+      "y": 0.4116,
+      "r": 0.176,
+      "verification": "visual-checked",
+      "full_sha256": "6b8362516cb0a636a22b21949cecd62e38e85a678c4a6c87cde6b2b52314086f",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777984641.eyespot",
+      "media_id": "med:777984641",
+      "trait_id": "eyespot",
+      "x": 0.2138,
+      "y": 0.5189,
+      "r": 0.047,
+      "verification": "visual-checked",
+      "full_sha256": "c964bae9cbdf1554fc007c537bded38b25ca580ea6b520a271f20276a24de364",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777927755.eyespot",
+      "media_id": "med:777927755",
+      "trait_id": "eyespot",
+      "x": 0.6006,
+      "y": 0.5397,
+      "r": 0.043,
+      "verification": "visual-checked",
+      "full_sha256": "d7c29b4fb39b5f5286716e65c215973a0949a231cbfa30f4abab07159e91150f",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777927741.eyespot",
+      "media_id": "med:777927741",
+      "trait_id": "eyespot",
+      "x": 0.6289,
+      "y": 0.3096,
+      "r": 0.04,
+      "verification": "visual-checked",
+      "full_sha256": "f8cd124cf649f1e2ebed6aa3899f7635ad211ae83b537402d3eca6800919b3b2",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777962990.clear_patch",
+      "media_id": "med:777962990",
+      "trait_id": "clear_patch",
+      "x": 0.566,
+      "y": 0.4387,
+      "r": 0.037,
+      "verification": "visual-checked",
+      "full_sha256": "327f374453fceacd542bdf935eb176c2ce838d98ea833c487555847d077289f7",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777177061.clear_patch",
+      "media_id": "med:777177061",
+      "trait_id": "clear_patch",
+      "x": 0.6384,
+      "y": 0.5532,
+      "r": 0.052,
+      "verification": "visual-checked",
+      "full_sha256": "af04cfadd24ab00b22afe77b2cce6b611788e08adc7e3d7af6db4101e2e77ab2",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777177084.clear_patch",
+      "media_id": "med:777177084",
+      "trait_id": "clear_patch",
+      "x": 0.5314,
+      "y": 0.4351,
+      "r": 0.029,
+      "verification": "visual-checked",
+      "full_sha256": "e86aad966b3478e4b444b24a4c32df747b2012a3b18e392a0589bc4267afae1b",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777177078.clear_patch",
+      "media_id": "med:777177078",
+      "trait_id": "clear_patch",
+      "x": 0.6509,
+      "y": 0.4472,
+      "r": 0.044,
+      "verification": "visual-checked",
+      "full_sha256": "8320cfbfcc1fa42fd27fc11424bdefb57ba4153f822bb6df311576fcf222aa2b",
+      "order": "Lepidoptera"
+    },
+    {
+      "id": "spot.777783769.tail_club",
+      "media_id": "med:777783769",
+      "trait_id": "tail_club",
+      "x": 0.5099,
+      "y": 0.5222,
+      "r": 0.072,
+      "verification": "visual-checked",
+      "full_sha256": "51533faf0c7e5d8a1325e3c3a9e380c5ad9a39c5623f7148060dc8e19a190c72",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777783871.eye_gap",
+      "media_id": "med:777783871",
+      "trait_id": "eye_gap",
+      "x": 0.5025,
+      "y": 0.3234,
+      "r": 0.042,
+      "verification": "visual-checked",
+      "full_sha256": "7a41ab52bd9feea0e86675149ba5ac7523f7e68c5aa39087c33f13f24b01591b",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777783871.nodus",
+      "media_id": "med:777783871",
+      "trait_id": "nodus",
+      "x": 0.3192,
+      "y": 0.5402,
+      "r": 0.023,
+      "verification": "visual-checked",
+      "full_sha256": "7a41ab52bd9feea0e86675149ba5ac7523f7e68c5aa39087c33f13f24b01591b",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777783871.antenodal",
+      "media_id": "med:777783871",
+      "trait_id": "antenodal",
+      "x": 0.3803,
+      "y": 0.5346,
+      "r": 0.033,
+      "verification": "visual-checked",
+      "full_sha256": "7a41ab52bd9feea0e86675149ba5ac7523f7e68c5aa39087c33f13f24b01591b",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777946700.nodus",
+      "media_id": "med:777946700",
+      "trait_id": "nodus",
+      "x": 0.4501,
+      "y": 0.4302,
+      "r": 0.021,
+      "verification": "visual-checked",
+      "full_sha256": "eb8574764a35cf01c088d5d0ac12ee96a01dc6fb1260c51c3c900ee0cd714671",
+      "order": "Odonata"
+    },
+    {
+      "id": "spot.777849427.petiole",
+      "media_id": "med:777849427",
+      "trait_id": "petiole",
+      "x": 0.3493,
+      "y": 0.457,
+      "r": 0.037,
+      "verification": "visual-checked",
+      "full_sha256": "e7b20d22667d4e11dd859bd0c9db30a712b12cc0fcce77911048c59996024606",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777849427.gaster",
+      "media_id": "med:777849427",
+      "trait_id": "gaster",
+      "x": 0.2401,
+      "y": 0.4437,
+      "r": 0.104,
+      "verification": "visual-checked",
+      "full_sha256": "e7b20d22667d4e11dd859bd0c9db30a712b12cc0fcce77911048c59996024606",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777823497.postpetiole",
+      "media_id": "med:777823497",
+      "trait_id": "postpetiole",
+      "x": 0.6556,
+      "y": 0.4859,
+      "r": 0.021,
+      "verification": "visual-checked",
+      "full_sha256": "b1ad8cb9693bf6de85ebb30e0db0047351a838f60313f9463737bec625e46de4",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777823497.gaster",
+      "media_id": "med:777823497",
+      "trait_id": "gaster",
+      "x": 0.7268,
+      "y": 0.4143,
+      "r": 0.081,
+      "verification": "visual-checked",
+      "full_sha256": "b1ad8cb9693bf6de85ebb30e0db0047351a838f60313f9463737bec625e46de4",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777927634.gaster",
+      "media_id": "med:777927634",
+      "trait_id": "gaster",
+      "x": 0.6507,
+      "y": 0.6645,
+      "r": 0.09,
+      "verification": "visual-checked",
+      "full_sha256": "d146ecd01a5847a1f7b53104a180837fd250ba6511f2d140830ffc04c2a6af97",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777941187.gaster",
+      "media_id": "med:777941187",
+      "trait_id": "gaster",
+      "x": 0.6623,
+      "y": 0.3043,
+      "r": 0.065,
+      "verification": "visual-checked",
+      "full_sha256": "0c6f1cfd0113b5cf3b54e4fde4378b8a97856b9a3ffac05f945a2a2c7801cad8",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777941187.petiole",
+      "media_id": "med:777941187",
+      "trait_id": "petiole",
+      "x": 0.5778,
+      "y": 0.3727,
+      "r": 0.026,
+      "verification": "visual-checked",
+      "full_sha256": "0c6f1cfd0113b5cf3b54e4fde4378b8a97856b9a3ffac05f945a2a2c7801cad8",
+      "order": "Hymenoptera"
+    },
+    {
+      "id": "spot.777911481.oval_dome",
+      "media_id": "med:777911481",
+      "trait_id": "oval_dome",
+      "x": 0.5503,
+      "y": 0.5983,
+      "r": 0.093,
+      "verification": "visual-checked",
+      "full_sha256": "441e6acb6a90e26b59348a62a294529d1f7041ad243f7270de3a8fc0b8db65f9",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777903105.elytral_suture",
+      "media_id": "med:777903105",
+      "trait_id": "elytral_suture",
+      "x": 0.589,
+      "y": 0.4644,
+      "r": 0.025,
+      "verification": "visual-checked",
+      "full_sha256": "1650fbe2b392704c42228c40cae29cc26f207d4bda7147658da09316da485d19",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777821460.oval_dome",
+      "media_id": "med:777821460",
+      "trait_id": "oval_dome",
+      "x": 0.4969,
+      "y": 0.5,
+      "r": 0.134,
+      "verification": "visual-checked",
+      "full_sha256": "f598580faa5ee2a4a36e212180a9e6075a00dcffd2a6f44ed89c4915e9780c47",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777903159.oval_dome",
+      "media_id": "med:777903159",
+      "trait_id": "oval_dome",
+      "x": 0.5,
+      "y": 0.4535,
+      "r": 0.16,
+      "verification": "visual-checked",
+      "full_sha256": "67682c887cd47a05d5a95e07b00e89d7aced0e63928ca2618f0941574c18d052",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777911568.oval_dome",
+      "media_id": "med:777911568",
+      "trait_id": "oval_dome",
+      "x": 0.4717,
+      "y": 0.6151,
+      "r": 0.092,
+      "verification": "visual-checked",
+      "full_sha256": "714845c5fd9766cf0ffc1fab040a538c204ac2c77efd46bc29475a1650311492",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777903127.elytral_suture",
+      "media_id": "med:777903127",
+      "trait_id": "elytral_suture",
+      "x": 0.4886,
+      "y": 0.5141,
+      "r": 0.027,
+      "verification": "visual-checked",
+      "full_sha256": "4fc83ffdd18c3e240d86ac7a5ab1243d273211919957323c7eae7ee7687f2c3f",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777890342.elytral_shoulder",
+      "media_id": "med:777890342",
+      "trait_id": "elytral_shoulder",
+      "x": 0.5196,
+      "y": 0.3385,
+      "r": 0.046,
+      "verification": "visual-checked",
+      "full_sha256": "3f0034ddf96ec8c1baa646a38cba7f64befda6e9b8afa16589a542592f813b56",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.777890342.stria",
+      "media_id": "med:777890342",
+      "trait_id": "stria",
+      "x": 0.5126,
+      "y": 0.4245,
+      "r": 0.043,
+      "verification": "visual-checked",
+      "full_sha256": "3f0034ddf96ec8c1baa646a38cba7f64befda6e9b8afa16589a542592f813b56",
+      "order": "Coleoptera"
+    },
+    {
+      "id": "spot.776138666.bristled_legs",
+      "media_id": "med:776138666",
+      "trait_id": "bristled_legs",
+      "x": 0.2944,
+      "y": 0.682,
+      "r": 0.061,
+      "verification": "visual-checked",
+      "full_sha256": "01b64a896f5f35a9332ecace8b8beba1a288aea749e8af39da25a504a52e178b",
+      "order": "Diptera"
+    },
+    {
+      "id": "spot.777923207.bristled_legs",
+      "media_id": "med:777923207",
+      "trait_id": "bristled_legs",
+      "x": 0.3914,
+      "y": 0.3434,
+      "r": 0.052,
+      "verification": "visual-checked",
+      "full_sha256": "2480f1616561a77d83f3c0f44b7ca982c0b8d9fe247364e316abaf661508209b",
+      "order": "Diptera"
+    },
+    {
+      "id": "spot.777605696.bristled_legs",
+      "media_id": "med:777605696",
+      "trait_id": "bristled_legs",
+      "x": 0.121,
+      "y": 0.1563,
+      "r": 0.061,
+      "verification": "visual-checked",
+      "full_sha256": "e17d35da541ccec7543f55257d15c57cee15a823a43b28938f0ddee3cbd41d85",
+      "order": "Diptera"
+    },
+    {
+      "id": "spot.777862120.shield_outline",
+      "media_id": "med:777862120",
+      "trait_id": "shield_outline",
+      "x": 0.4683,
+      "y": 0.5744,
+      "r": 0.194,
+      "verification": "visual-checked",
+      "full_sha256": "f2f1c6aaeb84038dee5a873b049b8f7264f17285281cfeafdeb2136fb0030db9",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777102038.shield_outline",
+      "media_id": "med:777102038",
+      "trait_id": "shield_outline",
+      "x": 0.3294,
+      "y": 0.506,
+      "r": 0.123,
+      "verification": "visual-checked",
+      "full_sha256": "816ddba606b6bfb1f0f0a7a125bc3dfd9d53298855601f9186851911f617ff71",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777865293.shield_outline",
+      "media_id": "med:777865293",
+      "trait_id": "shield_outline",
+      "x": 0.4375,
+      "y": 0.381,
+      "r": 0.2,
+      "verification": "visual-checked",
+      "full_sha256": "db51a2e934cfa7eaa0d1898d0917cc9ab2ecf9434034a22ab518a19bfb3419ae",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777117984.corium",
+      "media_id": "med:777117984",
+      "trait_id": "corium",
+      "x": 0.6339,
+      "y": 0.5872,
+      "r": 0.067,
+      "verification": "visual-checked",
+      "full_sha256": "d6167aaafef1b9a8cb633bf326bfe7b29e640c98bcf06ef3320efa6e50f2ece6",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777117984.hemelytral_membrane",
+      "media_id": "med:777117984",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.8155,
+      "y": 0.5064,
+      "r": 0.076,
+      "verification": "visual-checked",
+      "full_sha256": "d6167aaafef1b9a8cb633bf326bfe7b29e640c98bcf06ef3320efa6e50f2ece6",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777117984.shield_outline",
+      "media_id": "med:777117984",
+      "trait_id": "shield_outline",
+      "x": 0.5357,
+      "y": 0.3915,
+      "r": 0.235,
+      "verification": "visual-checked",
+      "full_sha256": "d6167aaafef1b9a8cb633bf326bfe7b29e640c98bcf06ef3320efa6e50f2ece6",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777117981.corium",
+      "media_id": "med:777117981",
+      "trait_id": "corium",
+      "x": 0.6548,
+      "y": 0.4784,
+      "r": 0.049,
+      "verification": "visual-checked",
+      "full_sha256": "4ef6d6ff594500b7a809ae080ae6eeaff273d3796a145e306aba4dc0113d4c0d",
+      "order": "Hemiptera"
+    },
+    {
+      "id": "spot.777117981.hemelytral_membrane",
+      "media_id": "med:777117981",
+      "trait_id": "hemelytral_membrane",
+      "x": 0.8274,
+      "y": 0.446,
+      "r": 0.048,
+      "verification": "visual-checked",
+      "full_sha256": "4ef6d6ff594500b7a809ae080ae6eeaff273d3796a145e306aba4dc0113d4c0d",
+      "order": "Hemiptera"
     }
   ],
   "key": [

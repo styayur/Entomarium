@@ -24,8 +24,9 @@ try {
   await page.waitForFunction(async v=>(await caches.keys()).some(k=>k.startsWith('entomarium-v'+v+'-')) &&
     !!navigator.serviceWorker.controller, newVersion);
   await page.waitForFunction(async prev=>!(await caches.keys()).some(k=>prev.includes(k)),before);
-  await page.reload({waitUntil:'networkidle'});
+  if (oldVersion === '0.1.0') await page.reload({waitUntil:'networkidle'});
   await page.waitForFunction(v=>document.querySelector('.kicker')?.textContent.includes(v),newVersion);
+  await page.waitForLoadState('networkidle');
   assert.equal(await progress(),1);
   await context.setOffline(true);
   await page.reload();

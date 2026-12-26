@@ -231,6 +231,8 @@ def main() -> int:
 
     media = normalize_media(media_raw, resolved, order_zh)
     taxa = build_taxa(resolved, order_zh)
+    from .tree import build_tree
+    taxonomy = build_tree(taxa, media)
     quizzes, qstats = quizmod.build_quizzes(media, order_zh)
 
     gates = validate(taxa, media, quizzes)
@@ -273,7 +275,7 @@ def main() -> int:
         "min_confusable(12)": "pass" if confusable_groups >= 12 else "fail",
     }
 
-    gate_status.update({"atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
+    gate_status.update({"taxonomy_graph":"pass", "family_evidence":"pass", "atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
     hard_fail = hard_fail or any(v != "pass" for v in gate_status.values())
     if hard_fail:
         print("HARD-GATE: FAIL", gate_status, gates)
@@ -309,7 +311,8 @@ def main() -> int:
         [{"name": n, "zh": zh} for n, zh in order_zh.items()], ensure_ascii=False), encoding="utf-8")
 
     dump(APP_DATA / "atlas.json", atlas)
-    files = ["taxa", "media", "quizzes", "morphology", "orders", "atlas"]
+    dump(APP_DATA / "taxonomy.json",taxonomy)
+    files = ["taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
     checksums = {name+".json": sha256_file(APP_DATA / (name+".json")) for name in files}
     manifest = {
         "version": config.VERSION, "generated_at": max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media),
@@ -317,6 +320,8 @@ def main() -> int:
                    "species_taxa": species_taxa,
                    "families": len({t["lineage"]["family"]["taxon_id"] for t in species}),
                    "genera": len({t["lineage"]["genus"]["taxon_id"] for t in species}),
+                   "family_keys":len(taxonomy["families"]), "nodes":len(taxonomy["nodes"]),
+                   "synonyms":sum(len(x["synonyms"]) for x in taxonomy["nodes"]),
                    "traits": len(atlas["traits"]), "hotspots": len(atlas["hotspots"]),
                    "annotated_media": len({h["media_id"] for h in atlas["hotspots"]}),
                    "media": distinct_imgs, "quizzes": len(quizzes),
@@ -325,6 +330,7 @@ def main() -> int:
                    "media_in_quizzes": qstats["distinct_media_used"]},
         "orders_covered": orders_covered, "license_summary": license_summary,
         "checksums": checksums, "sources": [
+            {"name":"Catalogue of Life 2026-08-26 XR","note":"CC BY 4.0 · https://doi.org/10.48580/dgyy9 · selected names and synonyms via GBIF and ChecklistBank"},
             {"name": "iNaturalist", "note": "research-grade observation photos, photo-level CC0/CC-BY"},
         ],
         "gate_status": gate_status,

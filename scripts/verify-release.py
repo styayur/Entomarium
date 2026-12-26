@@ -45,6 +45,10 @@ def main() -> int:
     quizzes = load("quizzes.json")
     manifest = load("manifest.json")
 
+    from pipeline.tree import build_tree
+    if build_tree(taxa,media) != load("taxonomy.json"):
+        raise ValueError("taxonomy snapshot differs from reviewed evidence")
+    GATES["taxonomy_graph"] = "pass"
     validate_atlas(load("atlas.json"), media)
     validate_release(taxa, media, quizzes, PUB)
     GATES["verified_assets_and_evidence"] = "pass"

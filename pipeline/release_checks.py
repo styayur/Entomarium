@@ -2,12 +2,13 @@
 from __future__ import annotations
 from collections import defaultdict
 from hashlib import sha256
+import json
 from pathlib import Path
 
 from .licensing.rules import classify_photo_license
-from .config import CONFUSABLE_PAIRS
+from .config import CONFUSABLE_PAIRS, DATA, DERIVED
 from .knowledge import ORDER_DIAG
-from .inat import photo_size_url
+from .inat import photo_extension, photo_size_url
 
 
 def require(ok, message):
@@ -26,6 +27,9 @@ def validate_release(taxa: list, media: list, quizzes: list, webroot: Path):
     photos = unique(media, "media_id")
     unique(media, "source_photo_id")
     unique(quizzes, "quiz_id")
+    excluded = json.loads((DERIVED / "adult-exclusions.json").read_bytes())
+    extensions = {str(p["photo"]): p.get("file_ext", "jpg") for p in map(
+        json.loads, (DATA / "intake" / "photos.jsonl").read_bytes().splitlines())}
     paths, hashes = set(), set()
     parents = {}
     for t in taxa:
@@ -54,6 +58,7 @@ def validate_release(taxa: list, media: list, quizzes: list, webroot: Path):
         if not m["adult_key"]:
             require("quiz" not in m["review"]["approved_for"], f"invalid adult quiz permission: {mid}")
         else:
+            require(mid not in excluded, f"excluded image in adult key: {mid}")
             require(m.get("life_stage") in (None,"adult","teneral"), f"invalid life stage: {mid}")
         require(m["review"]["status"] in ("auto-approved","approved"), f"pending review: {mid}")
         lic = m["license"]
@@ -66,10 +71,12 @@ def validate_release(taxa: list, media: list, quizzes: list, webroot: Path):
                 and a["credit_text"].strip() and a["creator"].strip().lower() != "no rights reserved",
                 f"incomplete attribution: {mid}")
         pid, oid = m["source_photo_id"], m["source_record_id"]
+        ext = photo_extension(int(pid), "large", m["source_download_url"])
         require(pid.isdigit() and oid.isdigit() and mid == "med:"+pid
+                and ext == extensions.get(pid)
                 and m["source_page_url"] == "https://www.inaturalist.org/observations/"+oid
-                and m["source_download_url"] == photo_size_url(int(pid), "large")
-                and m["source_original_url"] == photo_size_url(int(pid), "original"), f"photo reference mismatch: {mid}")
+                and m["source_original_url"] == photo_size_url(int(pid), "original", ext),
+                f"photo reference mismatch: {mid}")
         for size in ("full","thumb"):
             rel = m["files"][size+"_webp"]
             folder = "thumbs" if size == "thumb" else size

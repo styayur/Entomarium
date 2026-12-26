@@ -13,7 +13,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const hero = document.createElement('section'); hero.className = 'hero';
   const m = getMode();
   hero.innerHTML = `
-    <p class="kicker">Entomarium · v${ds.manifest.version} — Morphology</p>
+    <p class="kicker">Entomarium · v${ds.manifest.version} — Taxonomy</p>
     <h1>${m === 'en' ? 'Identify a real insect specimen' : m === 'zh-CN' ? '观察一件昆虫标本' : '昆虫观察室 · Specimen study'}</h1>
     <p class="sub">${m === 'en' ? 'Inspect the wings, antennae and legs. Which order fits the evidence?' : '放大照片，观察翅、触角和足，再试着判断它属于哪个目。'}</p>`;
   root.appendChild(hero);
@@ -23,7 +23,9 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   if (qs.length) {
     const annotated = new Set(ds.atlas.hotspots.map(h => h.media_id));
     const pool = qs.filter(v => annotated.has(v.media_ids[0]));
-    const q = pool.length ? pool[Math.floor(Math.random() * pool.length)] : qs[0];
+    const first = document.documentElement.dataset.first;
+    delete document.documentElement.dataset.first;
+    const q = pool.find(q=>q.media_ids[0]===first) ?? (pool.length ? pool[Math.floor(Math.random() * pool.length)] : qs[0]);
     quick.appendChild(renderQuizCard(q, {
       onNext: () => go('taxonomy'),
       onInspect: (mm: Media) => openModal(createImageViewer(mm, { showFull: true }), { title: mm.species, wide: true }),

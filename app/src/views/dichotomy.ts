@@ -29,6 +29,9 @@ export function renderDichotomy(root: HTMLElement) {
     root.append(layout);
     return;
   }
+  const families = node('a','btn key-family',tr('在七个目内比较成虫科别','Compare families within seven orders')+' →');
+  families.href = '#/family';
+  root.append(families);
   const stage = node('section','key-stage');
   const results = node('section','key-result');
   const history = node('ol','key-trail');
@@ -90,8 +93,14 @@ export function renderDichotomy(root: HTMLElement) {
       for (const name of names) {
         const a = node('a','',orderLabel(name,orders.find(o=>o.name===name)!.zh));
         const sample = mediaByOrder(name).find(m=>atlas.hotspots.some(h=>h.media_id===m.media_id)) ?? mediaByOrder(name)[0];
+        if (!sample) { block.append(node('span','muted',a.textContent || name)); continue; }
         a.href = '#/morphology?media='+encodeURIComponent(sample.media_id);
         block.append(a);
+        if(cls==='key-supported' && getDataset().taxonomy.families.some(f=>f.order===name)) {
+          const more=node('button','chip',tr('比较两科','Compare two families'));
+          more.onclick=()=>{location.hash='#/family?order='+encodeURIComponent(name)};
+          block.append(more);
+        }
       }
       results.append(block);
     }

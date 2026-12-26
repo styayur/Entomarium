@@ -59,6 +59,10 @@ def main() -> int:
     for a in attributions:
         by_license[a["license_code"]] = by_license.get(a["license_code"], 0) + 1
 
+    catalogue = json.loads((ROOT / "data/taxonomy/col-source.json").read_bytes())
+    external = ["## Taxonomic names", "", catalogue["citation"], "",
+                "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). " + catalogue["changes"],
+                "Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.", ""]
     tp = [
         "# Third-Party Notices",
         "",
@@ -66,6 +70,7 @@ def main() -> int:
         "game** (including the work that inspired its concept). All insect photographs are contributed by",
         "iNaturalist community members under their own Creative Commons licenses and remain their property.",
         "",
+        *external,
         "## Insect photographs",
         "",
         f"- Total redistributable images in this release: **{len(attributions)}**",
@@ -94,13 +99,14 @@ def main() -> int:
         "  license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.",
         f"  Release build: {man.get('generated_at','n/a')} · v{man.get('version','0.1.0')}.",
         "",
+        *external,
         "## How compliance is enforced",
         "1. Server coarse filter `photo_license=cc0,cc-by` (does not replace client check).",
         "2. Client verifies each photo's own `license_code` ∈ {cc0, cc-by}; anything else is dropped.",
         "3. License, author, source URL, retrieval time and SHA256 recorded per image (schema-enforced).",
         "4. Build gate rejects any release record with a non-allow-listed license or missing provenance.",
         "",
-        "## Audited-but-not-released sources (v0.1)",
+        "## Sources assessed in v0.1 before the crosswalk",
         "Registered with measured/estimated tiering in `docs/audit/`. Reasons vary: name-only backbones",
         "(GBIF, Catalogue of Life, ITIS), no redistributable images (GBIF occurrences), key-required",
         "(Smithsonian bulk), share-alike or NC/ND terms, or access restrictions (AntWeb/Plazi).",

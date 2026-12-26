@@ -1,0 +1,268 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "nodes",
+    "families"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "release",
+        "doi",
+        "license",
+        "retrieved",
+        "citation"
+      ],
+      "properties": {
+        "release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "parent",
+          "rank",
+          "name",
+          "status",
+          "count",
+          "notes",
+          "synonyms",
+          "reference"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^inat:[0-9]+$"
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rank": {
+            "enum": [
+              "class",
+              "order",
+              "family",
+              "genus",
+              "complex",
+              "species"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "source",
+              "review",
+              "conflicting",
+              "aligned"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "synonyms": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "confidence",
+          "left",
+          "right",
+          "limit",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "const": "moderate"
+          },
+          "left": {
+            "type": "object",
+            "required": [
+              "family",
+              "media_id",
+              "image_sha256",
+              "features"
+            ],
+            "properties": {
+              "family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "media_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "features": {
+                "type": "object",
+                "required": [
+                  "zh-CN",
+                  "en"
+                ],
+                "properties": {
+                  "zh-CN": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "object",
+            "required": [
+              "family",
+              "media_id",
+              "image_sha256",
+              "features"
+            ],
+            "properties": {
+              "family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "media_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "features": {
+                "type": "object",
+                "required": [
+                  "zh-CN",
+                  "en"
+                ],
+                "properties": {
+                  "zh-CN": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": "object",
+            "required": [
+              "zh-CN",
+              "en"
+            ],
+            "properties": {
+              "zh-CN": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "url"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
