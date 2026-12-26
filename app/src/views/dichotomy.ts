@@ -21,7 +21,7 @@ export function renderDichotomy(root: HTMLElement) {
   const labels: Record<Answer, string> = {yes:tr('是','Yes'), no:tr('否','No'),
     unknown:tr('不确定','Unsure'), hidden:tr('无法观察','Hidden')};
   root.append(node('h2','section-title',s('navKey')),node('p','lede',
-    tr('只比较馆藏的典型成虫。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults in this collection. Skip anything hidden. A negative rules out a form, never the whole order.')));
+    tr('仅比较 12 个目中的典型成虫。另 12 个目仅供馆藏观察。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults from 12 orders. The other 12 orders are for observation only. Skip anything hidden. A negative rules out a form, never the whole order.')));
   const layout = node('div',specimen ? 'key-layout' : 'key-text');
   if (specimen) layout.append(createImageViewer(specimen, {showFull:true}));
   if (specimen && !adultKeyApplicable(specimen)) {

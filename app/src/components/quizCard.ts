@@ -106,6 +106,21 @@ export function renderQuizCard(q: QuizItem, cb: QuizCallbacks = {}): HTMLElement
         visible.textContent = t({'zh-CN':'已标注结构',en:'Marked structures'})+' · '+terms.map(v=>t(v.name)).join(' · ');
         fb.append(visible);
       }
+      const cue=atlas.key.find(k=>k.order===primary.order);
+      const other=atlas.key.find(k=>k.order===selected);
+      if(cue){
+        const row=document.createElement('p');
+        row.textContent=t({'zh-CN':'继续核查，遮挡时不能据此排除。',en:'Inspect further. A hidden character cannot rule an order out.'})+' '+t(cue.question);
+        if(!correct && other)row.append(' '+other.order+' · '+t(other.question));
+        const ref=atlas.traits.find(x=>x.id===cue.trait_id);
+        if(ref) {
+          const source=atlas.sources[ref.sources[0]];
+          const link=document.createElement('a');link.textContent=source.title;link.href=source.url;
+          link.target='_blank';link.rel='noopener noreferrer';
+          row.append(' ',link);
+        }
+        fb.append(row);
+      }
       if (quiz.evidence.answer_rank==='family') {
         const note=document.createElement('p');
         note.textContent=t({'zh-CN':'仅核对这两科的来源记录，不能据此确定其他照片的科。',en:'These two family labels come from the source records. This exercise cannot establish the family of a new photo.'});

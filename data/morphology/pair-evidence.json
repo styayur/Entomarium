@@ -1,0 +1,398 @@
+[
+  {
+    "group": "bee_vs_hoverfly",
+    "left": {
+      "media_id": "med:777946246",
+      "trait_id": "corbicula",
+      "prompt": {
+        "zh-CN": "后足外侧紧贴着一团轮廓分明的橙色花粉，腹背可见多道深色横带。",
+        "en": "A compact orange pollen load clings to the outer face of a hind leg. Several dark bands cross the abdomen."
+      },
+      "visible": {
+        "zh-CN": "看伸向白花瓣的后足。蜜蜂的橙色花粉团紧贴在足的外侧，整团轮廓清楚。",
+        "en": "Follow the honey bee’s hind leg towards the white petal. A compact orange pollen load sits on its outer face."
+      },
+      "image_sha256": "86d595a0eafdefaa5fdb9886b75d6e1af6f203f06e4ecf9f445a60276e29b31f"
+    },
+    "right": {
+      "media_id": "med:777759580",
+      "trait_id": "compound",
+      "prompt": {
+        "zh-CN": "两只深色复眼占据头部两侧，内缘在头顶靠得很近。短小的触角从头前伸出。",
+        "en": "Two dark compound eyes fill the sides of the head and nearly meet at the crown. Short antennae project from the front."
+      },
+      "visible": {
+        "zh-CN": "食蚜蝇的深色复眼占了头部两侧的大半，正前方只伸出短小的触角。",
+        "en": "The hoverfly’s dark compound eyes cover much of each side of the head. Short antennae project from the front."
+      },
+      "image_sha256": "2b0f38521d1cf666db6301a00d32a7f9569175ef7ff4d3d71afed0e9a936a0f9"
+    },
+    "limit": {
+      "zh-CN": "粉团挡住了花粉篮表面。空篮也很常见，不能因未见粉团就选食蚜蝇。翅重叠时难以数清翅对。",
+      "en": "The load hides the basket surface. A honey bee can have empty baskets, so a missing load cannot establish a hoverfly. Wing overlap makes pairs hard to count."
+    }
+  },
+  {
+    "group": "wasp_vs_clearwing",
+    "left": {
+      "media_id": "med:777775709",
+      "trait_id": "abdomen",
+      "prompt": {
+        "zh-CN": "腹部中段宽，黑黄横带向后逐道缩短，腹末收成一个尖角。",
+        "en": "The abdomen is broad in the middle. Black and yellow bands shorten towards a single pointed tip."
+      },
+      "visible": {
+        "zh-CN": "沿胡蜂腹部的两侧向后看。腹部中段宽，黑黄横带逐渐缩短，末端收成尖角。",
+        "en": "Trace the yellowjacket’s abdomen back from its broad middle. The black and yellow bands grow shorter towards a pointed tip."
+      },
+      "image_sha256": "ed8d467cce63f5174ca53e36740fc3c619930411f97e5254129d9b24642b6ba8"
+    },
+    "right": {
+      "media_id": "med:777177061",
+      "trait_id": "clear_patch",
+      "prompt": {
+        "zh-CN": "翅脉穿过橙红色边纹围出的透明区，腹末有一束向外展开的双色毛。",
+        "en": "Veins cross clear areas bordered by orange-red markings. A two-coloured tuft fans out at the abdominal tip."
+      },
+      "visible": {
+        "zh-CN": "透翅蛾的橙红色翅缘围着透亮的翅区，细脉横过其中。腹末展开成一束深色和橙色相间的毛。",
+        "en": "On the clearwing moth, fine veins cross clear areas bordered by orange-red markings. A dark and orange tuft fans out at the abdominal tip."
+      },
+      "image_sha256": "af04cfadd24ab00b22afe77b2cce6b611788e08adc7e3d7af6db4101e2e77ab2"
+    },
+    "limit": {
+      "zh-CN": "两图都有横带。胡蜂腰部细节模糊，透翅蛾隔着反光表面拍摄，不能据此核对翅钩或鳞片。",
+      "en": "Both insects have bands. Blur obscures the wasp’s waist and glare veils the moth. Wing hooks and scales cannot be checked here."
+    }
+  },
+  {
+    "group": "dragonfly_vs_antlion",
+    "left": {
+      "media_id": "med:777945425",
+      "trait_id": "compound",
+      "prompt": {
+        "zh-CN": "复眼向头部两侧鼓出，翅向两侧展开，细长的腹部大段露在翅外。",
+        "en": "The compound eyes bulge out on either side of the head. The wings spread sideways, leaving much of the slender abdomen exposed."
+      },
+      "visible": {
+        "zh-CN": "蜻蜓头侧的蓝灰色复眼向外鼓起，翅向两侧伸展，细长的腹部有很长一段露在翅外。",
+        "en": "The dragonfly has bulging blue-grey eyes. Its wings spread sideways, leaving much of the slender abdomen exposed."
+      },
+      "image_sha256": "eac1bc6d394400185ec5fc18fb41054bf325b47c23cc538cc15f777737992b13"
+    },
+    "right": {
+      "media_id": "med:776296148",
+      "trait_id": "club",
+      "prompt": {
+        "zh-CN": "两根触角末端分别膨大成短棒，长翅沿腹部叠合成屋脊状。",
+        "en": "Each antenna ends in a distinct club. The long wings fold together like a roof over the abdomen."
+      },
+      "visible": {
+        "zh-CN": "蚁蛉头顶上方两根触角的末端都明显膨大，长翅沿腹部叠合，像屋脊一样罩住身体。",
+        "en": "Both antennae above the antlion’s head end in distinct clubs. Its long wings meet like a roof over the abdomen."
+      },
+      "image_sha256": "891172617d8426b0e630742ece5cab3f9543f3b92402f849326fd1f17ed18e64"
+    },
+    "limit": {
+      "zh-CN": "两者的翅脉都能形成网格。蜻蜓触角在图中无法量长，停翅姿势也会变化。",
+      "en": "Both insects have net-veined wings. The dragonfly’s antennae are too small to measure here, and resting posture can change."
+    }
+  },
+  {
+    "group": "beetle_vs_bug",
+    "left": {
+      "media_id": "med:777835768",
+      "trait_id": "oval_dome",
+      "prompt": {
+        "zh-CN": "背面高高拱起，身体两侧到末端连成平滑、近圆形的轮廓。",
+        "en": "The back forms a high dome. The sides and rear trace a smooth, almost circular outline."
+      },
+      "visible": {
+        "zh-CN": "放大花梗分叉处的瓢虫。红色背面高高拱起，两侧和尾端连成平滑的圆弧。",
+        "en": "Zoom in on the lady beetle at the fork of the flower stem. Its red back forms a dome with a smooth curve around the sides and rear."
+      },
+      "image_sha256": "5aae175280e9d7a21a5a93395f0589b4605233456d58e36766a41a64ca6458d8"
+    },
+    "right": {
+      "media_id": "med:777102038",
+      "trait_id": "shield_outline",
+      "prompt": {
+        "zh-CN": "前胸两侧各伸出一个尖角，背中央的三角形小盾片末端发白。",
+        "en": "A sharp point projects from each side of the prothorax. The triangular scutellum on the back has a white tip."
+      },
+      "visible": {
+        "zh-CN": "蝽的前胸两侧各伸出一个尖角，角后逐渐收窄，背中央还有一块末端发白的三角形小盾片。",
+        "en": "The stink bug has a pointed shoulder on each side and narrows behind them. A triangular scutellum with a white tip lies in the centre of the back."
+      },
+      "image_sha256": "816ddba606b6bfb1f0f0a7a125bc3dfd9d53298855601f9186851911f617ff71"
+    },
+    "limit": {
+      "zh-CN": "轮廓可用于这两张图。瓢虫太小，看不清鞘翅接缝，两图也没有给出口器特写。",
+      "en": "Compare outlines in these two views. The lady beetle is too small to resolve the wing-cover seam. Neither photo shows the mouthparts in detail."
+    }
+  },
+  {
+    "group": "butterfly_vs_moth",
+    "left": {
+      "media_id": "med:777984641",
+      "trait_id": "eyespot",
+      "prompt": {
+        "zh-CN": "翅面有两枚环状眼斑，细触角在末端膨大成短棒。",
+        "en": "Two ringed eyespots mark the wing. The slender antennae thicken into short clubs at the tips."
+      },
+      "visible": {
+        "zh-CN": "沿蛱蝶带有两枚眼斑的翅面向头部看。细触角在靠近末端处变粗，形成深色短棒。",
+        "en": "Follow the wing with two eyespots towards the brush-footed butterfly’s head. Each slender antenna thickens into a short dark club near the tip."
+      },
+      "image_sha256": "c964bae9cbdf1554fc007c537bded38b25ca580ea6b520a271f20276a24de364"
+    },
+    "right": {
+      "media_id": "med:777911290",
+      "trait_id": "thread",
+      "prompt": {
+        "zh-CN": "两根触角从头部向外弯曲，直到尖端仍呈细丝状。",
+        "en": "Both antennae curve outwards from the head and remain threadlike all the way to their tips."
+      },
+      "visible": {
+        "zh-CN": "夜蛾头前的两根触角向外弯曲。沿刻度尺的浅色背景追到尖端，触角仍像细线。",
+        "en": "The noctuid moth’s antennae curve outwards. Trace them against the pale ruler and they stay threadlike to their tips."
+      },
+      "image_sha256": "d554ed47da60636c05158b0820b8372cf84407927f762b1091c73e7b93a14070"
+    },
+    "limit": {
+      "zh-CN": "两条记录都属于鳞翅目。触角末端有助于配对，眼斑和展翅姿势不能单独判定这两个科。",
+      "en": "Both records belong to Lepidoptera. Antennal tips help match them. Eyespots and wing posture alone cannot establish either family."
+    }
+  },
+  {
+    "group": "ant_vs_termite",
+    "left": {
+      "media_id": "med:777855362",
+      "trait_id": "waist",
+      "prompt": {
+        "zh-CN": "从膨大的椭圆形腹锤向前看，腹锤和着生足的中躯之间有一小段明显收细的腰。",
+        "en": "Trace the swollen oval gaster forwards. A short, pinched waist joins it to the leg-bearing part of the body."
+      },
+      "visible": {
+        "zh-CN": "放大图中央靠下的蚂蚁，沿椭圆形腹锤往前看。腹锤与长足着生的中躯之间只剩一小段细腰。",
+        "en": "Zoom in on the lower ant near the centre. Trace its oval gaster forwards to the narrow waist that joins it to the leg-bearing part of the body."
+      },
+      "image_sha256": "757ffef0806a4b081baa489ddc13201f47cafc9735168c39c9dc6b3a90000e88"
+    },
+    "right": {
+      "media_id": "med:670064009",
+      "trait_id": "abdomen",
+      "prompt": {
+        "zh-CN": "后足基部之后，腹部从宽阔的连接处逐渐膨大，两侧轮廓连续。",
+        "en": "Just behind the hind legs the abdomen widens gradually from a broad junction, with a continuous outline along each side."
+      },
+      "visible": {
+        "zh-CN": "白蚁的后足基部之后，浅色腹部从宽阔的连接处逐渐膨大，侧缘连续延伸。",
+        "en": "Behind the termite’s hind legs, the pale abdomen widens gradually from a broad junction. Follow its continuous side edges."
+      },
+      "image_sha256": "2382ec2d0ecabd3246bc98248366aa729b34ab61d1e2d4a01092c1db2cc1b563"
+    },
+    "limit": {
+      "zh-CN": "蚂蚁图中有重叠个体，只看靠下个体的腰部。两图都不适合比较有翅型的前后翅长度。",
+      "en": "The ants overlap. Use the waist of the lower individual only. Neither view allows a comparison of forewing and hindwing lengths in winged forms."
+    }
+  },
+  {
+    "group": "cicada_vs_katydid",
+    "left": {
+      "media_id": "med:777840068",
+      "trait_id": "membrane",
+      "prompt": {
+        "zh-CN": "翅尖伸过腹末，深色翅脉之间有大片透明的薄膜。头前只伸出短小的触角。",
+        "en": "The wings extend beyond the abdomen, with broad areas of clear membrane between dark veins. The antennae are short."
+      },
+      "visible": {
+        "zh-CN": "蝉的翅尖伸过腹末，深色翅脉之间能直接看到下方的皮肤纹理。头前的触角只伸出一小截。",
+        "en": "The cicada’s wing extends beyond the abdomen. You can see the skin ridges below it through the spaces between dark veins. Short antennae project from the head."
+      },
+      "image_sha256": "772dd5518993ab43a86bec5ae35993064338aac8e69e0323327ed8055287df55"
+    },
+    "right": {
+      "media_id": "med:777725280",
+      "trait_id": "tegmen",
+      "prompt": {
+        "zh-CN": "覆翅布满细密的叶脉状纹路，长后足的关节弯成锐角，触角细长。",
+        "en": "Dense, leaf-like veins cover the forewings. The long hind legs bend at a sharp angle, and the antennae are long and fine."
+      },
+      "visible": {
+        "zh-CN": "螽斯背上的绿色覆翅布满细密的叶脉状纹路。一条长后足斜跨翅面，细长的触角伸向前上方。",
+        "en": "Fine leaf-like veins cover the katydid’s green forewing. A long hind leg crosses it diagonally and slender antennae reach forwards and upwards."
+      },
+      "image_sha256": "3e124dbc0352c213d5b9e4d399fdc354f3a15e35824ea894c7b79b7402b91ffe"
+    },
+    "limit": {
+      "zh-CN": "从头部追踪触角，避免把草茎或长后足误当触角。口器在这两个角度下都难以分辨。",
+      "en": "Trace the antennae from the head to avoid following a stem or hind leg. The mouthparts are hard to distinguish from these angles."
+    }
+  },
+  {
+    "group": "firefly_vs_soldierbeetle",
+    "left": {
+      "media_id": "med:777237630",
+      "trait_id": "pronotum",
+      "prompt": {
+        "zh-CN": "从背面看，前胸背板的前缘呈宽圆弧，盖住了大部分头部，只有触角明显伸出。",
+        "en": "Seen from above, the broad, rounded front edge of the pronotum covers most of the head. The antennae project well beyond it."
+      },
+      "visible": {
+        "zh-CN": "从背面看，萤的前胸背板前缘呈宽圆弧，盖住了大部分头部，触角从圆弧前方伸出。",
+        "en": "Seen from above, the firefly’s broad, rounded pronotum covers most of the head. The antennae extend beyond its front edge."
+      },
+      "image_sha256": "f0b4583175a9519746ce7b958f184ea0ac486b2d85196690f51576a6990174a7"
+    },
+    "right": {
+      "media_id": "med:777949050",
+      "trait_id": "pronotum",
+      "prompt": {
+        "zh-CN": "头部明显伸出前胸背板的前缘，头部的轮廓和两根触角的基部都清晰可见。",
+        "en": "The head projects well beyond the front edge of the pronotum. Its outline and both antennal bases are clearly visible."
+      },
+      "visible": {
+        "zh-CN": "看黄花中央的花萤。浅色边框的前胸背板前方，能看清独立伸出的黑色头部和两根触角的基部。",
+        "en": "On the soldier beetle in the centre of the flower, a distinct black head projects beyond the pale-edged pronotum. Both antennal bases are visible."
+      },
+      "image_sha256": "a5ebb3e800cd906ac1b7abc15cd73dfa5a5e52912419df4b293275c2219ef10a"
+    },
+    "limit": {
+      "zh-CN": "两条甲虫记录只比背面头部露出的程度。换个角度可能遮住头部，静态照片也不能验证是否发光。",
+      "en": "Compare head exposure in these two dorsal views of beetles. A different angle can hide the head. A still image cannot establish whether a beetle flashes."
+    }
+  },
+  {
+    "group": "mantis_vs_mantisfly",
+    "left": {
+      "media_id": "med:776621699",
+      "trait_id": "tegmen",
+      "prompt": {
+        "zh-CN": "长前胸之后，深绿色覆翅紧贴身体，沿腹部延伸成狭长的尖端。",
+        "en": "Behind the long prothorax, a solid green forewing lies close to the body and tapers to a narrow tip along the abdomen."
+      },
+      "visible": {
+        "zh-CN": "沿螳螂的长前胸向后找，深绿色覆翅紧贴身体，形成一条向腹末收尖的实色长边。",
+        "en": "Look behind the mantis’s long prothorax. A dark green forewing lies close to the body, forming a solid tapering edge towards the abdominal tip."
+      },
+      "image_sha256": "9eef4384ca8fc2f9ea0e42290844732fe861af1dc9a140886b42a21ad54ee7e3"
+    },
+    "right": {
+      "media_id": "med:775848564",
+      "trait_id": "membrane",
+      "prompt": {
+        "zh-CN": "腹部向背侧弯起，带细脉的透明膜质翅向后伸展，与腹部分开。",
+        "en": "The abdomen curls upwards. Transparent membranous wings with fine veins extend backwards, separate from the raised abdomen."
+      },
+      "visible": {
+        "zh-CN": "螳蛉的腹部向上弯，翅另向后伸展。透过细脉之间的翅膜，可以看到下方的绿色叶片。",
+        "en": "The mantidfly’s abdomen curves upwards while its wings extend back. The green leaf shows through the membrane between fine veins."
+      },
+      "image_sha256": "96a08a75b8cceaacceffd28d0090f52b61e748122285d11cf9ab87a46e6957c8"
+    },
+    "limit": {
+      "zh-CN": "两者的前足都能折叠捕捉猎物。此处比较翅面，腹部弯曲只帮助定位。",
+      "en": "Both have folding grasping forelegs. Compare the wing surfaces. The curve of the abdomen is only a guide to finding them."
+    }
+  },
+  {
+    "group": "earwig_vs_rovebeetle",
+    "left": {
+      "media_id": "med:777058962",
+      "trait_id": "forceps",
+      "prompt": {
+        "zh-CN": "外露的腹部末端伸出一对粗壮的尾铗，每一支都从宽厚的基部收细，尖端略弯。",
+        "en": "The exposed abdomen ends in a pair of stout forceps. Each arm narrows from a broad base to a gently curved tip."
+      },
+      "visible": {
+        "zh-CN": "从蠼螋外露的暗红色腹节看到末端，那里伸出一对分开的尾铗，基部粗，尖端细而弯。",
+        "en": "Follow the earwig’s exposed dark red segments to a pair of separated forceps. Each arm has a stout base and a slender curved tip."
+      },
+      "image_sha256": "8c064db4da1a5b1184f47a37b00605bdd4cd95ba468789d4148be8c184a74080"
+    },
+    "right": {
+      "media_id": "med:777547259",
+      "trait_id": "segment",
+      "prompt": {
+        "zh-CN": "一连串外露的腹节向末端收窄，末端只伸出短小的尖突。",
+        "en": "A series of exposed abdominal segments tapers towards the tip. Only short, narrow points project from the end."
+      },
+      "visible": {
+        "zh-CN": "隐翅虫的腹部向画面左侧伸出，露出的腹节逐渐变窄。末端的短小尖突与蠼螋粗大的弯钳形状不同。",
+        "en": "The rove beetle’s exposed abdominal segments taper to the left of the photo. The small points at the tip lack the thick, curved outline of the earwig’s forceps."
+      },
+      "image_sha256": "855729e2d3f8ebf9563b0beebc53f6663c58ab931489d1774a5d2503e70d6aa4"
+    },
+    "limit": {
+      "zh-CN": "两者都有外露腹节。看清腹末轮廓才能作这项比较，阴影里的细小突起不宜进一步定名。",
+      "en": "Both show exposed abdominal segments. Check the entire tip before comparing shapes. The tiny projections in shadow cannot be identified more precisely here."
+    }
+  },
+  {
+    "group": "robberfly_vs_sphecidwasp",
+    "left": {
+      "media_id": "med:777605696",
+      "trait_id": "bristled_legs",
+      "prompt": {
+        "zh-CN": "两只大复眼之间伸出短触角。头旁两条长足上有突出的粗刚毛。",
+        "en": "Short antennae project between two large compound eyes. Stout bristles stand out on the long legs beside the head."
+      },
+      "visible": {
+        "zh-CN": "食虫虻头侧向上伸的两条红黑色长足生有突出的粗刚毛。真正的触角很短，位于两只大复眼之间。",
+        "en": "Two long red-and-black legs rise beside the robber fly’s head and bear conspicuous bristles. The short antennae sit between its large eyes."
+      },
+      "image_sha256": "e17d35da541ccec7543f55257d15c57cee15a823a43b28938f0ddee3cbd41d85"
+    },
+    "right": {
+      "media_id": "med:774926649",
+      "trait_id": "antenna",
+      "prompt": {
+        "zh-CN": "两根黑色触角从头部向外弯成两道长弧，每根的长度都明显超过头宽。",
+        "en": "Two black antennae sweep out from the head in long arcs. Each is distinctly longer than the head is wide."
+      },
+      "visible": {
+        "zh-CN": "泥蜂头朝画面下方，两根黑色触角从头前伸出，向两侧画出长弧，长度明显超过头宽。",
+        "en": "The wasp faces down the photo. Two black antennae sweep out from the front of its head in long arcs, each longer than the head is wide."
+      },
+      "image_sha256": "fd73c76c4b3ce82aeeb536a733173a32a90ac4c86aa5a367d5137bd54605f299"
+    },
+    "limit": {
+      "zh-CN": "从头部确认触角的起点。粗刚毛也见于其他昆虫，背面视角下难以核对平衡棒和蜂腰。",
+      "en": "Check where the antennae attach. Other insects can have bristly legs. These dorsal views make the fly’s halteres and the wasp’s waist difficult to check."
+    }
+  },
+  {
+    "group": "beefly_vs_bumblebee",
+    "left": {
+      "media_id": "med:777540160",
+      "trait_id": "vein",
+      "prompt": {
+        "zh-CN": "深色翅前缘下方，几条弯曲的长脉伸到翅缘。腹部两侧有一圈醒目的橙色密毛。",
+        "en": "Several long, curving veins reach the margin beneath a dark leading edge. A dense fringe of orange hairs runs along both sides of the abdomen."
+      },
+      "visible": {
+        "zh-CN": "看蜂虻伸向画面左侧的翅。深色前缘下方有长而弯曲的翅脉，多条脉一直伸到翅缘。",
+        "en": "Inspect the bee fly’s wing extending to the left of the photo. Long veins curve below the dark leading edge. Several reach the wing margin."
+      },
+      "image_sha256": "f481544eb3509a1b3f7908ed203abd69180eb17da14e408ac6a69b4f3ec7ea7c"
+    },
+    "right": {
+      "media_id": "med:777864994",
+      "trait_id": "antenna",
+      "prompt": {
+        "zh-CN": "头前有一根明显伸长的黑色触角。翅面中段的脉围成一簇紧密相邻的小格。",
+        "en": "A long black antenna projects conspicuously from the head. Veins form a tight cluster of adjoining small cells near the middle of the wing."
+      },
+      "visible": {
+        "zh-CN": "熊蜂头前有一根黑色长触角斜伸向右下。再看向左展开的翅，中段的脉围出一簇紧邻的小格。",
+        "en": "A long black antenna projects down and right from the bumble bee’s head. On the wing extending left, veins form a cluster of small adjoining cells near the middle."
+      },
+      "image_sha256": "349e91871431c510ce40e6a69cc1a45ce3087a4403e196538c819c37be78ab39"
+    },
+    "limit": {
+      "zh-CN": "两者都有密毛。蜂虻头前细节失焦，无法量准触角。熊蜂翅有重叠，不能把画面上的翅数直接当作翅对数。",
+      "en": "Both insects are hairy. The bee fly’s antennae are out of focus, and the bumble bee’s wings overlap. Counting visible outlines can give the wrong number of wing pairs."
+    }
+  }
+]

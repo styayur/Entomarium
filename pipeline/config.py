@@ -22,8 +22,8 @@ for _d in (CACHE, DERIVED, RAW, RELEASE_TAXA, RELEASE_MEDIA, RELEASE_QUIZ, MANIF
            APP_ASSETS / "thumbs", APP_ASSETS / "full"):
     _d.mkdir(parents=True, exist_ok=True)
 
-VERSION = "0.3.0"
-USER_AGENT = "Entomarium/0.3 (data pipeline; https://github.com/styayur/Entomarium)"
+VERSION = "0.4.0"
+USER_AGENT = "Entomarium/0.4 (data pipeline; https://github.com/styayur/Entomarium)"
 INAT_BASE = "https://api.inaturalist.org/v1"
 INAT_PHOTO_BASE = "https://inaturalist-open-data.s3.amazonaws.com/photos"
 
@@ -53,7 +53,7 @@ WEBP_FULL_Q = 84
 PHASH_MAX_DIST = 8           # near-duplicate threshold (64-bit hamming)
 
 # --- Collection targets ---
-# Order -> iNaturalist taxon id. 12 orders (spec P2).
+# Collection scope. Teaching and quizzes use independently reviewed evidence.
 TARGET_ORDERS: dict[str, dict] = {
     "Lepidoptera":  {"id": 47157, "zh": "鳞翅目"},
     "Hymenoptera":  {"id": 47201, "zh": "膜翅目"},
@@ -67,6 +67,18 @@ TARGET_ORDERS: dict[str, dict] = {
     "Phasmatodea":  {"id": 47198, "zh": "竹节虫目"},  # iNat: Phasmida
     "Neuroptera":   {"id": 48763, "zh": "脉翅目"},
     "Dermaptera":   {"id": 47793, "zh": "革翅目"},
+    "Trichoptera":  {"id": 62164, "zh": "毛翅目"},
+    "Ephemeroptera": {"id": 48011, "zh": "蜉蝣目"},
+    "Psocodea":     {"id": 83187, "zh": "啮虫目"},
+    "Plecoptera":   {"id": 47504, "zh": "襀翅目"},
+    "Megaloptera":  {"id": 47864, "zh": "广翅目"},
+    "Mecoptera":    {"id": 49369, "zh": "长翅目"},
+    "Zygentoma":    {"id": 48301, "zh": "衣鱼目"},
+    "Thysanoptera": {"id": 83201, "zh": "缨翅目"},
+    "Raphidioptera": {"id": 47794, "zh": "蛇蛉目"},
+    "Embioptera":   {"id": 56834, "zh": "纺足目"},
+    "Siphonaptera": {"id": 83204, "zh": "蚤目"},
+    "Strepsiptera": {"id": 83202, "zh": "捻翅目"},
 }
 
 # Per-order discovery budget (observations fetched to discover species+media).

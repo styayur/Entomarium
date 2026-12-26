@@ -52,18 +52,25 @@ def load_jsonl(p: Path) -> list[dict]:
 def build_taxa(resolved: dict, order_zh: dict) -> list[dict]:
     """Species-level taxon records + 12 order nodes, with honest name provenance."""
     taxa: list[dict] = []
+    # Order names come from the source hierarchy and checked usage.
+    names_by_order = {order: ref for ref in json.loads((config.RELEASE_TAXA/"order-names.json").read_bytes())["references"] for order in ref["names"]}
+    order_checks = {row["id"]:row["checked"] for row in
+                    (json.loads(line) for line in (config.DATA/"intake"/"taxa.jsonl").read_bytes().splitlines())
+                    if row["rank"]=="order"}
     # order nodes
     for name, zh in order_zh.items():
         tid = config.TARGET_ORDERS[name]["id"]
+        if name in names_by_order and names_by_order[name]["names"][name] != zh:
+            raise ValueError("inconsistent display name "+name)
         taxa.append({
             "taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order",
             "lineage": {"class": {"taxon_id": "inat:47158", "scientific_name": "Insecta", "rank": "class"},
                         "order": {"taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order"}},
-            "common_names": {"zh-CN": {"value": zh, "verification": "literature", "source": "standard Chinese ordinal names"},
+            "common_names": {"zh-CN": {"value": zh, "verification": "literature", "source": names_by_order.get(name,{}).get("url","standard Chinese ordinal names")},
                              "en": {"value": name, "verification": "literature", "source": "scientific name"}},
             "is_accepted": True,
             "provenance": {"source": "inaturalist", "source_record_id": str(tid),
-                            "backbone": "iNaturalist taxonomy", "retrieved_at": BASE_TIME},
+                            "backbone": "iNaturalist taxonomy", "retrieved_at": order_checks[tid]},
         })
     # canonical ordinal name per iNaturalist order id (some sources use synonyms,
     # e.g. iNat names order 47198 "Phasmida" while we standardise on "Phasmatodea").
@@ -235,8 +242,11 @@ def main() -> int:
     taxonomy = build_tree(taxa, media)
     quizzes, qstats = quizmod.build_quizzes(media, order_zh)
 
-    gates = validate(taxa, media, quizzes)
+    from .practice import build_practice
     atlas = load_atlas()
+    practice = build_practice(media,atlas,quizzes)
+    qstats["by_split"] = {s: sum(q["split"] == s for q in quizzes) for s in ("train","test")}
+    gates = validate(taxa, media, quizzes)
     validate_atlas(atlas, media)
     validate_release(taxa, media, quizzes, config.APP_ASSETS.parent)
     imaged = {m["taxon_id"] for m in media}
@@ -275,7 +285,7 @@ def main() -> int:
         "min_confusable(12)": "pass" if confusable_groups >= 12 else "fail",
     }
 
-    gate_status.update({"taxonomy_graph":"pass", "family_evidence":"pass", "atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
+    gate_status.update({"practice_evidence":"pass","taxonomy_graph":"pass", "family_evidence":"pass", "atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
     hard_fail = hard_fail or any(v != "pass" for v in gate_status.values())
     if hard_fail:
         print("HARD-GATE: FAIL", gate_status, gates)
@@ -312,7 +322,8 @@ def main() -> int:
 
     dump(APP_DATA / "atlas.json", atlas)
     dump(APP_DATA / "taxonomy.json",taxonomy)
-    files = ["taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
+    dump(APP_DATA / "practice.json",practice)
+    files = ["practice","taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
     checksums = {name+".json": sha256_file(APP_DATA / (name+".json")) for name in files}
     manifest = {
         "version": config.VERSION, "generated_at": max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media),
@@ -320,6 +331,7 @@ def main() -> int:
                    "species_taxa": species_taxa,
                    "families": len({t["lineage"]["family"]["taxon_id"] for t in species}),
                    "genera": len({t["lineage"]["genus"]["taxon_id"] for t in species}),
+                   "practice_items":len(practice["items"]),"practice_modes":len({i["mode"] for i in practice["items"]}),
                    "family_keys":len(taxonomy["families"]), "nodes":len(taxonomy["nodes"]),
                    "synonyms":sum(len(x["synonyms"]) for x in taxonomy["nodes"]),
                    "traits": len(atlas["traits"]), "hotspots": len(atlas["hotspots"]),

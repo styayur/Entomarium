@@ -45,6 +45,11 @@ def main() -> int:
     quizzes = load("quizzes.json")
     manifest = load("manifest.json")
 
+    from pipeline.practice import build_practice
+    practice = build_practice(media,load("atlas.json"),quizzes)
+    if practice!=load("practice.json") or quizzes!=load("quizzes.json"):
+        raise ValueError("practice evidence or observation split mismatch")
+    GATES["practice_evidence"] = "pass"
     from pipeline.tree import build_tree
     if build_tree(taxa,media) != load("taxonomy.json"):
         raise ValueError("taxonomy snapshot differs from reviewed evidence")

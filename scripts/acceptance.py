@@ -33,6 +33,8 @@ CCBY_VERSIONS = {"1.0", "2.0", "3.0", "4.0"}
 CANON_ORDERS = {"Blattodea","Coleoptera","Dermaptera","Diptera","Hemiptera","Hymenoptera",
                 "Lepidoptera","Mantodea","Neuroptera","Odonata","Orthoptera","Phasmatodea"}
 
+ADDITIONAL_ORDERS = {"Trichoptera","Ephemeroptera","Psocodea","Plecoptera","Megaloptera","Mecoptera",
+                     "Zygentoma","Thysanoptera","Raphidioptera","Embioptera","Siphonaptera","Strepsiptera"}
 CHECKS: list[dict] = []
 MEAS: dict = {}
 
@@ -91,7 +93,7 @@ def main() -> int:
     check("min_media(240)", len(media) >= 240, f"media={len(media)}")
     check("min_quizzes(120)", len(quizzes) >= 120, f"quizzes={len(quizzes)}")
     check("min_confusable(12)", conf_groups >= 12, f"groups={conf_groups}")
-    check("orders_are_canonical_12", set(orders) <= CANON_ORDERS and len(orders) >= 12,
+    check("orders_are_canonical_12", CANON_ORDERS <= set(orders) and set(orders)==CANON_ORDERS | ADDITIONAL_ORDERS,
           f"orders={orders}")
 
     mc = manifest.get("counts", {}) or {}
@@ -102,13 +104,22 @@ def main() -> int:
           f"stored={mc.get('confusable_groups')} actual={conf_groups}")
 
     # ---- data-file checksums vs manifest ----
-    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json", "taxonomy.json"):
+    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json", "taxonomy.json", "practice.json"):
         stored = (manifest.get("checksums") or {}).get(f)
         check(f"checksum.{f}", bool(stored) and (D / f).exists() and sha256_file(D / f) == stored)
     required = {"json_schema","license_compliance","provenance_complete","hierarchy_consistency",
                 "no_restricted_in_release","referential_integrity","answer_consistency","train_test_disjoint",
                 "no_exact_duplicates","media_files_present","min_orders(12)","min_species(120)","min_images(240)",
-                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers","taxonomy_graph","family_evidence"}
+                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers","taxonomy_graph","family_evidence","practice_evidence"}
+    practice=load(D,"practice.json")["items"]
+    check("practice.modes",len({q["mode"] for q in practice})==5 and len(practice)==mc["practice_items"] and len({q["id"] for q in practice})==len(practice))
+    check("practice.answers",all(q["options"].count(q["answer"])==1 and len(q["options"])==len(set(q["options"])) for q in practice))
+    regions={h["id"]:h for h in load(D,"atlas.json")["hotspots"]}
+    photos={m["media_id"]:m for m in media}
+    check("practice.links",all((q.get("group") or regions[q["spot"]]["media_id"]==q["mediaIds"][0]) and all(photos[mid]["adult_key"] for mid in q["mediaIds"]) for q in practice))
+    by_split={s:{o for q in practice if q["split"]==s for o in q["observationIds"]} |
+              {photos[mid]["source_record_id"] for q in quizzes if q["split"]==s for mid in q["media_ids"]} for s in ("train","test")}
+    check("practice.observations",all(by_split.values()) and by_split["train"].isdisjoint(by_split["test"]))
     tree = load(D,"taxonomy.json")
     check("tree.identity",tree.get("schema_version")==1 and len(tree["nodes"])==mc["nodes"] and
           len(tree["families"])==mc["family_keys"] and len(tree["families"])>=7 and

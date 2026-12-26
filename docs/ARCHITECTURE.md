@@ -15,3 +15,7 @@ The store indexes photos and taxon IDs, separates progress and favourites from s
 ## Verification boundary
 
 The schema describes shape. pipeline/intake.py binds observation evidence to input rows. pipeline/atlas.py checks language, citation IDs, rule coverage and image coordinates. pipeline/release_checks.py checks file bytes, ancestry, licences, observation splits and unambiguous options. scripts/verify-release.py compares attribution and manifest status. scripts/acceptance.py rereads exported data without installation. The deployment job depends on all data, app and browser jobs. CI cannot certify biological identity or actual visual observability.
+
+## Practice
+
+The offline build joins verified regions and paired examples to photographs. Every scored answer has a unique option and a review path. Training and test sets are disjoint at observation level, including both sides of a comparison. Transfer additionally checks both photo and observation history. Practice loads on demand and the worker verifies its digest. Browser-only progress is versioned and import is validated before writing any of the three storage keys.

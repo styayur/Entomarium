@@ -13,7 +13,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const hero = document.createElement('section'); hero.className = 'hero';
   const m = getMode();
   hero.innerHTML = `
-    <p class="kicker">Entomarium · v${ds.manifest.version} — Taxonomy</p>
+    <p class="kicker">Entomarium · v${ds.manifest.version} — Discernment</p>
     <h1>${m === 'en' ? 'Identify a real insect specimen' : m === 'zh-CN' ? '观察一件昆虫标本' : '昆虫观察室 · Specimen study'}</h1>
     <p class="sub">${m === 'en' ? 'Inspect the wings, antennae and legs. Which order fits the evidence?' : '放大照片，观察翅、触角和足，再试着判断它属于哪个目。'}</p>`;
   root.appendChild(hero);
@@ -37,6 +37,8 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
 
   const modes = document.createElement('nav'); modes.className = 'mode-grid';
   const items: [string, string, string][] = [
+    ['practice', '练习 Train', '辨识、推理与盲检索'],
+    ['progress', '进度 Progress', '复习与本地存档'],
     ['taxonomy', '分类 Taxonomy', '按目归置标本'],
     ['morphology', '形态 Morphology', '放大观察翅与触角'],
     ['comparison', '对比 Compare', '易混淆组合辨析'],
@@ -53,6 +55,6 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   root.appendChild(modes);
 
   const stats = document.createElement('p'); stats.className = 'home-stats faint center';
-  stats.innerHTML = `${ds.manifest.counts.orders} ${s('order')} · ${ds.manifest.counts.species} ${s('species')} · ${ds.manifest.counts.media} ${m === 'en' ? 'photos' : '影像'} · ${ds.manifest.counts.quizzes} quiz`;
+  stats.innerHTML = `${ds.manifest.counts.orders} ${s('order')} · ${ds.manifest.counts.species} ${s('species')} · ${ds.manifest.counts.media} ${m === 'en' ? 'photos' : '影像'} · ${ds.manifest.counts.practice_items} ${m === 'en' ? 'exercises' : '练习'}`;
   root.appendChild(stats);
 }

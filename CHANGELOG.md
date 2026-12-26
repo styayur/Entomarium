@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · Discernment
+
+- Bring 24 orders into the gallery. Keep adult keys within their documented scope.
+- Add five modes with photo-linked feedback, delayed review, unseen observations and portable local progress.
+- Repartition three paired comparisons to prevent leakage across training and transfer.
+
 ## 0.3.0 · Taxonomy
 
 - Explore a bilingual tree of 724 nodes, inspect the name evidence and follow a checked branch to a specimen or an adult family comparison.
