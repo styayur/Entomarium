@@ -45,8 +45,10 @@ try {
     await registration.update();
     return activated;
   });
-  await page.reload({waitUntil:'networkidle'});
+  // The first worker did not reload on controllerchange. Later versions do.
+  if (oldVersion === '0.1.0') await page.reload({waitUntil:'networkidle'});
   await page.waitForFunction(v=>document.querySelector('.kicker')?.textContent.includes(v),newVersion);
+  await page.waitForLoadState('networkidle');
   assert.equal(await progress(),original);
   const keys=await page.evaluate(()=>caches.keys());
   assert(keys.every(k=>!k.startsWith('entomarium-v'+oldVersion)));

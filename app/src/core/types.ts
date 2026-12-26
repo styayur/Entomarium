@@ -110,7 +110,22 @@ export interface Manifest {
   gate_status: Record<string, 'pass' | 'fail' | string>;
 }
 
+export interface TaxonomyNode {
+  id: string; parent: string|null; rank: string; name: string; zh?: string; en?: string;
+  synonyms: string[]; status: 'source'|'aligned'|'review'|'conflicting'; accepted?: string;
+  authority?: string; reference?: string; notes: string[]; count: number;
+}
+export interface FamilyArm {family:string; media_id:string; features:LocalizedText; image_sha256:string}
+export interface FamilyKey {
+  id:string; order:string; left:FamilyArm; right:FamilyArm; limit:LocalizedText;
+  confidence:'moderate'; sources:{url:string;title:string}[];
+}
+export interface Taxonomy {
+  schema_version:1; nodes:TaxonomyNode[]; families:FamilyKey[];
+  source:{history?:{id:string;source:string;display:string}[]; changes?:string; release:string; citation:string; license:string; retrieved:string; doi:string};
+}
 export interface Dataset {
+  taxonomy: Taxonomy;
   atlas: Atlas;
   taxa: Taxon[];
   media: Media[];

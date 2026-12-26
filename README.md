@@ -1,6 +1,6 @@
 # Entomarium · Morphology 形态
 
-**v0.2.0 development branch.** The current publication state and the reproducible
+**v0.3.0 Taxonomy** The current publication state and the reproducible
 baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
 [licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).

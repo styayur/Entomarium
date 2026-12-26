@@ -202,7 +202,15 @@ summary { cursor: pointer; color: var(--accent); }
 [data-theme=dark] .seg button[aria-pressed=true] { color: var(--desk); }
 .brand { gap: 4px; }
 .brand b { font-size: 1.3rem; }
-.nav button { padding-inline: 9px; }
+.nav button { padding-inline: 6px; }
+@media (min-width: 1051px) and (max-width: 1240px) {
+  .topbar .wrap { flex-wrap: wrap; gap: 6px; }
+  .topbar .brand { margin-right:auto; }
+  .nav { order:4; width:100%; justify-content:center; }
+}
+@media (min-width: 1241px) {
+  .topbar .wrap { gap:10px; }
+}
 @media (min-width: 900px) {
   :is(.quick,.play-area) .quizcard { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px 34px; grid-template-rows: auto 1fr auto; }
   :is(.quick,.play-area) .quizcard-stage { grid-area: 1 / 1 / 4 / 2; }

@@ -44,6 +44,7 @@ const manifest = { version: import.meta.env.VITE_RELEASE_VERSION, generated_at: 
 const morphology = { trait_groups: {}, order_diag: {}, dichotomy_key: { intro_zh: '', intro_en: '', start: '', nodes: {}, leaves: {} }, comparison_notes: {}, verification: 'curated', reference_works: [] };
 
 const FILES: Record<string, unknown> = {
+  'taxonomy.json': {schema_version:1,nodes:[],families:[]},
   'atlas.json': { schema_version: 1, traits: [], hotspots: [], key: [], sources: {} },
   'manifest.json': manifest, 'taxa.json': taxa, 'media.json': media,
   'quizzes.json': quizzes, 'orders.json': orders, 'morphology.json': morphology,

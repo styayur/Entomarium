@@ -16,7 +16,7 @@ test.describe('mobile viewport 390x844', () => {
     await page.goto('./');
     await expect(page.locator('.brand')).toBeVisible();
     await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
-    for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about']) {
+    for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'tree', 'collection', 'about']) {
       await expect(page.locator(`.nav button[data-route="${r}"]`)).toBeAttached();
     }
     expect(await noHorizontalOverflow(page)).toBe(true);
@@ -30,6 +30,7 @@ test.describe('desktop viewport 1280x800', () => {
     await expect(page.locator('.brand')).toBeVisible();
     await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
     expect(await noHorizontalOverflow(page)).toBe(true);
+    expect(await page.locator('nav.nav').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true);
     // navigating modes keeps the page non-overflowing
     await page.evaluate(() => { location.hash = '#/collection'; });
     await expect(page.locator('.section-title').first()).toBeVisible({ timeout: 10_000 });

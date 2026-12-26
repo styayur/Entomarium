@@ -39,7 +39,7 @@ function fold(title: string) {
   return d;
 }
 
-function credit(m: Media) {
+export function credit(m: Media) {
   const d = fold(text('影像来源与许可', 'Photo credit & licence'));
   const { license, attribution } = m;
   d.className = 'wb-credit';
@@ -196,6 +196,9 @@ function specimenInfo(media: Media) {
     info.append(details);
   }
   if (!media.species) info.append(el('p', 'muted', text('种级身份未确认。', 'Species unresolved.')));
+  const tree = el('a','wb-tree',text('查看分类位置','Locate in tree')+' →');
+  tree.href = '#/tree?taxon='+encodeURIComponent(media.taxon_id);
+  info.append(tree);
   return info;
 }
 

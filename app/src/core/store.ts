@@ -1,4 +1,4 @@
-import type { Dataset, Media, QuizItem, Taxon, Manifest, MorphologyPayload, Atlas } from './types';
+import type { Dataset, Media, QuizItem, Taxon, Manifest, MorphologyPayload, Taxonomy, Atlas } from './types';
 import { idbGet, idbSet } from './db';
 
 const BASE = import.meta.env.BASE_URL || '/';
@@ -66,15 +66,16 @@ export async function load(): Promise<Dataset> {
     throw Error('正在切换数据版本，请稍候再刷新。 / Updating the collection. Reload shortly.');
   }
   const get = <T>(name: string) => fetchJSON<T>(name, manifest.version + ':' + manifest.checksums[name] + ':' + name);
-  const [taxa, media, quizzes, orders, morphology, atlas] = await Promise.all([
+  const [taxa, media, quizzes, orders, morphology, atlas, taxonomy] = await Promise.all([
     get<Taxon[]>('taxa.json'),
     get<Media[]>('media.json'),
     get<QuizItem[]>('quizzes.json'),
     get<Array<{ name: string; zh: string }>>('orders.json'),
     get<MorphologyPayload>('morphology.json'),
     get<Atlas>('atlas.json'),
+    get<Taxonomy>('taxonomy.json'),
   ]);
-  dataset = { taxa, media, quizzes, orders, morphology, atlas, manifest };
+  dataset = { taxa, media, quizzes, orders, morphology, atlas, taxonomy, manifest };
   if (navigator.onLine === false && 'caches' in window) {
     const names = (await caches.keys()).filter(key=>key.startsWith('entomarium-v'+manifest.version+'-'));
     const urls = new Set((await Promise.all(names.map(async name=>(await caches.open(name)).keys())))

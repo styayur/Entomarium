@@ -16,9 +16,14 @@ test('no console errors, failed requests, or 4xx/5xx same-origin responses acros
 
   await page.goto('./');
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
-  for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about', 'home']) {
+  for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'tree', 'family', 'collection', 'about', 'home']) {
     await page.evaluate((h) => { location.hash = '#/' + h; }, r);
     await page.waitForTimeout(300);
+    // Finish decoding each visible specimen before navigating away. Cancelling
+    // an active image fetch could hide a real transfer error on a slow link.
+    await page.locator('main img').evaluateAll(images => Promise.all(images
+      .filter(img=>img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom>0)
+      .map(img=>(img as HTMLImageElement).decode())));
   }
 
   expect(pageErrors, 'pageerror:\n' + pageErrors.join('\n')).toEqual([]);

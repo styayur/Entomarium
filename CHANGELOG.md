@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.2.0 · Morphology (candidate)
+## 0.3.0 · Taxonomy
+
+- Explore a bilingual tree of 724 nodes, inspect the name evidence and follow a checked branch to a specimen or an adult family comparison.
+- Add 97 photographs, 39 terms and 65 local marks. Start downloading the first photograph in parallel with the corpus.
+
+## 0.2.0 · Morphology
 
 - Versioned observation evidence, checked photo regions, adult key with uncertainty and backtracking, dual image bench and bilingual glossary.
 - Frozen incremental intake with two-level licence checks. Quarantine disputed determinations and hidden evidence.

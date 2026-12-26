@@ -24,10 +24,19 @@ def validate_tree(tree, media):
     require(tree["schema_version"] == 1 and tree["source"] == read("col-source.json"), "taxonomy version")
     require(tree["source"]["license"] == "https://creativecommons.org/licenses/by/4.0/", "external rights")
     seen, counts, accepted = set(), Counter(), set()
+    aliases = read("col-synonyms.json")
+    matches = {f"inat:{r['inat']}":r for r in (json.loads(l) for l in (ROOT/"col-match.jsonl").read_bytes().splitlines())}
     for tid, n in nodes.items():
         require(n["rank"] in RANKS and n["name"] and re.fullmatch("inat:[0-9]+",tid), "invalid node")
         if n["status"] == "aligned":
             require(n["rank"] == "species" and n["authority"] not in accepted, "duplicate accepted taxon")
+            match = matches.get(tid)
+            require(match and match["scope"] == "name_and_lineage_match_only" and match["name"] == n["name"]
+                    and "COL:"+match["target"]["key"] == n["authority"]
+                    and match["target"]["name"] == n.get("accepted"), "unverified accepted name")
+            records = aliases.get(match["target"]["key"], [])
+            require(records == n.get("synonymRecords") and n["synonyms"] == [row["name"] for row in records],
+                    "unverified synonym")
             accepted.add(n["authority"])
         else:
             require(not n["synonyms"] and not n.get("accepted"), "unsupported external assignment")
@@ -57,6 +66,8 @@ def validate_tree(tree, media):
         require(len(k["sources"]) >= 2 and all(s["title"] and s["url"].startswith("https://") for s in k["sources"]), "missing key references")
         for side in ("left","right"):
             arm = k[side]
+            routes = [n for n in nodes.values() if n["rank"]=="family" and n["name"]==arm["family"]]
+            require(len(routes)==1 and nodes[routes[0]["parent"]]["name"]==order, "missing family route")
             m = photos[arm["media_id"]]
             require(m["order"] == order and m["family"] == arm["family"] and m["adult_key"]
                     and m["species"] and m["identification_confidence"] == "research_grade"

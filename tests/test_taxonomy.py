@@ -32,6 +32,16 @@ class TaxonomyTests(TestCase):
     def test_duplicate_accepted_concept(self):
         self.aligned[1]["authority"]=self.aligned[0]["authority"]
         self.reject()
+    def test_unverified_extra_synonym(self):
+        self.aligned[0]["synonyms"].append("made up")
+        self.reject()
+    def test_missing_accepted_name(self):
+        del self.aligned[0]["accepted"]
+        self.reject()
+    def test_missing_family_destination(self):
+        family=self.data["families"][0]["left"]["family"]
+        next(n for n in self.nodes if n["name"]==family)["name"]="absent"
+        self.reject()
     def test_review_only_cannot_claim_synonym(self):
         next(x for x in self.nodes if x["status"]=="review")["synonyms"]=["unverified"]
         self.reject()
