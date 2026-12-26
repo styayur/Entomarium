@@ -4,9 +4,15 @@
   "title": "Entomarium Media",
   "description": "A redistributable image record. Provenance, per-photo license and integrity hashes are mandatory. Distinguishes entity specimen from field observation photo.",
   "type": "object",
-  "required": ["media_id", "kind", "source", "source_record_id", "license", "attribution", "fetched_at", "integrity", "image", "taxon_id", "review"],
+  "required": ["media_id", "kind", "source", "source_record_id", "license", "attribution", "fetched_at", "integrity", "image", "taxon_id", "review", "adult_key"],
   "additionalProperties": false,
   "properties": {
+    "adult_key": { "type": "boolean", "description": "Eligible to explore adult forms. Not evidence of age." },
+    "sex": {"enum": [null,"male","female"]},
+    "life_stage": {"enum": [null,"adult","teneral","pupa","nymph","larva","egg","juvenile","subimago"]},
+    "observation_license": {"type": ["string","null"]},
+    "source_download_url": {"type": "string","format":"uri"},
+    "annotation_source": {"type": ["string","null"]},
     "media_id": { "type": "string", "pattern": "^med:[0-9A-Za-z_.-]+$" },
     "kind": { "enum": ["specimen", "observation", "illustration"], "description": "specimen = pinned/实体标本; observation = 野外观察照片; illustration = 原创绘图" },
     "source": { "enum": ["inaturalist", "wikimedia", "smithsonian", "entomarium-original"] },
@@ -76,7 +82,7 @@
       "required": ["sha256_original"],
       "additionalProperties": false,
       "properties": {
-        "sha256_original": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sha256_original": { "description":"Legacy name. Digest of the input rendition at source_download_url, not necessarily the full resolution original.", "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "bytes_original": { "type": "integer" }
       }
     },

@@ -1,0 +1,6 @@
+# Text released and checksummed across Windows and Linux must be LF-stable.
+app/public/data/*.json text eol=lf
+data/**/*.json text eol=lf
+data/intake/*.jsonl text eol=lf
+*.webp binary
+*.png binary

@@ -80,7 +80,7 @@ def main() -> int:
     # ---- counts ----
     orders = sorted({m.get("order") for m in media if m.get("order")})
     species = len({m.get("species") for m in media if m.get("species")})
-    species_taxa = len({m.get("taxon_id") for m in media})
+    species_taxa = len({m.get("taxon_id") for m in media if m.get("species")})
     conf_groups = len({q.get("confusable_group") for q in quizzes if q.get("confusable_group")})
     MEAS["counts"] = {"orders": len(orders), "orders_list": orders,
                       "species_by_name": species, "species_taxa": species_taxa,
@@ -102,11 +102,25 @@ def main() -> int:
           f"stored={mc.get('confusable_groups')} actual={conf_groups}")
 
     # ---- data-file checksums vs manifest ----
-    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json"):
+    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json"):
         stored = (manifest.get("checksums") or {}).get(f)
-        if stored:
-            check(f"checksum.{f}", (D / f).exists() and sha256_file(D / f) == stored,
-                  f"stored={stored[:12]}…")
+        check(f"checksum.{f}", bool(stored) and (D / f).exists() and sha256_file(D / f) == stored)
+    required = {"json_schema","license_compliance","provenance_complete","hierarchy_consistency",
+                "no_restricted_in_release","referential_integrity","answer_consistency","train_test_disjoint",
+                "no_exact_duplicates","media_files_present","min_orders(12)","min_species(120)","min_images(240)",
+                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers"}
+    check("manifest.gates", required <= set(manifest.get("gate_status", {})) and all(v=="pass" for v in manifest["gate_status"].values()))
+    for m in media:
+        for size, directory in (("full","full"), ("thumb","thumbs")):
+            rel = m["files"][size+"_webp"]
+            if not re.fullmatch("assets/"+directory+"/med_[0-9]+[.]webp", rel) or not (A/rel).resolve().is_relative_to(A.resolve()):
+                print("Invalid asset path", file=sys.stderr)
+                return 2
+    check("integrity.asset_bytes", all(
+        (A / m["files"][size+"_webp"]).is_file() and
+        sha256_file(A / m["files"][size+"_webp"]) == m["files"][size+"_sha256"]
+        for m in media for size in ("full", "thumb")))
+    check("quiz.unambiguous", all(len({o["option_id"] for o in q["options"]}) == len(q["options"]) for q in quizzes))
 
     # ---- licence family + version + tier + flags ----
     lic_bad_code = lic_bad_ver = lic_bad_tier = lic_noredist = lic_nourl = 0
@@ -196,11 +210,12 @@ def main() -> int:
         for mid in (q.get("media_ids") or []):
             if mid not in media_ids: q_orphan_media += 1
         opts = {o.get("option_id") for o in (q.get("options") or [])}
-        if q.get("options") and q.get("answer") and q["answer"] not in opts:
+        if not q.get("answer") or q["answer"] not in opts:
             q_bad_answer += 1
         if q.get("mode") in ("taxonomy", "comparison", "morphology") and not q.get("options"):
             q_missing_options += 1
     check("ref.quiz_media_ids_resolve", q_orphan_media == 0, f"orphan quiz media refs={q_orphan_media}")
+    check("ref.quiz_options_present", q_missing_options == 0)
     check("ref.quiz_answer_in_options", q_bad_answer == 0, f"answer not in options={q_bad_answer}")
 
     # ---- asset files present on disk ----

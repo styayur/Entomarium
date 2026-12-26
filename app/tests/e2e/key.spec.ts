@@ -32,3 +32,17 @@ test('collection reaches every photo, opens workbench and preserves photo on rel
   await page.reload();
   await expect(page.locator('.wb-meta h3')).toHaveText(name!);
 });
+
+test('hard exclusions apply to deep links and community names remain distinct', async ({page})=>{
+  await page.goto('./#/key?media=med%3A777826162');
+  await expect(page.locator('.key-stage')).toContainText('does not apply');
+  await expect(page.locator('[data-answer]')).toHaveCount(0);
+  const media = (await (await page.request.get('./data/media.json')).json()) as {media_id:string;taxon_id:string}[];
+  const bee = media.find(m=>m.taxon_id==='inat:47219')!;
+  await page.goto('./#/morphology?media='+encodeURIComponent(bee.media_id));
+  const meta=page.locator('.wb-meta');
+  await expect(meta).toContainText('Unverified community name');
+  await meta.locator('summary').click();
+  await expect(meta.locator('a').first()).toHaveAttribute('href',/^https:/);
+  await expect(meta).toContainText('西方蜜蜂');
+});

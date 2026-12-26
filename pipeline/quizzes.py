@@ -5,7 +5,7 @@ Design decisions to protect scientific integrity:
   correctly-identified species always sits in a known order). We do NOT ask
   species-level ID from a single photo (lookalikes) — that would exceed evidence.
 - Each media_id lands in exactly one train/test split (no leakage).
-- Comparison items only for the 6 curated confusable pairs (real images both sides).
+- Comparison items only for the curated confusable pairs (real images both sides).
 - Morphology items are knowledge/trend items (never fake pixel-localisation).
 
 Runs as part of build; also importable.
@@ -13,10 +13,23 @@ Runs as part of build; also importable.
 from __future__ import annotations
 import hashlib
 import json
-from typing import Optional
 
 from . import config
 from .knowledge import ORDER_DIAG, COMPARISON_NOTES
+
+
+# Visual decisions apply independently of community life-stage annotations.
+VISUAL_EXCLUSIONS = json.loads((config.DERIVED / "adult-exclusions.json").read_bytes())
+EXCLUDE = set(VISUAL_EXCLUSIONS) | {
+    "med:777826162", "med:777758545", "med:777266647", "med:777260432",
+    "med:777392127", "med:777884671",
+    "med:777956274",  # gall
+    "med:777756114", "med:777417605",  # diagnostic structures concealed
+    "med:777111313", "med:776179042", "med:776713992",  # oothecae
+    "med:777898425", "med:777946270", "med:777868701",  # juvenile, distant, rear view
+    "med:777720925", "med:777625388", "med:777890077",  # focus or occlusion
+    "med:776202186", "med:776296043", "med:776511867",
+}
 
 
 def _seed_int(s: str) -> int:
@@ -45,6 +58,8 @@ def _order_options() -> list[dict]:
 
 def build_quizzes(media: list[dict], orders: dict) -> tuple[list[dict], dict]:
     """media: normalized release records (with order, species, media_id, kind, pair)."""
+    media = [m for m in media if "quiz" in m["review"]["approved_for"] and m["media_id"] not in EXCLUDE
+             and m["species"] and m["identification_confidence"] == "research_grade"]
     quizzes: list[dict] = []
     media_split: dict[str, str] = {}   # enforce no cross-split media reuse
     errors: dict[str, int] = {"skipped_media": 0}
@@ -65,7 +80,7 @@ def build_quizzes(media: list[dict], orders: dict) -> tuple[list[dict], dict]:
             errors["skipped_media"] += 1
             continue
         qid = f"q:{m['media_id'].replace('med:', 'o')}"
-        sp_split = _split(qid)
+        sp_split = _split(m["source_record_id"])
         media_split[m["media_id"]] = sp_split
         diag = ORDER_DIAG[order]
         opts = _shuffled(_order_options(), qid)
@@ -101,22 +116,27 @@ def build_quizzes(media: list[dict], orders: dict) -> tuple[list[dict], dict]:
             if m["media_id"] in media_split:      # already used in a taxonomy item
                 continue
             qid = f"q:{m['media_id'].replace('med:', 'c')}"
-            split = _split(qid)
+            split = _split(m["source_record_id"])
             media_split[m["media_id"]] = split
-            # answer = this side's order; the other option = other side's order
-            other = "left" if side == "right" else "right"
-            opts = _shuffled([
-                {"option_id": p["left"]["order"], "label": {"zh-CN": ORDER_DIAG[p["left"]["order"]]["zh"], "en": p["left"]["order"]}},
-                {"option_id": p["right"]["order"], "label": {"zh-CN": ORDER_DIAG[p["right"]["order"]]["zh"], "en": p["right"]["order"]}},
-            ], qid)
+            # Within one order the two order names coincide. Ask which of
+            # the two recorded families supplied the image. No open-world ID.
+            same = p["left"]["order"] == p["right"]["order"]
+            rank = "family" if same else "order"
+            names = [p[k]["name" if same else "order"] for k in ("left", "right")]
+            opts = _shuffled([{"option_id": name, "label": {
+                "zh-CN": name if same else ORDER_DIAG[name]["zh"], "en": name}} for name in names], qid)
+            if m[rank] != names[0 if side == "left" else 1]:
+                raise ValueError(f"{pid}: inconsistent {side} reference")
             note = COMPARISON_NOTES[pid]
             quizzes.append({
                 "quiz_id": qid, "mode": "comparison", "type": "pair_discriminate",
                 "media_ids": [m["media_id"]], "confusable_group": pid,
-                "prompt": {"zh-CN": f"对比组「{p['zh']}」：这件应归为？", "en": f"Confusable set “{p['en']}”: which is this?"},
-                "options": opts, "answer": p[side]["order"],
+                "prompt": ({"zh-CN": f"「{p['zh']}」仅比较这两科。照片来自哪一科的记录？",
+                            "en": f"{p['en']} · Which of these two families is recorded for the photo?"} if same else
+                           {"zh-CN": f"「{p['zh']}」这件标本属于哪个目？", "en": f"{p['en']} · Which order?"}),
+                "options": opts, "answer": m[rank],
                 "explanation": {"zh-CN": note["zh"], "en": note["en"], "diagnostic_basis": note["basis"]},
-                "evidence": {"tier": "curated-teaching", "answer_rank": "order"},
+                "evidence": {"tier": "curated-teaching", "answer_rank": rank},
                 "split": split, "review": "auto",
             })
 
@@ -142,19 +162,18 @@ def build_quizzes(media: list[dict], orders: dict) -> tuple[list[dict], dict]:
 def _morph_item(order: str, diag: dict, qid: str) -> dict:
     # Build a 4-option "which is a defining feature" from the order's feature list,
     # with distractors drawn from OTHER orders' defining features.
-    others = [ORDER_DIAG[o]["features_en"][0] for o in ORDER_DIAG if o != order]
+    others = [d for o,d in ORDER_DIAG.items() if o != order]
     correct_en = diag["features_en"][0]
     correct_zh = diag["features_zh"][0]
-    distractors = _shuffled([f for f in others if f != correct_en], qid)[:3]
-    # pair en/zh loosely; zh label falls back to en for distractors
+    distractors = _shuffled([f for f in others if f["features_en"][0] != correct_en], qid)[:3]
     opts = [{"option_id": "a", "label": {"zh-CN": correct_zh, "en": correct_en}}]
     for i, d in enumerate(distractors, start=1):
-        opts.append({"option_id": chr(ord('b') + i - 1), "label": {"zh-CN": d, "en": d}})
+        opts.append({"option_id": chr(ord('b') + i - 1), "label": {"zh-CN": d["features_zh"][0], "en": d["features_en"][0]}})
     opts = _shuffled(opts, qid + "x")
     return {
         "quiz_id": qid, "mode": "morphology", "type": "trait_select", "media_ids": [],
-        "prompt": {"zh-CN": f"{diag['zh']}（{order}）的定义性特征是下列哪一项？",
-                   "en": f"Which is a defining feature of {order} ({diag['en']})?"},
+        "prompt": {"zh-CN": f"{diag['zh']}（{order}）的典型形态线索是下列哪一项？",
+                   "en": f"Which is a typical clue for {order} ({diag['en']})?"},
         "options": opts, "answer": "a",
         "explanation": {"zh-CN": "；".join(diag["features_zh"]) + f"。注意：{diag['caveat_zh']}",
                         "en": "; ".join(diag["features_en"]) + f". Note: {diag['caveat_en']}",

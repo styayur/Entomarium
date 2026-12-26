@@ -352,7 +352,7 @@ export function renderMorphology(root: HTMLElement) {
       if (adultKeyApplicable(m)) {
         key.href = '#/key?media=' + encodeURIComponent(m.media_id);
       } else {
-        key.textContent = text('成虫检索不适用于这份材料。', 'The adult key does not apply to this stage.');
+        key.textContent = text('成虫检索不适用于这份材料。', 'The adult key does not apply to this material.');
       }
       const guide = fold(text('缩放帮助', 'Zoom controls'));
       guide.append(el('p', 'muted', text('点选图片后用滚轮或加减键缩放，双指也可缩放。拖拽或用方向键平移，按 0 复位。',

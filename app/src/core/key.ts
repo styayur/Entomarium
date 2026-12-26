@@ -1,8 +1,7 @@
 import type { Decision, Media } from './types';
 
-const indirect = new Set(['med:777956274','med:777111313','med:776179042','med:776713992']);
 export function adultKeyApplicable(media: Media) {
-  return !indirect.has(media.media_id) && (!media.life_stage || ['adult','teneral'].includes(media.life_stage));
+  return media.adult_key === true && (!media.life_stage || ['adult','teneral'].includes(media.life_stage));
 }
 
 export type Answer = 'yes' | 'no' | 'unknown' | 'hidden';

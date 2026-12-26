@@ -49,6 +49,7 @@ export interface Taxon {
 export interface Media {
   sex?: string | null;
   life_stage?: string | null;
+  adult_key?: boolean;
   media_id: string;
   kind: 'specimen' | 'observation' | 'illustration';
   source: string;

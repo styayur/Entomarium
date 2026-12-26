@@ -24,6 +24,11 @@ PUB = ROOT / "app" / "public"
 DATA = PUB / "data"
 SCHEMA_DIR = ROOT / "data" / "schemas"
 
+sys.path.insert(0, str(ROOT))
+from pipeline import config
+from pipeline.atlas import validate_atlas
+from pipeline.release_checks import validate_release
+
 ALLOWED = {"cc0", "cc-by"}
 GATES: dict[str, str] = {}
 
@@ -40,11 +45,37 @@ def main() -> int:
     quizzes = load("quizzes.json")
     manifest = load("manifest.json")
 
+    validate_atlas(load("atlas.json"), media)
+    validate_release(taxa, media, quizzes, PUB)
+    GATES["verified_assets_and_evidence"] = "pass"
+    notices = json.loads((ROOT / "ATTRIBUTIONS.json").read_text(encoding="utf8"))
+    evidence = {str(p["photo"]): p for p in map(json.loads,
+        (ROOT / "data/intake/photos.jsonl").read_bytes().splitlines())}
+    legacy = json.loads((ROOT / "docs/audit/source-bytes.json").read_bytes())
+    old = [json.loads(line) for line in (ROOT/"data/derived/media.jsonl").read_bytes().splitlines()]
+    by_id = {m["media_id"]:m for m in old}
+    GATES["legacy_input_digests"] = "pass" if (
+        {r["media_id"] for r in legacy["records"]} == {m["media_id"] for m in old}
+        and all(r["match"] and r["http_status"] == 200 and
+                r["actual_sha256"] == r["expected_sha256"] == by_id[r["media_id"]]["integrity"]["sha256_original"]
+                for r in legacy["records"])) else "fail"
+    GATES["observation_credits"] = "pass" if all(
+        m["observer"] == evidence[m["photo_id"]]["observer"] and
+        m["observation_license"] == evidence[m["photo_id"]]["observation_license"]
+        for m in notices["images"]) else "fail"
+    expected = [(m["media_id"],m["source_photo_id"],m["source_record_id"],m["attribution"]["creator"],m["attribution"]["credit_text"],m["license"]["url"],
+                 m["files"]["full_sha256"],m["files"]["thumb_sha256"],m["source_download_url"]) for m in media]
+    actual = [(m["media_id"],m["photo_id"],m["source_record_id"],m["creator"],m["credit_text"],m["license_url"],m["full_sha256"],m["thumb_sha256"],
+               m["download_url"]) for m in notices["images"]]
+    GATES["attribution_matches"] = "pass" if expected == actual and notices["version"] == config.VERSION else "fail"
+    GATES["manifest"] = "pass" if (manifest["version"] == config.VERSION and manifest["gate_status"]
+                                  and all(v == "pass" for v in manifest["gate_status"].values())) else "fail"
     schema_fail = 0
     for recs, sch in ((media, "media"), (taxa, "taxon"), (quizzes, "quiz-item")):
+        validator = jsonschema.validators.validator_for(schemas[sch])(schemas[sch])
         for r in recs:
             try:
-                jsonschema.validate(r, schemas[sch])
+                validator.validate(r)
             except jsonschema.ValidationError:
                 schema_fail += 1
     GATES["json_schema"] = "pass" if schema_fail == 0 else f"fail ({schema_fail})"
@@ -94,7 +125,7 @@ def main() -> int:
 
     # counts (P2 minimum gates, honest thresholds)
     orders = sorted({m["order"] for m in media})
-    species = {m["species"] for m in media}
+    species = {m["species"] for m in media if m["species"]}
     groups = len({q["confusable_group"] for q in quizzes if q.get("confusable_group")})
     GATES["min_orders(12)"] = "pass" if len(orders) >= 12 else "fail"
     GATES["min_species(120)"] = "pass" if len(species) >= 120 else "fail"

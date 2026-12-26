@@ -22,8 +22,8 @@ for _d in (CACHE, DERIVED, RAW, RELEASE_TAXA, RELEASE_MEDIA, RELEASE_QUIZ, MANIF
            APP_ASSETS / "thumbs", APP_ASSETS / "full"):
     _d.mkdir(parents=True, exist_ok=True)
 
-VERSION = "0.1.0"
-USER_AGENT = "Entomarium/0.1 (data pipeline; https://github.com/styayur/Entomarium)"
+VERSION = "0.2.0"
+USER_AGENT = "Entomarium/0.2 (data pipeline; https://github.com/styayur/Entomarium)"
 INAT_BASE = "https://api.inaturalist.org/v1"
 INAT_PHOTO_BASE = "https://inaturalist-open-data.s3.amazonaws.com/photos"
 
@@ -31,7 +31,7 @@ INAT_PHOTO_BASE = "https://inaturalist-open-data.s3.amazonaws.com/photos"
 REQUEST_TIMEOUT = 40
 MAX_RETRIES = 4
 BACKOFF_BASE = 1.5          # seconds, exponential
-MIN_INTERVAL = 0.20         # seconds between calls to the same host
+MIN_INTERVAL = 1.1         # seconds between calls to the same host
 
 # --- License policy (spec 3.2) ---
 # Release package: only licenses that permit redistribution into a public,
@@ -92,7 +92,7 @@ CONFUSABLE_PAIRS = [
     {"id": "butterfly_vs_moth", "zh": "蝴蝶与蛾", "en": "Butterfly vs Moth",
      "left": {"name": "Nymphalidae", "rank": "family", "order": "Lepidoptera"},
      "right": {"name": "Noctuidae", "rank": "family", "order": "Lepidoptera"}},
-    {"id": "ant_vs_termite", "zh": "有翅蚂蚁与有翅白蚁", "en": "Alate ant vs termite",
+    {"id": "ant_vs_termite", "zh": "蚂蚁与白蚁", "en": "Ant vs termite",
      "left": {"name": "Formicidae", "rank": "family", "order": "Hymenoptera"},
      "right": {"name": "Rhinotermitidae", "rank": "family", "order": "Blattodea"}},
     {"id": "cicada_vs_katydid", "zh": "蝉与螽斯", "en": "Cicada vs katydid",

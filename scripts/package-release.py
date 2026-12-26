@@ -1,0 +1,67 @@
+"""Build fresh, reproducible public archives from a clean checkout and verified dist."""
+import argparse
+from gzip import GzipFile
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "app/dist"
+
+
+def command(*args):
+    return subprocess.check_output(args, cwd=ROOT, text=True, encoding="utf-8").strip()
+
+
+def archive(dest, inputs, epoch):
+    with dest.open("xb") as output, GzipFile(fileobj=output, filename="", mode="wb", mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode="w|") as tar:
+            for name,path in sorted(inputs):
+                info = tarfile.TarInfo(name)
+                info.size = path.stat().st_size
+                info.mtime = epoch
+                with path.open("rb") as f:
+                    tar.addfile(info, f)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out",type=Path)
+    parser.add_argument("--sha",required=True)
+    args = parser.parse_args()
+    if command("git","rev-parse","HEAD") != args.sha or command("git","status","--porcelain"):
+        raise SystemExit("Expected a clean checkout of the specified full SHA")
+    manifest = json.loads((DIST/"data/manifest.json").read_bytes())
+    version = manifest["version"]
+    if version != json.loads((ROOT/"app/package.json").read_bytes())["version"]:
+        raise SystemExit("App and corpus version mismatch")
+    for p in (ROOT/"app/public/data").glob("*.json"):
+        if p.read_bytes() != (DIST/"data"/p.name).read_bytes():
+            raise SystemExit(f"Stale data {p}")
+    if f"entomarium-v{version}-" not in (DIST/"sw.js").read_text(encoding="utf8"):
+        raise SystemExit("Stale worker")
+    out = args.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    prefix = f"entomarium-v{version}-"
+    epoch = int(command("git","show","-s","--format=%ct","HEAD"))
+    subprocess.run([sys.executable,"scripts/verify-release.py"],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,"scripts/acceptance.py","--data","app/dist/data","--assets","app/dist",
+                    "--label",args.sha,"--out",str(out/(prefix+"acceptance.json"))],cwd=ROOT,check=True)
+    credits = [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json",
+                                              "THIRD-PARTY-NOTICES.md","DATA-SOURCES.md","docs/DATA-LICENSE-POLICY.md")]
+    archive(out/(prefix+"licenses.tar.gz"),credits,epoch)
+    data = [("data/"+p.name,p) for p in (DIST/"data").glob("*.json")]
+    data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
+    archive(out/(prefix+"open-data.tar.gz"),data+credits,epoch)
+    dist = [("dist/"+p.relative_to(DIST).as_posix(),p) for p in DIST.rglob("*") if p.is_file()]
+    archive(out/(prefix+"dist.tar.gz"),dist+credits,epoch)
+    files = sorted(out.iterdir())
+    (out/"SHA256SUMS.txt").write_text("".join(
+        f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files),encoding="ascii",newline="\n")
+
+
+if __name__ == "__main__":
+    main()
