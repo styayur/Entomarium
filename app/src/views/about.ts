@@ -8,8 +8,8 @@ export function renderAbout(root: HTMLElement) {
   const m = getMode();
   root.innerHTML = '';
   const head = document.createElement('div'); head.className = 'view-head';
-  head.innerHTML = `<h2 class="section-title">${s('navAbout')} · About</h2>
-    <p class="lede">Entomarium 是以真实标本影像与开放分类数据为基础的昆虫学互动平台。独立原创项目。</p>`;
+  head.innerHTML = `<h2 class="section-title">${s('navAbout')}</h2>
+    <p class="lede">${m === 'en' ? 'Explore real insect observations and the evidence behind them.' : '通过真实昆虫影像，了解标本背后的观察证据。'}</p>`;
   root.appendChild(head);
 
   const grid = document.createElement('div'); grid.className = 'about-grid';
@@ -20,6 +20,8 @@ export function renderAbout(root: HTMLElement) {
     ['目 orders', String(man.counts.orders)],
     ['独立物种 species', String(man.counts.species)],
     ['合规影像 media', String(man.counts.media)],
+    ['术语 terms', String(ds.atlas.traits.length)],
+    ['局部标注 hotspots', String(ds.atlas.hotspots.length)],
     ['题库 quizzes', String(man.counts.quizzes) + ` (${man.counts.quizzes_train}T/${man.counts.quizzes_test}X)`],
     ['易混淆组 confusable', String(man.counts.confusable_groups)],
     ['生成时间 built', man.generated_at],
@@ -53,7 +55,7 @@ export function renderAbout(root: HTMLElement) {
   dev.innerHTML += `<div>${s('progressSaved')}。${s('answerd')} ${prog.answered}, ${s('collection')} ${favoritesList().length}.</div>
     <div class="dev-actions">
       <button class="btn" id="ema-reset">${s('resetProgress')}</button>
-      <button class="btn" id="ema-offline">缓存基础数据 Cache base</button>
+      <button class="btn" id="ema-offline">检查离线缓存 Check cache</button>
     </div>`;
   grid.appendChild(dev);
 
@@ -66,7 +68,10 @@ export function renderAbout(root: HTMLElement) {
   root.appendChild(note);
 
   (document.getElementById('ema-reset') as HTMLButtonElement).addEventListener('click', () => { resetProgress(); toast('进度已重置 progress reset'); renderAbout(root); });
-  (document.getElementById('ema-offline') as HTMLButtonElement).addEventListener('click', () => { toast(m === 'en' ? 'Data cached on this device' : '基础数据已缓存于本机'); });
+  document.getElementById('ema-offline')!.addEventListener('click', async () => {
+    const ready = 'caches' in window && await caches.match(import.meta.env.BASE_URL+'data/atlas.json');
+    toast(ready ? (m==='en'?'Basic data cached':'基础数据已缓存') : (m==='en'?'Offline cache unavailable':'离线缓存未就绪'));
+  });
 }
 
 function card(title: string): HTMLElement {

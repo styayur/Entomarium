@@ -1,8 +1,9 @@
 import type { Media } from '../core/types';
-import { getDataset, searchMedia, mediaByOrder, favoritesList, getProgress, isFavorite } from '../core/store';
+import { getDataset, searchMedia, mediaByOrder, getProgress, isFavorite } from '../core/store';
 import { createImageViewer, assetUrl } from '../components/imageView';
 import { openModal } from '../core/ui';
-import { s, orderLabel, getMode } from '../core/i18n';
+import { adultKeyApplicable } from '../core/key';
+import { s, orderLabel, getMode, t } from '../core/i18n';
 
 let filterOrder = '';
 let query = '';
@@ -12,12 +13,13 @@ export function renderCollection(root: HTMLElement) {
   const ds = getDataset();
   root.innerHTML = '';
   const head = document.createElement('div'); head.className = 'view-head';
-  head.innerHTML = `<h2 class="section-title">${s('navCollection')} · Collection</h2>
-    <p class="lede">按目浏览、搜索中英文与学名，查看分类层级、形态与来源。无需登录。</p>`;
+  head.innerHTML = `<h2 class="section-title">${s('navCollection')}</h2>
+    <p class="lede">${t({'zh-CN':'按名称或分类查找照片，选择一张进入观察台。',en:'Search by name or taxon and select a photo to inspect.'})}</p>`;
   root.appendChild(head);
 
   const toolbar = document.createElement('div'); toolbar.className = 'coll-toolbar';
   const input = document.createElement('input'); input.type = 'search'; input.className = 'search';
+  input.setAttribute('aria-label',s('search'));
   input.placeholder = getMode() === 'en' ? 'Search name / 学名' : s('search'); input.value = query;
   input.addEventListener('input', () => { query = input.value; paint(); });
   toolbar.appendChild(input);
@@ -40,28 +42,44 @@ export function renderCollection(root: HTMLElement) {
 
   const grid = document.createElement('div'); grid.className = 'grid'; root.appendChild(grid);
 
-  function paint() {
+  let limit=60;
+  function paint(more=false) {
+    if (!more) limit=60;
     // refresh chip pressed state
     chips.querySelectorAll<HTMLElement>('.chip').forEach((c, i) => {
       const val = i === 0 ? '' : ds.orders[i - 1].name;
       c.setAttribute('aria-pressed', String(filterOrder === val));
     });
-    let list: Media[];
-    if (onlyFav) list = favoritesList();
-    else if (query.trim()) list = searchMedia(query, filterOrder || undefined);
-    else list = filterOrder ? mediaByOrder(filterOrder) : ds.media;
-    grid.innerHTML = '';
-    const shown = list.slice(0, 240);
-    for (const m of shown) grid.appendChild(tile(m));
-    const foot = document.createElement('p'); foot.className = 'faint center';
-    foot.textContent = `${shown.length}${list.length > shown.length ? ' / ' + list.length : ''} · ${list.length} ${s('species')}`;
+    let list = query.trim() ? searchMedia(query, filterOrder || undefined) :
+      filterOrder ? mediaByOrder(filterOrder) : ds.media;
+    if (onlyFav) list = list.filter(m=>isFavorite(m.media_id));
+    if (!more) grid.replaceChildren();
+    else grid.querySelector('.grid-end')?.remove();
+    const shown = list.slice(0, limit);
+    const fragment = document.createDocumentFragment();
+    for (const m of shown.slice(grid.childElementCount)) fragment.append(tile(m));
+    grid.append(fragment);
+    const foot = document.createElement('p');
+    foot.className='grid-end';
+    foot.textContent = shown.length+' / '+list.length+' '+t({'zh-CN':'张照片', en:'photos'});
+    if (shown.length<list.length) {
+      const next = document.createElement('button');
+      next.className = 'btn';
+      next.textContent = t({'zh-CN':'显示更多',en:'Show more'});
+      next.onclick=()=>{const pos=limit; limit+=60; paint(true); grid.querySelectorAll<HTMLElement>('.tile')[pos]?.focus();};
+      foot.append(next);
+    }
     grid.appendChild(foot);
   }
 
+  function display(m: Media) {
+    const taxon = getDataset().taxa.find(v=>v.taxon_id===m.taxon_id);
+    return m.species || (taxon?.rank === 'complex' ? taxon.scientific_name+' (complex)' : m.order);
+  }
   function tile(m: Media) {
     const b = document.createElement('button'); b.className = 'tile';
-    b.innerHTML = `<img loading="lazy" src="${assetUrl(m.files.thumb_webp)}" alt="${m.species}">
-      <span class="tile-cap"><span class="sci">${m.species}</span>${isFavorite(m.media_id) ? ' ★' : ''}</span>`;
+    b.innerHTML = `<img loading="lazy" src="${assetUrl(m.files.thumb_webp)}" alt="${display(m)}">
+      <span class="tile-cap"><span class="sci">${display(m)}</span>${isFavorite(m.media_id) ? ' ★' : ''}</span>`;
     b.addEventListener('click', () => detail(m));
     return b;
   }
@@ -76,9 +94,9 @@ export function renderCollection(root: HTMLElement) {
     const rows: [string, string][] = [
       [s('order'), orderLabel(m.order, m.order_zh || m.order)],
       [s('family'), m.family || '—'],
-      [s('species'), m.species + (m.common_zh ? ` (${m.common_zh})` : '')],
+      [m.species ? s('species') : t({'zh-CN':'记录名',en:'Record'}), display(m) + (m.common_zh ? ` (${m.common_zh})` : '')],
     ];
-    info.innerHTML = `<h3 class="sci">${m.species}</h3>
+    info.innerHTML = `<h3 class="sci">${display(m)}</h3>
       ${(m.common_zh || m.common_en) ? `<p class="muted">${[m.common_zh, m.common_en].filter(Boolean).join(' / ')} <span class="faint micro">community-unverified</span></p>` : ''}
       <table class="lin">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
       ${diag ? `<div class="detail-diag"><span class="micro">形态 features</span><ul>${(getMode() === 'en' ? diag.features_en : diag.features_zh).map((f) => `<li>${f}</li>`).join('')}</ul></div>` : ''}
@@ -86,11 +104,25 @@ export function renderCollection(root: HTMLElement) {
       <div class="detail-src"><span class="micro">${s('source')} / ${s('license')}</span>
         <div>· <a target="_blank" rel="noopener noreferrer" href="${m.source_page_url}">iNaturalist #${m.source_record_id}</a></div>
         <div>· <a target="_blank" rel="noopener noreferrer" href="${m.license.url || ''}">${m.license.name} ${m.license.version}</a></div>
-        <div class="faint">${m.attribution.credit_text || m.attribution.creator}</div>
-        <div class="faint mono">SHA256 ${m.integrity.sha256_original.slice(0, 16)}…</div>
+        <div class="faint creator"></div>
+        <div class="faint mono">Input SHA256 ${m.integrity.sha256_original.slice(0, 16)}…</div>
       </div>`;
+    if (!m.species) {
+      const notice = document.createElement('p');
+      notice.textContent = t({'zh-CN':'种级身份未确认。',en:'Species unresolved.'});
+      info.prepend(notice);
+    }
+    info.querySelector('.creator')!.textContent = m.attribution.credit_text || m.attribution.creator;
+    for(const [route,name] of [['morphology',s('navMorphology')],['key',s('navKey')]]) {
+      if (route==='key' && !adultKeyApplicable(m)) continue;
+      const link=document.createElement('a');
+      link.className='btn';
+      link.href='#/'+route+'?media='+encodeURIComponent(m.media_id);
+      link.textContent=name+' →';
+      info.append(link);
+    }
     wrap.appendChild(info);
-    openModal(wrap, { title: m.species, wide: true });
+    openModal(wrap, { title: display(m), wide: true });
   }
 
   paint();

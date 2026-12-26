@@ -34,5 +34,22 @@ test('offline reload still renders the app (cached shell + data)', async ({ page
   await page.reload({ waitUntil: 'load' });
   await expect(page.locator('.brand')).toBeVisible({ timeout: 10_000 });
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 10_000 });
+  await expect.poll(()=>page.locator('.quizcard img').first().evaluate((img: HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
   await context.setOffline(false);
+});
+
+test('online upgrade cleans legacy app data but preserves other projects and progress', async ({page})=>{
+  await page.goto('./assets/favicon.svg');
+  await page.evaluate(async()=>{
+    await caches.open('entomarium-v0.1.0');
+    await caches.open('unrelated-project');
+    localStorage.setItem('ema.favorites',JSON.stringify(['med:777993806']));
+  });
+  await page.goto('./#/collection');
+  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+  await expect.poll(()=>page.evaluate(()=>caches.keys())).not.toContain('entomarium-v0.1.0');
+  expect(await page.evaluate(()=>caches.keys())).toContain('unrelated-project');
+  await page.locator('.coll-toolbar button').click();
+  await expect(page.locator('.tile')).toHaveCount(1);
+  await expect(page.locator('.tile')).toContainText('Vanessa cardui');
 });

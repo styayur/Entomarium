@@ -10,6 +10,7 @@ import { renderComparison } from './views/comparison';
 import { renderDichotomy } from './views/dichotomy';
 import { renderCollection } from './views/collection';
 import { renderAbout } from './views/about';
+import { closeModal } from './core/ui';
 import { registerSW } from './core/sw';
 
 const ROUTES = ['home', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
@@ -28,14 +29,13 @@ const app = document.getElementById('app')!;
 let currentRoute: Route = 'home';
 
 function routeFromHash(): Route {
-  const h = (location.hash || '').replace(/^#\/?/, '');
+  const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
   return (ROUTES.includes(h as Route) ? h : 'home') as Route;
 }
 
 function go(route: Route) {
-  currentRoute = route;
   if (location.hash !== `#/${route}`) location.hash = `#/${route}`;
-  render();
+  else render();
 }
 
 function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLElement; themeBtn: HTMLElement } {
@@ -45,7 +45,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   const top = document.createElement('header'); top.className = 'topbar';
   const tw = document.createElement('div'); tw.className = 'wrap';
   const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
-  brand.innerHTML = `<b>Entomarium</b><span>Specimen · 标本</span>`;
+  brand.innerHTML = `<b>Entomarium</b><span>Morphology</span>`;
   brand.addEventListener('click', () => go('home'));
   tw.appendChild(brand);
 
@@ -91,6 +91,8 @@ function syncLang(seg: HTMLElement) {
 }
 
 function render() {
+  closeModal();
+  document.documentElement.lang = getMode() === 'en' ? 'en' : 'zh-CN';
   if (!shellParts) shellParts = buildShell();
   // active nav + refresh labels so a language switch updates the chrome, not just the view body
   shellParts.nav.querySelectorAll<HTMLElement>('button').forEach((b) => {
@@ -98,7 +100,7 @@ function render() {
     if (k) b.textContent = s(k as never);
     b.setAttribute('aria-current', String(b.dataset.route === currentRoute));
   });
-  shellParts.themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☀';
+  shellParts.themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☾';
   shellParts.main.innerHTML = '';
   try {
     switch (currentRoute) {
@@ -110,10 +112,10 @@ function render() {
       case 'collection': renderCollection(shellParts.main); break;
       case 'about': renderAbout(shellParts.main); break;
     }
-    shellParts.main.scrollIntoView({ block: 'start' });
+    window.scrollTo(0, 0);
   } catch (err) {
     console.error(err);
-    shellParts.main.innerHTML = `<p class="error">渲染出错 render error: ${String(err)}</p>`;
+    shellParts.main.textContent = String(err);
   }
 }
 

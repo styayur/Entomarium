@@ -1,53 +1,62 @@
-/* Entomarium service worker — offline base.
-   Strategy: precache app shell + release data JSON; runtime stale-while-revalidate
-   for images so browsing/playing works offline after first load. We deliberately do
-   NOT precache the full image corpus (spec 8). */
-const VERSION = 'entomarium-v0.1.0';
-const SHELL = [
-  './', './index.html',
-  './data/manifest.json', './data/taxa.json', './data/media.json',
-  './data/quizzes.json', './data/orders.json', './data/morphology.json',
-  './manifest.webmanifest',
-];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil((async () => {
-    const c = await caches.open(VERSION);
-    await Promise.allSettled(SHELL.map((u) => c.add(new Request(new URL(u, self.registration.scope), { cache: 'reload' }))));
-    self.skipWaiting();
+/* One atomic shell per build. Never evict another Pages project's cache. */
+const VERSION = 'entomarium-v0.2.0-__BUNDLE__';
+const SCOPE = self.registration.scope;
+const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes'];
+const absolute = path => new URL(path, SCOPE).href;
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    const html = await (await fetch(absolute('index.html'), {cache:'reload'})).text();
+    const bundles = Array.from(html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g), m=>absolute(m[1]));
+    if (!bundles.length || bundles.some(url=>!url.startsWith(SCOPE))) throw Error('Incomplete shell');
+    const required = ['index.html', 'manifest.webmanifest', 'assets/favicon.svg',
+      ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
+    await cache.addAll(required.map(p => new Request(absolute(p),{cache:'reload'})));
+    const manifest = await (await cache.match(absolute('data/manifest.json'))).json();
+    if (!VERSION.startsWith('entomarium-v'+manifest.version+'-')) throw Error('Wrong data version');
+    for (const name of DATA.slice(1)) {
+      const file = name + '.json';
+      const bytes = await (await cache.match(absolute('data/'+file))).arrayBuffer();
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      const hex = Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join('');
+      if (hex !== manifest.checksums[file]) throw Error('Data changed during install: '+file);
+    }
+    const rows = async name => (await cache.match(absolute('data/'+name+'.json'))).json();
+    const [photos,atlas,quizzes] = await Promise.all(['media','atlas','quizzes'].map(rows));
+    const eligible = new Set(quizzes.filter(q=>q.mode==='taxonomy').flatMap(q=>q.media_ids));
+    const marked = new Set(atlas.hotspots.map(h=>h.media_id));
+    const sampler = photos.filter(m=>eligible.has(m.media_id) && marked.has(m.media_id)).slice(0,2);
+    await cache.addAll(sampler.flatMap(m=>[absolute(m.files.full_webp),absolute(m.files.thumb_webp)]));
+    await self.skipWaiting();
   })());
 });
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)));
-    self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil((async()=>{
+    for(const key of await caches.keys()) {
+      if(key.startsWith('entomarium-v') && key!==VERSION) await caches.delete(key);
+    }
+    await self.clients.claim();
   })());
 });
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // navigation: network-first, fall back to cached shell
-  if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      try { const r = await fetch(req); return r; }
-      catch { const c = await caches.open(VERSION); return (await c.match('./index.html')) || Response.error(); }
-    })());
-    return;
-  }
-
-  // data + assets: stale-while-revalidate
-  if (url.pathname.includes('/data/') || url.pathname.includes('/assets/')) {
-    e.respondWith((async () => {
-      const c = await caches.open(VERSION);
-      const cached = await c.match(req);
-      const net = fetch(req).then((r) => { if (r && r.status === 200) c.put(req, r.clone()); return r; }).catch(() => cached);
-      return cached || net;
-    })());
-  }
+self.addEventListener('fetch', event=>{
+  const req=event.request;
+  if(req.method!=='GET' || !req.url.startsWith(SCOPE)) return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(VERSION);
+    const target=req.mode==='navigate' ? absolute('index.html') : req;
+    // The precache requests omit Origin. Module and stylesheet requests
+    // can include it. This cache only serves public static files in SCOPE.
+    const stored=await cache.match(target, {ignoreVary:true});
+    if(stored) return stored;
+    const response=await fetch(req);
+    if(response.ok && req.url.endsWith('.webp')) {
+      try {
+        await cache.put(req,response.clone());
+        // Bound runtime photographs separately, keeping the offline sampler.
+        const photos=(await cache.keys()).filter(r=>r.url.endsWith('.webp')).slice(4);
+        for(const old of photos.slice(0,-92)) await cache.delete(old);
+      } catch { /* A full cache must not block online viewing. */ }
+    }
+    return response;
+  })());
 });

@@ -30,7 +30,7 @@ export function renderTaxonomy(root: HTMLElement) {
 
   const head = document.createElement('div'); head.className = 'view-head';
   head.innerHTML = `
-    <h2 class="section-title">${s('navTaxonomy')} · Taxonomy</h2>
+    <h2 class="section-title">${s('navTaxonomy')}</h2>
     <p class="lede">将标本归入正确的目，提交后显示鉴别依据与来源。Assign the specimen to its order; feedback explains why.</p>`;
   root.appendChild(head);
 
