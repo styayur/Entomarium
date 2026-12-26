@@ -1,0 +1,1462 @@
+{
+  "registry": [
+    {
+      "phase": "begin",
+      "fetch": {
+        "url": "https://api.gbif.org/v1/dataset/7ddf754f-d193-4cc9-b351-99906754a03b",
+        "started": "2026-12-26T17:23:39.098+00:00",
+        "checked": "2026-12-26T17:23:42.745+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:38 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "8efdf1db688d23ec551227c632223eaae846817093e8c20b1c47ee10c94259cc"
+      },
+      "dataset": {
+        "key": "7ddf754f-d193-4cc9-b351-99906754a03b",
+        "title": "Catalogue of Life",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "doi": "10.48580/dgyy9",
+        "modified": "2026-09-21T19:41:58.203+00:00",
+        "pubDate": "2026-06-19T00:00:00.000+00:00",
+        "homepage": "https://www.checklistbank.org/dataset/316165",
+        "publishingOrganizationName": "Catalogue of Life Foundation",
+        "release": "2026-08-26 XR",
+        "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
+        "source": "https://www.gbif.org/dataset/7ddf754f-d193-4cc9-b351-99906754a03b",
+        "attribution": "Name matching via GBIF. Fields selected, ranks filtered and records compared."
+      }
+    },
+    {
+      "phase": "end",
+      "fetch": {
+        "url": "https://api.gbif.org/v1/dataset/7ddf754f-d193-4cc9-b351-99906754a03b",
+        "started": "2026-12-26T17:24:02.392+00:00",
+        "checked": "2026-12-26T17:24:04.282+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:38 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "8efdf1db688d23ec551227c632223eaae846817093e8c20b1c47ee10c94259cc"
+      },
+      "dataset": {
+        "key": "7ddf754f-d193-4cc9-b351-99906754a03b",
+        "title": "Catalogue of Life",
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "doi": "10.48580/dgyy9",
+        "modified": "2026-09-21T19:41:58.203+00:00",
+        "pubDate": "2026-06-19T00:00:00.000+00:00",
+        "homepage": "https://www.checklistbank.org/dataset/316165",
+        "publishingOrganizationName": "Catalogue of Life Foundation",
+        "release": "2026-08-26 XR",
+        "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
+        "source": "https://www.gbif.org/dataset/7ddf754f-d193-4cc9-b351-99906754a03b",
+        "attribution": "Name matching via GBIF. Fields selected, ranks filtered and records compared."
+      }
+    }
+  ],
+  "matches": [
+    {
+      "inat": 51699,
+      "query": "Panorpa communis",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Panorpa+communis&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:43.856+00:00",
+        "checked": "2026-12-26T17:23:44.243+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:42 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "420927dd77c67aac47974a32fac5de0ad5caac19dcfef02c00a0fb6b822db8e2"
+      },
+      "result": {
+        "usage": {
+          "key": "6TMC4",
+          "name": "Panorpa communis Linnaeus, 1758",
+          "canonicalName": "Panorpa communis",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "Linnaeus, 1758"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "3J4",
+            "Mecoptera"
+          ],
+          "family": [
+            "DWV",
+            "Panorpidae"
+          ],
+          "genus": [
+            "63JDZ",
+            "Panorpa"
+          ],
+          "species": [
+            "6TMC4",
+            "Panorpa communis"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "6TMC6",
+              "name": "Panorpa coomani Cheng, 1957",
+              "canonicalName": "Panorpa coomani",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "ACCEPTED",
+              "type": "SCIENTIFIC",
+              "authorship": "Cheng, 1957"
+            },
+            "acceptedUsage": {},
+            "synonym": false,
+            "matchType": "VARIANT",
+            "confidence": 97,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "3J4",
+                "Mecoptera"
+              ],
+              "family": [
+                "DWV",
+                "Panorpidae"
+              ],
+              "genus": [
+                "63JDZ",
+                "Panorpa"
+              ],
+              "species": [
+                "6TMC6",
+                "Panorpa coomani"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 126712,
+      "query": "Corydalus cornutus",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Corydalus+cornutus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:45.351+00:00",
+        "checked": "2026-12-26T17:23:45.742+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:43 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "47dd02d43031095cacd4ac97ff97c9d8945f391d890ea298f3ecc5e7d38cc689"
+      },
+      "result": {
+        "usage": {
+          "key": "YPR7",
+          "name": "Corydalus cornutus (Linnaeus, 1758)",
+          "canonicalName": "Corydalus cornutus",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Linnaeus, 1758)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "3J8",
+            "Megaloptera"
+          ],
+          "family": [
+            "8L8",
+            "Corydalidae"
+          ],
+          "genus": [
+            "62LZR",
+            "Corydalus"
+          ],
+          "species": [
+            "YPR7",
+            "Corydalus cornutus"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "YPR4",
+              "name": "Corydalus cognatus Hagen, 1861",
+              "canonicalName": "Corydalus cognatus",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "Hagen, 1861"
+            },
+            "acceptedUsage": {
+              "key": "YPR7",
+              "name": "Corydalus cornutus (Linnaeus, 1758)",
+              "canonicalName": "Corydalus cornutus",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "(Linnaeus, 1758)"
+            },
+            "synonym": true,
+            "matchType": "VARIANT",
+            "confidence": 96,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "3J8",
+                "Megaloptera"
+              ],
+              "family": [
+                "8L8",
+                "Corydalidae"
+              ],
+              "genus": [
+                "62LZR",
+                "Corydalus"
+              ],
+              "species": [
+                "YPR7",
+                "Corydalus cornutus"
+              ]
+            }
+          },
+          {
+            "usage": {
+              "key": "YP3N",
+              "name": "Corydalis cornuta Royle",
+              "canonicalName": "Corydalis cornuta",
+              "rank": "SPECIES",
+              "code": "BOTANICAL",
+              "status": "ACCEPTED",
+              "type": "SCIENTIFIC",
+              "authorship": "Royle"
+            },
+            "acceptedUsage": {},
+            "synonym": false,
+            "matchType": "VARIANT",
+            "confidence": 70,
+            "ranks": {
+              "kingdom": [
+                "P",
+                "Plantae"
+              ],
+              "phylum": [
+                "TP",
+                "Tracheophyta"
+              ],
+              "class": [
+                "MG",
+                "Magnoliopsida"
+              ],
+              "order": [
+                "3XS",
+                "Ranunculales"
+              ],
+              "family": [
+                "DX3",
+                "Papaveraceae"
+              ],
+              "genus": [
+                "62LZP",
+                "Corydalis"
+              ],
+              "species": [
+                "YP3N",
+                "Corydalis cornuta"
+              ]
+            }
+          },
+          {
+            "usage": {
+              "key": "YQ5H",
+              "name": "Corylus cornuta Marshall",
+              "canonicalName": "Corylus cornuta",
+              "rank": "SPECIES",
+              "code": "BOTANICAL",
+              "status": "ACCEPTED",
+              "type": "SCIENTIFIC",
+              "authorship": "Marshall"
+            },
+            "acceptedUsage": {},
+            "synonym": false,
+            "matchType": "VARIANT",
+            "confidence": 60,
+            "ranks": {
+              "kingdom": [
+                "P",
+                "Plantae"
+              ],
+              "phylum": [
+                "TP",
+                "Tracheophyta"
+              ],
+              "class": [
+                "MG",
+                "Magnoliopsida"
+              ],
+              "order": [
+                "384",
+                "Fagales"
+              ],
+              "family": [
+                "LWT55",
+                "Betulaceae"
+              ],
+              "genus": [
+                "8VWHC",
+                "Corylus"
+              ],
+              "species": [
+                "YQ5H",
+                "Corylus cornuta"
+              ]
+            }
+          },
+          {
+            "usage": {
+              "key": "YQ5G",
+              "name": "Corylus cornuta Du Roi ex Steud.",
+              "canonicalName": "Corylus cornuta",
+              "rank": "SPECIES",
+              "code": "BOTANICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "Du Roi ex Steud."
+            },
+            "acceptedUsage": {
+              "key": "YQ5H",
+              "name": "Corylus cornuta Marshall",
+              "canonicalName": "Corylus cornuta",
+              "rank": "SPECIES",
+              "code": "BOTANICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "Marshall"
+            },
+            "synonym": true,
+            "matchType": "VARIANT",
+            "confidence": 59,
+            "ranks": {
+              "kingdom": [
+                "P",
+                "Plantae"
+              ],
+              "phylum": [
+                "TP",
+                "Tracheophyta"
+              ],
+              "class": [
+                "MG",
+                "Magnoliopsida"
+              ],
+              "order": [
+                "384",
+                "Fagales"
+              ],
+              "family": [
+                "LWT55",
+                "Betulaceae"
+              ],
+              "genus": [
+                "8VWHC",
+                "Corylus"
+              ],
+              "species": [
+                "YQ5H",
+                "Corylus cornuta"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 243760,
+      "query": "Frankliniella occidentalis",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Frankliniella+occidentalis&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:46.844+00:00",
+        "checked": "2026-12-26T17:23:47.230+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:45 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "2d3797ee5345045517de21646b1c6a8537bb12f13bf151a52838680e0d509725"
+      },
+      "result": {
+        "usage": {
+          "key": "6JKTR",
+          "name": "Frankliniella occidentalis (Pergande, 1895)",
+          "canonicalName": "Frankliniella occidentalis",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Pergande, 1895)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "622VS",
+            "Thysanoptera"
+          ],
+          "family": [
+            "T4JCR",
+            "Thripidae"
+          ],
+          "genus": [
+            "4KZR",
+            "Frankliniella"
+          ],
+          "species": [
+            "6JKTR",
+            "Frankliniella occidentalis"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    },
+    {
+      "inat": 307233,
+      "query": "Cerastipsocus venosus",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Cerastipsocus+venosus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:48.375+00:00",
+        "checked": "2026-12-26T17:23:48.774+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:46 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "c7f1259a4aefc68e2877c7ee60546318d36697e61d20d6f67c6f38b16345d7a8"
+      },
+      "result": {
+        "usage": {
+          "key": "SJZ4",
+          "name": "Cerastipsocus venosus (Burmeister, 1839)",
+          "canonicalName": "Cerastipsocus venosus",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Burmeister, 1839)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "CSYS4",
+            "Psocodea"
+          ],
+          "family": [
+            "8MPJC",
+            "Psocidae"
+          ],
+          "genus": [
+            "8MQFX",
+            "Cerastipsocus"
+          ],
+          "species": [
+            "SJZ4",
+            "Cerastipsocus venosus"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "BWLLC",
+              "name": "Cerastipsocus (Cerastipsocus) venosus (Burmeister, 1839)",
+              "canonicalName": "Cerastipsocus venosus",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "(Burmeister, 1839)"
+            },
+            "acceptedUsage": {
+              "key": "SJZ4",
+              "name": "Cerastipsocus venosus (Burmeister, 1839)",
+              "canonicalName": "Cerastipsocus venosus",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "(Burmeister, 1839)"
+            },
+            "synonym": true,
+            "matchType": "EXACT",
+            "confidence": 100,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "CSYS4",
+                "Psocodea"
+              ],
+              "family": [
+                "8MPJC",
+                "Psocidae"
+              ],
+              "genus": [
+                "8MQFX",
+                "Cerastipsocus"
+              ],
+              "species": [
+                "SJZ4",
+                "Cerastipsocus venosus"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 311218,
+      "query": "Ctenocephalides felis",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Ctenocephalides+felis&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:49.884+00:00",
+        "checked": "2026-12-26T17:23:50.271+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:48 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "df19a46e38cbb9e2fd596e558cf9d595583c8be8f4172dc36ebe26949dcdcc69"
+      },
+      "result": {
+        "usage": {
+          "key": "6BMXB",
+          "name": "Ctenocephalides felis (Bouché, 1835)",
+          "canonicalName": "Ctenocephalides felis",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Bouché, 1835)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "43J",
+            "Siphonaptera"
+          ],
+          "family": [
+            "62783",
+            "Pulicidae"
+          ],
+          "genus": [
+            "B8XQL",
+            "Ctenocephalides"
+          ],
+          "species": [
+            "6BMXB",
+            "Ctenocephalides felis"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    },
+    {
+      "inat": 324273,
+      "query": "Glyphotaelius pellucidus",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Glyphotaelius+pellucidus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:51.407+00:00",
+        "checked": "2026-12-26T17:23:51.796+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:49 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "6cc1fb9352843cd5746c78830e36743154b6831a4e868ee8f2b5c40a5ae01075"
+      },
+      "result": {
+        "usage": {
+          "key": "3GGXP",
+          "name": "Glyphotaelius pellucidus (Retzius, 1783)",
+          "canonicalName": "Glyphotaelius pellucidus",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Retzius, 1783)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "TR2",
+            "Trichoptera"
+          ],
+          "family": [
+            "624XF",
+            "Limnephilidae"
+          ],
+          "genus": [
+            "62SJ4",
+            "Glyphotaelius"
+          ],
+          "species": [
+            "3GGXP",
+            "Glyphotaelius pellucidus"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    },
+    {
+      "inat": 362840,
+      "query": "Oligotoma nigra",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Oligotoma+nigra&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:52.935+00:00",
+        "checked": "2026-12-26T17:23:53.311+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:51 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "fd0e4287bc252531b53aed4bde42fb733ae6d7fa8bc5f1fcbbb1c0824bc90bef"
+      },
+      "result": {
+        "usage": {
+          "key": "497RG",
+          "name": "Oligotoma nigra Hagen, 1885",
+          "canonicalName": "Oligotoma nigra",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "Hagen, 1885"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "8MP8H",
+            "Embioptera"
+          ],
+          "family": [
+            "8MPGV",
+            "Oligotomidae"
+          ],
+          "genus": [
+            "8MRNH",
+            "Oligotoma"
+          ],
+          "species": [
+            "497RG",
+            "Oligotoma nigra"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "R9QSP",
+              "name": "Oligotoma negra Hagen, 1885",
+              "canonicalName": "Oligotoma negra",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "Hagen, 1885"
+            },
+            "acceptedUsage": {
+              "key": "497RG",
+              "name": "Oligotoma nigra Hagen, 1885",
+              "canonicalName": "Oligotoma nigra",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "Hagen, 1885"
+            },
+            "synonym": true,
+            "matchType": "VARIANT",
+            "confidence": 97,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "8MP8H",
+                "Embioptera"
+              ],
+              "family": [
+                "8MPGV",
+                "Oligotomidae"
+              ],
+              "genus": [
+                "8MRNH",
+                "Oligotoma"
+              ],
+              "species": [
+                "497RG",
+                "Oligotoma nigra"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 417954,
+      "query": "Xanthostigma xanthostigma",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Xanthostigma+xanthostigma&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:54.556+00:00",
+        "checked": "2026-12-26T17:23:54.939+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:52 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "da1acf4c1817111565d4f6e151d3f0f7036f07fab4afa01ce5a7ee2751035111"
+      },
+      "result": {
+        "usage": {
+          "key": "5C8HN",
+          "name": "Xanthostigma xanthostigma (Schummel, 1832)",
+          "canonicalName": "Xanthostigma xanthostigma",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Schummel, 1832)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "6236X",
+            "Raphidioptera"
+          ],
+          "family": [
+            "FJZ",
+            "Raphidiidae"
+          ],
+          "genus": [
+            "88HL",
+            "Xanthostigma"
+          ],
+          "species": [
+            "5C8HN",
+            "Xanthostigma xanthostigma"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    },
+    {
+      "inat": 452500,
+      "query": "Ephemera danica",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Ephemera+danica&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:56.067+00:00",
+        "checked": "2026-12-26T17:23:56.448+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:54 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "7b5542223573d12d0e14ed8a639e7b2584f955b92fcaf5f38d1e70dd5967bf0d"
+      },
+      "result": {
+        "usage": {
+          "key": "6FP8R",
+          "name": "Ephemera danica Müller, 1764",
+          "canonicalName": "Ephemera danica",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "Müller, 1764"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "372",
+            "Ephemeroptera"
+          ],
+          "family": [
+            "9SB",
+            "Ephemeridae"
+          ],
+          "genus": [
+            "4CTJ",
+            "Ephemera"
+          ],
+          "species": [
+            "6FP8R",
+            "Ephemera danica"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "6FP9K",
+              "name": "Ephemera soanica Ali, 1967",
+              "canonicalName": "Ephemera soanica",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "ACCEPTED",
+              "type": "SCIENTIFIC",
+              "authorship": "Ali, 1967"
+            },
+            "acceptedUsage": {},
+            "synonym": false,
+            "matchType": "VARIANT",
+            "confidence": 25,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "372",
+                "Ephemeroptera"
+              ],
+              "family": [
+                "9SB",
+                "Ephemeridae"
+              ],
+              "genus": [
+                "4CTJ",
+                "Ephemera"
+              ],
+              "species": [
+                "6FP9K",
+                "Ephemera soanica"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 546132,
+      "query": "Ctenolepisma longicaudatum",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Ctenolepisma+longicaudatum&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:57.556+00:00",
+        "checked": "2026-12-26T17:23:57.945+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:55 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "f9024d4667bb38ef9cd5077955888c01360386d614d527d6424d9f97a66bb09f"
+      },
+      "result": {
+        "usage": {
+          "key": "N4X77",
+          "name": "Ctenolepisma longicaudatum Escherich, 1904",
+          "canonicalName": "Ctenolepisma longicaudatum",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "Escherich, 1904"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "4C8",
+            "Zygentoma"
+          ],
+          "family": [
+            "PR8KP",
+            "Lepismatidae"
+          ],
+          "genus": [
+            "3WZW",
+            "Ctenolepisma"
+          ],
+          "species": [
+            "N4X77",
+            "Ctenolepisma longicaudatum"
+          ]
+        },
+        "alternatives": [
+          {
+            "usage": {
+              "key": "VG4RL",
+              "name": "Ctenolepisma longicaudata Escherich, 1904",
+              "canonicalName": "Ctenolepisma longicaudata",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "Escherich, 1904"
+            },
+            "acceptedUsage": {
+              "key": "N4X77",
+              "name": "Ctenolepisma longicaudatum Escherich, 1904",
+              "canonicalName": "Ctenolepisma longicaudatum",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "Escherich, 1904"
+            },
+            "synonym": true,
+            "matchType": "VARIANT",
+            "confidence": 98,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "4C8",
+                "Zygentoma"
+              ],
+              "family": [
+                "PR8KP",
+                "Lepismatidae"
+              ],
+              "genus": [
+                "3WZW",
+                "Ctenolepisma"
+              ],
+              "species": [
+                "N4X77",
+                "Ctenolepisma longicaudatum"
+              ]
+            }
+          },
+          {
+            "usage": {
+              "key": "N4XLK",
+              "name": "Ctenolepisma longicauda Escherich, 1905",
+              "canonicalName": "Ctenolepisma longicauda",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "status": "SYNONYM",
+              "type": "SCIENTIFIC",
+              "authorship": "Escherich, 1905"
+            },
+            "acceptedUsage": {
+              "key": "N4X77",
+              "name": "Ctenolepisma longicaudatum Escherich, 1904",
+              "canonicalName": "Ctenolepisma longicaudatum",
+              "rank": "SPECIES",
+              "code": "ZOOLOGICAL",
+              "type": "SCIENTIFIC",
+              "authorship": "Escherich, 1904"
+            },
+            "synonym": true,
+            "matchType": "VARIANT",
+            "confidence": 96,
+            "ranks": {
+              "kingdom": [
+                "N",
+                "Animalia"
+              ],
+              "phylum": [
+                "RT",
+                "Arthropoda"
+              ],
+              "class": [
+                "H6",
+                "Insecta"
+              ],
+              "order": [
+                "4C8",
+                "Zygentoma"
+              ],
+              "family": [
+                "PR8KP",
+                "Lepismatidae"
+              ],
+              "genus": [
+                "3WZW",
+                "Ctenolepisma"
+              ],
+              "species": [
+                "N4X77",
+                "Ctenolepisma longicaudatum"
+              ]
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "inat": 856363,
+      "query": "Pteronarcys reticulata",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Pteronarcys+reticulata&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:23:59.088+00:00",
+        "checked": "2026-12-26T17:23:59.790+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:57 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "2f6a6ad3601ae170961b26b31dd80bd59ca9377a16bcb1ccfe394b760461de6f"
+      },
+      "result": {
+        "usage": {
+          "key": "4PZLT",
+          "name": "Pteronarcys reticulata (Burmeister, 1839)",
+          "canonicalName": "Pteronarcys reticulata",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "(Burmeister, 1839)"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "9CHXG",
+            "Plecoptera"
+          ],
+          "family": [
+            "8MPJG",
+            "Pteronarcyidae"
+          ],
+          "genus": [
+            "8MTVC",
+            "Pteronarcys"
+          ],
+          "species": [
+            "4PZLT",
+            "Pteronarcys reticulata"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    },
+    {
+      "inat": 1664736,
+      "query": "Halictophagus acutus",
+      "doi": "10.48580/dgyy9",
+      "fetch": {
+        "url": "https://api.gbif.org/v2/species/match?scientificName=Halictophagus+acutus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+        "started": "2026-12-26T17:24:00.895+00:00",
+        "checked": "2026-12-26T17:24:01.274+00:00",
+        "date": "Sat, 26 Dec 2026 17:23:59 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "c6f1c34c3c4cf92e6cc659858f3c297cb3846b35fa210f968b8e5dfd71a5c8a6"
+      },
+      "result": {
+        "usage": {
+          "key": "3JCXS",
+          "name": "Halictophagus acutus Bohart, 1943",
+          "canonicalName": "Halictophagus acutus",
+          "rank": "SPECIES",
+          "code": "ZOOLOGICAL",
+          "status": "ACCEPTED",
+          "type": "SCIENTIFIC",
+          "authorship": "Bohart, 1943"
+        },
+        "acceptedUsage": {},
+        "synonym": false,
+        "matchType": "EXACT",
+        "confidence": 100,
+        "ranks": {
+          "kingdom": [
+            "N",
+            "Animalia"
+          ],
+          "phylum": [
+            "RT",
+            "Arthropoda"
+          ],
+          "class": [
+            "H6",
+            "Insecta"
+          ],
+          "order": [
+            "B8VFN",
+            "Strepsiptera"
+          ],
+          "family": [
+            "8KTLW",
+            "Halictophagidae"
+          ],
+          "genus": [
+            "8KWBY",
+            "Halictophagus"
+          ],
+          "species": [
+            "3JCXS",
+            "Halictophagus acutus"
+          ]
+        },
+        "alternatives": [],
+        "issues": []
+      }
+    }
+  ],
+  "synonyms": [
+    {
+      "key": "3GGXP",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/3GGXP/synonyms",
+        "started": "2026-12-26T17:25:27.527+00:00",
+        "checked": "2026-12-26T17:25:27.923+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:25 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "b0b5453afda781003e2f84802f3cb6e52686f2fa7986452fe9596e6d4c27018c"
+      }
+    },
+    {
+      "key": "3JCXS",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/3JCXS/synonyms",
+        "started": "2026-12-26T17:25:36.735+00:00",
+        "checked": "2026-12-26T17:25:37.120+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:35 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    {
+      "key": "497RG",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/497RG/synonyms",
+        "started": "2026-12-26T17:25:29.054+00:00",
+        "checked": "2026-12-26T17:25:29.444+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:27 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "9342a813fcb6b6e58fd50beb1c908755240cdd6f5655c0968fefafe72ce36188"
+      }
+    },
+    {
+      "key": "4PZLT",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/4PZLT/synonyms",
+        "started": "2026-12-26T17:25:35.237+00:00",
+        "checked": "2026-12-26T17:25:35.626+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:33 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "097a0f51bd9e84cd68e6530aac1496af7995d565a78ee7bca34ad9cf8eed58c2"
+      }
+    },
+    {
+      "key": "5C8HN",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/5C8HN/synonyms",
+        "started": "2026-12-26T17:25:30.585+00:00",
+        "checked": "2026-12-26T17:25:31.001+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:28 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "1c7e734acb646b335fef58bf2969d86342302c027e4400abcbcbcb9d3a99966a"
+      }
+    },
+    {
+      "key": "6BMXB",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/6BMXB/synonyms",
+        "started": "2026-12-26T17:25:26.015+00:00",
+        "checked": "2026-12-26T17:25:26.401+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:24 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "42e6f5a2a49ced1227a60f1481f9ce63dac9b243d6a8e8e5d2e1d5351d0ec3a5"
+      }
+    },
+    {
+      "key": "6FP8R",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/6FP8R/synonyms",
+        "started": "2026-12-26T17:25:32.131+00:00",
+        "checked": "2026-12-26T17:25:32.521+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:30 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    {
+      "key": "6JKTR",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/6JKTR/synonyms",
+        "started": "2026-12-26T17:25:22.896+00:00",
+        "checked": "2026-12-26T17:25:23.303+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:21 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "ce2260c5cffb11acb67b721e52b67f1cbf6bd28d08661c3199c34a3eef9fe881"
+      }
+    },
+    {
+      "key": "6TMC4",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/6TMC4/synonyms",
+        "started": "2026-12-26T17:25:18.758+00:00",
+        "checked": "2026-12-26T17:25:20.163+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:18 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "eb309af71d2487f1e7a73518c3d6e02c7cf1240bf3b9306c2eb948a4c48ea998"
+      }
+    },
+    {
+      "key": "N4X77",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/N4X77/synonyms",
+        "started": "2026-12-26T17:25:33.733+00:00",
+        "checked": "2026-12-26T17:25:34.133+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:32 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "97bdc9cbfe50175bc7ac9265bdff61fae97ed5825a35e1955194d10d2de95cce"
+      }
+    },
+    {
+      "key": "SJZ4",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/SJZ4/synonyms",
+        "started": "2026-12-26T17:25:24.503+00:00",
+        "checked": "2026-12-26T17:25:24.912+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:22 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "d26b7831f4c9535fa38c0e7444e494e9a3eca82e7f022302ff9d8d18d8e8d43b"
+      }
+    },
+    {
+      "key": "YPR7",
+      "fetch": {
+        "url": "https://api.checklistbank.org/dataset/316165/taxon/YPR7/synonyms",
+        "started": "2026-12-26T17:25:21.265+00:00",
+        "checked": "2026-12-26T17:25:21.654+00:00",
+        "date": "Sat, 26 Dec 2026 17:25:19 GMT",
+        "http": 200,
+        "attempt": 1,
+        "body_sha256": "d13008c3e9d8027804579380827bf4e949c7a2b180764ff2833b402d7832fe4a"
+      }
+    }
+  ]
+}
