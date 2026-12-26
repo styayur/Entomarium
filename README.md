@@ -1,10 +1,26 @@
-# Entomarium · Specimen 标本
+# Entomarium · Morphology 形态
+
+**v0.2.0 development branch.** The current publication state and the reproducible
+baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
+See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
+[licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).
+
+Choose a collection photograph and open **Morphology**. You can change views,
+zoom with the keyboard, inspect checked regions and their citations, and compare
+a second specimen. Use **Key** to test adult forms. Skip hidden features and
+review alternatives before making an identification. Photo annotations describe
+only the exact image to which they are attached. Sex and developmental stage,
+when present, refer to the source observation.
+
+中文说明见 [形态图谱核查记录](docs/audit/atlas.zh-CN.md) 和
+[图片准入记录](docs/audit/intake-v0.2.zh-CN.md)。历史基线的 270 种与 389 张图
+仅描述首发快照。此分支的实测数量由 [构建清单](app/public/data/manifest.json) 提供。
 
 > An open, verifiable insect-taxonomy learning game built entirely on **real,
 > licence-clean specimen & observation photographs** — no generative-AI animals,
 > no fabricated data. · 一款基于**真实、许可合规**的标本/观察照片构建的开放昆虫分类学习游戏。
 
-**v0.1.0 — Specimen** · Source **AGPL-3.0** · Structured data **CC0** · Original
+**Entomarium** · Source **AGPL-3.0** · Structured data **CC0** · Original
 content **CC BY 4.0** · Third-party photographs retain their own licences.
 
 ---
@@ -56,20 +72,24 @@ scripts/    notice/attribution generators
 ```bash
 # 1. dataset (already committed under app/public/data; re-run to reproduce)
 python -m venv .venv && . .venv/bin/activate    # or Scripts on Windows
-pip install requests Pillow jsonschema
-python -m pipeline.collect && python -m pipeline.confusable
-python -m pipeline.taxonomy && python -m pipeline.media && python -m pipeline.build
+pip install -r requirements.txt
+python -m pipeline.build
+python scripts/gen-notices.py
+python scripts/verify-release.py
+python scripts/acceptance.py --out data/cache/acceptance.json
+python -m unittest discover -s tests
 
 # 2. the game
-cd app && npm install
+cd app && npm ci
 npm run dev        # http://localhost:5173/Entomarium/
 npm run build      # typecheck + bundle into app/dist
 npm run test:unit  # Vitest
-npm run test:e2e   # Playwright (needs `npx playwright install chromium`)
+npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
 
 `pipeline.build` prints a gate report and exits non-zero if any hard gate fails —
-it is the same gate the CI runs.
+CI also checks that rebuilding does not modify committed outputs.
 
 ## Reproducibility & audit
 
@@ -90,7 +110,7 @@ Entomarium is an independent work. It contains **no assets, characters, music, c
 or interface material from any other game**, and uses **no generative AI to redraw
 real specimens**.
 
-## Status
+## Historical v0.1.0 status at publication
 
 **STABLE_RELEASED** — v0.1.0 — Specimen is publicly released, deployed and
 independently re-verified. Every acceptance gate passes with real, commit-bound

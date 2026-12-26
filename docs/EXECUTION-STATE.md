@@ -1,3 +1,7 @@
+## Active construction
+
+See [the live construction log](CONSTRUCTION-REPORT.zh-CN.md). The following is the archived v0.1.0 record.
+
 # Entomarium — Execution State
 
 Last updated: 2026-12-26 (v0.1.0 — Specimen) · status: **STABLE_RELEASED (formally released + production-deployed + clean-checkout independent re-verification all green)**
