@@ -2,12 +2,16 @@ import type { Lang, LocalizedText } from './types';
 
 export type I18nMode = Lang | 'both';
 
-let mode: I18nMode = (localStorage.getItem('ema.i18n') as I18nMode) || 'both';
+let mode: I18nMode = 'both';
+try {
+  const value = localStorage.getItem('ema.i18n');
+  if (value==='en' || value==='zh-CN') mode=value;
+} catch { /* storage disabled */ }
 
 export function getMode(): I18nMode { return mode; }
 export function setMode(m: I18nMode) {
   mode = m;
-  localStorage.setItem('ema.i18n', m);
+  try { localStorage.setItem('ema.i18n', m); } catch { /* session only */ }
   document.documentElement.dataset.lang = m === 'both' ? 'zh-CN' : m;
 }
 
@@ -32,6 +36,7 @@ export function tLine(x: LocalizedText | undefined | null): string[] {
 const STRINGS: Record<string, LocalizedText> = {
   appTitle: { 'zh-CN': 'Entomarium', en: 'Entomarium' },
   tagline: { 'zh-CN': '开放昆虫分类标本馆', en: 'Open Insect Taxonomy Collection' },
+  navPractice: { 'zh-CN': '练习', en: 'Train' },
   navTree: { 'zh-CN': '谱系', en: 'Tree' },
   navTaxonomy: { 'zh-CN': '分类', en: 'Taxonomy' },
   navMorphology: { 'zh-CN': '形态', en: 'Morphology' },

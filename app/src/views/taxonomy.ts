@@ -40,11 +40,22 @@ export function renderTaxonomy(root: HTMLElement) {
   function renderStats() {
     const p = getProgress();
     const acc = p.answered ? Math.round((p.correct / p.answered) * 100) : 0;
-    stats.innerHTML = `
-      <div class="stat"><span class="micro">${s('answerd')}</span><b class="num">${p.answered}</b></div>
-      <div class="stat"><span class="micro">${s('accuracy')}</span><b class="num">${acc}%</b></div>
-      <div class="stat"><span class="micro">${s('streak')}</span><b class="num">${p.streak}</b><span class="faint num">/${p.bestStreak}</span></div>
-      <div class="stat"><span class="micro">${s('order')}</span><b class="num">${ds.orders.length}</b></div>`;
+    stats.replaceChildren();
+    for (const [label,value] of [
+      [s('answerd'), String(p.answered)], [s('accuracy'), acc+'%'],
+      [s('streak'), String(p.streak)], [s('order'), String(ds.orders.length)],
+    ]) {
+      const stat = document.createElement('div'); stat.className = 'stat';
+      const name = document.createElement('span'); name.className = 'micro'; name.textContent = label;
+      const score = document.createElement('b'); score.className = 'num'; score.textContent = value;
+      stat.append(name,score);
+      if (label === s('streak')) {
+        const best = document.createElement('span'); best.className = 'faint num';
+        best.textContent = '/' + p.bestStreak;
+        stat.append(best);
+      }
+      stats.append(stat);
+    }
   }
 
   function draw() {

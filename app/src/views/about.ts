@@ -52,11 +52,13 @@ export function renderAbout(root: HTMLElement) {
 
   const dev = card('设备 Device');
   const prog = getProgress();
-  dev.innerHTML += `<div>${s('progressSaved')}。${s('answerd')} ${prog.answered}, ${s('collection')} ${favoritesList().length}.</div>
-    <div class="dev-actions">
+  const saved = document.createElement('div');
+  saved.textContent = `${s('progressSaved')}。${s('answerd')} ${prog.answered}, ${s('collection')} ${favoritesList().length}.`;
+  dev.appendChild(saved);
+  dev.insertAdjacentHTML('beforeend', `<div class="dev-actions">
       <button class="btn" id="ema-reset">${s('resetProgress')}</button>
       <button class="btn" id="ema-offline">检查离线缓存 Check cache</button>
-    </div>`;
+    </div>`);
   grid.appendChild(dev);
 
   root.appendChild(grid);

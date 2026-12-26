@@ -1,0 +1,43 @@
+{
+  "checked": "2026-12-26",
+  "scope": "Chinese ordinal names for display. iNaturalist IDs and scientific names control lineage. No species-level claims.",
+  "references": [
+    {
+      "source": "李虎等《乌蒙山常见昆虫生态图鉴》科学出版社，公开目录",
+      "url": "https://www.megbook.com.tw/mall/detail.jsp?proID=4130992",
+      "names": {
+        "Zygentoma": "衣鱼目",
+        "Ephemeroptera": "蜉蝣目",
+        "Plecoptera": "襀翅目",
+        "Psocodea": "啮虫目",
+        "Thysanoptera": "缨翅目"
+      }
+    },
+    {
+      "source": "易传辉、和秋菊主编《云南昆虫名录》第 2 卷，科学出版社，公开目录",
+      "url": "https://www.hceis.com/home/book_view.aspx?EnName=List+of+Insects+in+Yunnan%28Vol.2%29&ISBN=9787030785657&id=4789",
+      "names": {
+        "Megaloptera": "广翅目",
+        "Raphidioptera": "蛇蛉目",
+        "Strepsiptera": "捻翅目",
+        "Mecoptera": "长翅目",
+        "Siphonaptera": "蚤目",
+        "Trichoptera": "毛翅目"
+      }
+    },
+    {
+      "source": "浙江林学院学报 25(4) 502–506，2008，表 2",
+      "url": "https://zlxb.zafu.edu.cn/fileZJNLDXXB/journal/article/zjnldxxb/2008/4/PDF/25-4-19.pdf#page=3",
+      "names": {
+        "Embioptera": "纺足目"
+      }
+    },
+    {
+      "source": "中国科学院昆明动物研究所，高黎贡山捻翅目昆虫新种，2022",
+      "url": "https://kiz.cas.cn/xwzx/kydt/202202/t20220207_6352769.html",
+      "names": {
+        "Strepsiptera": "捻翅目"
+      }
+    }
+  ]
+}

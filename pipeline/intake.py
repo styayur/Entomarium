@@ -160,6 +160,75 @@ def check_multiview(links, evidence, media, excluded):
         seen.add(pid)
 
 
+def check_expansion(batch, evidence, taxa, media, excluded):
+    """Check the v0.4 collection batch including source ranks omitted from the display tree."""
+    pairs = index(batch["pairs"], "taxon")
+    orders = index(batch["pairs"], "order")
+    paths = index(batch["ancestors"], "id")
+    require(batch["schema_version"] == 1 and batch["source"] == "iNaturalist"
+            and len(pairs) == len(orders) == 12 and paths.keys() == pairs.keys() | orders.keys(),
+            "invalid expansion coverage")
+    parents = {}
+    for tid, path in paths.items():
+        t, chain = taxa[tid], path["nodes"]
+        require(t["active"] and not t["provisional"] and t["unresolved_flags"] == 0
+                and t["rank"] == ("order" if tid in orders else "species")
+                and path["source"] == f"{config.INAT_BASE}/taxa/{tid}", f"unverified taxon {tid}")
+        require(chain and chain[0]["id"] == 48460 and tid not in index(chain, "id")
+                and all(a["is_active"] for a in chain)
+                and {a["rank"]: [a["id"], a["name"]] for a in chain if a["rank"] in RANKS}
+                == t["ancestors"], f"source ancestry mismatch {tid}")
+        parent = None
+        for a in [*chain, t]:
+            key = (parent, a["rank"], a["name"])
+            require(parents.setdefault(a["id"], key) == key, f"inconsistent source path {tid}")
+            parent = a["id"]
+
+    seen, observations = set(), set()
+    for tid, pair in pairs.items():
+        t, order = taxa[tid], pair["order"]
+        photos, ids = pair["photos"], pair["observations"]
+        require(pair["order_name"] == ORDERS[order] == taxa[order]["name"]
+                and t["ancestors"]["order"] == [order, pair["order_name"]]
+                and pair["name"] == t["name"] and pair["family"] == t["ancestors"]["family"]
+                and len(photos) == len(ids) == 2 and pair["same_observation"] is (ids[0] == ids[1]),
+                f"invalid expansion pair {tid}")
+        for pid, oid in zip(photos, ids):
+            p, m = evidence[pid], media[str(pid)]
+            require(pid not in seen and p["observation"] == oid and p["taxon"] == tid
+                    and p["order"] == order and p["stage"] == 2 and p["disagreements"] == 0,
+                    f"invalid expansion photo {pid}")
+            require(m["review"]["status"] == "approved"
+                    and m["review"]["approved_for"] == ["index", "collection"]
+                    and excluded.get(m["media_id"]), f"unreviewed expansion use {pid}")
+            seen.add(pid)
+            observations.add(oid)
+
+    def endpoint(resource, keys):
+        return f"{config.INAT_BASE}/{resource}/" + ",".join(map(str, sorted(keys)))
+
+    checks = index(batch["checks"], "url")
+    require(checks.keys() == {f"{config.INAT_BASE}/controlled_terms", endpoint("taxa", paths.keys() | {48460}),
+                              endpoint("observations", observations)}, "source recheck coverage mismatch")
+    names = {}
+    for locale, lexicon, field in (("zh-CN", "chinese-simplified", "common_zh"), ("en", "english", "common_en")):
+        source = batch["names"][locale]
+        values = index(source["records"], "id")
+        require(values.keys() == pairs.keys() and source["url"] ==
+                endpoint("taxa", pairs) + f"?locale={locale}&all_names=true", "name lookup mismatch")
+        for tid, item in values.items():
+            require(item["rank"] == "species" and item["name"] == taxa[tid]["name"], f"name mismatch {tid}")
+            value = item["preferred"]
+            if value:
+                require(any(n["is_valid"] and n["locale"] == locale and n["lexicon"] == lexicon
+                            and n["name"] == value for n in item["names"]), f"unsupported common name {tid}")
+                names.setdefault(str(tid), {})[field] = value
+    for receipt in [*checks.values(), *batch["names"].values()]:
+        require(dt.datetime.fromisoformat(receipt["checked"]).tzinfo
+                and re.fullmatch("[0-9a-f]{64}", receipt["sha256"]), "invalid source receipt")
+    return names
+
+
 def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     """Validate the frozen snapshot against legacy records and all new bytes."""
     taxa = index(rows(ROOT / "taxa.jsonl"), "id")
@@ -178,8 +247,12 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     all_media = [*media, *additions]
     by_id = index(all_media, "source_photo_id")
     require(set(map(int, by_id)) == evidence.keys(), "evidence/media set mismatch")
-    check_multiview(json.loads((ROOT / "multiview-v0.3.json").read_bytes()), evidence, by_id,
-                    json.loads((config.DERIVED / "adult-exclusions.json").read_bytes()))
+    excluded = json.loads((config.DERIVED / "adult-exclusions.json").read_bytes())
+    check_multiview(json.loads((ROOT / "multiview-v0.3.json").read_bytes()), evidence, by_id, excluded)
+    names = check_expansion(json.loads((ROOT / "expansion-v0.4.json").read_bytes()),
+                            evidence, taxa, by_id, excluded)
+    for tid, labels in names.items():
+        resolved[tid] = {**resolved[tid], **labels}
     output, phashes, original, files = [], [], set(), []
     for m in all_media:
         pid = int(m["source_photo_id"])

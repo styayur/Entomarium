@@ -1,6 +1,10 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';
+import './styles/practice.css';
+import { renderPractice } from './views/practice';
+import { renderProgress } from './views/progress';
+import { observeDisplayedMedia } from './core/learning';
 import './styles/tree.css';
 import './styles/family.css';
 import { renderTree } from './views/tree';
@@ -17,9 +21,10 @@ import { renderAbout } from './views/about';
 import { closeModal } from './core/ui';
 import { registerSW } from './core/sw';
 
-const ROUTES = ['home', 'tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
+const ROUTES = ['home', 'practice','progress','tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
 type Route = (typeof ROUTES)[number];
 const NAV: { route: Route; key: string }[] = [
+  { route: 'practice', key: 'navPractice' },
   { route: 'tree', key: 'navTree' },
   { route: 'taxonomy', key: 'navTaxonomy' },
   { route: 'morphology', key: 'navMorphology' },
@@ -50,7 +55,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   const top = document.createElement('header'); top.className = 'topbar';
   const tw = document.createElement('div'); tw.className = 'wrap';
   const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
-  brand.innerHTML = `<b>Entomarium</b><span>Taxonomy</span>`;
+  brand.innerHTML = `<b>Entomarium</b><span>Discernment</span>`;
   brand.addEventListener('click', () => go('home'));
   tw.appendChild(brand);
 
@@ -77,7 +82,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   themeBtn.addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme === 'dark';
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-    localStorage.setItem('ema.theme', dark ? 'light' : 'dark');
+    try { localStorage.setItem('ema.theme', dark ? 'light' : 'dark'); } catch { /* session only */ }
     themeBtn.textContent = dark ? '☾' : '☀';
   });
   tw.appendChild(themeBtn);
@@ -115,6 +120,8 @@ function render() {
       case 'comparison': renderComparison(shellParts.main); break;
       case 'tree': renderTree(shellParts.main); break;
       case 'family': renderFamily(shellParts.main); break;
+      case 'practice': renderPractice(shellParts.main); break;
+      case 'progress': renderProgress(shellParts.main); break;
       case 'key': renderDichotomy(shellParts.main); break;
       case 'collection': renderCollection(shellParts.main); break;
       case 'about': renderAbout(shellParts.main); break;
@@ -134,7 +141,8 @@ function render() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('ema.theme');
+  let saved;
+  try { saved = localStorage.getItem('ema.theme'); } catch { /* session only */ }
   const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
   document.documentElement.dataset.lang = getMode() === 'both' ? 'zh-CN' : getMode();
@@ -145,9 +153,12 @@ async function boot() {
   registerSW();
   try {
     await load();
+    observeDisplayedMedia(document.body);
   } catch (e) {
-    app.innerHTML = `<div class="boot-error"><h2>加载失败 / Load failed</h2><p>${String(e)}</p>
-      <button class="btn btn--primary" onclick="location.reload()">重试 Retry</button></div>`;
+    app.innerHTML = `<div class="boot-error"><h2>加载失败 / Load failed</h2><p></p>
+      <button class="btn btn--primary">重试 Retry</button></div>`;
+    app.querySelector('p')!.textContent = String(e);
+    app.querySelector('button')!.addEventListener('click', () => location.reload());
     return;
   }
   getDataset();

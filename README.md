@@ -1,9 +1,11 @@
-# Entomarium · Morphology 形态
+# Entomarium · Discernment 辨识
 
-**v0.3.0 Taxonomy** The current publication state and the reproducible
+**v0.4.0 Discernment** The current publication state and the reproducible
 baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
 [licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).
+
+Use **Practice** to compare adult forms, explain a visible feature or try an unseen observation. Review your errors and back up progress locally.
 
 Choose a collection photograph and open **Morphology**. You can change views,
 zoom with the keyboard, inspect checked regions and their citations, and compare

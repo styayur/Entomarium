@@ -1,20 +1,12 @@
 import type { Dataset, Media, QuizItem, Taxon, Manifest, MorphologyPayload, Taxonomy, Atlas } from './types';
 import { idbGet, idbSet } from './db';
+import { initializeLearning, favoriteIds } from './learning';
+
+export { getProgress, recordAnswer, alreadyAnswered, resetProgress, toggleFavorite, isFavorite } from './learning';
+export type { Progress } from './learning';
 
 const BASE = import.meta.env.BASE_URL || '/';
 const url = (p: string) => `${BASE}data/${p}`;
-
-export interface Progress {
-  answered: number;
-  correct: number;
-  streak: number;
-  bestStreak: number;
-  byOrder: Record<string, { answered: number; correct: number }>;
-  quizAnswers: Record<string, { correct: boolean; chosen: string; ts: number }>;
-}
-const EMPTY_PROGRESS: Progress = {
-  answered: 0, correct: 0, streak: 0, bestStreak: 0, byOrder: {}, quizAnswers: {},
-};
 
 interface Indices {
   mediaById: Map<string, Media>;
@@ -26,8 +18,6 @@ interface Indices {
 let cachedImages: Set<string> | undefined;
 let dataset: Dataset | null = null;
 let indices: Indices | null = null;
-let progress: Progress = structuredClone(EMPTY_PROGRESS);
-let favorites = new Set<string>();
 
 async function fetchJSON<T>(name: string, cacheKey: string): Promise<T> {
   try {
@@ -43,24 +33,8 @@ async function fetchJSON<T>(name: string, cacheKey: string): Promise<T> {
   }
 }
 
-function seedFromLocalStorage() {
-  try {
-    const p = localStorage.getItem('ema.progress');
-    if (p) progress = Object.assign(structuredClone(EMPTY_PROGRESS), JSON.parse(p));
-    const f = localStorage.getItem('ema.favorites');
-    if (f) favorites = new Set(JSON.parse(f));
-  } catch { /* ignore */ }
-}
-function persist() {
-  try {
-    localStorage.setItem('ema.progress', JSON.stringify(progress));
-    localStorage.setItem('ema.favorites', JSON.stringify([...favorites]));
-  } catch { /* ignore */ }
-}
-
 export async function load(): Promise<Dataset> {
   if (dataset) return dataset;
-  seedFromLocalStorage();
   const manifest = await fetchJSON<Manifest>('manifest.json', 'atlas:manifest');
   if (manifest.version !== import.meta.env.VITE_RELEASE_VERSION) {
     throw Error('正在切换数据版本，请稍候再刷新。 / Updating the collection. Reload shortly.');
@@ -75,6 +49,8 @@ export async function load(): Promise<Dataset> {
     get<Atlas>('atlas.json'),
     get<Taxonomy>('taxonomy.json'),
   ]);
+  // Rebuild legacy exposure using the full catalogue before offline filtering.
+  initializeLearning(media, quizzes);
   dataset = { taxa, media, quizzes, orders, morphology, atlas, taxonomy, manifest };
   if (navigator.onLine === false && 'caches' in window) {
     const names = (await caches.keys()).filter(key=>key.startsWith('entomarium-v'+manifest.version+'-'));
@@ -90,7 +66,6 @@ export async function load(): Promise<Dataset> {
       ['left','right'].every(side => dataset!.media.some(m => m.pair === pair.id && m.pair_side === side))) };
   }
   indices = buildIndices(dataset);
-  // hydrate media progress flags lazily
   return dataset;
 }
 
@@ -121,28 +96,8 @@ export function taxonomyQuizzes(): QuizItem[] {
   return quizzesByMode('taxonomy').filter(q=>!cachedImages || cachedImages.has(q.media_ids[0])).sort((a, b) => a.quiz_id.localeCompare(b.quiz_id));
 }
 
-// --- progress ---
-export function getProgress(): Progress { return progress; }
-export function recordAnswer(quizId: string, correct: boolean, order: string, chosen: string) {
-  progress.quizAnswers[quizId] = { correct, chosen, ts: Date.now() };
-  progress.answered += 1;
-  if (correct) { progress.correct += 1; progress.streak += 1; progress.bestStreak = Math.max(progress.bestStreak, progress.streak); }
-  else progress.streak = 0;
-  const b = progress.byOrder[order] || (progress.byOrder[order] = { answered: 0, correct: 0 });
-  b.answered += 1; if (correct) b.correct += 1;
-  persist();
-}
-export function alreadyAnswered(quizId: string) { return !!progress.quizAnswers[quizId]; }
-export function resetProgress() { progress = structuredClone(EMPTY_PROGRESS); persist(); }
-
-// --- favorites / collection ---
-export function isFavorite(id: string) { return favorites.has(id); }
-export function toggleFavorite(id: string): boolean {
-  if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-  persist(); return favorites.has(id);
-}
 export function favoritesList(): Media[] {
-  return [...favorites].map((id) => indices?.mediaById.get(id)).filter((m): m is Media => !!m);
+  return favoriteIds().map((id) => indices?.mediaById.get(id)).filter((m): m is Media => !!m);
 }
 
 // --- search for collection ---

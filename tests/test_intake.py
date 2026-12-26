@@ -1,5 +1,6 @@
 """Offline tests using the actual release snapshot. No network or cached responses."""
 import copy
+import hashlib
 import json
 import unittest
 
@@ -78,7 +79,11 @@ class IntakeTests(unittest.TestCase):
 
     def test_photo_urls_match_exact_host_rendition_and_verified_suffix(self):
         jpeg = {pid for pid,p in self.proof.items() if p.get("file_ext") == "jpeg"}
-        self.assertEqual(jpeg, {48830289, 225116654, 334507867})
+        self.assertEqual(jpeg, {
+            48830289, 225116654, 334507867, 26271164, 39195854, 192148767, 192150857,
+            252508412, 295582148, 295582807, 318658862, 318658965, 341242085, 370745441,
+            404085915, 404085952, 430166520, 430166554,
+        })
         for m in self.verified:
             pid = int(m["source_photo_id"])
             suffix = "jpeg" if pid in jpeg else "jpg"
@@ -94,6 +99,105 @@ class IntakeTests(unittest.TestCase):
         for bad in ("jpg?foo", "png", "jpeg/other", ""):
             with self.subTest(ext=bad), self.assertRaises(ValueError):
                 inat.photo_size_url(48830289, "large", bad)
+
+    def test_expansion_collection_only_and_supported_names(self):
+        batch = json.loads((intake.ROOT / "expansion-v0.4.json").read_bytes())
+        exclusions = json.loads((config.DERIVED / "adult-exclusions.json").read_bytes())
+        records = intake.index(self.verified, "source_photo_id")
+        order_ids = json.loads((config.RELEASE_TAXA / "order_ids.json").read_bytes())
+        names = json.loads((config.RELEASE_TAXA / "order-names.json").read_bytes())
+        self.assertEqual(order_ids, {k: v["id"] for k, v in config.TARGET_ORDERS.items()})
+        labels = {}
+        for ref in names["references"]:
+            self.assertTrue(ref["source"] and ref["url"].startswith("https://"))
+            for name, zh in ref["names"].items():
+                self.assertEqual(zh, config.TARGET_ORDERS[name]["zh"])
+                labels[name] = zh
+        self.assertEqual(labels.keys(), {p["order_name"] for p in batch["pairs"]})
+        self.assertEqual(len(labels), 12)
+        images = [records[str(pid)] for pair in batch["pairs"] for pid in pair["photos"]]
+        self.assertEqual(len({r["media_id"] for r in images}), 24)
+        self.assertEqual(len({r["source_record_id"] for r in images}), 17)
+        self.assertEqual(sum(pair["same_observation"] for pair in batch["pairs"]), 7)
+        self.assertEqual(sum(r["license"]["code"] == "cc0" for r in images), 8)
+        for m in images:
+            self.assertEqual(m["life_stage"], "adult")
+            self.assertEqual(m["review"]["approved_for"], ["index", "collection"])
+            self.assertIn(m["media_id"], exclusions)
+        self.assertEqual(self.merged["243760"]["common_zh"], "西花蓟马")
+        self.assertEqual(self.merged["126712"]["common_en"], "Eastern Dobsonfly")
+        self.assertNotIn("common_zh", self.merged["126712"])
+        self.assertNotIn("common_en", self.merged["1664736"])
+
+    def test_expansion_rejects_unreviewed_use_and_changed_source(self):
+        batch = json.loads((intake.ROOT / "expansion-v0.4.json").read_bytes())
+        records = intake.index(self.verified, "source_photo_id")
+        taxa = intake.index(intake.rows(intake.ROOT / "taxa.jsonl"), "id")
+        exclusions = json.loads((config.DERIVED / "adult-exclusions.json").read_bytes())
+        pid = str(batch["pairs"][0]["photos"][0])
+        with self.assertRaisesRegex(ValueError, "unreviewed expansion"):
+            intake.check_expansion(batch, self.proof, taxa, records, {})
+        record = copy.deepcopy(records[pid])
+        record["review"]["approved_for"].append("quiz")
+        with self.assertRaisesRegex(ValueError, "unreviewed expansion"):
+            intake.check_expansion(batch, self.proof, taxa, {**records, pid: record}, exclusions)
+        for field in ("ancestor", "observation", "name", "receipt", "species", "pair"):
+            changed = copy.deepcopy(batch)
+            if field == "ancestor":
+                changed["ancestors"][0]["nodes"][3]["is_active"] = False
+            elif field == "observation":
+                changed["pairs"][0]["observations"][0] += 1
+            elif field == "name":
+                changed["names"]["zh-CN"]["records"][0]["preferred"] = "unsupported"
+            elif field == "receipt":
+                changed["checks"][0]["sha256"] = "invalid"
+            elif field == "species":
+                changed["pairs"][0]["taxon"] = 1
+            else:
+                changed["pairs"].pop()
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                intake.check_expansion(changed, self.proof, taxa, records, exclusions)
+
+    def test_expansion_names_agree_with_frozen_catalogue(self):
+        data = config.RELEASE_TAXA
+        source = json.loads((data / "col-source.json").read_bytes())
+        for file, digest in source["sha256"].items():
+            self.assertEqual(hashlib.sha256((data / file).read_bytes()).hexdigest(), digest)
+        proof = json.loads((data / "col-evidence-v0.4.json").read_bytes())
+        compared = intake.index(intake.rows(data / "col-match.jsonl"), "inat")
+        delta = json.loads((intake.ROOT / "expansion-v0.4.json").read_bytes())
+        candidates = intake.index(proof["matches"], "inat")
+        self.assertEqual(candidates.keys(), {p["taxon"] for p in delta["pairs"]})
+        self.assertEqual([r["phase"] for r in proof["registry"]], ["begin", "end"])
+        for receipt in proof["registry"]:
+            self.assertEqual(receipt["dataset"]["doi"], source["doi"])
+            self.assertEqual(receipt["dataset"]["key"], source["dataset"])
+            self.assertEqual(receipt["dataset"]["citation"], source["citation"])
+        checks = intake.index(proof["synonyms"], "key")
+        targets = set()
+        for tid, item in candidates.items():
+            result, hit = item["result"], compared[tid]
+            species = self.merged[str(tid)]
+            self.assertEqual(item["doi"], source["doi"])
+            self.assertEqual(item["query"], species["scientific_name"])
+            self.assertEqual(result["usage"]["canonicalName"], item["query"])
+            self.assertEqual(result["usage"], hit["target"])
+            self.assertEqual((result["matchType"], result["confidence"]), ("EXACT", 100))
+            self.assertEqual(result["usage"]["status"], "ACCEPTED")
+            self.assertFalse(result["synonym"] or result["issues"] or hit["reasons"])
+            self.assertEqual(hit["scope"], "name_and_lineage_match_only")
+            for rank in intake.RANKS:
+                self.assertEqual(result["ranks"][rank][1], species["lineage"][rank]["scientific_name"])
+            key = result["usage"]["key"]
+            targets.add(key)
+            self.assertEqual(checks[key]["fetch"]["http"], 200)
+            self.assertEqual(checks[key]["fetch"]["url"], source["synonyms"].format(key=key))
+        self.assertEqual(targets, checks.keys())
+        self.assertEqual(len(targets), len(candidates))
+        aliases = json.loads((data / "col-synonyms.json").read_bytes())
+        self.assertEqual(sum(len(aliases.get(k, [])) for k in targets), 55)
+        self.assertFalse({a["canonical"] for group in aliases.values() for a in group}
+                         & {t["name"] for t in compared.values()})
 
     def test_tampered_provenance_rights_taxon_and_hash_are_rejected(self):
         for key, value in (("source_record_id", "1"), ("taxon_id", "inat:1"),

@@ -3,7 +3,7 @@
   "doi": "10.48580/dgyy9",
   "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "retrieved": "2026-12-26T16:34:59.822+00:00",
+  "retrieved": "2026-12-26T17:24:04.282+00:00",
   "source": "https://api.gbif.org/v2/species/match",
   "dataset": "7ddf754f-d193-4cc9-b351-99906754a03b",
   "synonyms": "https://api.checklistbank.org/dataset/316165/taxon/{key}/synonyms",
@@ -16,11 +16,31 @@
       "display": "Phasmatodea"
     }
   ],
-  "synonym_retrieved": "2026-12-26T17:07:24.073638+00:00",
-  "checked_keys": 261,
+  "synonym_retrieved": "2026-12-26T17:25:37.120+00:00",
+  "checked_keys": 273,
   "sha256": {
-    "col-match.jsonl": "790f57c332107916599778229051d89916186a1f77e79b9e9505cd0624170f61",
-    "col-synonyms.json": "4d8a3ec4873f66a280c81aa34074f128d81cde42947a3d1e4d095e50192226ea",
-    "family-key.json": "665d67684a4b9770cbf18a816195e0ef070b8e059a86bc6ce789f39abec9d4cb"
-  }
+    "col-match.jsonl": "c1f4e27673459d4fff8d8b103f6f488ea767eb0ba4971ade44d11d9f13da40f1",
+    "col-synonyms.json": "7b2df5d6ab81b8dcead8b05b630a8686d299d44edbe5710de55900ce3061b0ec",
+    "family-key.json": "665d67684a4b9770cbf18a816195e0ef070b8e059a86bc6ce789f39abec9d4cb",
+    "col-evidence-v0.4.json": "cdac3e2ea7651baab2d142452ad67bec65514d7ad4572817f6a7345dd4cea081",
+    "order-names.json": "9953a180b495fc645d98636c39f0d93a31e8e8dfefac932ec3a394bd6e2a2655",
+    "order_ids.json": "34177dcdea7b573d57fdfb50230270367ad1aca3fa964e2acce945471301d151"
+  },
+  "updates": [
+    {
+      "version": "0.3.0",
+      "retrieved": "2026-12-26T16:34:59.822+00:00",
+      "synonym_retrieved": "2026-12-26T17:07:24.073638+00:00",
+      "matched_species": 322,
+      "checked_keys": 261
+    },
+    {
+      "version": "0.4.0",
+      "retrieved": "2026-12-26T17:24:04.282+00:00",
+      "synonym_retrieved": "2026-12-26T17:25:37.120+00:00",
+      "matched_species": 12,
+      "checked_keys": 12,
+      "evidence": "col-evidence-v0.4.json"
+    }
+  ]
 }

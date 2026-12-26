@@ -6,8 +6,12 @@ import json
 
 root=Path(__file__).resolve().parents[1]/"data"
 out=root/"taxonomy"
+# Prepare refreshes separately. A partial live response must never replace
+# the last reviewed snapshot or its additional authority evidence.
+staging=root/"cache"/"synonym-review"
+staging.mkdir(exist_ok=True,parents=True)
 def dump(name,obj):
-    (out/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
+    (staging/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
 matches=[json.loads(l) for l in (out/'col-match.jsonl').read_bytes().splitlines()]
 active={hit['name'] for hit in matches}
 eligible={hit['target']['key'] for hit in matches if hit['scope']=="name_and_lineage_match_only"}
@@ -44,6 +48,7 @@ for x in rows:
         result.setdefault(x["parent"],[]).append(x)
 meta.update(synonym_retrieved=max(dates),checked_keys=len(dates))
 dump('col-synonyms.json',result)
-meta['sha256']={f:hashlib.sha256((out/f).read_bytes()).hexdigest() for f in ['col-match.jsonl','col-synonyms.json','family-key.json']}
-dump('col-source.json',meta)
+source=json.loads((out/'col-source.json').read_bytes())
+meta['sha256']={f:hashlib.sha256(((staging if f=='col-synonyms.json' else out)/f).read_bytes()).hexdigest() for f in source['sha256']}
+dump('proposed-source.json',meta)
 print(len(dates),'reviewed',len(result),'with aliases',sum(map(len,result.values())),'unique synonyms')

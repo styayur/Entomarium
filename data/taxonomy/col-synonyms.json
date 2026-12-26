@@ -8294,5 +8294,461 @@
       "name": "Crocothemis papuana Förster, 1910",
       "canonical": "Crocothemis papuana"
     }
+  ],
+  "497RG": [
+    {
+      "parent": "497RG",
+      "status": "synonym",
+      "key": "R9QSP",
+      "kind": "homotypic",
+      "name": "Oligotoma negra Hagen, 1885",
+      "canonical": "Oligotoma negra"
+    },
+    {
+      "parent": "497RG",
+      "status": "synonym",
+      "key": "8N3GD",
+      "kind": "heterotypic",
+      "name": "Oligotoma mesopotamica Esben-Petersen, 1929",
+      "canonical": "Oligotoma mesopotamica"
+    }
+  ],
+  "4PZLT": [
+    {
+      "parent": "4PZLT",
+      "status": "synonym",
+      "key": "BXL3",
+      "kind": "homotypic",
+      "name": "Allonarcys reticulata (Burmeister, 1839)",
+      "canonical": "Allonarcys reticulata"
+    }
+  ],
+  "5C8HN": [
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "BBBT",
+      "kind": "homotypic",
+      "name": "Agulla xanthostigma (Schummel, 1832)",
+      "canonical": "Agulla xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RK74",
+      "kind": "homotypic",
+      "name": "Raphidia (Raphidilla) xanthostigma Schummel, 1832",
+      "canonical": "Raphidia (Raphidilla) xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RK75",
+      "kind": "homotypic",
+      "name": "Raphidia (Rhaphidilla) xanthostigma Schummel, 1832",
+      "canonical": "Raphidia (Rhaphidilla) xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RK86",
+      "kind": "homotypic",
+      "name": "Raphidia (Xanthostigma) xanthostigma Schummel, 1832",
+      "canonical": "Raphidia (Xanthostigma) xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RKFF",
+      "kind": "homotypic",
+      "name": "Raphidia xanthostigma Schummel, 1832",
+      "canonical": "Raphidia xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "6WT6W",
+      "kind": "homotypic",
+      "name": "Raphidilla xanthostigma (Schummel, 1832)",
+      "canonical": "Raphidilla xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4S3SW",
+      "kind": "homotypic",
+      "name": "Rhaphidia xanthostigma (Schummel, 1832)",
+      "canonical": "Rhaphidia xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4S3TH",
+      "kind": "homotypic",
+      "name": "Rhaphidilla (Xanthostigma) xanthostigma (Schummel, 1832)",
+      "canonical": "Rhaphidilla (Xanthostigma) xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "6X5YH",
+      "kind": "homotypic",
+      "name": "Rhaphidilla xanthostigma (Schummel, 1832)",
+      "canonical": "Rhaphidilla xanthostigma"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "667BB",
+      "kind": "heterotypic",
+      "name": "Agulla germanica (Steinmann, 1964)",
+      "canonical": "Agulla germanica"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "BBBH",
+      "kind": "heterotypic",
+      "name": "Agulla rapax (Steinmann, 1964)",
+      "canonical": "Agulla rapax"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "BBBK",
+      "kind": "heterotypic",
+      "name": "Agulla rostrata Bartoš, 1965",
+      "canonical": "Agulla rostrata"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "BBBQ",
+      "kind": "heterotypic",
+      "name": "Agulla trilobata Bartoš, 1965",
+      "canonical": "Agulla trilobata"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RK9T",
+      "kind": "heterotypic",
+      "name": "Raphidia chalybocephala (Ratzeburg, 1844)",
+      "canonical": "Raphidia chalybocephala"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RKB7",
+      "kind": "heterotypic",
+      "name": "Raphidia germanica (Steinmann, 1964)",
+      "canonical": "Raphidia germanica"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RKDY",
+      "kind": "heterotypic",
+      "name": "Raphidia rapax (Steinmann, 1964)",
+      "canonical": "Raphidia rapax"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "7956V",
+      "kind": "heterotypic",
+      "name": "Raphidia schummeli Girard, 1864",
+      "canonical": "Raphidia schummeli"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RKFY",
+      "kind": "heterotypic",
+      "name": "Raphidilla germanica (Steinmann, 1964)",
+      "canonical": "Raphidilla germanica"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4RKG9",
+      "kind": "heterotypic",
+      "name": "Raphidilla rapax (Steinmann, 1964)",
+      "canonical": "Raphidilla rapax"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "78TWC",
+      "kind": "heterotypic",
+      "name": "Rhaphidia chalybocephala Ratzeburg, 1844",
+      "canonical": "Rhaphidia chalybocephala"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4S3S9",
+      "kind": "heterotypic",
+      "name": "Rhaphidia londinensis (Curtis, 1824)",
+      "canonical": "Rhaphidia londinensis"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "4S3TW",
+      "kind": "heterotypic",
+      "name": "Rhaphidilla germanica Steinmann, 1964",
+      "canonical": "Rhaphidilla germanica"
+    },
+    {
+      "parent": "5C8HN",
+      "status": "synonym",
+      "key": "6WTYF",
+      "kind": "heterotypic",
+      "name": "Rhaphidilla rapax Steinmann, 1964",
+      "canonical": "Rhaphidilla rapax"
+    }
+  ],
+  "6JKTR": [
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6HJJC",
+      "kind": "homotypic",
+      "name": "Euthrips occidentalis Pergande, 1895",
+      "canonical": "Euthrips occidentalis"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6HJHQ",
+      "kind": "heterotypic",
+      "name": "Euthrips helianthi Moulton, 1911",
+      "canonical": "Euthrips helianthi"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL2B",
+      "kind": "heterotypic",
+      "name": "Frankliniella canadensis Morgan, 1925",
+      "canonical": "Frankliniella canadensis"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL46",
+      "kind": "heterotypic",
+      "name": "Frankliniella chrysanthemi Kurosawa, 1941",
+      "canonical": "Frankliniella chrysanthemi"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL3T",
+      "kind": "heterotypic",
+      "name": "Frankliniella claripennis Morgan, 1925",
+      "canonical": "Frankliniella claripennis"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL3Z",
+      "kind": "heterotypic",
+      "name": "Frankliniella conspicua Moulton, 1936",
+      "canonical": "Frankliniella conspicua"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL48",
+      "kind": "heterotypic",
+      "name": "Frankliniella dahliae Moulton, 1948",
+      "canonical": "Frankliniella dahliae"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL3K",
+      "kind": "heterotypic",
+      "name": "Frankliniella dianthi Moulton, 1948",
+      "canonical": "Frankliniella dianthi"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL5M",
+      "kind": "heterotypic",
+      "name": "Frankliniella nubila Treherne, 1924",
+      "canonical": "Frankliniella nubila"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JKVX",
+      "kind": "heterotypic",
+      "name": "Frankliniella syringae Moulton, 1948",
+      "canonical": "Frankliniella syringae"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JKW3",
+      "kind": "heterotypic",
+      "name": "Frankliniella trehernei Morgan, 1925",
+      "canonical": "Frankliniella trehernei"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JKW7",
+      "kind": "heterotypic",
+      "name": "Frankliniella umbrosa Moulton, 1948",
+      "canonical": "Frankliniella umbrosa"
+    },
+    {
+      "parent": "6JKTR",
+      "status": "synonym",
+      "key": "6JL85",
+      "kind": "heterotypic",
+      "name": "Frankliniella venusta Moulton, 1936",
+      "canonical": "Frankliniella venusta"
+    }
+  ],
+  "6TMC4": [
+    {
+      "parent": "6TMC4",
+      "status": "synonym",
+      "key": "R97DS",
+      "kind": "heterotypic",
+      "name": "Panorpa leopoliensis",
+      "canonical": "Panorpa leopoliensis"
+    }
+  ],
+  "N4X77": [
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "VG4RL",
+      "kind": "homotypic",
+      "name": "Ctenolepisma longicaudata Escherich, 1904",
+      "canonical": "Ctenolepisma longicaudata"
+    },
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "N4XDT",
+      "kind": "heterotypic",
+      "name": "Ctenolepisma coreana Uchida, 1943",
+      "canonical": "Ctenolepisma coreana"
+    },
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "N4XFP",
+      "kind": "heterotypic",
+      "name": "Ctenolepisma dives Silvestri, 1908",
+      "canonical": "Ctenolepisma dives"
+    },
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "N4XLK",
+      "kind": "heterotypic",
+      "name": "Ctenolepisma longicauda Escherich, 1905",
+      "canonical": "Ctenolepisma longicauda"
+    },
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "N4XNK",
+      "kind": "heterotypic",
+      "name": "Ctenolepisma pinicola Uchida, 1964",
+      "canonical": "Ctenolepisma pinicola"
+    },
+    {
+      "parent": "N4X77",
+      "status": "synonym",
+      "key": "N4XTB",
+      "kind": "heterotypic",
+      "name": "Ctenolepisma urbana Slabaugh, 1940",
+      "canonical": "Ctenolepisma urbana"
+    }
+  ],
+  "SJZ4": [
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "BWLLC",
+      "kind": "homotypic",
+      "name": "Cerastipsocus (Cerastipsocus) venosus (Burmeister, 1839)",
+      "canonical": "Cerastipsocus (Cerastipsocus) venosus"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "BWLLD",
+      "kind": "homotypic",
+      "name": "Cerastis venosus (Burmeister, 1839)",
+      "canonical": "Cerastis venosus"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "8NJ26",
+      "kind": "heterotypic",
+      "name": "Cerastis mexicana Kolbe, 1883",
+      "canonical": "Cerastis mexicana"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "78JWB",
+      "kind": "heterotypic",
+      "name": "Psocus gossypii Ashmead, 1894",
+      "canonical": "Psocus gossypii"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "6WK8D",
+      "kind": "heterotypic",
+      "name": "Psocus gregarius Harris, 1869",
+      "canonical": "Psocus gregarius"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "4PKWW",
+      "kind": "heterotypic",
+      "name": "Psocus magnus Walker, 1853",
+      "canonical": "Psocus magnus"
+    },
+    {
+      "parent": "SJZ4",
+      "status": "synonym",
+      "key": "4PKX7",
+      "kind": "heterotypic",
+      "name": "Psocus microphthalmus Rambur, 1842",
+      "canonical": "Psocus microphthalmus"
+    }
+  ],
+  "YPR7": [
+    {
+      "parent": "YPR7",
+      "status": "synonym",
+      "key": "6X56R",
+      "kind": "homotypic",
+      "name": "Raphidia cornuta (Linnaeus, 1758)",
+      "canonical": "Raphidia cornuta"
+    },
+    {
+      "parent": "YPR7",
+      "status": "synonym",
+      "key": "YPR4",
+      "kind": "heterotypic",
+      "name": "Corydalus cognatus Hagen, 1861",
+      "canonical": "Corydalus cognatus"
+    }
   ]
 }

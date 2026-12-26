@@ -1,0 +1,109 @@
+{
+  "pr": {
+    "headRefOid": "bbf5defed25444f15966057848be66191b7eed5a",
+    "mergeCommit": {
+      "oid": "0fc3ff145e7533acb854c1e8a349f6779df65de4"
+    },
+    "mergedAt": "2026-12-26T17:14:54Z",
+    "number": 13,
+    "url": "https://github.com/styayur/Entomarium/pull/13"
+  },
+  "release": {
+    "assets": [
+      {
+        "digest": "sha256:9077aae1556402eff5ad46ac53010dcae14b6e04a42d0dfce64f636dc4e5c253",
+        "name": "entomarium-v0.3.0-acceptance.json",
+        "size": 6667
+      },
+      {
+        "digest": "sha256:9755d125cf0cac6ff7bd8094abb8cbec351ff1f6b104dae5eb270666b86b18c7",
+        "name": "entomarium-v0.3.0-dist.tar.gz",
+        "size": 89897481
+      },
+      {
+        "digest": "sha256:b8a664c9329d468f8d216795f32ea03e9b3a25dc72835c1652a03a2a041c507a",
+        "name": "entomarium-v0.3.0-licenses.tar.gz",
+        "size": 184734
+      },
+      {
+        "digest": "sha256:3bfb397a4be188a8015f9109d7198f209bec477491116dec275770192749bf4e",
+        "name": "entomarium-v0.3.0-open-data.tar.gz",
+        "size": 566304
+      },
+      {
+        "digest": "sha256:843f7d9ae5d20ba2a42b312529cbbd582a590e4ec8b1e333017935fca593cb93",
+        "name": "SHA256SUMS.txt",
+        "size": 397
+      }
+    ],
+    "draft": false,
+    "id": 498668923,
+    "prerelease": false,
+    "published_at": "2026-12-26T17:24:23Z",
+    "tag_name": "v0.3.0",
+    "url": "https://github.com/styayur/Entomarium/releases/tag/v0.3.0"
+  },
+  "latest": "v0.3.0",
+  "tag": {
+    "sha": "0229e91814b2ea46df6719f1be5d0b7053241d74",
+    "type": "tag",
+    "url": "https://api.github.com/repos/styayur/Entomarium/git/tags/0229e91814b2ea46df6719f1be5d0b7053241d74"
+  },
+  "target": {
+    "sha": "0fc3ff145e7533acb854c1e8a349f6779df65de4",
+    "type": "commit",
+    "url": "https://api.github.com/repos/styayur/Entomarium/git/commits/0fc3ff145e7533acb854c1e8a349f6779df65de4"
+  },
+  "prChecks": [
+    {
+      "conclusion": "success",
+      "databaseId": 51980648247,
+      "url": "https://github.com/styayur/Entomarium/actions/runs/51980648247",
+      "workflowName": "CodeQL"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 51980648091,
+      "url": "https://github.com/styayur/Entomarium/actions/runs/51980648091",
+      "workflowName": "CI"
+    }
+  ],
+  "mergeChecks": [
+    {
+      "conclusion": "success",
+      "databaseId": 51981170025,
+      "url": "https://github.com/styayur/Entomarium/actions/runs/51981170025",
+      "workflowName": "Dependabot Updates"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 51981008600,
+      "url": "https://github.com/styayur/Entomarium/actions/runs/51981008600",
+      "workflowName": "CI"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 51981008602,
+      "url": "https://github.com/styayur/Entomarium/actions/runs/51981008602",
+      "workflowName": "CodeQL"
+    }
+  ],
+  "pages": {
+    "created_at": "2026-12-26T17:18:12Z",
+    "id": 8866002977,
+    "sha": "0fc3ff145e7533acb854c1e8a349f6779df65de4",
+    "url": "https://api.github.com/repos/styayur/Entomarium/deployments/8866002977"
+  },
+  "deployment": {
+    "created_at": "2026-12-26T17:18:43Z",
+    "environment_url": "https://styayur.github.io/Entomarium/",
+    "log_url": "https://github.com/styayur/Entomarium/actions/runs/51981008600/job/160718493564",
+    "state": "success"
+  },
+  "sha256": {
+    "data/manifest.json": "f36986440f13172440326f10bae75688e7df2d937ae72e455a15a79a2708ddcd",
+    "sw.js": "9f8edc1f2b208e4e997b1fdc2b78d77872b52073ccf754be7f47708e275a0522",
+    "index.html": "9c69066d13e3ec33598f8cc5714603dd38e9877b5eeb06e80bab581cc8657876"
+  },
+  "verified": "2026-12-26T17:26:37.6855859Z"
+}

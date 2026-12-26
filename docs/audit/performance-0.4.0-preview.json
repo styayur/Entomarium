@@ -1,0 +1,101 @@
+{
+  "lab": true,
+  "url": "http://127.0.0.1:4198/Entomarium/",
+  "browser": "161.0.8219.4",
+  "os": "win32 10.0.26300",
+  "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "network": "unthrottled",
+  "samples": [
+    {
+      "version": "Entomarium · v0.4.0 — Discernment",
+      "navigationLoad": 39.5,
+      "transfer": 561587,
+      "jsDecoded": 101081,
+      "ready": 178,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 25.899999976158142,
+          "tiles": 4
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 34.10000002384186,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 34.299999952316284,
+          "tiles": 60
+        }
+      ],
+      "lcp": 168,
+      "cls": 0,
+      "maxInteraction": 16,
+      "heap": 12700000,
+      "offlineBytes": 5349480
+    },
+    {
+      "version": "Entomarium · v0.4.0 — Discernment",
+      "navigationLoad": 37.80000001192093,
+      "transfer": 494887,
+      "jsDecoded": 101081,
+      "ready": 183.5999999642372,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 29.599999964237213,
+          "tiles": 4
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 33.30000001192093,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 34.69999998807907,
+          "tiles": 60
+        }
+      ],
+      "lcp": 172,
+      "cls": 0,
+      "maxInteraction": 16,
+      "heap": 14300000,
+      "offlineBytes": 5349480
+    },
+    {
+      "version": "Entomarium · v0.4.0 — Discernment",
+      "navigationLoad": 43,
+      "transfer": 478603,
+      "jsDecoded": 101081,
+      "ready": 224.5,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 18.19999998807907,
+          "tiles": 4
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 32.60000002384186,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 33.60000002384186,
+          "tiles": 60
+        }
+      ],
+      "lcp": 204,
+      "cls": 0,
+      "maxInteraction": 16,
+      "heap": 14300000,
+      "offlineBytes": 5349480
+    }
+  ]
+}
