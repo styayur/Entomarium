@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-26",
+  "records": [
+    {
+      "taxon_id": "inat:47219",
+      "scientific_name": "Apis mellifera",
+      "zh": "西方蜜蜂",
+      "grade": "authority",
+      "region": "CN",
+      "source": "上海市生态环境局、上海市绿化和市容管理局《上海市社区生境花园建设导则（试行）》2025 年 9 月",
+      "url": "https://sthj.sh.gov.cn/cmsres/8c/8cf5035cb82141f590b312d2df4efe1e/a86dd100866d335668c7e08dc4d25ab8.pdf#page=26",
+      "scope": "附录 C 传粉昆虫对照，仅核实种名，不涉及亚种或品系"
+    },
+    {
+      "taxon_id": "inat:48484",
+      "scientific_name": "Harmonia axyridis",
+      "zh": "异色瓢虫",
+      "grade": "authority",
+      "region": "CN",
+      "source": "北京市园林绿化局《异色瓢虫》",
+      "url": "https://yllhj.beijing.gov.cn/sdlh/yhsw/yhswfz/201803/t20180301_118062.shtml",
+      "scope": "防治检疫常识条目首行的中文和拉丁文组合"
+    },
+    {
+      "taxon_id": "inat:48548",
+      "scientific_name": "Vanessa cardui",
+      "zh": "小红蛱蝶",
+      "grade": "authority",
+      "region": "CN",
+      "source": "武夷山国家公园（福建片区）科研监测专项工作实施方案（2026–2030 年）",
+      "url": "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf",
+      "scope": "监测名录第 322 项"
+    },
+    {
+      "taxon_id": "inat:48548",
+      "scientific_name": "Vanessa cardui",
+      "zh": "小紅蛺蝶",
+      "grade": "regional",
+      "region": "HK",
+      "source": "香港漁農自然護理署 Hong Kong Biodiversity 第 28 期，2026 年 3 月",
+      "url": "https://bih.gov.hk/filemanager/newsletter/tc/upload/42/HK_Biodiversity_Issue_No28.pdf",
+      "scope": "香港蝴蝶名錄第 186 項，保留刊物字形"
+    },
+    {
+      "taxon_id": "inat:51584",
+      "scientific_name": "Melanitis leda",
+      "zh": "暮眼蝶",
+      "grade": "authority",
+      "region": "CN",
+      "source": "武夷山国家公园（福建片区）科研监测专项工作实施方案（2026–2030 年）",
+      "url": "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf",
+      "scope": "监测名录第 251 项"
+    },
+    {
+      "taxon_id": "inat:51584",
+      "scientific_name": "Melanitis leda",
+      "zh": "暮眼蝶",
+      "grade": "regional",
+      "region": "HK",
+      "source": "香港漁農自然護理署 Hong Kong Biodiversity 第 28 期，2026 年 3 月",
+      "url": "https://bih.gov.hk/filemanager/newsletter/tc/upload/42/HK_Biodiversity_Issue_No28.pdf",
+      "scope": "香港蝴蝶名錄第 195 項"
+    },
+    {
+      "taxon_id": "inat:51666",
+      "scientific_name": "Dolycoris baccarum",
+      "zh": "斑须蝽",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C15408100005，社区所用烟草斑须蝽未由该项证实"
+    },
+    {
+      "taxon_id": "inat:51702",
+      "scientific_name": "Coccinella septempunctata",
+      "zh": "七星瓢虫",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C21602050005"
+    },
+    {
+      "taxon_id": "inat:52053",
+      "scientific_name": "Ischnura senegalensis",
+      "zh": "褐斑異痣蟌",
+      "grade": "regional",
+      "region": "HK",
+      "source": "香港濕地公園，濕地動植物，蜻蜓",
+      "url": "https://www.wetlandpark.gov.hk/tc/biodiversity/beauty-of-wetlands/wildlife/ischnura-senegalensis",
+      "scope": "物種頁標題及拉丁學名"
+    },
+    {
+      "taxon_id": "inat:52053",
+      "scientific_name": "Ischnura senegalensis",
+      "zh": "褐斑异痣蟌",
+      "grade": "literature",
+      "region": "CN",
+      "source": "《安徽怀远四方湖省级自然保护区综合科学考察报告》附录 VII",
+      "url": "https://www.ahhy.gov.cn/group2/M00/05/FF/wKgQF2UnoSaAF37yALKczGDHHuw210.pdf#page=169",
+      "scope": "昆虫名录第 13 项，仅作地方调查用名旁证"
+    },
+    {
+      "taxon_id": "inat:52482",
+      "scientific_name": "Episyrphus balteatus",
+      "zh": "黑带食蚜蝇",
+      "grade": "authority",
+      "region": "CN",
+      "source": "上海市生态环境局、上海市绿化和市容管理局《上海市社区生境花园建设导则（试行）》2025 年 9 月",
+      "url": "https://sthj.sh.gov.cn/cmsres/8c/8cf5035cb82141f590b312d2df4efe1e/a86dd100866d335668c7e08dc4d25ab8.pdf#page=26",
+      "scope": "附录 C 传粉昆虫对照"
+    },
+    {
+      "taxon_id": "inat:53905",
+      "scientific_name": "Mantis religiosa",
+      "zh": "薄翅螳螂",
+      "grade": "literature",
+      "region": "CN",
+      "source": "《浙江丽水九龙国家湿地公园总体规划（2022–2026 年）》附录 3",
+      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3657/site/attach/0/464da8c1202a410fa10fa62497df8fd6.pdf#page=233",
+      "scope": "昆虫名录第 12 项，保留全称，不自动缩写"
+    },
+    {
+      "taxon_id": "inat:67598",
+      "scientific_name": "Solenopsis invicta",
+      "zh": "红火蚁",
+      "grade": "authority",
+      "region": "CN",
+      "source": "深圳市市场监督管理局《红火蚁防控规程》DB4403/T 325—2023",
+      "url": "https://amr.sz.gov.cn/attachment/1/1260/1260407/10488719.pdf#page=11",
+      "scope": "附录 A 的中文和学名组合，限深圳市地方标准用名"
+    },
+    {
+      "taxon_id": "inat:67598",
+      "scientific_name": "Solenopsis invicta",
+      "zh": "入侵紅火蟻",
+      "grade": "regional",
+      "region": "TW",
+      "source": "農業部動植物防疫檢疫署植物疫情通報系統《入侵紅火蟻》",
+      "url": "https://phis.aphia.gov.tw/article-1-148-194",
+      "scope": "認識紅火蟻頁面首段，保留當地用名"
+    },
+    {
+      "taxon_id": "inat:81923",
+      "scientific_name": "Halyomorpha halys",
+      "zh": "茶翅蝽",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C15408150005"
+    },
+    {
+      "taxon_id": "inat:82231",
+      "scientific_name": "Periplaneta americana",
+      "zh": "美洲大蜚蠊",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C12201015005，仅记录林业标准中的写法"
+    },
+    {
+      "taxon_id": "inat:82231",
+      "scientific_name": "Periplaneta americana",
+      "zh": "美洲大蠊",
+      "grade": "literature",
+      "region": "CN",
+      "source": "《安徽怀远四方湖省级自然保护区综合科学考察报告》附录 VII",
+      "url": "https://www.ahhy.gov.cn/group2/M00/05/FF/wKgQF2UnoSaAF37yALKczGDHHuw210.pdf#page=169",
+      "scope": "昆虫名录第 15 项，仅作地方调查用名旁证"
+    },
+    {
+      "taxon_id": "inat:121237",
+      "scientific_name": "Blattella germanica",
+      "zh": "德国小蠊",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C12201010005"
+    },
+    {
+      "taxon_id": "inat:125537",
+      "scientific_name": "Zizina otis",
+      "zh": "毛眼灰蝶",
+      "grade": "regional",
+      "region": "HK",
+      "source": "香港漁農自然護理署 Hong Kong Biodiversity 第 28 期，2026 年 3 月",
+      "url": "https://bih.gov.hk/filemanager/newsletter/tc/upload/42/HK_Biodiversity_Issue_No28.pdf",
+      "scope": "香港蝴蝶名錄第 92 項"
+    },
+    {
+      "taxon_id": "inat:126276",
+      "scientific_name": "Agrotis ipsilon",
+      "zh": "小地老虎",
+      "grade": "authority",
+      "region": "CN",
+      "source": "青岛市市场监督管理局《园林林业植物病虫害监测与防控防治技术规范》DB 3702/T 42—2024",
+      "url": "https://amr.qingdao.gov.cn/zwgk/tzgg/202407/P020240705371018335512.pdf#page=25",
+      "scope": "表 D.1 第 102 项"
+    },
+    {
+      "taxon_id": "inat:201627",
+      "scientific_name": "Locusta migratoria",
+      "zh": "飞蝗",
+      "grade": "literature",
+      "region": "CN",
+      "source": "中国科学院动物研究所 2019 年飞蝗体色研究进展",
+      "url": "https://ioz.cas.cn/gb2018/xwdt/kyjz/201901/t20190126_5235643.html",
+      "scope": "研究进展正文的种级称谓，不用亚种名替代"
+    },
+    {
+      "taxon_id": "inat:328037",
+      "scientific_name": "Hierodula patellifera",
+      "zh": "广斧螳",
+      "grade": "authority",
+      "region": "CN",
+      "source": "横琴粤澳深度合作区城市规划和建设局，横琴生态自然库《广斧螳》",
+      "url": "https://www.hengqin.gov.cn/ghhjsj/2024/stbh/hqstzrk/kcg/content/post_3857424.html",
+      "scope": "昆虫物种条目标题和拉丁学名"
+    },
+    {
+      "taxon_id": "inat:360308",
+      "scientific_name": "Eriosoma lanigerum",
+      "zh": "苹果绵蚜",
+      "grade": "authority",
+      "region": "CN",
+      "source": "国家林业和草原局《林业有害生物代码》LY/T 3101—2019",
+      "url": "https://lcj.yn.gov.cn/uploadfile/s37/2025/0512/20250512033957323.pdf",
+      "scope": "附录 B 代码 C15314025010"
+    }
+  ]
+}
