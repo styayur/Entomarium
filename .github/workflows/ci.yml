@@ -24,9 +24,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pipeline deps
-        run: pip install requests Pillow jsonschema
+        run: pip install -r requirements.txt
       - name: Verify committed release dataset against every gate
-        run: python scripts/verify-release.py
+        run: |
+          python scripts/verify-release.py
+          python scripts/acceptance.py --out "$RUNNER_TEMP/acceptance.json"
+          python -m unittest discover -s tests
+          python -m pipeline.build
+          python scripts/gen-notices.py
+          git diff --exit-code -- data app/public/data ATTRIBUTIONS.json THIRD-PARTY-NOTICES.md DATA-SOURCES.md
 
   # ---- App build, lint, unit tests, production bundle ----
   app:
@@ -74,7 +80,7 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: npm ci
       - name: Install browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Build (preview serves dist/)
         run: npm run build
       - name: Run e2e
@@ -84,7 +90,7 @@ jobs:
   pages:
     name: Deploy GitHub Pages
     runs-on: ubuntu-latest
-    needs: [app, e2e]
+    needs: [data, app, e2e]
     if: github.ref == 'refs/heads/main'
     permissions:
       pages: write

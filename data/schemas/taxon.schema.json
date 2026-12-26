@@ -24,6 +24,7 @@
         "order": { "$ref": "#/$defs/lineageNode" },
         "family": { "$ref": "#/$defs/lineageNode" },
         "genus": { "$ref": "#/$defs/lineageNode" },
+        "complex": { "$ref": "#/$defs/lineageNode" },
         "species": { "$ref": "#/$defs/lineageNode" }
       }
     },
@@ -31,6 +32,24 @@
       "type": "object",
       "additionalProperties": { "$ref": "#/$defs/commonName" }
     },
+    "name_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["zh","grade","region","source","url","scope","checked"],
+        "properties": {
+          "zh": {"type":"string","minLength":1},
+          "grade": {"enum":["authority","regional","literature"]},
+          "region": {"enum":["CN","TW","HK"]},
+          "source": {"type":"string","minLength":1},
+          "scope": {"type":"string","minLength":1},
+          "url": {"type":"string","pattern":"^https://"},
+          "checked": {"type":"string","format":"date"}
+        }
+      }
+    },
+    "status": { "enum": ["active-inaturalist","conflicting"] },
+    "status_source": { "type": "string", "format": "uri" },
     "synonyms": { "type": "array", "items": { "type": "string" } },
     "is_accepted": { "type": "boolean", "default": true },
     "provenance": { "$ref": "#/$defs/provenance" }

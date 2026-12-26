@@ -5,13 +5,13 @@
 :root {
   /* Paper & ink (light, default) — two-layer ground per Pearlite brief:
      a slightly darker "desk" sits behind lighter "paper" surfaces. */
-  --desk: #e4e8e2;           /* the surface the sheet rests on */
+  --desk: #f7f8f3;           /* the surface the sheet rests on */
   --paper: #f8faf6;          /* warm-white page/panel */
   --paper-raised: #fffdf7;   /* floating control face */
   --paper-sunken: #efe9dc;   /* wells / slots */
   --ink: #243632;            /* deep ink-green, primary text */
   --ink-soft: #556760;       /* green-tinted secondary text */
-  --ink-faint: #8a948a;      /* tertiary / micro-labels */
+  --ink-faint: #586b61;      /* tertiary / micro-labels */
   --line: #c5cdc6;           /* green-tinted hairline */
   --line-soft: #d7ddd4;
 
@@ -57,7 +57,7 @@
   --ease: cubic-bezier(.2,.7,.2,1);
   --dur: 180ms;
 
-  --maxw: 1120px;
+  --maxw: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
 }
 
@@ -69,7 +69,7 @@
   --paper-sunken: #10140f;
   --ink: #e8e6d6;
   --ink-soft: #b3bcae;
-  --ink-faint: #7c857a;
+  --ink-faint: #a1aea2;
   --line: #2f3a30;
   --line-soft: #26302a;
   --accent: #8fb59a;

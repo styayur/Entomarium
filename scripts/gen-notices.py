@@ -22,28 +22,38 @@ def main() -> int:
     media = json.loads(MEDIA.read_text(encoding="utf-8"))
     man = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
 
+    evidence = {str(p["photo"]): p for p in map(json.loads,
+        (ROOT / "data/intake/photos.jsonl").read_bytes().splitlines())}
     attributions = []
     for m in media:
         attributions.append({
             "media_id": m["media_id"],
             "type": "Image",
-            "work": m["species"],
+            "work": m["species"] or m["order"],
             "creator": m["attribution"].get("creator") or m["attribution"].get("credit_text"),
             "credit_text": m["attribution"].get("credit_text"),
             "source": "iNaturalist",
             "source_record_id": m["source_record_id"],
+            "observation_license": m["observation_license"],
+            "observer": evidence[m["source_photo_id"]]["observer"],
             "source_page_url": m["source_page_url"],
             "original_url": m["source_original_url"],
             "license": f'{m["license"]["name"]} {m["license"]["version"]}'.strip(),
             "license_code": m["license"]["code"],
+            "photo_id": m["source_photo_id"],
             "license_url": m["license"].get("url"),
-            "sha256_original": m["integrity"]["sha256_original"],
+            "download_url": m["source_download_url"],
+            "sha256_download": m["integrity"]["sha256_original"],
+            "full_sha256": m["files"]["full_sha256"],
+            "thumb_sha256": m["files"]["thumb_sha256"],
+            "changes": m["processing_log"],
+            "verified_at": m["license"]["verified_at"],
             "attribution_required": m["attribution"].get("required", True),
         })
     (ROOT / "ATTRIBUTIONS.json").write_text(
         json.dumps({"project": "Entomarium", "version": man.get("version", "0.1.0"),
                     "generated_at": man.get("generated_at"), "images": attributions},
-                   ensure_ascii=False, indent=2), encoding="utf-8")
+                   ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
     by_license: dict[str, int] = {}
     for a in attributions:
@@ -60,7 +70,7 @@ def main() -> int:
         "",
         f"- Total redistributable images in this release: **{len(attributions)}**",
         f"- License distribution: " + ", ".join(f"{k}: {v}" for k, v in sorted(by_license.items())),
-        "- Every image's creator, source record, original URL and SHA256 are listed in `ATTRIBUTIONS.json`.",
+        "- Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.",
         "- CC-BY images require the attribution shown; CC0 images are public-domain.",
         "- Derived WebP files preserve the full frame (no cropping of diagnostic structures).",
         "",
@@ -74,7 +84,7 @@ def main() -> int:
         "(requests/Pillow/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
         "",
     ]
-    (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8")
+    (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8", newline="\n")
 
     ds = [
         "# Data Sources",
@@ -96,7 +106,7 @@ def main() -> int:
         "(Smithsonian bulk), share-alike or NC/ND terms, or access restrictions (AntWeb/Plazi).",
         "",
     ]
-    (ROOT / "DATA-SOURCES.md").write_text("\n".join(ds), encoding="utf-8")
+    (ROOT / "DATA-SOURCES.md").write_text("\n".join(ds), encoding="utf-8", newline="\n")
 
     print(f"wrote ATTRIBUTIONS.json ({len(attributions)} images), THIRD-PARTY-NOTICES.md, DATA-SOURCES.md")
     print("license distribution:", by_license)

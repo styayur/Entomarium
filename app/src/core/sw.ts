@@ -2,6 +2,12 @@
 export function registerSW() {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
   const base = import.meta.env.BASE_URL || '/';
+  // When an installed worker takes over an old page, refresh exactly once.
+  // First installations have no previous controller and must keep the current task.
+  const previous = navigator.serviceWorker.controller;
+  if (previous) navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (navigator.serviceWorker.controller && navigator.serviceWorker.controller !== previous) location.reload();
+  }, {once:true});
   const go = () =>
     navigator.serviceWorker
       .register(`${base}sw.js`, { scope: base })

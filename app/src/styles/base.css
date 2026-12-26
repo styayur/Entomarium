@@ -35,12 +35,12 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.25
   backdrop-filter: saturate(120%) blur(8px);
   border-bottom: 1px solid var(--line-soft);
 }
-.topbar .wrap { display: flex; align-items: center; gap: var(--sp-4); height: 58px; }
+.topbar .wrap { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; padding-block: 6px; }
 .brand { display: flex; flex-direction: column; line-height: 1; }
 .brand b { font-family: var(--font-serif); font-size: var(--fs-md); letter-spacing: .02em; }
 .brand span { font-size: 10px; letter-spacing: .18em; color: var(--ink-faint); text-transform: uppercase; }
 
-.nav { display: flex; gap: 2px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.nav { display: flex; gap: 2px; margin-left: auto; align-items: center; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
 .nav button, .seg button, .chip {
   border: 0; background: transparent; color: var(--ink-soft);
   padding: 8px 12px; border-radius: var(--radius); cursor: pointer;
@@ -49,7 +49,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.25
 .nav button:hover, .seg button:hover { background: var(--accent-wash); color: var(--ink); }
 .nav button[aria-current="true"] { background: var(--accent-wash); color: var(--accent-ink); font-weight: 600; }
 
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+.seg { display: inline-flex; flex-shrink: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
 .seg button { border-radius: 0; border-inline: 0; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
@@ -60,7 +60,9 @@ main { flex: 1; padding-block: var(--sp-6) var(--sp-9); }
 @media (pointer: coarse) {
   .nav button, .seg button, .chip, button { min-height: 44px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 1050px) {
+  .nav { order: 4; width: 100%; }
+  .topbar .wrap { gap: 6px; }
   .topbar .wrap { height: auto; flex-wrap: wrap; padding-block: 8px; }
   .brand { margin-right: auto; }
 }

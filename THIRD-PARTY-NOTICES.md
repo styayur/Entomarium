@@ -6,9 +6,9 @@ iNaturalist community members under their own Creative Commons licenses and rema
 
 ## Insect photographs
 
-- Total redistributable images in this release: **389**
-- License distribution: cc-by: 318, cc0: 71
-- Every image's creator, source record, original URL and SHA256 are listed in `ATTRIBUTIONS.json`.
+- Total redistributable images in this release: **652**
+- License distribution: cc-by: 528, cc0: 124
+- Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.
 - CC-BY images require the attribution shown; CC0 images are public-domain.
 - Derived WebP files preserve the full frame (no cropping of diagnostic structures).
 

@@ -1,72 +1,113 @@
-import { getDataset } from '../core/store';
-import { s, orderLabel, getMode } from '../core/i18n';
-import type { DichotomyNode } from '../core/types';
+import { getDataset, getMedia, mediaByOrder } from '../core/store';
+import { s, orderLabel, t } from '../core/i18n';
+import { adultKeyApplicable, candidates, type Answer } from '../core/key';
+import { createImageViewer } from '../components/imageView';
 
+const tr = (zh: string, en: string) => t({ 'zh-CN': zh, en });
+function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '') {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = text;
+  return el;
+}
+
+let active = '';
+let trail: Answer[] = [];
 export function renderDichotomy(root: HTMLElement) {
-  const ds = getDataset();
-  const key = ds.morphology.dichotomy_key;
-  root.innerHTML = '';
-  const head = document.createElement('div'); head.className = 'view-head';
-  head.innerHTML = `<h2 class="section-title">${s('navKey')} · Dichotomy</h2>
-    <p class="lede">${getMode() === 'en' ? key.intro_en : key.intro_zh}</p>`;
-  root.appendChild(head);
-
-  const path: { nodeId: string; answer?: boolean }[] = [];
-  const stage = document.createElement('div'); stage.className = 'key-stage'; root.appendChild(stage);
-  const controls = document.createElement('div'); controls.className = 'key-controls'; root.appendChild(controls);
-
-  function leafTarget(step: { nodeId: string; answer?: boolean }): string {
-    const node = key.nodes[step.nodeId];
-    if (!node || step.answer === undefined) return step.nodeId;
-    return (step.answer ? node.yes : node.no).goto;
+  if (active !== location.hash) { active = location.hash; trail = []; }
+  const {atlas, orders} = getDataset();
+  const {key} = atlas;
+  const specimen = getMedia(new URLSearchParams(location.hash.split('?')[1]).get('media') || '');
+  const labels: Record<Answer, string> = {yes:tr('是','Yes'), no:tr('否','No'),
+    unknown:tr('不确定','Unsure'), hidden:tr('无法观察','Hidden')};
+  root.append(node('h2','section-title',s('navKey')),node('p','lede',
+    tr('只比较馆藏的典型成虫。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults in this collection. Skip anything hidden. A negative rules out a form, never the whole order.')));
+  const layout = node('div',specimen ? 'key-layout' : 'key-text');
+  if (specimen) layout.append(createImageViewer(specimen, {showFull:true}));
+  if (specimen && !adultKeyApplicable(specimen)) {
+    layout.append(node('p','key-stage',tr('这张图的材料不适用于成虫检索。','The adult key does not apply to this material.')));
+    root.append(layout);
+    return;
   }
-
-  function draw() {
-    controls.innerHTML = '';
-    const target = path.length ? leafTarget(path[path.length - 1]) : key.start;
-    if (target.startsWith('leaf_')) {
-      const order = target.slice(5);
-      const diag = ds.morphology.order_diag[order];
-      stage.innerHTML = '';
-      const res = document.createElement('div'); res.className = 'key-result';
-      res.innerHTML = `<div class="micro">结论 result</div><h3>${orderLabel(order, diag?.zh || order)}</h3>
-        ${diag ? `<ul class="feat-list">${(getMode() === 'en' ? diag.features_en : diag.features_zh).map((f) => `<li>${f}</li>`).join('')}</ul>
-        <p class="caveat">${getMode() === 'en' ? diag.caveat_en : diag.caveat_zh}</p>` : ''}`;
-      stage.appendChild(res);
-      addBtn(controls, '再来一次 Restart', () => { path.length = 0; draw(); }, 'btn--primary');
-    } else {
-      const node: DichotomyNode | undefined = key.nodes[target] as DichotomyNode | undefined;
-      if (!node) { stage.innerHTML = '<p class="muted">此路径在简化教学检索中未覆盖，请回退或查看标本馆。<br>This path is outside the simplified key — backtrack or browse the collection.</p>'; }
-      else {
-        stage.innerHTML = '';
-        const q = document.createElement('div'); q.className = 'key-node';
-        q.innerHTML = `<p class="key-q">${getMode() === 'en' ? node.en : node.zh}</p>
-          <p class="key-hint"><span class="micro">观察 hint</span><br>${getMode() === 'en' ? node.hint_en : node.hint_zh}</p>`;
-        stage.appendChild(q);
-        const yes = () => { path.push({ nodeId: target, answer: true }); draw(); };
-        const no = () => { path.push({ nodeId: target, answer: false }); draw(); };
-        addBtn(controls, '是 Yes', yes, 'btn--yes');
-        addBtn(controls, '否 No', no, 'btn--no');
+  const stage = node('section','key-stage');
+  const results = node('section','key-result');
+  const history = node('ol','key-trail');
+  layout.append(stage);
+  root.append(layout, results, history);
+  function draw(focus = true) {
+    const result = candidates(key,trail);
+    stage.replaceChildren();
+    results.replaceChildren();
+    history.replaceChildren();
+    const controls = node('div','key-controls');
+    const title = node('h3','key-q');
+    title.tabIndex = -1;
+    const step = key[trail.length];
+    if (step) {
+      const trait = atlas.traits.find(v => v.id === step.trait_id)!;
+      title.textContent = t(step.question);
+      stage.append(node('p','micro',String(trail.length+1).padStart(2,'0')+' / '+key.length),
+        title, node('p','key-hint',t(step.hint)));
+      const examples = node('details','key-details');
+      examples.append(node('summary','',tr('例子与依据','Examples and evidence')),
+        node('p','',t(trait.definition)), node('p','', '+  '+t(trait.positive)),
+        node('p','', '−  '+t(trait.negative)),node('p','caveat',t(trait.limit)));
+      for (const id of trait.sources) {
+        const a = node('a','',atlas.sources[id].title);
+        a.href = atlas.sources[id].url;
+        a.rel = 'noopener noreferrer'; a.target = '_blank';
+        examples.append(a);
       }
+      const spot = atlas.hotspots.find(h=>h.trait_id===trait.id);
+      const link = node('a','',tr('在工作台查看术语','Open term in workbench'));
+      link.href = '#/morphology?trait='+encodeURIComponent(trait.id)+(spot?'&media='+encodeURIComponent(spot.media_id):'');
+      examples.append(link);
+      stage.append(examples);
+      for (const a of Object.keys(labels) as Answer[]) {
+        const b = node('button', 'btn '+(a === 'yes' ? 'btn--yes' : a === 'no' ? 'btn--no' : ''),labels[a]);
+        b.dataset.answer = a;
+        b.onclick=()=>{trail.push(a); draw();};
+        controls.append(b);
+      }
+    } else {
+      title.textContent = result.supported.length === 0 ? tr('没有充分依据','Insufficient evidence') :
+        result.supported.length > 1 ? tr('多种形态符合，请复核','Multiple matches. Review the observations.') :
+        tr('一个目级候选，仍需复核','One tentative order. Check other structures.');
+      stage.append(title,node('p','lede',tr('这条路径不支持科、属或种级结论。','This path cannot establish family, genus or species.')));
     }
-    if (path.length) addBtn(controls, '↩ 回退 Back', () => { path.pop(); draw(); }, '');
-    addBtn(controls, '⟲ 重来 Reset', () => { path.length = 0; draw(); }, '');
-    renderTrail();
+    if (trail.length) {
+      const back = node('button','btn key-back','↶ '+s('back'));
+      back.onclick=()=>{trail.pop();draw();};
+      const reset = node('button','btn key-reset',tr('重新检索','Restart'));
+      reset.onclick=()=>{trail=[];draw();};
+      controls.append(back,reset);
+    }
+    stage.append(controls);
+    function list(names: string[], heading: string, cls: string) {
+      if (!names.length) return;
+      const block = node('div',cls);
+      block.append(node('p','micro',heading+' · '+names.length));
+      for (const name of names) {
+        const a = node('a','',orderLabel(name,orders.find(o=>o.name===name)!.zh));
+        const sample = mediaByOrder(name).find(m=>atlas.hotspots.some(h=>h.media_id===m.media_id)) ?? mediaByOrder(name)[0];
+        a.href = '#/morphology?media='+encodeURIComponent(sample.media_id);
+        block.append(a);
+      }
+      results.append(block);
+    }
+    list(result.supported,tr('有支持的候选目','Supported orders'),'key-supported');
+    list(result.unresolved,tr('待观察','Unresolved'),'key-unresolved');
+    trail.forEach((answer,i)=>{
+      const item=node('li','trail-step');
+      const revise=node('button','chip',String(i+1)+' · '+labels[answer]);
+      revise.title=tr('重查此步','Revisit step');
+      revise.onclick=()=>{trail.length=i;draw();};
+      const detail=node('details','');
+      detail.append(node('summary','',t(key[i].question)),node('p','muted',t(key[i].hint)));
+      item.append(revise,detail);
+      history.append(item);
+    });
+    if (focus) title.focus({preventScroll:true});
   }
-
-  function renderTrail() {
-    const trail = document.createElement('div'); trail.className = 'key-trail';
-    trail.innerHTML = path.map((p) => {
-      const node = key.nodes[p.nodeId];
-      if (!node) return '';
-      return `<span class="trail-step">${getMode() === 'en' ? node.en : node.zh} <b>${p.answer ? 'Yes' : 'No'}</b></span>`;
-    }).join(' <span class="faint">›</span> ');
-    stage.appendChild(trail);
-  }
-
-  function addBtn(host: HTMLElement, label: string, fn: () => void, cls: string) {
-    const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = label;
-    b.addEventListener('click', fn); host.appendChild(b);
-  }
-  draw();
+  draw(false);
 }

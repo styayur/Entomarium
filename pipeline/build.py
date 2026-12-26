@@ -2,27 +2,26 @@
 
 Produces the versioned release files and mirrors them into app/public/data for the
 static build. Runs every gate from spec P7 (data / science / product inputs). Exits
-non-zero if a HARD gate fails, but still writes artifacts for inspection.
+non-zero before overwriting the release dataset if a hard gate fails.
 
 Run: python -m pipeline.build
 """
 from __future__ import annotations
-import datetime as dt
 import hashlib
 import json
 import shutil
-import sys
 from pathlib import Path
 
 import jsonschema
 
 from . import config, quizzes as quizmod
-from .knowledge import TRAIT_GROUPS, ORDER_DIAG, DICHOTOMY_KEY, COMPARISON_NOTES, REFERENCE_WORKS
-from .licensing.rules import classify_photo_license
+from .knowledge import TRAIT_GROUPS, ORDER_DIAG, COMPARISON_NOTES, REFERENCE_WORKS
+from .atlas import load_atlas, validate_atlas
+from .intake import apply
+from .release_checks import validate_release
 
 MEDIA_SRC = config.DERIVED / "media.jsonl"
-TAXA_SRC = config.CACHE / "taxa_resolved.json"
-COLLECTION = config.CACHE / "collection.json"
+SNAPSHOT = config.DERIVED / "specimen.json"
 APP_DATA = config.ROOT / "app" / "public" / "data"
 for _d in (config.RELEASE_TAXA, config.RELEASE_MEDIA, config.RELEASE_QUIZ, config.MANIFESTS, APP_DATA):
     _d.mkdir(parents=True, exist_ok=True)
@@ -32,7 +31,8 @@ SCHEMAS = {
     "media": json.loads((config.ROOT / "data/schemas/media.schema.json").read_text(encoding="utf-8")),
     "quiz": json.loads((config.ROOT / "data/schemas/quiz-item.schema.json").read_text(encoding="utf-8")),
 }
-BUILD_TIME = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+BASE_TIME = json.loads(SNAPSHOT.read_text(encoding="utf-8"))["retrieved_at"]
+VALIDATORS = {k: jsonschema.validators.validator_for(v)(v) for k,v in SCHEMAS.items()}
 
 
 def sha256_file(p: Path) -> str:
@@ -57,13 +57,13 @@ def build_taxa(resolved: dict, order_zh: dict) -> list[dict]:
         tid = config.TARGET_ORDERS[name]["id"]
         taxa.append({
             "taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order",
-            "lineage": {"class": {"taxon_id": "inat:52036", "scientific_name": "Insecta", "rank": "class"},
+            "lineage": {"class": {"taxon_id": "inat:47158", "scientific_name": "Insecta", "rank": "class"},
                         "order": {"taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order"}},
             "common_names": {"zh-CN": {"value": zh, "verification": "literature", "source": "standard Chinese ordinal names"},
                              "en": {"value": name, "verification": "literature", "source": "scientific name"}},
             "is_accepted": True,
             "provenance": {"source": "inaturalist", "source_record_id": str(tid),
-                            "backbone": "iNaturalist taxonomy", "retrieved_at": BUILD_TIME},
+                            "backbone": "iNaturalist taxonomy", "retrieved_at": BASE_TIME},
         })
     # canonical ordinal name per iNaturalist order id (some sources use synonyms,
     # e.g. iNat names order 47198 "Phasmida" while we standardise on "Phasmatodea").
@@ -74,7 +74,8 @@ def build_taxa(resolved: dict, order_zh: dict) -> list[dict]:
             oid = lineage["order"].get("taxon_id")
             if oid in order_canon:
                 lineage["order"] = {**lineage["order"], "scientific_name": order_canon[oid]}
-        lineage["species"] = {"taxon_id": r["taxon_id"], "scientific_name": r["scientific_name"], "rank": "species"}
+        rank = r["rank"]
+        lineage[rank] = {"taxon_id": r["taxon_id"], "scientific_name": r["scientific_name"], "rank": rank}
         common = {}
         if r.get("common_zh"):
             common["zh-CN"] = {"value": r["common_zh"], "verification": "community-unverified",
@@ -84,11 +85,23 @@ def build_taxa(resolved: dict, order_zh: dict) -> list[dict]:
                            "source": "iNaturalist community name"}
         taxa.append({
             "taxon_id": r["taxon_id"], "scientific_name": r["scientific_name"], "rank": r.get("rank", "species"),
-            "lineage": lineage, "common_names": common, "is_accepted": True,
+            "lineage": lineage, "common_names": common,
+            **({"status": "conflicting", "status_source": "https://doi.org/10.3389/finsc.2026.1757219"}
+               if r["taxon_id"] in {"inat:633860", "inat:566382"} else
+               {"is_accepted": True, "status": "active-inaturalist"}),
             "provenance": {"source": "inaturalist", "source_record_id": r["taxon_id"].split(":")[1],
                            "source_url": f"https://www.inaturalist.org/taxa/{r['taxon_id'].split(':')[1]}",
-                           "backbone": "iNaturalist taxonomy", "retrieved_at": BUILD_TIME},
+                           "backbone": "iNaturalist taxonomy", "retrieved_at": r.get("retrieved_at", BASE_TIME)},
         })
+    names = json.loads((config.RELEASE_TAXA / "name-evidence.json").read_bytes())
+    if names["schema_version"] != 1 or not names["records"]:
+        raise ValueError("missing accepted name evidence")
+    by_id = {t["taxon_id"]: t for t in taxa}
+    for entry in names["records"]:
+        taxon = by_id[entry.pop("taxon_id")]
+        if entry.pop("scientific_name") != taxon["scientific_name"] or taxon.get("status") == "conflicting":
+            raise ValueError("name evidence disagrees with taxon")
+        taxon.setdefault("name_evidence", []).append(dict(entry, checked=names["checked"]))
     return taxa
 
 
@@ -99,22 +112,29 @@ def normalize_media(media: list[dict], resolved: dict, order_zh: dict) -> list[d
         r = resolved.get(str(tid).split(":")[1], {}) if tid else {}
         lineage = r.get("lineage", {})
         order = m["order"]
-        # license re-verification from recorded code (defence in depth)
-        dec = classify_photo_license(m["license"]["code"])
-        order_node = lineage.get("order") or {}
         family_node = lineage.get("family") or {}
         m2 = dict(m)
         m2["order_zh"] = order_zh.get(order, order)
         m2["common_zh"] = r.get("common_zh")
         m2["common_en"] = r.get("common_en") or m.get("common_en")
         m2["family"] = family_node.get("scientific_name")
-        m2["fetched_at"] = BUILD_TIME
-        m2["review"] = {
+        m2.setdefault("fetched_at", BASE_TIME)
+        m2.setdefault("review", {
             "status": "auto-approved",
             "approved_for": ["index", "collection", "quiz"],
             "reviewer": "pipeline/rules-v0.1",
             "notes": "license + provenance verified by pipeline; order-level use only.",
-        }
+        })
+        if m2.get("pair") in ("butterfly_vs_moth", "firefly_vs_soldierbeetle"):
+            m2["review"]["notes"] = "Restricted two-family record comparison. No open-ended family ID."
+        if m2["media_id"] == "med:774926649":
+            m2["review"] = {"status": "approved", "approved_for": ["index","collection","quiz"],
+                            "reviewer": "Entomarium visual check (automated agent)",
+                            "notes": "Dorsal view, both long antennae and wings visible. Order comparison only."}
+        m2["adult_key"] = m2["media_id"] not in quizmod.EXCLUDE and m2.get("life_stage") in (None,"adult","teneral")
+        if not m2["species"] or not m2["adult_key"]:
+            m2["review"]["approved_for"] = ["index", "collection"]
+            m2["review"]["notes"] = quizmod.VISUAL_EXCLUSIONS.get(m2["media_id"], "Collection only: stage, identity or view not suitable for a quiz.")
         out.append(m2)
     return out
 
@@ -126,7 +146,7 @@ def validate(taxa, media, quizzes) -> dict:
 
     def sv(inst, kind):
         try:
-            jsonschema.validate(inst, SCHEMAS[kind])
+            VALIDATORS[kind].validate(inst)
             g["schema"] += 1
         except jsonschema.ValidationError as e:
             key = inst.get("media_id") or inst.get("taxon_id") or inst.get("quiz_id")
@@ -191,30 +211,40 @@ def validate(taxa, media, quizzes) -> dict:
 
 def main() -> int:
     media_raw = load_jsonl(MEDIA_SRC)
-    resolved = json.loads(TAXA_SRC.read_text(encoding="utf-8")) if TAXA_SRC.exists() else {}
-    cp = json.loads(COLLECTION.read_text(encoding="utf-8")) if COLLECTION.exists() else {"candidates": []}
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    media_raw, resolved = apply(media_raw, snapshot["taxa"])
     order_zh = {name: meta["zh"] for name, meta in config.TARGET_ORDERS.items()}
 
-    # pair tagging: attach pair/side/pair_id to media from collection candidates
-    cand_by_photo = {str(c["photo_id"]): c for c in cp["candidates"]}
     for m in media_raw:
-        c = cand_by_photo.get(m.get("source_photo_id", ""), {})
-        if c.get("pair"):
-            m["pair"] = c["pair"]
-            m["pair_side"] = c["pair_side"]
+        # Withhold competing species concepts until an independent revision
+        # covers the full range (doi:10.3389/finsc.2026.1757219).
+        if m["taxon_id"] in {"inat:633860", "inat:566382"}:
+            m.update(taxon_id="inat:48112", species="", identification_confidence="order_only")
+        if not m["species"]:
+            continue
+        pair = snapshot["pairs"].get(m["source_photo_id"])
+        if m["media_id"] == "med:776621699":
+            # Adult M. religiosa with visible raptorial legs and wings.
+            pair = ("mantis_vs_mantisfly", "left")
+        if pair:
+            m["pair"], m["pair_side"] = pair
 
     media = normalize_media(media_raw, resolved, order_zh)
     taxa = build_taxa(resolved, order_zh)
     quizzes, qstats = quizmod.build_quizzes(media, order_zh)
 
     gates = validate(taxa, media, quizzes)
+    atlas = load_atlas()
+    validate_atlas(atlas, media)
+    validate_release(taxa, media, quizzes, config.APP_ASSETS.parent)
+    imaged = {m["taxon_id"] for m in media}
+    species = [t for t in taxa if t["taxon_id"] in imaged and t["rank"] == "species"]
 
     orders_covered = sorted({m["order"] for m in media})
     # "species" = distinct accepted species NAMES represented by released imagery.
-    # A single iNaturalist species can exist under two taxon ids (synonym split), so
-    # we also publish the raw distinct-taxon count for transparency instead of hiding it.
-    species_covered = len({m["species"] for m in media if m.get("species")})
-    species_taxa = len({m["taxon_id"] for m in media})
+    # The Forficula complex is a distinct record, but does not add a species.
+    species_covered = len({t["scientific_name"] for t in species})
+    species_taxa = len(species)
     distinct_imgs = len(media)
     license_summary: dict[str, int] = {}
     for m in media:
@@ -243,11 +273,18 @@ def main() -> int:
         "min_confusable(12)": "pass" if confusable_groups >= 12 else "fail",
     }
 
+    gate_status.update({"atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
+    hard_fail = hard_fail or any(v != "pass" for v in gate_status.values())
+    if hard_fail:
+        print("HARD-GATE: FAIL", gate_status, gates)
+        return 1
+
     # morphology payload
     morphology = {
         "trait_groups": TRAIT_GROUPS,
+        "pairs": config.CONFUSABLE_PAIRS,
         "order_diag": ORDER_DIAG,
-        "dichotomy_key": DICHOTOMY_KEY,
+        "key_source": "atlas.json",
         "comparison_notes": COMPARISON_NOTES,
         "verification": "curated-consensus (textbook-level; NOT expert-per-specimen reviewed)",
         "reference_works": REFERENCE_WORKS,
@@ -271,11 +308,17 @@ def main() -> int:
     (APP_DATA / "orders.json").write_text(json.dumps(
         [{"name": n, "zh": zh} for n, zh in order_zh.items()], ensure_ascii=False), encoding="utf-8")
 
-    checksums = {p.name: sha256_file(p) for p in (taxa_rel, media_rel, quiz_rel, morph_rel)}
+    dump(APP_DATA / "atlas.json", atlas)
+    files = ["taxa", "media", "quizzes", "morphology", "orders", "atlas"]
+    checksums = {name+".json": sha256_file(APP_DATA / (name+".json")) for name in files}
     manifest = {
-        "version": config.VERSION, "generated_at": BUILD_TIME,
+        "version": config.VERSION, "generated_at": max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media),
         "counts": {"orders": len(orders_covered), "species": species_covered,
                    "species_taxa": species_taxa,
+                   "families": len({t["lineage"]["family"]["taxon_id"] for t in species}),
+                   "genera": len({t["lineage"]["genus"]["taxon_id"] for t in species}),
+                   "traits": len(atlas["traits"]), "hotspots": len(atlas["hotspots"]),
+                   "annotated_media": len({h["media_id"] for h in atlas["hotspots"]}),
                    "media": distinct_imgs, "quizzes": len(quizzes),
                    "quizzes_train": qstats["by_split"]["train"], "quizzes_test": qstats["by_split"]["test"],
                    "confusable_groups": confusable_groups,

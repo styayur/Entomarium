@@ -1,0 +1,11 @@
+# Text released and checksummed across Windows and Linux must be LF-stable.
+app/public/data/*.json text eol=lf
+data/**/*.json text eol=lf
+data/intake/*.jsonl text eol=lf
+*.webp binary
+*.png binary
+ATTRIBUTIONS.json text eol=lf
+DATA-SOURCES.md text eol=lf
+THIRD-PARTY-NOTICES.md text eol=lf
+app/public/sw.js text eol=lf
+app/index.html text eol=lf

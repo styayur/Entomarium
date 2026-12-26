@@ -27,13 +27,9 @@ def resolve_taxon_id(client: Client, name: str, rank: str | None = None) -> tupl
         params["rank"] = rank
     data = client.get_json(f"{config.INAT_BASE}/taxa", params=params)
     results = data.get("results", [])
-    exact = next((t for t in results if t.get("name", "").lower() == name.lower()), None)
-    best = exact or (results[0] if results else None)
-    if not best:
-        # retry without rank constraint
-        data = client.get_json(f"{config.INAT_BASE}/taxa", params={"q": name, "limit": 10})
-        results = data.get("results", [])
-        best = next((t for t in results if t.get("name", "").lower() == name.lower()), (results[0] if results else None))
+    matches = [t for t in results if t.get("name", "").casefold() == name.casefold()
+               and t.get("is_active") and (not rank or t.get("rank") == rank)]
+    best = matches[0] if len(matches) == 1 else None
     if not best:
         return None, None, None
     return best["id"], best.get("name"), best.get("preferred_common_name")
@@ -72,6 +68,9 @@ def main() -> int:
                 if got >= IMAGES_PER_SIDE:
                     break
                 t = obs.get("taxon", {})
+                ancestry = set(t.get("ancestor_ids", [])) | {t.get("id")}
+                if tid not in ancestry or config.TARGET_ORDERS[spec["order"]]["id"] not in ancestry:
+                    continue
                 photo = inat.best_compliant_photo(obs)
                 if not photo or photo["id"] in cp["seen_photos"]:
                     continue
@@ -81,7 +80,7 @@ def main() -> int:
                 dims = photo.get("original_dimensions", {})
                 cp["seen_photos"].add(photo["id"])
                 cp["candidates"].append({
-                    "order": t.get("iconic_taxon_name") and spec["order"] or spec["order"],
+                    "order": spec["order"],
                     "obs_id": obs["id"], "photo_id": photo["id"], "taxon_id": t.get("id"),
                     "species": t.get("name"), "common_en": t.get("preferred_common_name"),
                     "license_code": dec.code, "attribution": photo.get("attribution"),

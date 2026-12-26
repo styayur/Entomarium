@@ -1,6 +1,6 @@
 import type { Media, QuizItem } from '../core/types';
 import { t, s } from '../core/i18n';
-import { getMedia, recordAnswer, toggleFavorite, isFavorite } from '../core/store';
+import { getDataset, getMedia, recordAnswer, toggleFavorite, isFavorite } from '../core/store';
 import { assetUrl } from './imageView';
 
 export interface QuizCallbacks {
@@ -21,14 +21,18 @@ export function renderQuizCard(q: QuizItem, cb: QuizCallbacks = {}): HTMLElement
     const img = document.createElement('img');
     img.className = 'specimen';
     img.draggable = true;
-    img.alt = primary.species || primary.order;
+    img.alt = t({ 'zh-CN':'待辨识的昆虫', en:'Insect to identify' });
+    if (primary.image.width > 420) img.srcset = assetUrl(primary.files.thumb_webp)+' '+Math.round(420*primary.image.width/Math.max(primary.image.width,primary.image.height))+'w, '+assetUrl(primary.files.full_webp)+' '+primary.image.width+'w';
+    img.sizes = '(max-width: 650px) 88vw, 520px';
     img.src = assetUrl(primary.files.thumb_webp);
-    img.addEventListener('dblclick', () => cb.onInspect?.(primary));
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.onkeydown = e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); cb.onInspect?.(primary); } };
     img.addEventListener('click', () => cb.onInspect?.(primary));
     img.addEventListener('dragstart', (e) => e.dataTransfer?.setData('text/plain', q.quiz_id));
     stage.appendChild(img);
     const tap = document.createElement('span');
-    tap.className = 'tap-hint'; tap.textContent = '🔍';
+    tap.className = 'tap-hint'; tap.textContent = '⤢';
     tap.addEventListener('click', () => cb.onInspect?.(primary));
     stage.appendChild(tap);
   } else {
@@ -73,7 +77,7 @@ export function renderQuizCard(q: QuizItem, cb: QuizCallbacks = {}): HTMLElement
     if (submitted) return;
     submitted = true;
     const correct = selected === quiz.answer;
-    const answerOrder = quiz.answer;
+    const answerOrder = primary?.order || quiz.answer;
     recordAnswer(quiz.quiz_id, correct, answerOrder, selected || '');
     host.classList.add('submitted');
     host.classList.toggle('is-correct', correct);
@@ -93,11 +97,35 @@ export function renderQuizCard(q: QuizItem, cb: QuizCallbacks = {}): HTMLElement
     const basis = document.createElement('p'); basis.className = 'basis';
     basis.innerHTML = `<span class="micro">依据 basis</span><br>${esc(quiz.explanation.diagnostic_basis)}`;
     fb.appendChild(basis);
+    if (primary) {
+      const { atlas } = getDataset();
+      const terms = atlas.hotspots.filter(h=>h.media_id===primary.media_id)
+        .map(h=>atlas.traits.find(v=>v.id===h.trait_id)!);
+      if (terms.length) {
+        const visible = document.createElement('p');
+        visible.textContent = t({'zh-CN':'已标注结构',en:'Marked structures'})+' · '+terms.map(v=>t(v.name)).join(' · ');
+        fb.append(visible);
+      }
+      if (quiz.evidence.answer_rank==='family') {
+        const note=document.createElement('p');
+        note.textContent=t({'zh-CN':'仅核对这两科的来源记录，不能据此确定其他照片的科。',en:'These two family labels come from the source records. This exercise cannot establish the family of a new photo.'});
+        fb.append(note);
+      }
+    }
     for (const m of medias) fb.appendChild(mediaCredit(m));
     const actions = document.createElement('div'); actions.className = 'card-actions';
     const nextBtn = document.createElement('button'); nextBtn.className = 'btn btn--primary';
     nextBtn.textContent = s('next'); nextBtn.addEventListener('click', () => callbacks.onNext?.());
     actions.appendChild(nextBtn);
+    if (primary) {
+      for (const [route, label] of [['morphology',s('navMorphology')],['key',s('navKey')]]) {
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.href = '#/'+route+'?media='+encodeURIComponent(primary.media_id);
+        a.textContent = label;
+        actions.append(a);
+      }
+    }
     fb.appendChild(actions);
   }
   return card;
@@ -116,8 +144,8 @@ function mediaCredit(m: Media): HTMLElement {
       <a href="${esc(lic.url || '')}" target="_blank" rel="noopener noreferrer">${esc(lic.name)} ${esc(lic.version)}</a>
     </div>`;
   const favBtn = document.createElement('button');
-  favBtn.className = 'chip chip--fav'; favBtn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
-  favBtn.addEventListener('click', () => { const on = toggleFavorite(m.media_id); favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏'; });
+  favBtn.className = 'chip chip--fav'; favBtn.textContent = (fav ? '★ ' : '☆ ') + s('collection');
+  favBtn.addEventListener('click', () => { const on = toggleFavorite(m.media_id); favBtn.textContent = (on ? '★ ' : '☆ ') + s('collection'); });
   box.appendChild(favBtn);
   return box;
 }

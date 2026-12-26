@@ -1,4 +1,4 @@
-import type { Dataset, Media, QuizItem, Taxon, Manifest, MorphologyPayload } from './types';
+import type { Dataset, Media, QuizItem, Taxon, Manifest, MorphologyPayload, Atlas } from './types';
 import { idbGet, idbSet } from './db';
 
 const BASE = import.meta.env.BASE_URL || '/';
@@ -23,6 +23,7 @@ interface Indices {
   quizzesByMode: Map<string, QuizItem[]>;
 }
 
+let cachedImages: Set<string> | undefined;
 let dataset: Dataset | null = null;
 let indices: Indices | null = null;
 let progress: Progress = structuredClone(EMPTY_PROGRESS);
@@ -30,7 +31,7 @@ let favorites = new Set<string>();
 
 async function fetchJSON<T>(name: string, cacheKey: string): Promise<T> {
   try {
-    const r = await fetch(url(name), { cache: 'force-cache' });
+    const r = await fetch(url(name), { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));
     const data = await r.json() as T;
     idbSet(cacheKey, data);
@@ -60,15 +61,33 @@ function persist() {
 export async function load(): Promise<Dataset> {
   if (dataset) return dataset;
   seedFromLocalStorage();
-  const [manifest, taxa, media, quizzes, orders, morphology] = await Promise.all([
-    fetchJSON<Manifest>('manifest.json', 'ds:manifest'),
-    fetchJSON<Taxon[]>('taxa.json', 'ds:taxa'),
-    fetchJSON<Media[]>('media.json', 'ds:media'),
-    fetchJSON<QuizItem[]>('quizzes.json', 'ds:quizzes'),
-    fetchJSON<Array<{ name: string; zh: string }>>('orders.json', 'ds:orders'),
-    fetchJSON<MorphologyPayload>('morphology.json', 'ds:morph'),
+  const manifest = await fetchJSON<Manifest>('manifest.json', 'atlas:manifest');
+  if (manifest.version !== import.meta.env.VITE_RELEASE_VERSION) {
+    throw Error('正在切换数据版本，请稍候再刷新。 / Updating the collection. Reload shortly.');
+  }
+  const get = <T>(name: string) => fetchJSON<T>(name, manifest.version + ':' + manifest.checksums[name] + ':' + name);
+  const [taxa, media, quizzes, orders, morphology, atlas] = await Promise.all([
+    get<Taxon[]>('taxa.json'),
+    get<Media[]>('media.json'),
+    get<QuizItem[]>('quizzes.json'),
+    get<Array<{ name: string; zh: string }>>('orders.json'),
+    get<MorphologyPayload>('morphology.json'),
+    get<Atlas>('atlas.json'),
   ]);
-  dataset = { taxa, media, quizzes, orders, morphology, manifest };
+  dataset = { taxa, media, quizzes, orders, morphology, atlas, manifest };
+  if (navigator.onLine === false && 'caches' in window) {
+    const names = (await caches.keys()).filter(key=>key.startsWith('entomarium-v'+manifest.version+'-'));
+    const urls = new Set((await Promise.all(names.map(async name=>(await caches.open(name)).keys())))
+      .flat().map(request=>new URL(request.url).pathname));
+    cachedImages = new Set(media.filter(m=>urls.has(BASE+m.files.full_webp) && urls.has(BASE+m.files.thumb_webp))
+      .map(m=>m.media_id));
+    const available = cachedImages;
+    dataset.media = media.filter(m => available.has(m.media_id));
+    dataset.quizzes = quizzes.filter(q => q.media_ids.every(id => available.has(id)));
+    dataset.atlas = { ...atlas, hotspots: atlas.hotspots.filter(h => available.has(h.media_id)) };
+    dataset.morphology = { ...morphology, pairs: morphology.pairs.filter(pair =>
+      ['left','right'].every(side => dataset!.media.some(m => m.pair === pair.id && m.pair_side === side))) };
+  }
   indices = buildIndices(dataset);
   // hydrate media progress flags lazily
   return dataset;
@@ -98,7 +117,7 @@ export function quizzesByMode(mode: string): QuizItem[] { return indices?.quizze
 export function mediaByOrder(order: string): Media[] { return indices?.mediaByOrder.get(order) || []; }
 
 export function taxonomyQuizzes(): QuizItem[] {
-  return quizzesByMode('taxonomy').sort((a, b) => a.quiz_id.localeCompare(b.quiz_id));
+  return quizzesByMode('taxonomy').filter(q=>!cachedImages || cachedImages.has(q.media_ids[0])).sort((a, b) => a.quiz_id.localeCompare(b.quiz_id));
 }
 
 // --- progress ---
@@ -131,7 +150,8 @@ export function searchMedia(query: string, orderFilter?: string): Media[] {
   const src = orderFilter ? (mediaByOrder(orderFilter) || []) : getDataset().media;
   if (!q) return src;
   return src.filter((m) => {
-    const hay = `${m.species} ${m.common_zh || ''} ${m.common_en || ''} ${m.order}`.toLowerCase();
+    const names = getTaxon(m.taxon_id)?.name_evidence?.map(n=>n.zh) || [];
+    const hay = [...names, m.species, m.family, m.common_zh, m.common_en, m.order, m.order_zh].join(' ').toLowerCase();
     return hay.includes(q);
   });
 }

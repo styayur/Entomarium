@@ -27,10 +27,14 @@ export interface CommonName {
 }
 
 export interface Taxon {
+  status?: 'active-inaturalist' | 'conflicting';
+  status_source?: string;
+  name_evidence?: {zh: string; grade: 'authority'|'regional'|'literature'; region:string; source:string;
+    url:string; scope:string; checked:string}[];
   taxon_id: string;
   scientific_name: string;
   rank: string;
-  lineage: Partial<Record<'kingdom' | 'phylum' | 'class' | 'order' | 'family' | 'genus' | 'species', LineageNode>>;
+  lineage: Partial<Record<'kingdom' | 'phylum' | 'class' | 'order' | 'family' | 'genus' | 'complex' | 'species', LineageNode>>;
   common_names?: Record<string, CommonName>;
   provenance: {
     source: string;
@@ -43,6 +47,9 @@ export interface Taxon {
 }
 
 export interface Media {
+  sex?: string | null;
+  life_stage?: string | null;
+  adult_key?: boolean;
   media_id: string;
   kind: 'specimen' | 'observation' | 'illustration';
   source: string;
@@ -104,6 +111,7 @@ export interface Manifest {
 }
 
 export interface Dataset {
+  atlas: Atlas;
   taxa: Taxon[];
   media: Media[];
   quizzes: QuizItem[];
@@ -130,27 +138,52 @@ export interface OrderDiag {
 }
 
 export interface MorphologyPayload {
+  pairs: {id: string; zh: string; en: string; left: { order: string }; right: { order: string }}[];
   trait_groups: Record<string, Record<string, TraitEntry>>;
   order_diag: Record<string, OrderDiag>;
-  dichotomy_key: DichotomyKey;
+  key_source: 'atlas.json';
   comparison_notes: Record<string, { zh: string; en: string; basis: string }>;
   verification: string;
   reference_works: string[];
 }
 
-export interface DichotomyNode {
-  zh: string;
-  en: string;
-  yes: { goto: string };
-  no: { goto: string };
-  hint_zh: string;
-  hint_en: string;
+export interface AtlasTrait {
+  id: string;
+  name: LocalizedText;
+  aliases: string[];
+  group: string;
+  scope: LocalizedText;
+  definition: LocalizedText;
+  limit: LocalizedText;
+  positive: LocalizedText;
+  negative: LocalizedText;
+  grade: 'supporting' | 'auxiliary';
+  sources: string[];
+  verification: 'source-checked';
 }
 
-export interface DichotomyKey {
-  intro_zh: string;
-  intro_en: string;
-  start: string;
-  nodes: Record<string, DichotomyNode>;
-  leaves: Record<string, LocalizedText>;
+export interface Hotspot {
+  id: string;
+  media_id: string;
+  trait_id: string;
+  x: number;
+  y: number;
+  r: number;
+  verification: 'visual-checked';
+}
+
+export interface Decision {
+  id: string;
+  order: string;
+  trait_id: string;
+  question: LocalizedText;
+  hint: LocalizedText;
+}
+
+export interface Atlas {
+  schema_version: 1;
+  traits: AtlasTrait[];
+  hotspots: Hotspot[];
+  key: Decision[];
+  sources: Record<string, {title: string; url: string}>;
 }

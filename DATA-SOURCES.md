@@ -3,7 +3,7 @@
 ## Primary release source
 - **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo
   license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.
-  Release build: 2026-12-26T13:36:52+00:00 · v0.1.0.
+  Release build: 2026-12-26T15:51:14+00:00 · v0.2.0.
 
 ## How compliance is enforced
 1. Server coarse filter `photo_license=cc0,cc-by` (does not replace client check).

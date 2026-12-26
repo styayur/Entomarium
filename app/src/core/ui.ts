@@ -1,9 +1,11 @@
 // Tiny modal + toast helpers (no framework).
 
+let lastFocus: HTMLElement | null = null;
 let scrim: HTMLElement | null = null;
 
 export function openModal(content: HTMLElement, opts: { title?: string; wide?: boolean } = {}) {
   closeModal();
+  lastFocus = document.activeElement as HTMLElement;
   scrim = document.createElement('div');
   scrim.className = 'modal-scrim';
   const modal = document.createElement('div');
@@ -12,7 +14,10 @@ export function openModal(content: HTMLElement, opts: { title?: string; wide?: b
   modal.setAttribute('aria-modal', 'true');
   const head = document.createElement('div');
   head.className = 'modal-head';
-  head.innerHTML = `<h3>${opts.title || ''}</h3>`;
+  const title = document.createElement('h3');
+  title.textContent = opts.title || '';
+  head.append(title);
+  modal.setAttribute('aria-label', opts.title || 'Details');
   const close = document.createElement('button');
   close.className = 'modal-close'; close.setAttribute('aria-label', 'close'); close.textContent = '✕';
   close.addEventListener('click', closeModal);
@@ -23,6 +28,7 @@ export function openModal(content: HTMLElement, opts: { title?: string; wide?: b
   scrim.addEventListener('click', (e) => { if (e.target === scrim) closeModal(); });
   document.addEventListener('keydown', onKey);
   document.body.appendChild(scrim);
+  document.getElementById('app')!.inert = true;
   requestAnimationFrame(() => scrim?.classList.add('open'));
   close.focus();
 }
@@ -34,6 +40,9 @@ export function closeModal() {
     const s = scrim; scrim = null;
     document.removeEventListener('keydown', onKey);
     s.classList.remove('open');
+    s.inert = true;
+    document.getElementById('app')!.inert = false;
+    lastFocus?.focus();
     setTimeout(() => s.remove(), 160);
   }
 }
