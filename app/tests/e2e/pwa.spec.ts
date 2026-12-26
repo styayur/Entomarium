@@ -11,7 +11,7 @@ test('PWA manifest + service worker are served and the SW activates', async ({ p
   const sw = await page.request.get(BASE + 'sw.js');
   expect(sw.ok()).toBeTruthy();
 
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /manifest\.webmanifest/);
   await page.evaluate(() => navigator.serviceWorker.ready);
   const state = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null);
@@ -19,7 +19,7 @@ test('PWA manifest + service worker are served and the SW activates', async ({ p
 });
 
 test('offline reload still renders the app (cached shell + data)', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
   // First visit installs the SW; reload once so it controls the page and the shell,
   // hashed JS/CSS and data all pass through the SW and get cached. This mirrors the

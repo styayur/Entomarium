@@ -5,6 +5,9 @@ import { defineConfig, devices } from '@playwright/test';
 // live-API requests in tests). The data under app/public/data is the release corpus.
 const BASE = '/Entomarium/';
 const PORT = Number(process.env.PW_PORT) || 4173;
+// When PW_BASE_URL is set (e.g. the live GitHub Pages URL), the suite runs against that
+// deployed site and no local preview server is started. Otherwise it previews a prebuilt dist.
+const REMOTE = process.env.PW_BASE_URL || '';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -15,16 +18,18 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   timeout: 30_000,
   use: {
-    baseURL: `http://127.0.0.1:${PORT}${BASE}`,
+    baseURL: REMOTE || `http://127.0.0.1:${PORT}${BASE}`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'npx vite preview --host 127.0.0.1 --port ' + PORT + ' --strictPort',
-    url: `http://127.0.0.1:${PORT}${BASE}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  },
+  webServer: REMOTE
+    ? undefined
+    : {
+        command: 'npx vite preview --host 127.0.0.1 --port ' + PORT + ' --strictPort',
+        url: `http://127.0.0.1:${PORT}${BASE}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 180_000,
+        stdout: 'pipe',
+        stderr: 'pipe',
+      },
 });

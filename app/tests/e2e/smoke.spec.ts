@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test('boots, loads data and shows the shell', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.brand')).toBeVisible();
   // shell nav exposes all six modes
   for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about']) {
@@ -19,7 +19,7 @@ test('boots, loads data and shows the shell', async ({ page }) => {
 });
 
 test('every route renders a heading', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   for (const [route, sel] of [
     ['taxonomy', '.quizcard'],
     ['morphology', '.section-title'],

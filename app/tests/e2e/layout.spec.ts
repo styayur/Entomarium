@@ -13,7 +13,7 @@ function noHorizontalOverflow(page: Page) {
 test.describe('mobile viewport 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test('shell + all modes reachable, no horizontal overflow', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.brand')).toBeVisible();
     await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
     for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about']) {
@@ -26,7 +26,7 @@ test.describe('mobile viewport 390x844', () => {
 test.describe('desktop viewport 1280x800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
   test('layout stable, no horizontal overflow', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('.brand')).toBeVisible();
     await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
     expect(await noHorizontalOverflow(page)).toBe(true);

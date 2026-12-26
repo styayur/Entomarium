@@ -14,7 +14,7 @@ test('no console errors, failed requests, or 4xx/5xx same-origin responses acros
   page.on('requestfailed', (r) => { if (isLocal(r.url()) && !ignorable(r.url())) failed.push(r.url() + ' — ' + (r.failure()?.errorText || '')); });
   page.on('response', (res) => { if (isLocal(res.url()) && !ignorable(res.url()) && res.status() >= 400) badStatus.push(res.url() + ' — ' + res.status()); });
 
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
   for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about', 'home']) {
     await page.evaluate((h) => { location.hash = '#/' + h; }, r);
@@ -28,7 +28,7 @@ test('no console errors, failed requests, or 4xx/5xx same-origin responses acros
 });
 
 test('basic a11y: named controls, alt text, aria-current/pressed, safe external links', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => { location.hash = '#/taxonomy'; });
   const card = page.locator('.quizcard').first();
   await expect(card).toBeVisible({ timeout: 15_000 });

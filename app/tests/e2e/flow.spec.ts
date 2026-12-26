@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('taxonomy: answering reveals verdict, correct option and explanation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => { location.hash = '#/taxonomy'; });
   const card = page.locator('.quizcard').first();
   await expect(card).toBeVisible({ timeout: 15_000 });
@@ -21,7 +21,7 @@ test('taxonomy: answering reveals verdict, correct option and explanation', asyn
 });
 
 test('taxonomy: favourite toggle persists on the card', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => { location.hash = '#/taxonomy'; });
   const card = page.locator('.quizcard').first();
   await expect(card).toBeVisible({ timeout: 15_000 });
@@ -33,7 +33,7 @@ test('taxonomy: favourite toggle persists on the card', async ({ page }) => {
 });
 
 test('language switch updates the chrome', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const taxNav = page.locator('.nav button[data-route="taxonomy"]');
   await page.locator('.lang-seg button[data-lang="en"]').click();
   await expect(page.locator('.lang-seg button[data-lang="en"]')).toHaveAttribute('aria-pressed', 'true');
@@ -44,7 +44,7 @@ test('language switch updates the chrome', async ({ page }) => {
 });
 
 test('collection search filters the specimen grid', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => { location.hash = '#/collection'; });
   const box = page.locator('main input[type="search"]').first();
   await expect(box).toBeVisible({ timeout: 10_000 });
