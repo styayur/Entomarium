@@ -53,7 +53,7 @@ def main() -> int:
     (ROOT / "ATTRIBUTIONS.json").write_text(
         json.dumps({"project": "Entomarium", "version": man.get("version", "0.1.0"),
                     "generated_at": man.get("generated_at"), "images": attributions},
-                   ensure_ascii=False, indent=2), encoding="utf-8")
+                   ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
     by_license: dict[str, int] = {}
     for a in attributions:
@@ -84,7 +84,7 @@ def main() -> int:
         "(requests/Pillow/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
         "",
     ]
-    (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8")
+    (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8", newline="\n")
 
     ds = [
         "# Data Sources",
@@ -106,7 +106,7 @@ def main() -> int:
         "(Smithsonian bulk), share-alike or NC/ND terms, or access restrictions (AntWeb/Plazi).",
         "",
     ]
-    (ROOT / "DATA-SOURCES.md").write_text("\n".join(ds), encoding="utf-8")
+    (ROOT / "DATA-SOURCES.md").write_text("\n".join(ds), encoding="utf-8", newline="\n")
 
     print(f"wrote ATTRIBUTIONS.json ({len(attributions)} images), THIRD-PARTY-NOTICES.md, DATA-SOURCES.md")
     print("license distribution:", by_license)
