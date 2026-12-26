@@ -145,6 +145,8 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     legacy = {m["media_id"] for m in media}
     quarantine = json.loads((ROOT / "quarantine.json").read_bytes())
     denied = {q["photo"] for q in quarantine["excluded"]}
+    withdrawn = {r["photo"] for r in quarantine["withdrawn"]}
+    require(withdrawn <= evidence.keys(), "missing withdrawal history")
     disputes = set(quarantine["order_only"])
     require(not denied.intersection(evidence), "quarantined media")
     require(disputes == {pid for pid, p in evidence.items() if p["disagreements"]},
@@ -185,6 +187,10 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
                 and quality.is_near_duplicate(m["phash"], phashes) is None, f"duplicate or altered {pid}")
         phashes.append(m["phash"])
         original.add(sha)
+        if pid in withdrawn:
+            require(not any((config.APP_ASSETS / d / f"med_{pid}.webp").exists() for d in ("thumbs","full")),
+                    f"withdrawn file in web root: {pid}")
+            continue
         for size, directory in [("thumb", "thumbs"), ("full", "full")]:
             filename = f"med_{pid}.webp"
             path = config.APP_ASSETS / directory / filename

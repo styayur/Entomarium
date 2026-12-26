@@ -20,7 +20,10 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(len(records), len({m["media_id"] for m in records}))
         self.assertLess(len({m["source_record_id"] for m in records}), len(records))
         self.assertEqual(len(records), len({m["integrity"]["sha256_original"] for m in records}))
-        self.assertEqual(len(records), len(self.proof))
+        withdrawn = {q["photo"] for q in json.loads((intake.ROOT/"quarantine.json").read_bytes())["withdrawn"]}
+        self.assertIn(776108687, withdrawn)
+        self.assertEqual({int(m["source_photo_id"]) for m in records}, self.proof.keys() - withdrawn)
+        self.assertEqual(len(records)+len(withdrawn), len(self.proof))
         for m in records:
             p = self.proof[int(m["source_photo_id"])]
             self.assertEqual(p["checked"], m["license"]["verified_at"])

@@ -580,5 +580,12 @@
       "photo": 777975080,
       "reason": "subject_not_clear_or_indirect"
     }
+  ],
+  "withdrawn": [
+    {
+      "photo": 776108687,
+      "reason": "Visible third-party photograph and text on a screen, independent rights unverified",
+      "since": "0.2.0"
+    }
   ]
 }
