@@ -26,6 +26,13 @@ self.addEventListener('install', event => {
     const eligible = new Set(quizzes.filter(q=>q.mode==='taxonomy').flatMap(q=>q.media_ids));
     const marked = new Set(atlas.hotspots.map(h=>h.media_id));
     const sampler = photos.filter(m=>eligible.has(m.media_id) && marked.has(m.media_id)).slice(0,2);
+    const pair = quizzes.find(q=>q.mode==='comparison')?.confusable_group;
+    const group = new Set(quizzes.filter(q=>q.mode==='comparison' && q.confusable_group===pair).flatMap(q=>q.media_ids));
+    for (const side of ['left','right']) {
+      const m = photos.find(m=>group.has(m.media_id) && m.pair_side===side);
+      if (!m) throw Error('Missing offline comparison');
+      sampler.push(m);
+    }
     await cache.addAll(sampler.flatMap(m=>[absolute(m.files.full_webp),absolute(m.files.thumb_webp)]));
     await self.skipWaiting();
   })());
@@ -53,7 +60,7 @@ self.addEventListener('fetch', event=>{
       try {
         await cache.put(req,response.clone());
         // Bound runtime photographs separately, keeping the offline sampler.
-        const photos=(await cache.keys()).filter(r=>r.url.endsWith('.webp')).slice(4);
+        const photos=(await cache.keys()).filter(r=>r.url.endsWith('.webp')).slice(8);
         for(const old of photos.slice(0,-92)) await cache.delete(old);
       } catch { /* A full cache must not block online viewing. */ }
     }

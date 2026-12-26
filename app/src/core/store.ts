@@ -62,6 +62,9 @@ export async function load(): Promise<Dataset> {
   if (dataset) return dataset;
   seedFromLocalStorage();
   const manifest = await fetchJSON<Manifest>('manifest.json', 'atlas:manifest');
+  if (manifest.version !== import.meta.env.VITE_RELEASE_VERSION) {
+    throw Error('正在切换数据版本，请稍候再刷新。 / Updating the collection. Reload shortly.');
+  }
   const get = <T>(name: string) => fetchJSON<T>(name, manifest.version + ':' + manifest.checksums[name] + ':' + name);
   const [taxa, media, quizzes, orders, morphology, atlas] = await Promise.all([
     get<Taxon[]>('taxa.json'),
@@ -72,14 +75,20 @@ export async function load(): Promise<Dataset> {
     get<Atlas>('atlas.json'),
   ]);
   dataset = { taxa, media, quizzes, orders, morphology, atlas, manifest };
-  indices = buildIndices(dataset);
   if (navigator.onLine === false && 'caches' in window) {
     const names = (await caches.keys()).filter(key=>key.startsWith('entomarium-v'+manifest.version+'-'));
     const urls = new Set((await Promise.all(names.map(async name=>(await caches.open(name)).keys())))
       .flat().map(request=>new URL(request.url).pathname));
     cachedImages = new Set(media.filter(m=>urls.has(BASE+m.files.full_webp) && urls.has(BASE+m.files.thumb_webp))
       .map(m=>m.media_id));
+    const available = cachedImages;
+    dataset.media = media.filter(m => available.has(m.media_id));
+    dataset.quizzes = quizzes.filter(q => q.media_ids.every(id => available.has(id)));
+    dataset.atlas = { ...atlas, hotspots: atlas.hotspots.filter(h => available.has(h.media_id)) };
+    dataset.morphology = { ...morphology, pairs: morphology.pairs.filter(pair =>
+      ['left','right'].every(side => dataset!.media.some(m => m.pair === pair.id && m.pair_side === side))) };
   }
+  indices = buildIndices(dataset);
   // hydrate media progress flags lazily
   return dataset;
 }

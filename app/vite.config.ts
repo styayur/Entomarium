@@ -7,6 +7,7 @@ const base = process.env.VITE_BASE || '/Entomarium/';
 
 export default defineConfig({
   base,
+  define: { 'import.meta.env.VITE_RELEASE_VERSION': JSON.stringify(JSON.parse(readFileSync('package.json','utf8')).version) },
   plugins: [{
     name: 'version-offline-shell',
     apply: 'build',

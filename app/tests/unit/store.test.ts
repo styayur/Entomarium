@@ -39,7 +39,7 @@ const quizzes = [
     evidence: { tier: 'research_grade', answer_rank: 'order' }, split: 'test', review: 'auto' },
 ];
 const orders = [{ name: 'Coleoptera', zh: '鞘翅目' }, { name: 'Lepidoptera', zh: '鳞翅目' }];
-const manifest = { version: '0.1.0', generated_at: 'now', counts: { orders: 2, species: 2, media: 2, quizzes: 2 },
+const manifest = { version: import.meta.env.VITE_RELEASE_VERSION, generated_at: 'now', counts: { orders: 2, species: 2, media: 2, quizzes: 2 },
   orders_covered: ['Coleoptera', 'Lepidoptera'], license_summary: { 'cc-by': 1, cc0: 1 }, checksums: {}, sources: [], gate_status: {} };
 const morphology = { trait_groups: {}, order_diag: {}, dichotomy_key: { intro_zh: '', intro_en: '', start: '', nodes: {}, leaves: {} }, comparison_notes: {}, verification: 'curated', reference_works: [] };
 

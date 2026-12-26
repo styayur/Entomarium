@@ -35,6 +35,15 @@ test('offline reload still renders the app (cached shell + data)', async ({ page
   await expect(page.locator('.brand')).toBeVisible({ timeout: 10_000 });
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 10_000 });
   await expect.poll(()=>page.locator('.quizcard img').first().evaluate((img: HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+  const failures: string[] = [];
+  page.on('requestfailed', r => failures.push(r.url()));
+  for (const [route, selector] of [['morphology','.workbench .viewer-stage img'], ['comparison','.pair-card img'], ['collection','.tile img']]) {
+    await page.locator('[data-route="'+route+'"]').click();
+    await expect(page.locator('[role=status]').filter({ hasText: 'Offline.' })).toBeVisible();
+    await expect(page.locator(selector).first()).toBeVisible();
+    await page.locator(selector).evaluateAll(images=>Promise.all(images.map(img=>(img as HTMLImageElement).decode())));
+  }
+  expect(failures).toEqual([]);
   await context.setOffline(false);
 });
 

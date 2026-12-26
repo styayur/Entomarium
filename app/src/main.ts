@@ -112,6 +112,13 @@ function render() {
       case 'collection': renderCollection(shellParts.main); break;
       case 'about': renderAbout(shellParts.main); break;
     }
+    if (!navigator.onLine) {
+      const offline = document.createElement('p');
+      offline.className = 'muted';
+      offline.setAttribute('role','status');
+      offline.textContent = '离线模式，仅显示已缓存的照片。联网后请刷新。 / Offline. Showing saved photos only. Reload when connected.';
+      shellParts.main.prepend(offline);
+    }
     window.scrollTo(0, 0);
   } catch (err) {
     console.error(err);
