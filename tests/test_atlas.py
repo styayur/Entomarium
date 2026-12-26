@@ -22,7 +22,7 @@ class AtlasTests(unittest.TestCase):
         marks = self.atlas["hotspots"]
         self.assertEqual(result["annotated_media"], len({h["media_id"] for h in marks}))
         self.assertGreaterEqual(result["annotated_media"], 100)
-        self.assertGreaterEqual(result["traits"], 80)
+        self.assertGreaterEqual(result["traits"], 120)
         self.assertEqual({h["order"] for h in marks}, set(RULES))
         photos = {m["media_id"]: m for m in self.photos}
         by_id = {h["media_id"]: h for h in marks}
@@ -43,6 +43,31 @@ class AtlasTests(unittest.TestCase):
         cricket = {h["trait_id"] for h in self.atlas["hotspots"] if h["media_id"] == "med:777753615"}
         self.assertIn("trig", cricket)
         self.assertNotIn("elytra", cricket)
+
+    def test_family_comparison_examples(self):
+        # These particular photographs illustrate structures. They do not
+        # imply that a structure is exclusive to the family shown.
+        examples = {
+            "med:777983242": ("Mordellidae", {"pointed_abdomen", "wedge_body"}),
+            "med:777689872": ("Asilidae", {"bristled_legs"}),
+            "med:777563855": ("Miridae", {"corium", "cuneus", "hemelytral_membrane"}),
+            "med:777823497": ("Formicidae", {"postpetiole", "gaster"}),
+            "med:775003097": ("Sesiidae", {"clear_patch"}),
+            "med:777783871": ("Gomphidae", {"eye_gap", "nodus", "antenodal"}),
+            "med:777705839": ("Acrididae", {"antenna_ratio"}),
+        }
+        traits = {t["id"]: t for t in self.atlas["traits"]}
+        images = {m["media_id"]: m for m in self.photos}
+        for mid, (family, expected) in examples.items():
+            with self.subTest(media=mid):
+                self.assertEqual(images[mid]["family"], family)
+                marks = [h for h in self.atlas["hotspots"]
+                         if h["media_id"] == mid and h["trait_id"] in expected]
+                self.assertEqual({h["trait_id"] for h in marks}, expected)
+                self.assertEqual(len({(h["x"], h["y"]) for h in marks}), len(marks))
+                for tid in expected:
+                    self.assertEqual(traits[tid]["grade"], "auxiliary")
+                    self.assertNotIn(tid, RULES.values())
 
     def test_forbid_silent_replacement(self):
         first = self.atlas["hotspots"][0]

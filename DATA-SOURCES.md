@@ -3,7 +3,14 @@
 ## Primary release source
 - **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo
   license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.
-  Release build: 2026-12-26T15:51:14+00:00 · v0.2.0.
+  Release build: 2026-12-26T17:01:44+00:00 · v0.3.0.
+
+## Taxonomic names
+
+Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected names, parent usage keys and references. Crosswalk status assigned by Entomarium.
+Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.
 
 ## How compliance is enforced
 1. Server coarse filter `photo_license=cc0,cc-by` (does not replace client check).
@@ -11,7 +18,7 @@
 3. License, author, source URL, retrieval time and SHA256 recorded per image (schema-enforced).
 4. Build gate rejects any release record with a non-allow-listed license or missing provenance.
 
-## Audited-but-not-released sources (v0.1)
+## Sources assessed in v0.1 before the crosswalk
 Registered with measured/estimated tiering in `docs/audit/`. Reasons vary: name-only backbones
 (GBIF, Catalogue of Life, ITIS), no redistributable images (GBIF occurrences), key-required
 (Smithsonian bulk), share-alike or NC/ND terms, or access restrictions (AntWeb/Plazi).

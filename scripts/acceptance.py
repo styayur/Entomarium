@@ -102,13 +102,17 @@ def main() -> int:
           f"stored={mc.get('confusable_groups')} actual={conf_groups}")
 
     # ---- data-file checksums vs manifest ----
-    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json"):
+    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json", "taxonomy.json"):
         stored = (manifest.get("checksums") or {}).get(f)
         check(f"checksum.{f}", bool(stored) and (D / f).exists() and sha256_file(D / f) == stored)
     required = {"json_schema","license_compliance","provenance_complete","hierarchy_consistency",
                 "no_restricted_in_release","referential_integrity","answer_consistency","train_test_disjoint",
                 "no_exact_duplicates","media_files_present","min_orders(12)","min_species(120)","min_images(240)",
-                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers"}
+                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers","taxonomy_graph","family_evidence"}
+    tree = load(D,"taxonomy.json")
+    check("tree.identity",tree.get("schema_version")==1 and len(tree["nodes"])==mc["nodes"] and
+          len(tree["families"])==mc["family_keys"] and len(tree["families"])>=7 and
+          sum(len(n["synonyms"]) for n in tree["nodes"])==mc["synonyms"])
     check("manifest.gates", required <= set(manifest.get("gate_status", {})) and all(v=="pass" for v in manifest["gate_status"].values()))
     for m in media:
         for size, directory in (("full","full"), ("thumb","thumbs")):
