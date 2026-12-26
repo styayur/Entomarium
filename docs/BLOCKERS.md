@@ -2,13 +2,14 @@
 
 Nothing hard-blocks the release. Items graded by impact. **Status reflects this session's verification.**
 
-## Release authorisation granted — closure in progress (was gated by design)
+## Release authorisation executed — closure COMPLETE (STABLE_RELEASED)
 - **A1 — Create `styayur/Entomarium` repo, push, configure Pages, cut the `v0.1.0` tag/Release.**
-  These are irreversible public actions; the user has now **explicitly authorised** them, so P1–P4
-  closure is underway. Everything up to the release boundary is completed and locally verified (data
-  gates + deep acceptance + typecheck + lint + unit + build + Playwright e2e). Status: **RELEASE_CANDIDATE_READY**.
-  → Delivery becomes **STABLE** only after a published, tagged, CI-green release **and** production e2e
-  **and** an independent clean-checkout re-verification all pass with evidence; otherwise it stays BLOCKED.
+  These irreversible public actions were **explicitly authorised** and have now been executed in
+  full: repo pushed with a clean history, Pages live, `v0.1.0` tag + **Stable/Latest** Release with
+  SHA256SUMS published, CI + CodeQL green at `6d52321`, production e2e **12/12**, all five public
+  assets re-downloaded (sha256 OK) + offline acceptance **40/40**, and a clean-checkout re-clone of
+  the tag independently re-verified (data gates + build + e2e **12/12**). Status: **STABLE_RELEASED**.
+  → See `docs/RELEASE-VERIFICATION.zh-CN.md` for the full commit-bound evidence chain.
 
 ## Resolved this session
 - **B1 — Playwright e2e**: **RESOLVED.** Chromium installed; e2e runs against the built `dist/`.

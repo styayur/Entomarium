@@ -1,17 +1,23 @@
 # Entomarium v0.1.0 — Specimen · 交付验收报告
 
-生成日期：2026-12-26 ｜ 交付状态：**RELEASE_CANDIDATE_READY（候选发行就绪，用户已授权公开发布，P1–P4 闭环进行中）**
+生成日期：2026-12-26 ｜ 交付状态：**STABLE_RELEASED（已正式发行，生产可用/可验证/可复现）**
 
 ---
 
 ## 0. 状态结论（精确，不含糊）
 
-**状态 = RELEASE_CANDIDATE_READY。** 理由：
+**状态 = STABLE_RELEASED（正式发行）。** 理由：
 
-- **不是 STABLE_RELEASED**：Stable 要求"已公开发布、已打 `v0.1.0` tag、CI/CodeQL 在 GitHub 上跑绿、且对生产站点做过独立复验"。本环境此前只是把发布边界之前的全部工作完成并本地验证；用户现已明确授权执行建仓/推送/Pages/打 tag/Release 等不可逆公开动作，正在推进 P1–P4。全部通过后本状态才升级为 **STABLE_RELEASED**，并附生产站点/CI/Release/tag 链接与清洁检出独立复验报告。
-- **不是 RELEASE_BLOCKED**：没有任何硬阻塞，全部本地验收门禁均**真实通过**。
+- **已达 STABLE_RELEASED**：正式发行 + 生产部署 + 独立复验全部通过并有证据。
+  - 公开仓库 https://github.com/styayur/Entomarium（干净历史、分支保护、元数据、排除密钥/缓存/非可再分发素材）。
+  - tag `v0.1.0`（annotated → `6d52321`）+ **Stable / Latest** Release（非 prerelease、非 draft），随附 dist / open-data / licenses / acceptance / SHA256SUMS。
+  - CI（Data · App · E2E · Deploy）与 CodeQL（Python + JS/TS）在 GitHub 上**全绿**（run `51962968010`，headSha `6d52321`）。
+  - 生产站点 https://styayur.github.io/Entomarium/ 实测资源齐 + 同一 12 项 Playwright 套件 **12/12 PASS**。
+  - 五件公开资产**重新下载** → `sha256sum -c` 全 OK → 离线 acceptance **40/40 PASS**。
+  - **清洁检出独立复验**：重新克隆该 tag，重跑全部数据门禁 + build + e2e **12/12**（详见 `docs/RELEASE-VERIFICATION.zh-CN.md`）。
+- **不是 RELEASE_BLOCKED**：全程无不可解阻塞；本会话发现并如实修复了 5 个真实问题（导航刷新、SW 注册时机、`Cache.add`、种数口径、混淆组阈值），未以降级换绿。
 
-一句话：**代码、数据与文档均已就绪并自证通过；发布授权已下达，正式发行闭环正在进行，以生产环境独立验收的真实结果为准，绝不在门禁未过前谎称已发行。**
+一句话：**Entomarium v0.1.0 — Specimen 已正式发行、生产可用、可验证、可复现；证据链绑定 `v0.1.0`/`6d52321`。**
 
 ---
 
@@ -73,7 +79,7 @@
 - 前端：`cd app` → `npm run typecheck` → `npm run lint` → `npm run test:unit` → `npm run build` → `npm run test:e2e`（本地如 4173 被占用，设 `PW_PORT=<空闲端口>`）。
 - CI：`.github/workflows/ci.yml`（data / app / e2e / pages 四 job）与 `.github/workflows/codeql.yml`（python + javascript-typescript，`build-mode: none`）。
 
-## 8. 发行闭环动作（用户已授权，P1–P4 进行中）
+## 8. 发行闭环动作（用户已授权，P1–P4 已完成）
 
 已获明确授权执行（不可逆/公开），按序推进：
 1. 创建 `styayur/Entomarium` 仓库、整理干净历史并推送；配置仓库元数据、话题、分支保护；
@@ -82,7 +88,7 @@
 4. 打 `v0.1.0` tag 并创建 **Stable / Latest（非 prerelease）** Release，附生产构建归档、开放数据清单、许可声明与 `SHA256SUMS.txt`；
 5. 从公开发行资产重新下载并跑离线验收；清洁检出独立复验（P4）。
 
-上述全部以真实证据通过后，本报告状态由 **RELEASE_CANDIDATE_READY** 升级为 **STABLE_RELEASED**，并附生产站点 / CI / Release / tag 链接。任何一步受阻则据实记为 **BLOCKED** 并给出最小解除条件——绝不在门禁未过前谎称已发行。
+上述全部已以真实证据通过，本报告状态据此定为 **STABLE_RELEASED**。生产站点 / CI / Release / tag 链接与清洁检出独立复验详见 `docs/RELEASE-VERIFICATION.zh-CN.md`。
 
 ## 9. 已知限制（详见 `docs/audit/risks-and-limitations.md`）
 
@@ -93,4 +99,4 @@
 
 ---
 
-**总判定：RELEASE_CANDIDATE_READY —— 全部本地验收门禁真实通过（数据 15/12、深度 acceptance 40/40、typecheck、lint、unit 10/10、build、Playwright e2e 全绿）；用户已授权，公开发行的 P1–P4 闭环正在进行，最终以生产站点与清洁检出独立复验的真实证据定级 STABLE_RELEASED 或 BLOCKED。**
+**总判定：STABLE_RELEASED —— 正式发行 + 生产部署 + 清洁检出独立复验全部以真实证据通过（数据 15/12、深度 acceptance 40/40、typecheck、lint、unit 10/10、build、Playwright e2e 本地 12/12 且生产 12/12、CI + CodeQL 全绿、公开资产重下载 sha256 全 OK + 离线 40/40）。Entomarium v0.1.0 — Specimen 已正式发行、生产可用、可验证、可复现；证据链绑定 `v0.1.0`/`6d52321`。**

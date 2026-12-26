@@ -1,14 +1,18 @@
 # Entomarium — Execution State
 
-Last updated: 2026-12-26 (v0.1.0 — Specimen) · status: **RELEASE_CANDIDATE_READY (all local gates green; user authorised public release; P1–P4 closure in progress)**
+Last updated: 2026-12-26 (v0.1.0 — Specimen) · status: **STABLE_RELEASED (formally released + production-deployed + clean-checkout independent re-verification all green)**
 
 ## Current phase
-P0–P10 complete **locally and verified**. The user has granted explicit release
-authorisation, so the irreversible public actions are now in progress: create +
-configure `styayur/Entomarium`, push a clean history, enable Pages, pass CI +
-CodeQL remotely, run production e2e, cut `v0.1.0` tag + Stable Release with
-SHA256SUMS, then independent clean-checkout re-verification (P4). Graduates to
-**STABLE** only when all of those pass with evidence.
+P0–P10 complete, **released and independently re-verified**. The user's release
+authorisation was executed in full: `styayur/Entomarium` created + configured with
+a clean history, Pages enabled, CI (Data · App · E2E · Deploy) **green** and CodeQL
+(Python + JS/TS) **green** at `6d52321`; production site live at
+https://styayur.github.io/Entomarium/ with **12/12 production e2e PASS**; tag
+`v0.1.0` cut and **Stable / Latest** Release published (not prerelease) with build
+archive + open-data + licences + `SHA256SUMS.txt`; all five public assets re-downloaded,
+`sha256sum -c` OK, offline acceptance **40/40 PASS**; and a **clean-checkout re-clone of
+the tag** re-ran every data gate + build + **12/12 e2e** independently of the build machine.
+Final status: **STABLE_RELEASED** — see `docs/RELEASE-VERIFICATION.zh-CN.md`.
 
 ## Environment (verified)
 - Node v26.14.0 (fnm). **Shell note:** non-login Bash must run `export FNM_DIR="D:/apps/runtimes/Node"; eval "$(fnm env --shell bash)"` before `node`/`npm`/`npx`. In this session a raw `node node_modules/...` call works in the **foreground**; backgrounded tasks lose the resolved PATH — so run builds/tests foreground, or invoke the JS entry via `node`.
@@ -46,12 +50,24 @@ SHA256SUMS, then independent clean-checkout re-verification (P4). Graduates to
 - `docs/audit/open-data-feasibility.zh-CN.md` (consolidated report), `sampling-methodology.md`, `risks-and-limitations.md`.
 - Machine-readable: `source-register.json` (13 sources), `license-matrix.json` (tiered MEASURED/SAMPLED/UNKNOWN), `taxonomic-coverage.json`, `media-coverage.json`, `source-evidence.json`.
 
-## Next executable actions (authorised — in progress)
-1. Re-run the expanded e2e suite (12 tests) + typecheck + fresh build; record real results.
-2. `git` clean history → `gh repo create styayur/Entomarium --public` → push; set topics/description; branch protection.
-3. GitHub Actions: confirm `ci.yml` + `codeql.yml` green; enable Pages; verify sub-path resource loading on the live site.
-4. Tag `v0.1.0`; publish **Stable / Latest** Release (not prerelease) with build archive + open-data manifest + licence declarations + `SHA256SUMS.txt`; run e2e against the production URL.
-5. Re-download release assets; run offline acceptance; P4 clean-checkout independent re-verification; final report.
+## Release outcomes (complete)
+1. Expanded e2e suite (12 tests) + typecheck + fresh build re-run; real results recorded above.
+2. Clean-history repo `styayur/Entomarium` pushed (HTTPS after SSH-over-443 proxy reset at
+   46MB); topics + bilingual description set; branch protection (require PR, 0 approving
+   reviews, `enforce_admins:false` for maintainer bypass, no force-push/delete); secrets/cache/
+   temp/non-redistributable assets (`.resp`, raw, data/cache) excluded.
+3. `ci.yml` + `codeql.yml` **green** remotely (run `51962968010`, headSha `6d52321`); Pages
+   via Actions deployment (`build_type=workflow`); sub-path `/Entomarium/` resource loading
+   verified on the live site (index.html, sw.js, manifest, data, hashed JS/CSS, favicon, sample
+   webp all HTTP 200).
+4. Tag `v0.1.0` (annotated → `6d52321`); **Stable / Latest** Release `Entomarium v0.1.0 — Specimen`
+   (draft=false, prerelease=false) with dist + open-data + licenses + acceptance.json + SHA256SUMS;
+   same 12-test suite run against the production URL → 12/12 PASS.
+5. All five public assets re-downloaded; `sha256sum -c` OK; offline acceptance on re-downloaded
+   corpus 40/40 PASS; clean-checkout re-clone of the tag re-verified (data gates + build +
+   12/12 e2e); version consistency confirmed (Release/Tag/default-branch/CI/Pages all `0.1.0`/`6d52321`).
+   Deliverables: `docs/RELEASE-VERIFICATION.zh-CN.md`, `docs/audit/acceptance-clean-checkout.json`,
+   `docs/audit/acceptance-redownload.json`, `docs/audit/release-v0.1.0-SHA256SUMS.txt`.
 
 ## Risks / open items
 - Chinese species names largely community-contributed → flagged `community-unverified` (honest, not authoritative).

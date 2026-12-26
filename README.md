@@ -92,14 +92,16 @@ real specimens**.
 
 ## Status
 
-**RELEASE_CANDIDATE_READY** — every acceptance gate passes locally and is
-re-verified: data HARD-GATE 15/15, offline `verify-release` 12/12, the deep
+**STABLE_RELEASED** — v0.1.0 — Specimen is publicly released, deployed and
+independently re-verified. Every acceptance gate passes with real, commit-bound
+evidence: data HARD-GATE 15/15, offline `verify-release` 12/12, the deep
 `acceptance.py` instrument 40/40, typecheck, lint, unit 10/10, `vite build`, and
-Playwright e2e in a real Chromium against the built bundle. Full accounting lives
-in `docs/DELIVERY-REPORT.zh-CN.md`.
+Playwright e2e in a real Chromium — run **both** against a local preview (12/12)
+**and** the live production URL (12/12). Full accounting lives in
+`docs/DELIVERY-REPORT.zh-CN.md` and `docs/RELEASE-VERIFICATION.zh-CN.md`.
 
-The maintainer has authorised the public release; the repository, GitHub Pages
-deployment, CI/CodeQL, the `v0.1.0` tag and Release are being completed. The
-version is **not** called "released" until the production site, CI and an
-independent clean-checkout re-verification all pass — at which point it becomes
-**STABLE**.
+- Repo: <https://github.com/styayur/Entomarium>
+- Live site: <https://styayur.github.io/Entomarium/>
+- Release: <https://github.com/styayur/Entomarium/releases/tag/v0.1.0> (Stable / Latest, with SHA256SUMS)
+- CI (data · app · e2e · Pages) and CodeQL (Python + JS/TS) are green at the `v0.1.0` tag,
+  and a clean-checkout re-clone of the tag independently re-ran every gate.
