@@ -109,3 +109,16 @@ test('blocked browser storage still permits answering and exporting a session', 
   await expect(page.locator('[data-total="attempts"]')).toHaveText(/^[01] \/ 1$/);
 });
 
+
+test('restored scores and favorites agree across taxonomy, detail and device', async ({ page }) => {
+  await legacyPage(page);
+  await page.goto('./#/taxonomy');
+  await expect(page.locator('.stats b')).toHaveText(['3','67%','0','24']);
+  await expect(page.locator('.stat .faint')).toHaveText('/2');
+  await page.goto('./#/about');
+  await expect(page.locator('.about-grid').last()).toContainText('3,');
+  await page.goto('./#/collection');
+  await page.locator('input[type=search]').fill('Lepidoptera');
+  await page.locator('.tile').first().click();
+  await expect(page.locator('.detail-prog .score')).toHaveText('2/3');
+});

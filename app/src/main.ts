@@ -155,8 +155,10 @@ async function boot() {
     await load();
     observeDisplayedMedia(document.body);
   } catch (e) {
-    app.innerHTML = `<div class="boot-error"><h2>加载失败 / Load failed</h2><p>${String(e)}</p>
-      <button class="btn btn--primary" onclick="location.reload()">重试 Retry</button></div>`;
+    app.innerHTML = `<div class="boot-error"><h2>加载失败 / Load failed</h2><p></p>
+      <button class="btn btn--primary">重试 Retry</button></div>`;
+    app.querySelector('p')!.textContent = String(e);
+    app.querySelector('button')!.addEventListener('click', () => location.reload());
     return;
   }
   getDataset();

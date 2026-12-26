@@ -100,7 +100,7 @@ export function renderCollection(root: HTMLElement) {
       ${(m.common_zh || m.common_en) ? `<p class="muted">${[m.common_zh, m.common_en].filter(Boolean).join(' / ')} <span class="faint micro">community-unverified</span></p>` : ''}
       <table class="lin">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
       ${diag ? `<div class="detail-diag"><span class="micro">形态 features</span><ul>${(getMode() === 'en' ? diag.features_en : diag.features_zh).map((f) => `<li>${f}</li>`).join('')}</ul></div>` : ''}
-      ${po ? `<p class="detail-prog"><span class="micro">${s('accuracy')} (${orderLabel(m.order, m.order_zh || m.order)})</span> ${po.correct}/${po.answered}</p>` : ''}
+      ${po ? `<p class="detail-prog"><span class="micro">${s('accuracy')} (${orderLabel(m.order, m.order_zh || m.order)})</span> <span class="score"></span></p>` : ''}
       <div class="detail-src"><span class="micro">${s('source')} / ${s('license')}</span>
         <div>· <a target="_blank" rel="noopener noreferrer" href="${m.source_page_url}">iNaturalist #${m.source_record_id}</a></div>
         <div>· <a target="_blank" rel="noopener noreferrer" href="${m.license.url || ''}">${m.license.name} ${m.license.version}</a></div>
@@ -112,6 +112,7 @@ export function renderCollection(root: HTMLElement) {
       notice.textContent = t({'zh-CN':'种级身份未确认。',en:'Species unresolved.'});
       info.prepend(notice);
     }
+    if (po) info.querySelector('.score')!.textContent = `${po.correct}/${po.answered}`;
     info.querySelector('.creator')!.textContent = m.attribution.credit_text || m.attribution.creator;
     for(const [route,name] of [['morphology',s('navMorphology')],['key',s('navKey')]]) {
       if (route==='key' && !adultKeyApplicable(m)) continue;
