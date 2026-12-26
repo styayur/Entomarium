@@ -1,0 +1,584 @@
+{
+  "order_only": [
+    760325872,
+    776287871
+  ],
+  "excluded": [
+    {
+      "photo": 776990831,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776963295,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777751305,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775875988,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 769846000,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777372273,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777827077,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777832933,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910663,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910619,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910583,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910792,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777852023,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777515022,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777927922,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777106514,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777869673,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777702800,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776985561,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 774499717,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776270249,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777845211,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777868674,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775944158,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777372262,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 765036827,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 764965987,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777102475,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777529389,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 773195775,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776387586,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 770239530,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777935573,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777753522,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777946394,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910621,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776070756,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910591,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777911148,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777008856,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777823511,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910796,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910547,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777946955,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777935092,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777935886,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777759172,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776004167,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777978755,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777978417,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777976471,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777869701,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776318785,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777702850,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777605719,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776985560,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777805892,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777700815,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777196615,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776296185,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775078314,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 766367748,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777751318,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777868732,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 774967070,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775944276,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777620548,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 774350057,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 773360663,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776884031,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777808182,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777529409,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777705859,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777968654,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777320241,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777916678,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776865339,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 771195587,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777768258,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777760038,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777978171,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777758546,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777945976,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776503176,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 770189517,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775571801,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776461999,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777613575,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777823499,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777910626,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777974697,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 768773990,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 770836217,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776181101,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 776265816,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777805945,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 774490717,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775812487,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 766367718,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 769629347,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 775944262,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777435991,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777968634,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777768256,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777945974,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777823498,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777946953,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777935882,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777805921,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777203456,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 777326029,
+      "reason": "duplicate_candidate"
+    },
+    {
+      "photo": 763995466,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 763995515,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 769853941,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 769854026,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 770449701,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 771823578,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 773109584,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 773109592,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 773109599,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 773136415,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 774432941,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 774926648,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 774938173,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 774938192,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 775632034,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 776109013,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 776896725,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777111381,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777180256,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777180300,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777524395,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777707845,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777707846,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777777954,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777778407,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777810521,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777852711,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777866241,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777884589,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777935884,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777956282,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777961862,
+      "reason": "subject_not_clear_or_indirect"
+    },
+    {
+      "photo": 777975080,
+      "reason": "subject_not_clear_or_indirect"
+    }
+  ]
+}
