@@ -14,6 +14,52 @@ from pipeline.validation import quality
 
 
 class BatchTests(unittest.TestCase):
+    def test_stage_discovery_is_scoped_to_cited_cycles(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(harvest,'ROOT',Path(tmp)):
+            cycles=harvest.read(harvest.config.ROOT/'app/public/data/ecology.json')['ontogeny']['cycles']
+            c=next(c for c in cycles if c['scientific_name']=='Aedes albopictus')
+            profile=dict(taxon=c['taxon_id'],order='Diptera',cycleSource=c['id'],
+                         missingDocumentedStages=['larva'],gaps=[])
+            path=Path(tmp)/'coverage.json'
+            path.write_text(json.dumps({'priorities':[profile]}))
+            self.assertEqual(harvest.discovery_targets(True),[(47822,62984,6)])
+            profile['missingDocumentedStages']=['nymph']
+            path.write_text(json.dumps({'priorities':[profile]}))
+            with self.assertRaisesRegex(ValueError,'unbound stage'):
+                harvest.discovery_targets(True)
+
+    def test_wrong_stage_returned_by_api_stays_out_of_queue(self):
+        obs=dict(id=1,taxon=dict(rank='species'),license_code='cc0',photos=[dict(id=2)])
+        with patch.object(harvest.intake,'credit'),patch.object(harvest.intake,'project_photo',
+                return_value=dict(taxon=62984,order=47822,stage=2)):
+            self.assertEqual(harvest.enqueue(None,obs,47822,'url',set(),set(),(62984,6)),
+                             'stage_or_species_mismatch')
+
+    def test_supplement_prioritises_documented_gaps_and_isolates_synonyms(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(harvest,'ROOT',Path(tmp)):
+            db=harvest.connect(Path(tmp))
+            reference={'taxon':'inat:48484','priority':10,'sex':[],'gaps':[],
+                       'missingDocumentedStages':['egg']}
+            (Path(tmp)/'coverage.json').write_text(json.dumps({'priorities':[reference]}))
+            selected=harvest.read(harvest.config.DATA/'review/identification-v1.json')['cases'][0]
+            for pid,oid,name,stage in [(1,1,'Harmonia axyridis',2),(2,2,'Harmonia axyridis',7),
+                                       (3,3,'Labidura truncata',7),(4,selected['observation'],'Harmonia axyridis',7),
+                                       (selected['photo'],5,'Harmonia axyridis',7)]:
+                item=dict(photo=pid,observation=oid,name=name,taxon=48484,order=47208,stage=stage,sex=None)
+                db.execute("INSERT INTO jobs(pid,oid,payload) VALUES(?,?,?)",(pid,oid,json.dumps(item)))
+            result=harvest.plan(db,10,10,True,staged=[])
+            self.assertEqual([p['photo'] for p in result],[2,1])
+            db.execute("UPDATE jobs SET state='retry', attempts=1 WHERE pid IN (1,3,4)")
+            result=harvest.plan(db,10,10,True,staged=[],retry_only=True)
+            self.assertEqual([p['photo'] for p in result],[1])
+            db.close()
+
+    def test_approved_staging_files_are_no_longer_opened(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(harvest,'REVIEW',Path(tmp)):
+            (Path(tmp)/'candidate-123.json').write_text('no longer needed')
+            (Path(tmp)/'candidate-12.json').write_text('{"photo":{"photo":12}}')
+            self.assertEqual(harvest.pending_reviews([{'photo':123}]),[{'photo':{'photo':12}}])
+
     def test_withdrawal_isolated_to_requested_ids(self):
         api=Mock()
         api.get.return_value.json.return_value={'results':[{'id':3}]}
@@ -52,6 +98,25 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(harvest.download(db,client,p),first)
             self.assertEqual(client.get.call_count,2)
             db.close()
+
+    def test_pause_on_repeated_outage_and_reset_after_success(self):
+        api=harvest.Client()
+        registry=harvest.Client(api.stop)
+        good=Mock(status_code=200)
+        fail=requests.exceptions.SSLError('handshake')
+        with patch('pipeline.harvest.config.MAX_RETRIES',0), patch('pipeline.harvest.time.sleep'), \
+                patch.object(api.http,'get',side_effect=[fail,good,fail,fail]) as get:
+            url='https://example.com/terms'
+            with self.assertRaises(requests.exceptions.SSLError):
+                api.get(url)
+            self.assertIs(api.get(url),good)
+            for paused in (False,True):
+                with self.assertRaises(requests.exceptions.SSLError):
+                    api.get(url)
+                self.assertEqual(api.stop.is_set(),paused)
+            with self.assertRaises(harvest.SourceUnavailable):
+                registry.get('https://example.org/taxa')
+            self.assertEqual(get.call_count,4)
 
     def test_review_replay_and_tamper(self):
         ledger=json.loads(Path('docs/audit/naturalis/visual-4.json').read_bytes())

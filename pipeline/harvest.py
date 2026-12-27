@@ -24,11 +24,16 @@ class RateLimit(RuntimeError):
     pass
 
 
+class SourceUnavailable(RuntimeError):
+    """Stop new work after consecutive exhausted retries. Pending jobs remain resumable."""
+
+
 class Client(Session):
     def __init__(self, stop=None):
         super().__init__()
         self.next = {}
         self.calls = Counter()
+        self.failures = Counter()
         self.stop = stop or Event()
 
     def get(self, url):
@@ -36,7 +41,7 @@ class Client(Session):
         for attempt in range(config.MAX_RETRIES + 1):
             time.sleep(max(0, self.next.get(host, 0) - time.monotonic()))
             if self.stop.is_set():
-                raise RateLimit('Intake paused after a rate limit')
+                raise SourceUnavailable('Intake paused by a source. Check the last response before resuming.')
             self.next[host] = time.monotonic() + config.MIN_INTERVAL
             self.calls[host] += 1
             try:
@@ -46,9 +51,15 @@ class Client(Session):
                     raise RateLimit(f"Stop. {host} returned 429. Retry-After: {response.headers.get('Retry-After')}")
                 response.raise_for_status()
                 intake.require(response.status_code == 200, 'unexpected response')
+                self.failures[host] = 0
                 return response
             except requests.RequestException as exc:
-                if (exc.response is not None and exc.response.status_code < 500) or attempt == config.MAX_RETRIES:
+                if exc.response is not None and exc.response.status_code < 500:
+                    raise
+                if attempt == config.MAX_RETRIES:
+                    self.failures[host] += 1
+                    if self.failures[host] >= 2:
+                        self.stop.set()
                     raise
                 time.sleep(config.BACKOFF_BASE * 2**attempt)
 
@@ -77,14 +88,23 @@ def event(db, task, status, detail):
     print(now(), task, status, detail, flush=True)
 
 
-def reserved():
+def pending_reviews(frozen):
+    # Already published rows are read from the checked intake and media tables.
+    # Avoid opening thousands of old staging files on every restart.
+    known = {f"candidate-{p['photo']}.json" for p in frozen}
+    return [read(p) for p in REVIEW.glob('candidate-*.json') if p.name not in known]
+
+
+def reserved(candidates=None):
     prior = intake.rows(intake.ROOT / 'photos.jsonl')
-    prior.extend(read(path)['photo'] for path in REVIEW.glob('candidate-*.json'))
+    if candidates is None:
+        candidates = pending_reviews(prior)
+    prior.extend(r['photo'] for r in candidates)
     blocked = read(intake.ROOT / 'quarantine.json')['excluded']
     return {p['photo'] for p in prior + blocked}, {p['observation'] for p in prior}
 
 
-def enqueue(db, obs, order, url, denied, seen):
+def enqueue(db, obs, order, url, denied, seen, requested=None):
     if obs['id'] in seen:
         return 'known_observation'
     if (obs.get('taxon') or {}).get('rank') != 'species' or obs.get('num_identification_disagreements'):
@@ -101,6 +121,8 @@ def enqueue(db, obs, order, url, denied, seen):
             p = intake.project_photo(obs, pid)
             intake.credit(p)
             intake.require(order == p['order'], 'order')
+            if requested and (p['taxon'],p['stage']) != requested:
+                return 'stage_or_species_mismatch'
         except (KeyError, ValueError, TypeError) as exc:
             reason = 'invalid_photo_reference' if 'photo reference mismatch' in str(exc) else str(exc).removesuffix(f' {pid}')[:60]
             continue
@@ -111,20 +133,43 @@ def enqueue(db, obs, order, url, denied, seen):
     return reason
 
 
-def discover(db, client, pages):
+def discovery_targets(stages=False):
+    if not stages:
+        orders = priority(intake.rows(config.DERIVED/'media.jsonl') + intake.rows(intake.ROOT/'additions.jsonl'))
+        return [(order,order,None) for order in orders]
+    report = read(ROOT/'coverage.json')
+    orders = {name:k for k,name in intake.ORDERS.items()}
+    values = {label:k for k,label in intake.STAGES.items()}
+    cycles = {c['taxon_id']:c for c in read(config.ROOT/'app/public/data/ecology.json')['ontogeny']['cycles']}
+    targets = []
+    for row in report['priorities']:
+        if not row.get('missingDocumentedStages') or 'check_name' in row['gaps']:
+            continue
+        cycle = cycles.get(row['taxon'])
+        intake.require(cycle and cycle['id']==row['cycleSource'] and
+                       set(row['missingDocumentedStages']) <= set(cycle['stages']), 'unbound stage search')
+        for label in row['missingDocumentedStages']:
+            targets.append((orders[row['order']],int(row['taxon'].removeprefix('inat:')),values[label]))
+    return targets
+
+
+def discover(db, client, pages, stages=False):
     denied, seen = reserved()
-    orders = priority(intake.rows(config.DERIVED/'media.jsonl') + intake.rows(intake.ROOT/'additions.jsonl'))
+    targets = discovery_targets(stages)
     for page in pages:
-        for order in orders:
-            params = dict(taxon_id=order, photos='true', license='cc0,cc-by', photo_license='cc0,cc-by',
+        for order, tid, stage in targets:
+            params = dict(taxon_id=tid, photos='true', license='cc0,cc-by', photo_license='cc0,cc-by',
                           quality_grade='research', per_page=100, order_by='votes', page=page)
+            if stage:
+                params.update(term_id=1,term_value_id=stage)
             url = config.INAT_BASE + '/observations?' + urlencode(params)
             if db.execute('SELECT 1 FROM pages WHERE url=?', (url,)).fetchone():
                 continue
             try:
                 results = client.get(url).json()['results']
                 with db:
-                    counts = Counter(enqueue(db, o, order, url, denied, seen) for o in results)
+                    requested=(tid,stage) if stage else None
+                    counts = Counter(enqueue(db, o, order, url, denied, seen,requested) for o in results)
                     db.execute('INSERT INTO pages VALUES(?,?,?)', (url, now(), json.dumps(counts)))
                     event(db, url, 'complete', json.dumps(counts))
             except (requests.RequestException, ValueError, KeyError) as exc:
@@ -132,14 +177,16 @@ def discover(db, client, pages):
                     event(db, url, 'retry', type(exc).__name__)
 
 
-def plan(db, budget, max_per_species=3):
+def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_only=False):
     """Round robin by order and by independent observation depth within order."""
     from collections import defaultdict
     species = Counter()
     stages = defaultdict(set)
     depth = Counter()
-    candidates = [read(path)['photo'] for path in REVIEW.glob('candidate-*.json')]
     frozen = intake.rows(intake.ROOT / 'photos.jsonl')
+    if staged is None:
+        staged = pending_reviews(frozen)
+    candidates = [item['photo'] for item in staged]
     accepted = {p['photo'] for p in frozen}
     existing_observations = set()
     for p in frozen + [r for r in candidates if r['photo'] not in accepted]:
@@ -149,23 +196,44 @@ def plan(db, budget, max_per_species=3):
         species[p['taxon']] += 1
         stages[p['taxon']].add(p['stage'])
         depth[p['order']] += 1
-    denied, seen = reserved()
+    denied, seen = reserved(staged)
     # Discovered species remain distinct from accepted coverage. Never reschedule
     # an observation reserved for benchmark assessment.
     holdouts = read(config.DATA/'review/identification-v1.json')['cases']
     seen.update(row['observation'] for row in holdouts)
+    denied.update(row['photo'] for row in holdouts)
+    aliases = {a['canonical'] for rows in read(config.RELEASE_TAXA/'col-synonyms.json').values() for a in rows}
     coverage = {}
+    profiles = {}
     report = ROOT/'coverage.json'
     if report.exists():
-        coverage = {r['taxon']:r['priority'] for r in read(report)['priorities']}
+        profiles = {r['taxon']:r for r in read(report)['priorities']}
+        coverage = {k:r['priority'] for k,r in profiles.items()}
+    if supplement:
+        intake.require(profiles and max_per_species>1, 'supplement requires coverage and depth > 1')
+        usage = {x['inat'] for x in intake.rows(config.RELEASE_TAXA/'col-match.jsonl')
+                 if x['match']=='EXACT' and not x.get('reasons') and not x.get('differences')
+                 and (x.get('target') or {}).get('status')=='ACCEPTED'}
     groups = defaultdict(list)
     for raw, attempts in db.execute("""SELECT payload, attempts FROM jobs
-            WHERE state IN ('pending','retry') ORDER BY attempts, pid"""):
+            WHERE state='retry' OR (state='pending' AND ?=0)
+            ORDER BY attempts, pid""", (int(retry_only),)):
         p = json.loads(raw)
-        if p['photo'] in denied or p['observation'] in seen:
+        if p['photo'] in denied or p['observation'] in seen or p['name'] in aliases:
             continue
         tid = p['taxon']
         new_stage = bool(p['stage'] and p['stage'] not in stages[tid])
+        if supplement:
+            profile = profiles.get(f'inat:{tid}')
+            if not profile or tid not in usage or 'check_name' in profile['gaps']:
+                continue
+            # Prefer missing life stages and sexual annotations. No inference from absence.
+            label = intake.STAGES.get(p['stage'])
+            documented = label in (profile.get('missingDocumentedStages') or [])
+            new_sex = bool(p['sex'] and intake.SEX.get(p['sex']) not in profile['sex'])
+            rank = (not documented, not new_stage, not new_sex, -profile['priority'], attempts, -p['photo'])
+            groups[tid].append((rank, p))
+            continue
         # Give an isolated transient failure one early recovery slot, then
         # prefer untried records to repeatedly failing ones.
         retry_rank = -1 if attempts == 1 else attempts
@@ -175,7 +243,8 @@ def plan(db, budget, max_per_species=3):
         for extra, (rank, p) in enumerate(sorted(rows)):
             place = species[tid] + extra
             if place < max_per_species:
-                orders[p['order']].append(((place, rank), p))
+                priority = (extra, rank, place) if supplement else (place, rank)
+                orders[p['order']].append((priority, p))
     picks = [(i, depth[oid], oid, p) for oid, items in orders.items()
              for i, (_, p) in enumerate(sorted(items))]
     return [p for _, _, _, p in sorted(picks)[:budget]]
@@ -217,15 +286,16 @@ def project_batch(client, kind, ids):
     return data
 
 
-def process(db, client, budget, max_per_species=3):
+def process(db, client, budget, max_per_species=3, supplement=False, retry_only=False):
     from .biodiversity import catalogue, align
     from concurrent.futures import ThreadPoolExecutor
     source = catalogue(client)
     client.verify_terms()
-    todo = plan(db, budget, max_per_species)
     REVIEW.mkdir(exist_ok=True, parents=True)
+    staged = pending_reviews(intake.rows(intake.ROOT / 'photos.jsonl'))
+    todo = plan(db, budget, max_per_species, supplement, staged=staged, retry_only=retry_only)
     media = intake.rows(config.DERIVED / 'media.jsonl') + intake.rows(intake.ROOT / 'additions.jsonl')
-    media += [read(path)['media'] for path in REVIEW.glob('candidate-*.json')]
+    media += [r['media'] for r in staged]
     originals = {m['integrity']['sha256_original'] for m in media}
     hashes = [m['phash'] for m in media]
     matches = {}
@@ -305,13 +375,21 @@ if __name__ == '__main__':
     parser.add_argument('--pages', nargs='+', type=int, choices=range(1, 101))
     parser.add_argument('--budget', type=int, default=0, choices=range(401))
     parser.add_argument('--depth', type=int, choices=range(1, 11), default=3)
+    parser.add_argument('--supplement', action='store_true',
+                        help='Seek independent observations of already aligned species only')
+    parser.add_argument('--retry-only', action='store_true',
+                        help='Recheck failed jobs within the selected scope before taking new work')
+    parser.add_argument('--documented-stages', action='store_true',
+                        help='Limit discovery pages to missing stages cited in published cycles')
     args = parser.parse_args()
+    if args.documented_stages and not args.pages:
+        parser.error('--documented-stages requires --pages')
     database = connect()
     api = Client()
     if args.pages:
         api.verify_terms()
-        discover(database, api, args.pages)
+        discover(database, api, args.pages, args.documented_stages)
     if args.budget:
-        process(database, api, args.budget, args.depth)
+        process(database, api, args.budget, args.depth, args.supplement, args.retry_only)
     print(json.dumps(stats(database), indent=2))
 

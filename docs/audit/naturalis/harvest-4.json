@@ -1,0 +1,151 @@
+{
+  "pages": 89,
+  "discovery": {
+    "queued": 6216,
+    "identification": 460,
+    "known_observation": 98,
+    "invalid_photo_reference": 80,
+    "observation flagged": 3,
+    "repeated": 217,
+    "unconfirmed taxon": 3
+  },
+  "statuses": {
+    "hold": 717,
+    "pending": 4261,
+    "review": 1238
+  },
+  "reasons": {
+    "checklist_not_exact": 209,
+    "invalid_or_small": 24,
+    "lineage": 2,
+    "near_duplicate": 482
+  },
+  "speciesCandidates": 2960,
+  "forReview": 1191,
+  "events": {
+    "complete": 95,
+    "hold": 717,
+    "retry": 5,
+    "review": 1238
+  },
+  "retryEvents": {
+    "ReadTimeout": 2,
+    "SSLError": 3
+  },
+  "resumed": 5,
+  "scope": "Local discovery queue only. Review includes held and reserved images and does not imply admission.",
+  "through": "2026-12-27T16:45:22+00:00",
+  "ledger": {
+    "collection": 870,
+    "hold": 354
+  },
+  "withoutLedger": 14,
+  "targetedStageSearch": [
+    {
+      "taxon": 48548,
+      "stage": "adult",
+      "checked": "2026-12-27T16:44:35+00:00",
+      "tally": {
+        "repeated": 1,
+        "queued": 97,
+        "invalid_photo_reference": 1,
+        "identification": 1
+      }
+    },
+    {
+      "taxon": 48548,
+      "stage": "egg",
+      "checked": "2026-12-27T16:44:42+00:00",
+      "tally": {
+        "queued": 1
+      }
+    },
+    {
+      "taxon": 55719,
+      "stage": "egg",
+      "checked": "2026-12-27T16:44:45+00:00",
+      "tally": {}
+    },
+    {
+      "taxon": 55719,
+      "stage": "larva",
+      "checked": "2026-12-27T16:44:52+00:00",
+      "tally": {
+        "invalid_photo_reference": 3,
+        "unconfirmed taxon": 1
+      }
+    },
+    {
+      "taxon": 55719,
+      "stage": "pupa",
+      "checked": "2026-12-27T16:44:55+00:00",
+      "tally": {
+        "queued": 1
+      }
+    },
+    {
+      "taxon": 62984,
+      "stage": "egg",
+      "checked": "2026-12-27T16:44:57+00:00",
+      "tally": {}
+    },
+    {
+      "taxon": 62984,
+      "stage": "larva",
+      "checked": "2026-12-27T16:44:59+00:00",
+      "tally": {
+        "queued": 2
+      }
+    },
+    {
+      "taxon": 62984,
+      "stage": "pupa",
+      "checked": "2026-12-27T16:45:02+00:00",
+      "tally": {
+        "queued": 1
+      }
+    },
+    {
+      "taxon": 81687,
+      "stage": "egg",
+      "checked": "2026-12-27T16:45:05+00:00",
+      "tally": {
+        "queued": 3
+      }
+    },
+    {
+      "taxon": 81687,
+      "stage": "pupa",
+      "checked": "2026-12-27T16:45:07+00:00",
+      "tally": {
+        "queued": 2
+      }
+    },
+    {
+      "taxon": 546132,
+      "stage": "egg",
+      "checked": "2026-12-27T16:45:10+00:00",
+      "tally": {}
+    },
+    {
+      "taxon": 546132,
+      "stage": "juvenile",
+      "checked": "2026-12-27T16:45:19+00:00",
+      "tally": {
+        "queued": 4
+      }
+    },
+    {
+      "taxon": 145554,
+      "stage": "egg",
+      "checked": "2026-12-27T16:45:21+00:00",
+      "tally": {}
+    },
+    {
+      "taxon": 67760,
+      "stage": "pupa",
+      "checked": "2026-12-27T16:45:22+00:00",
+      "tally": {}
+    }
+  ]
+}

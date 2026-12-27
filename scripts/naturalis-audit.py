@@ -123,6 +123,30 @@ def audit():
     authorities=[nodes[k]['authority'] for k in species if nodes[k]['status']=='aligned']
     check(len(set(authorities))==len(authorities),'duplicate accepted usage')
     crosswalk=index([json.loads(line) for line in (ROOT/'data/taxonomy/col-match.jsonl').read_bytes().splitlines()],'inat')
+    synonyms=[r for group in read(ROOT/'data/taxonomy/col-synonyms.json').values() for r in group]
+    check({r['canonical'] for r in synonyms}.isdisjoint(nodes[k]['name'] for k in species),
+          'frozen synonym appears as species')
+    check({'COL:'+r['key'] for r in synonyms}.isdisjoint(authorities),
+          'frozen synonym appears as accepted usage')
+    admissions=index(read(ROOT/'data/intake/naturalis.json'),'photo')
+    ledgers=index(read(ROOT/'docs/audit/naturalis/visual-4.json'),'photo')
+    admitted_observations=set()
+    historical={int(m['source_record_id']) for m in media.values() if int(m['source_photo_id']) not in admissions}
+    for pid,receipt in admissions.items():
+        photo=media['med:'+str(pid)]
+        oid=int(photo['source_record_id'])
+        check(oid not in admitted_observations and oid not in historical and receipt['observation']==oid
+              and receipt['sha256']==photo['integrity']['sha256_original'] and not photo['adult_key'],
+              'repeat or scope drift '+str(pid))
+        admitted_observations.add(oid)
+    for pid,row in ledgers.items():
+        check(row['decision'] in ('collection','hold') and (row['decision']=='collection')==(pid in admissions)
+              and row['observation'] not in frozen,'review isolation '+str(pid))
+        if row['decision']=='collection':
+            p=media['med:'+str(pid)]
+            check(row['observation']==int(p['source_record_id']) and row['sha256']==p['integrity']['sha256_original']
+                  and row['full']==p['files']['full_sha256'] and row['thumb']==p['files']['thumb_sha256']
+                  and p['taxon_id']=='inat:'+str(row['taxon']),'decision changed '+str(pid))
     for key in species:
         node=nodes[key]
         if node['status']!='aligned':
@@ -139,6 +163,8 @@ def audit():
         by_species[row['taxon_id']].add(row['life_stage'])
     return errors,media,nodes,species,orders,dict(
         counts=dict(species=len(species),media=len(media),traits=len(traits)),
+        reviewDecisions=Counter(r['decision'] for r in ledgers.values()),
+        independentAdmissions=len(admitted_observations),
         licenses=licenses,observations=len(observations),identification=confidence,
         alignedSpecies=len(set(authorities)),alignment=Counter(nodes[k]['status'] for k in species),
         stageRecords=dict(observations=len(stage_records),species=len(by_species),

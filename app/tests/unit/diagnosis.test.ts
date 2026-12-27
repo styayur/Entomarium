@@ -6,6 +6,17 @@ const forms=buildMatrix(source('atlas'),source('morphology'));
 const fact=(axis:string,value:string):Judgment=>({axis,value,evidence:'observed'});
 const adult=fact('stage','adult');
 
+it('suggests documented contrasts between supported forms before broad coverage',()=>{
+  const inputs=[adult,fact('surface','scales'),fact('mouth','sponge')];
+  const result=diagnose(forms,inputs);
+  expect(result.next).toMatchObject({axis:'pairs',splitPairs:1});
+  expect(result.next?.contrast.map(c=>c.order).sort()).toEqual(['Diptera','Lepidoptera']);
+  expect(result.next?.contrast.every(c=>c.cell.claim.sources.length)).toBe(true);
+  expect(diagnose(forms,[...inputs,{...fact('pairs','?'),evidence:'unknown'}]).next?.axis).not.toBe('pairs');
+  expect(diagnose(forms,[...inputs,fact('pairs','one')]).next?.contrast).toEqual([]);
+  expect(diagnose(forms,[adult,fact('wing','half'),fact('wing','covers')]).next).toBeUndefined();
+});
+
 it('connects larval structures only to scoped literature and never eliminates adult forms',()=>{
   const clue=fact('prolegs','present');
   const result=diagnose(forms,[fact('stage','immature'),clue,fact('wing','half')]);

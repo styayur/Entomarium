@@ -4,17 +4,10 @@ import type { Task } from './session';
 import { t } from './i18n';
 import { tr, shuffled } from './session';
 
-// Only issue a task for a marked training image. Withhold the entire
-// observation if any other view is reserved by either exercise system.
+// Only issue a task for a marked training image. The session-wide add
+// callback also excludes reserved observations across both exercise banks.
 export function evidenceTasks(ds:Dataset,bank:Bank,advanced:boolean,add:(q:Task)=>void){
   const photos=new Map(ds.media.map(m=>[m.media_id,m]));
-  const withheld=new Set(bank.items.filter(q=>q.split==='test').flatMap(q=>q.observationIds));
-  for(const item of ds.quizzes.filter(q=>q.split==='test')){
-    for(const id of item.media_ids){
-      const m=photos.get(id);
-      if(m)withheld.add(m.source_record_id);
-    }
-  }
   const marked=new Set(bank.items.filter(q=>q.split==='train'&&q.mode==='discovery').map(q=>q.spot));
   const terms=new Map(ds.atlas.traits.map(r=>[r.id,r]));
   const answers:[string,string][]=[
@@ -24,7 +17,7 @@ export function evidenceTasks(ds:Dataset,bank:Bank,advanced:boolean,add:(q:Task)
   ];
   for(const h of ds.atlas.hotspots){
     const m=photos.get(h.media_id),term=terms.get(h.trait_id);
-    if(!term||!m||!marked.has(h.id)||withheld.has(m.source_record_id)||!m.species||
+    if(!term||!m||!marked.has(h.id)||!m.species||
       h.full_sha256!==m.files.full_sha256||h.verification!=='visual-checked')continue;
     const name=t(term.name);
     const statements=[

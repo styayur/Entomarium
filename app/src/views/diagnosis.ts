@@ -142,8 +142,20 @@ export function matrixPanel(specimen?:Media){
     if(n)output.append(action(tr('建议观察','Inspect next')+' · '+tr(...characters[n.axis].name)+
         ' ('+n.known+tr(' 个形态有记录，',' forms documented, ')+n.states+tr(' 种状态',' states')+')',
       ()=>selects.get(n.axis)?.focus()));
-    const label=el('p',tr('优先比较已知状态较多的结构。只排除与证据冲突的代表型，无法由此确定物种。',
-      'Prefer characters with more distinct documented states. Conflicts only exclude reference forms. This key cannot resolve species.'),'muted');
+    if(n?.splitPairs){
+      const compare=el('div','','matrix-contrast');
+      output.append(el('p',tr('这种结构能区分的候选代表型对数','Pairs of supported forms separated by this feature')+' · '+n.splitPairs));
+      for(const {order,cell} of n.contrast){
+        const item=el('section');
+        item.append(el('strong',name(order)),el('p',tr(...characters[n.axis].values[cell.value])),
+          el('p',t(cell.claim.scope),'muted'));
+        for(const ref of cell.claim.sources)item.append(link(ref.title,ref.url),' ');
+        compare.append(item);
+      }
+      output.append(compare);
+    }
+    const label=el('p',tr('优先比较有明确相异状态的候选，其次考虑有记录的状态数。只排除与证据冲突的代表型，无法由此确定物种。',
+      'Compare distinct states in supported forms first, then consider the number of documented states. Conflicts only exclude reference forms. This key cannot resolve species.'),'muted');
     output.append(label);
     for(const candidate of result.candidates.filter(c=>c.conflicts.length||c.matches.length)){
       const box=el('details');

@@ -1,55 +1,60 @@
 {
   "counts": {
-    "species": 1116,
-    "media": 1615,
+    "species": 1180,
+    "media": 1727,
     "traits": 374
   },
-  "licenses": {
-    "cc0": 297,
-    "cc-by": 1318
+  "reviewDecisions": {
+    "collection": 870,
+    "hold": 354
   },
-  "observations": 1442,
+  "independentAdmissions": 899,
+  "licenses": {
+    "cc0": 314,
+    "cc-by": 1413
+  },
+  "observations": 1554,
   "identification": {
-    "research_grade": 1607,
+    "research_grade": 1719,
     "order_only": 7,
     "species_unconfirmed": 1
   },
-  "alignedSpecies": 1061,
+  "alignedSpecies": 1125,
   "alignment": {
-    "aligned": 1061,
+    "aligned": 1125,
     "review": 55
   },
   "stageRecords": {
-    "observations": 935,
-    "species": 858,
-    "multipleStages": 17,
+    "observations": 1014,
+    "species": 909,
+    "multipleStages": 31,
     "stages": {
       "pupa": 4,
-      "larva": 17,
-      "adult": 843,
-      "egg": 9,
-      "nymph": 57,
-      "subimago": 3,
-      "teneral": 2
+      "larva": 20,
+      "adult": 900,
+      "egg": 11,
+      "nymph": 71,
+      "subimago": 4,
+      "teneral": 4
     }
   },
   "observationDepth": {
     "3": 42,
-    "2": 199,
-    "1": 867,
+    "2": 247,
+    "1": 883,
     "4": 2,
     "7": 2,
     "5": 2,
     "6": 2
   },
   "speciesWithSynonyms": 199,
-  "sexAnnotated": 560,
-  "stageAnnotated": 1012,
+  "sexAnnotated": 582,
+  "stageAnnotated": 1091,
   "reviewedViews": 6,
   "diagnosticApprovals": 512,
   "hotspotMedia": 188,
-  "publishedLocations": 333,
-  "verifiedFileDigests": 3230,
+  "publishedLocations": 915,
+  "verifiedFileDigests": 3454,
   "holdouts": 20,
   "errors": [],
   "targets": {
@@ -58,15 +63,15 @@
     "traits": 350
   },
   "eligibleCounts": {
-    "species": 1061,
-    "media": 1615,
+    "species": 1125,
+    "media": 1727,
     "traits": 374
   },
   "shortfall": {
     "species": 0,
-    "media": 1385,
+    "media": 1273,
     "traits": 0
   },
   "releaseScaleMet": false,
-  "manifestSHA256": "b123f5a8ca897c73a33deac3efc6239beb7b021da4d740d341571f891fbe9564"
+  "manifestSHA256": "935eb9a42965993b62afe845287af26d40671b0051a27186629f6ceaae41959d"
 }

@@ -37,10 +37,14 @@ def prepare(ledger):
     names = {t['name'] for t in taxa.values()}
     aligned = index(rows(tax/'col-match.jsonl'), 'inat')
     keys = {x['target']['key'] for x in aligned.values() if x.get('target')}
+    synonyms = [alias for group in read(tax/'col-synonyms.json').values() for alias in group]
+    reserved_names = {alias['canonical'] for alias in synonyms}
+    reserved_keys = {alias['key'] for alias in synonyms}
     holdouts = read(config.DATA/'review/identification-v1.json')['cases']
     denied = {r['photo'] for r in read(src/'quarantine.json')['excluded'] + holdouts}
     observations.update(r['observation'] for r in holdouts)
     prior = rows(config.DERIVED/'media.jsonl') + rows(src/'additions.jsonl')
+    prior_media = index(prior, 'source_photo_id')
     hashes = [m['phash'] for m in prior]
     shas = {r['sha256_large'] for r in photos.values()} | {r['sha256'] for r in holdouts}
     chosen = []
@@ -51,7 +55,7 @@ def prepare(ledger):
             continue
         if pid in photos:
             current = photos[pid]
-            files = next(m['files'] for m in prior if m['source_photo_id']==str(pid))
+            files = prior_media[str(pid)]['files']
             require(current['sha256_large']==row['sha256'] and current['observation']==row['observation']
                     and current['taxon']==row['taxon'] and files['full_sha256']==row['full']
                     and files['thumb_sha256']==row['thumb'], 'changed prior approval')
@@ -63,6 +67,8 @@ def prepare(ledger):
                 and tid == p['taxon'] == row['taxon'] and row['observation']==p['observation']
                 and t['active'] and not t['provisional'] and t['rank'] == 'species', f'identity {pid}')
         usage = x['usage']
+        require(t['name'] not in reserved_names and usage['key'] not in reserved_keys,
+                f'frozen synonym conflict {pid}')
         require(not t['unresolved_flags'] and x['exact'] and x['doi']==col['doi'] and x['license']==col['license']
                 and usage['status']=='ACCEPTED' and usage['rank']=='SPECIES'
                 and p['name']==x['name']==t['name']==usage['canonicalName']

@@ -1,5 +1,24 @@
 import { test, expect } from '@playwright/test';
 
+test('the next visible feature compares cited states across supported forms',async({page})=>{
+  await page.setViewportSize({width:375,height:760});
+  await page.goto('./#/key');
+  const panel=page.locator('.matrix-panel');
+  await panel.locator(':scope > summary').click();
+  for(const [axis,state] of [['stage','adult'],['surface','scales'],['mouth','sponge']])
+    await panel.locator('[data-axis="'+axis+'"]').selectOption(state);
+  const comparison=panel.locator('.matrix-contrast');
+  await expect(comparison.locator('section')).toHaveCount(2);
+  await expect(comparison).toContainText('Diptera');
+  await expect(comparison).toContainText('Lepidoptera');
+  await expect(comparison.locator('section').first().locator('a').first()).toHaveAttribute('href',/^https:/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await panel.locator('.matrix-output button').first().click();
+  await expect(panel.locator('[data-axis=pairs]')).toBeFocused();
+  await panel.locator('[data-axis=pairs]').selectOption('?');
+  await expect(comparison).toHaveCount(0);
+});
+
 test('multi-access evidence, conflicts and stage stop are reversible',async({page})=>{
   await page.goto('./#/key');
   const panel=page.locator('.matrix-panel');

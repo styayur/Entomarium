@@ -59,6 +59,14 @@ try{
   await axis('stage').selectOption('immature');
   await expect(at('.matrix-status')).toContainText('无法可靠鉴定');
   await snap('11-stop');
+  await axis('stage').selectOption('adult');
+  await axis('wing').selectOption('');
+  await axis('surface').selectOption('scales');
+  await axis('mouth').selectOption('sponge');
+  await expect(page.locator('.matrix-contrast section')).toHaveCount(2);
+  await snap('13-contrast');
+  await click('.matrix-output button');
+  await expect(axis('pairs')).toBeFocused();
   await go('practice?kind=custom&topic=evidence');
   await click('.session-start');
   await click('.learn-options button');

@@ -1,6 +1,6 @@
 import type { Atlas, MorphologyPayload, TeachingClaim } from './types';
 
-export const matrixVersion = '1.1.0';
+export const matrixVersion = '1.2.0';
 export type Evidence = 'observed'|'literature'|'variable'|'unknown'|'inapplicable'|'disputed';
 type Pair = [string,string];
 interface Character { name:Pair; values:Record<string,Pair>; exclusive?:boolean }
@@ -119,8 +119,16 @@ export function diagnose(forms:Form[], trail:Judgment[]) {
   const skipped=new Set(trail.map(a=>a.axis));
   const coverage=Object.keys(characters).filter(k=>!skipped.has(k)&&k!=='habit'&&k!=='stage').map(axis=>{
     const cells=retained.flatMap(c=>c.cells.filter(f=>f.axis===axis&&f.evidence==='literature'));
-    return {axis,known:cells.length,states:new Set(cells.map(c=>c.value)).size};
-  }).filter(c=>c.known>0).sort((a,b)=>b.states-a.states||b.known-a.known);
+    // Only count pairs for which the two supported reference forms have
+    // incompatible documented states. No priors or missing-data penalties.
+    const contrast=characters[axis].exclusive?supported.flatMap(form=>{
+      const row=form.cells.filter(c=>c.axis===axis);
+      return row.length===1&&row[0].evidence==='literature'?[{order:form.order,cell:row[0]}]:[];
+    }):[];
+    const splitPairs=contrast.reduce((n,a,i)=>n+contrast.slice(i+1).filter(b=>b.cell.value!==a.cell.value).length,0);
+    return {axis,known:cells.length,states:new Set(cells.map(c=>c.value)).size,splitPairs,
+      contrast:splitPairs?contrast:[]};
+  }).filter(c=>c.known>0).sort((a,b)=>b.splitPairs-a.splitPairs||b.states-a.states||b.known-a.known);
   const reading=stage==='immature'&&!invalid?forms.flatMap(form=>
     form.immature.filter(c=>facts.get(c.axis)===c.value)):[];
   return {applicable,invalid,tentative,supported,retained,candidates,reading,next:applicable?coverage[0]:undefined};

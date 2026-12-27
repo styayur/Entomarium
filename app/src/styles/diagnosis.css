@@ -11,3 +11,6 @@
 .matrix-output details { padding:.3rem .7rem; border-inline-start:2px solid currentColor; margin-block:.6rem; }
 .matrix-status { font-weight:600; }
 .matrix-context-results { column-gap:1.5rem; }
+.matrix-contrast { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; }
+.matrix-contrast section { padding-block:.65rem; border-block-start:1px solid currentColor; overflow-wrap:anywhere; }
+.matrix-contrast p { margin-block:.3rem; }

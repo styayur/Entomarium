@@ -1,0 +1,18 @@
+{
+  "media": 1727,
+  "pairs": 1490401,
+  "derivativeHashesVerified": 3454,
+  "control": "Same photo full vs thumbnail horizontal dHash distance",
+  "controlDistribution": {
+    "0": 1258,
+    "1": 357,
+    "2": 79,
+    "3": 25,
+    "4": 4,
+    "5": 3,
+    "8": 1
+  },
+  "controlAtSix": 1726,
+  "screening": "64 bit source average hash distance <= 8 or webp horizontal dHash distance <= 6 including reflected candidates. Requires visual review.",
+  "flags": []
+}

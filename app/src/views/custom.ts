@@ -125,7 +125,7 @@ export function customPractice(root:HTMLElement) {
   count.type='number';count.min='1';count.max='100';count.value='10';count.name='count';
   unseen.type='checkbox';unseen.name='unseen';
   const qty=el('label',tr('题数','Questions')),fresh=el('label','','wide');
-  qty.append(count);fresh.append(unseen,tr('仅未见观察（排除同次观察的其他角度）','Unseen observations only, excluding other views'));
+  qty.append(count);fresh.append(unseen,tr('仅未见的训练观察（排除同次观察的其他角度和迁移题）','Unseen training observations only, excluding other views and transfer items'));
   name.placeholder=tr('为配置命名','Preset name');name.maxLength=55;name.setAttribute('aria-label',name.placeholder);
   function settings():Settings{
     return {branch:branch.value,hypothesis:hypothesis.value,stage:stageFilter.value,form:formFilter.value,taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
