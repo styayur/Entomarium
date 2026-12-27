@@ -1,6 +1,8 @@
-## Active construction
+## Entomogenesis
 
-See [the live construction log](CONSTRUCTION-REPORT.zh-CN.md). The following is the archived v0.1.0 record.
+The [final construction report](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) records the tagged releases, measurements, historical performance exception and scope limits. The [construction log](CONSTRUCTION-REPORT.zh-CN.md) preserves the earlier checkpoints.
+
+## Archived Specimen record
 
 # Entomarium — Execution State
 

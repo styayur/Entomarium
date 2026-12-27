@@ -1,0 +1,8 @@
+Running 6 tests using 1 worker
+  ok 1 [chromium] › tests\e2e\hygiene.spec.ts:3:1 › no console errors, failed requests, or 4xx/5xx same-origin responses across all modes (8.0s)
+  ok 2 [chromium] › tests\e2e\hygiene.spec.ts:35:1 › basic a11y: named controls, alt text, aria-current/pressed, safe external links (2.3s)
+  ok 3 [chromium] › tests\e2e\key.spec.ts:3:1 › key keeps evidence, unknowns and backtracking separate (3.0s)
+  ok 4 [chromium] › tests\e2e\key.spec.ts:23:1 › collection reaches every photo, opens workbench and preserves photo on reload (5.5s)
+  ok 5 [chromium] › tests\e2e\key.spec.ts:40:1 › hard exclusions apply to deep links and community names remain distinct (3.9s)
+  ok 6 [chromium] › tests\e2e\layout.spec.ts:15:3 › mobile viewport 390x844 › shell + all modes reachable, no horizontal overflow (2.3s)
+  6 passed (25.8s)

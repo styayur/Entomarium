@@ -1,6 +1,6 @@
 # Entomarium 施工记录
 
-状态为开发中。以正式标签 v0.1.0 为起点，分支 develop/v0.2.0-morphology。后续发行尚待独立闭环。
+本文件按各施工阶段的时间顺序记录，含当时的候选数和失败尝试。最新版本、最终复算结果和性能例外见[全周期施工报告](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md)。从 v0.1.0 起步，首个开发分支为 develop/v0.2.0-morphology。
 
 ## 基线复验
 

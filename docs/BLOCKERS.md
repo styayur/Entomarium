@@ -1,4 +1,8 @@
-# Entomarium — Blockers & Open Items
+# Entomarium verification exceptions
+
+See the [cycle report](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) for the current status. Both original v0.2 production performance runs exceeded the 2.5 second LCP threshold in one sample each. A local replay of the downloaded archive cannot establish historical network performance.
+
+## Archived v0.1.0 log
 
 Nothing hard-blocks the release. Items graded by impact. **Status reflects this session's verification.**
 
