@@ -63,6 +63,10 @@ def main() -> int:
     external = ["## Taxonomic names", "", catalogue["citation"], "",
                 "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). " + catalogue["changes"],
                 "Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.", ""]
+    external.extend(["## Anatomy ontologies", "",
+        "[AISM, 2026-02-14](https://github.com/insect-morphology/aism) · Giulio Montanaro, István Mikó, Jennifer C. Girón, Luis A. González Montaña, Sergei Tarasov.",
+        "[COLAO, 2024-06-21](https://github.com/insect-morphology/colao) · Aaron Smith, Giulio Montanaro, Jennifer C. Girón, Ryan Lumen, Sergei Tarasov.",
+        "Both ontology subsets retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected English labels, definitions and identifiers with editorial Chinese summaries. Source versions and OBO digests are in atlas.json.", ""])
     geo=json.loads((ROOT/"app/public/data/geography.json").read_bytes())
     external.extend(["## Ecological evidence","",
         "The project supplies original bilingual descriptions (CC BY 4.0). Literature is cited only.",

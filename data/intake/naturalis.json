@@ -288,5 +288,1565 @@
     "sha256": "013efd2e310da14b9c99b7a2ae40d4a623ecd617010c8afbc2f186fd871f2219",
     "usage": "collection",
     "review": "agent_visual"
+  },
+  {
+    "photo": 538055,
+    "observation": 427223,
+    "taxon": 200017,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:09:47+00:00",
+    "sha256": "9090165063fca508908c90da65960089a45a6c8c05e2bb5bf62394caa0dc6811",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 2170861,
+    "observation": 1791955,
+    "taxon": 270749,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "66913e5b58c54657650651a3e5273e944671e1e8317eaffd26c861eed1bd919e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 2397166,
+    "observation": 1956119,
+    "taxon": 474057,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "645e3a77576392562779b3328ee6a6fc43b5d0606232a4af7894e214aef11aaa",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 2621409,
+    "observation": 2357074,
+    "taxon": 67986,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "286c4d2c6efa5f58f3e93361fb68b4553ac1fefad5d001ffa3124aa65aa77937",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 2702753,
+    "observation": 2427279,
+    "taxon": 482112,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "8b4e81b0d34e16d015f167381c90785adefcdbe0d6b159f8efb0b63c2db88fa4",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 3147626,
+    "observation": 2777927,
+    "taxon": 465147,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "9221f7fb5d115c01a4eb8c79e83b9ca367a6a62f90178c7834c0f7bbd0a9c9a2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 4587130,
+    "observation": 3903125,
+    "taxon": 85354,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "a431c1bd88d9baa88095754f9c83ce007566073e1f516b0b2210df01fbc8ac7a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 5188579,
+    "observation": 4317105,
+    "taxon": 197039,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "a8cc2e1132147fb2ef137bb9bb2dffcc172ee9a38f7f97c747358addd81d4f1e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 6138572,
+    "observation": 5017687,
+    "taxon": 371360,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "e5080bcd2919066a7255bb4c920a9abdf08d713fdba4fd02d7c24eb0222f4b38",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 6184110,
+    "observation": 5046560,
+    "taxon": 965084,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "774e5735db94eb8007808407170dc6d830c7fe225dc59f6df2cda5ad3745bcaa",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 7763501,
+    "observation": 6187084,
+    "taxon": 130359,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "70b3ffc41d0002cdfb684170edf76adab0bae1d14685a26387693583abd4bbf5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 8073324,
+    "observation": 6400081,
+    "taxon": 85030,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "9bf9604f4803ef11ee591b73b2463ba9ed2ffe7b1d52f11ad183e34507904212",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 8118439,
+    "observation": 6429457,
+    "taxon": 55653,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "5bd5821c018847adc27e2c2d5969ed4e33084f124de52cfcc608bfb6bd107a71",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 8335319,
+    "observation": 6570427,
+    "taxon": 468500,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "276e44d05eb72f373eb164b775920104498a01f986a3496f32f491f2a98eca65",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 9018934,
+    "observation": 7030988,
+    "taxon": 182598,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "a9d1c1e15aca47c0db743addcbd910d1e2907a78328ce0096779a3dbd9fe9e0d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 9950973,
+    "observation": 7612843,
+    "taxon": 559180,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "73d4890db0039354c438077bf9f4b2845ae3148f302c616c080ca5c47821df43",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 10127776,
+    "observation": 7720736,
+    "taxon": 259474,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "6bf0aa692371ca5558d55c8f854f32192f138f89a2224252363cc4f1e1840d34",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 10778821,
+    "observation": 8143284,
+    "taxon": 433885,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "ca2f4ef10b5cc859445ccccd0e837ffa828d8128628ee6b426c9c43bb1b43c0e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 11119533,
+    "observation": 8364654,
+    "taxon": 55655,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "92121d8128136d3f70bbeb2104321ea5a236b527d5fe04da23bc0d2baaac48fb",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 12270078,
+    "observation": 9085528,
+    "taxon": 1506398,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "10ca3790edb472c4b1731dc3573dfc537c1e6d0525f50382f81e8b73e5ca0610",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 12737930,
+    "observation": 9378715,
+    "taxon": 99907,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "1c89113320990c1bbc7606d42178abf842b838ea6488fd9c837a126dbffab648",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 13706721,
+    "observation": 9975417,
+    "taxon": 630956,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "7ad883aa8b93a419c62e7d2e2248a80394a1a03ff1d56103e3590286472ff6df",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 13770099,
+    "observation": 10013001,
+    "taxon": 52757,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "1a2c7eba1d54c175982a87ce21ed0231a84b589481d4a09b87e98851e5bd0846",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 14072396,
+    "observation": 10189317,
+    "taxon": 1064321,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "4946177a34c9e59fbe750a2010d42274409094cf048a33c37c49933716743bef",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 15377899,
+    "observation": 10938199,
+    "taxon": 85228,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "628299e6d7a2df302add3fd4e6e50aff81b4efd159cd74e602de1cd53c0a36c3",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 15670633,
+    "observation": 11094825,
+    "taxon": 667233,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "ba6c5887bb032d0d39febf8b5bac03cb7aa3f69bc2a2fcc0e8ce0420ade7c3a8",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 17394744,
+    "observation": 12123803,
+    "taxon": 61495,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "fd1e9899d15032ae1e88e5728be9f43e68fff0442d03820d6cf5cb8616b20255",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 22929638,
+    "observation": 15314236,
+    "taxon": 307359,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "443e5803d2b144ffa7318e1b94e22ef1db39c323c7b06c7b9b7f499f53c5df7d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 23336841,
+    "observation": 15612004,
+    "taxon": 685287,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "a0b22fc50e6c43d79ee4b7c417ae5eca1ff3759fd862edd280a5f227e3bd623e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 24172024,
+    "observation": 16131432,
+    "taxon": 123579,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "28228389b45bf9c6decc28418f64f30ae59b93c7c28c25e4bffc2acd0200bfdf",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 27335859,
+    "observation": 17898324,
+    "taxon": 1569549,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "336517419c1efc9fb9c1fb9bc4e2bfb95ea6d65435b2d6c4f71e97c603fd1983",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 27444843,
+    "observation": 17958777,
+    "taxon": 1606041,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "7a864773390d0a3f258df1e29445ae73b2257e8259128504126cf833ea21131f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 27584975,
+    "observation": 18041834,
+    "taxon": 744836,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "1440b8346fa8c3f9e845bce9dbfd7109d2dfd3773f0193dd7db947fd838a0c48",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 27941568,
+    "observation": 18289083,
+    "taxon": 322577,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "e175688937f03db5f442e11c67920a845b68675907e60d20be30dedc6b8f9b15",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 28604476,
+    "observation": 18684592,
+    "taxon": 1597049,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "972f7de1e12ecfb595686f6bbaef086838fef9542e35fd8f44a57165dcbda6d6",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 29166465,
+    "observation": 19018736,
+    "taxon": 201948,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "1a76e1b5191a87687031f8c0704b19f52cebc768651698d6599e5cf3ca033842",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 29786739,
+    "observation": 19368844,
+    "taxon": 198991,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "be69d09e49da542c691d97a963dcc24c5d790e937d8cb10385ac053133e0d2c2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 29940705,
+    "observation": 19460247,
+    "taxon": 218870,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "8186823d090a341f6f6982b71ad0d32678f55dba52aa7a528e441bd6577fa7bb",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 30934300,
+    "observation": 20037466,
+    "taxon": 257122,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "841a725f15da6043de83a4210793e8a1298cbe3bfcb3e745c580b3ba9b135908",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 31057634,
+    "observation": 20137636,
+    "taxon": 397466,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "cb0318988a3bfb695ad58b10fc773f85b93b82e6d3f0dc247fe2bfb5408573c1",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 33179342,
+    "observation": 21444756,
+    "taxon": 212995,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:09:47+00:00",
+    "sha256": "afbf8c16e81d17ee6165ccda0ec9e910492a38e85a60e2e5486e20179c9a6751",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 33986007,
+    "observation": 21931117,
+    "taxon": 859168,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "3331fa3c0764d631a2d0c106383c3361d07c41022f77fc19abd9fee10bb0552a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 34289991,
+    "observation": 22148859,
+    "taxon": 308234,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "da46be18e4b0304c79ed436d6039dc8361b4d729d80ba9e2249388cb6fba9f6f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 34980868,
+    "observation": 22577683,
+    "taxon": 47916,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "030f664074472c5d4da385e3df8220f79096c302a345425c380435162360e26f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 43085900,
+    "observation": 27676260,
+    "taxon": 750196,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "d3f8b10cf4e043b52cea25e7b6fea34fa01819f51ae6d540297e8cdcab51655b",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 43344460,
+    "observation": 27833457,
+    "taxon": 545079,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "d4181613bff2d37431ec87997f21d4875c3db396dd77ae4af0ea2696d7f9f623",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 46733024,
+    "observation": 29928152,
+    "taxon": 1413593,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "826e8639126c16a101eeefe838af5caa4edea57b527ee61590ea7ca8535b628e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 52098640,
+    "observation": 33184996,
+    "taxon": 653234,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "0894efd3a501cc335c8b7b76580eff2639b642364f914e6b795dd825c352dc87",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 52651634,
+    "observation": 33519651,
+    "taxon": 750344,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "c643931acccabb9cf1511bca61d3bc835a22a370de9c943bf968e3970103e0eb",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 56740227,
+    "observation": 35939910,
+    "taxon": 397840,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "eb627a85a2ba36f71f990a332a4aa3f10a61abd4b6054c306693a674e52c9d9d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 56969038,
+    "observation": 36069644,
+    "taxon": 1473187,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "59b151135c7775f2362a3e733a8e8fcae13c215ce943790e4133a5e8db947b4c",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 57844404,
+    "observation": 36581730,
+    "taxon": 390960,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "423805f527910ef499f9f78170f7adc1c696723e819d1a0c45b0f1adf93b5af1",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 60990346,
+    "observation": 38380247,
+    "taxon": 732673,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "17021d3745cb5b10de448e68faf5c1b80da3bd449e03ec3e6c869a1a10314ba2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 61238285,
+    "observation": 38523534,
+    "taxon": 212402,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "28f5d55d72f5b9c3b618a769de662a66704bd220566bd947329d49f34a82ea31",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 63516720,
+    "observation": 39998263,
+    "taxon": 473901,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "9f8f81c53bb1b1e5902d871ebf33b435eff54056e5cd54088ac168d2812b99f2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 64012249,
+    "observation": 40295790,
+    "taxon": 220447,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "4a4e70f763e49a9af68fdd682fb4f4d4e00425e4d30d67fa143340ab83a0f19a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 64414654,
+    "observation": 40637972,
+    "taxon": 669690,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "ff390acf7c6f7bb9f53ed544578f3b3811c521c18020b755aba1071a0275a91a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 72582423,
+    "observation": 45764975,
+    "taxon": 355802,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "395bdf484fc2eeb83c09af3427cbd2829a480cebcb752a74fefc82c317788b7a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 82238409,
+    "observation": 51766844,
+    "taxon": 1147039,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "317d00faf8638d6ffc27a6af0067da38beddb0e098cba60bd2be47af070f62e7",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 83857698,
+    "observation": 52740645,
+    "taxon": 338651,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "7529ebbb0ec64f97be4a15b1ad9d5bae504f643c55c884718e026213cbd49a76",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 86324822,
+    "observation": 54256227,
+    "taxon": 850850,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "09743a0e90df59a2a7228be031427aea447e834d196975c4a54d5254d900fe4c",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 110000272,
+    "observation": 67995925,
+    "taxon": 494353,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "2254a4e8a1d52d3bdd97b7a8d0d95ca22b5ec0b1fe1caf59f08f9d808deeea43",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 114112214,
+    "observation": 70221861,
+    "taxon": 212974,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "67e682d2d00a9da52d21e33a662525008aea3c277e5edb054296467b6c14d5d2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 117710090,
+    "observation": 72217455,
+    "taxon": 196696,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "bca67552a0d377c062c5ea9d95584932e1b78a679dc63e819d03f3435a45b428",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 117822541,
+    "observation": 72282903,
+    "taxon": 213008,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:10:24+00:00",
+    "sha256": "1701f0ff873b10e1458f6514e47324f9b6f93bca880d63daaea0b60b0ff22c1f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 120032861,
+    "observation": 73521611,
+    "taxon": 308207,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "56992f87dfb4d67d0f612b8b1f4c90341a74eabee490f96c75a83f0032a347ce",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 121125292,
+    "observation": 74132640,
+    "taxon": 1225445,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "b75a0e1ad330680227baf34c71d96b6ce69de072ad4b51433b321400c16b7ce5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 130535245,
+    "observation": 79690954,
+    "taxon": 1041422,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:09:47+00:00",
+    "sha256": "a7a8b0109466fc77065605329fde05458a44840965a33517f7628ecd44f4298d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 145364160,
+    "observation": 88123607,
+    "taxon": 210299,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "facf9817816e5ee082fe2184fe3557b089e41ba549a81ed7ce3f68707762d24b",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 170320746,
+    "observation": 101946087,
+    "taxon": 1559161,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "a160ffa3cc25b5052fc97adfef9e5af78f30eef51e6199e514daa7010729bc25",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 179353808,
+    "observation": 106728178,
+    "taxon": 1097931,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:15:36+00:00",
+    "sha256": "3f5e0e0e5885741d574eda41456de5114a5ba9b65540467238123cfca3d70933",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 222448159,
+    "observation": 130773376,
+    "taxon": 1622453,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "8f835ea76f9a14fbe7a7bcef061c9420407f216c1cb291aea77ee2d5760eec6a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 254925740,
+    "observation": 148077078,
+    "taxon": 388485,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:14:55+00:00",
+    "sha256": "65de9c739274b65dbdfbf3e0cbe4e69455813fb5967c059cfc7df264be5d80f9",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 263987130,
+    "observation": 152889448,
+    "taxon": 393179,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "523fcf2c84f8d9a4f9e781688171f85fcfc1b68a425071760d245964ab2bf693",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 265239158,
+    "observation": 153560450,
+    "taxon": 232260,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "50b03a7316c3118eed8ab80d2ea921b1ec2e0e799abecfc7697bc3c21346ea6f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 284859876,
+    "observation": 164623025,
+    "taxon": 603490,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:18:38+00:00",
+    "sha256": "2aea42d25c2f00cdf4371951e1c2627503b9fe1d0b4df0c638b16e1f88b15982",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 322485855,
+    "observation": 184725335,
+    "taxon": 1041563,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "fd13d805cc7990f964a24bf785a69d2b200ba93caf378dca3d5a154afc17ed47",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 341908034,
+    "observation": 194501916,
+    "taxon": 1532871,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "2b218f84a577fc463bf4179f074f253a046ad169c943f7b9e01ada9b11f0fcc4",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 343951814,
+    "observation": 195500828,
+    "taxon": 308020,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:09:47+00:00",
+    "sha256": "ba2df8a48435881b46a583aab9cc6462e763902f7cbd1da44e900d2003ac06e9",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 344964490,
+    "observation": 196001175,
+    "taxon": 385416,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:17:46+00:00",
+    "sha256": "efdb6869e2ad99d39843d9b9097df4247a9289e1253620065378fca04b7440a7",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 357348429,
+    "observation": 202344375,
+    "taxon": 392217,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:19:33+00:00",
+    "sha256": "9f7f378f68b870fd99640e49988a90f52f3846bd09e6a5cfe4cedce62a5acd31",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 381447165,
+    "observation": 215733107,
+    "taxon": 871474,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:16:29+00:00",
+    "sha256": "a1633814df36b051c22351b5237af5c9fb009b5b496b88dc82c6953f85b704d2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 667772300,
+    "observation": 365739025,
+    "taxon": 525247,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:11:18+00:00",
+    "sha256": "dec59d04b1a794194418009eeb61adfeacce006e74e10c31e0bb67c286585ab8",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 13227963,
+    "observation": 9677942,
+    "taxon": 555993,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "3659658c84119e2eded6889597912ea324a0f43d4244494b352ae40e2d4f6ea4",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 20922274,
+    "observation": 14123485,
+    "taxon": 93899,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "22fcc47005da8d02f0f5009c06e553de16a545dd04fe4c5a21162cdccc73d019",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 21064856,
+    "observation": 14202503,
+    "taxon": 363754,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "e36611cf46f96453a16f9483a880f65ce84519fe4fd665bfebc32f355dcd1a59",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 22393898,
+    "observation": 15008443,
+    "taxon": 259850,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "f400514dc3015ef9f59116bb7ffa2baf5f59927eff6e2aa555c6cc955a17eef5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 22827602,
+    "observation": 15256367,
+    "taxon": 56228,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "47ca637ae4c7131f5d6dfa942515e0fe42d4cab9329293f6ea13ec221d98599a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 27470992,
+    "observation": 17973885,
+    "taxon": 1700259,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "d40309bdfc3d15f01a2655e139b6c8af167c1ccf8b6aac87cab3de4f814e2d9d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 28211097,
+    "observation": 18452326,
+    "taxon": 107942,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "69c31e66fc1284e9172cc592ba393ba9d9113490916bedb5eedab011e6f7d006",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 28712029,
+    "observation": 18749939,
+    "taxon": 359844,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "0b02f4e30fd18e4cd22d175f25278f91f858de815fc574838b4909572638ea1a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 29683898,
+    "observation": 19309180,
+    "taxon": 931424,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "3c9b0fe29fda5f739f2a2debc85056395ec8c0b44c64cbf98935b3ad3b09ce11",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 29801254,
+    "observation": 19377582,
+    "taxon": 215331,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "9bee862ae947fcf76c4dce15da09cfc6611829d19f7f373603fb178b4ad78421",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 31473119,
+    "observation": 20379662,
+    "taxon": 221401,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "c620f076ca623c784e253d27d76236867ee798d80526065428cdde8a8e4daa12",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 37578237,
+    "observation": 24302944,
+    "taxon": 256693,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "2ff96f8720e11fc01876cc73159fc6f9900bd3c2f8b3320d50dad0f91c7a7423",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 40176153,
+    "observation": 25904923,
+    "taxon": 47919,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "52d2aa6dae0d95ae330d217d08b2e10aa24ca6406dee7ad5e9ffac6d4e6bff78",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 45205175,
+    "observation": 28980552,
+    "taxon": 176727,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "f0215ce01292b55638835be1a53f0a751c85bb109107ea96b0b31b6e94a85b2f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 45382766,
+    "observation": 29091887,
+    "taxon": 69805,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "e9369762e777a9f0ac9e60787a8a4b98c1a65573288062ac1f4195d4aa845095",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 47954195,
+    "observation": 30687363,
+    "taxon": 61749,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "616326ecff4cbd5a0afd3cc0a273679a21dd6e0ee22d5d8779ad71316e47cc74",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 49429391,
+    "observation": 31588301,
+    "taxon": 153394,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "40937f23cb7be6a66f49180dc5d04e7d4e08006ee115c942550ed872a4d43855",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 52274835,
+    "observation": 33289514,
+    "taxon": 57689,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "f16979210d555e23a929348d2a3f77bc43cd7f5a00ae10a58a6f03bdcbc029e4",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 52276730,
+    "observation": 33290644,
+    "taxon": 129094,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "ee5c74768ea436928887c17ee6633646efcc61f97fcaa043ebaf3a223cca7d21",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 57547335,
+    "observation": 36407514,
+    "taxon": 362291,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "f90e03128a47dca50194f066cc01bdacf2adbfb5ba95f7b3191c3534c75a32c1",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 63103769,
+    "observation": 39754298,
+    "taxon": 633796,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "54f79862d2a87220c2a23da3ed05f9e4e4f8916fed21b637b5552018d2d28486",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 63823530,
+    "observation": 40179448,
+    "taxon": 749910,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:11+00:00",
+    "sha256": "f9629cbe72fd37173b2ed3a4473820c1bea34aa13ee6757e1febb02c1eb3b6b5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 64439263,
+    "observation": 40652667,
+    "taxon": 1196911,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "816e15587abda97b0221744af19e2d47d828160398b9409caf22f07b110e8409",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 65864965,
+    "observation": 41515022,
+    "taxon": 343179,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "4e731110b8913b20b14d0048a257b4e10ecd9f0034754d0bc3cbc5846c9c489b",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 71255264,
+    "observation": 44946266,
+    "taxon": 577848,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "205d8fbf91995fc22eccfdb90e8656b16e01e6ea0b7f5d7829ffd028c70b24e5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 75618589,
+    "observation": 47673576,
+    "taxon": 1175402,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "79b446bb316da4640eaf8271af6ef75cef0227a6a30acb2b6c56b8e42f94f61e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 79581285,
+    "observation": 50117503,
+    "taxon": 217396,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "fe19a3c03b43958cee58d9bf308ea388fb3b6dbb262bd6dcdcec13aef9a08c7b",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 80857010,
+    "observation": 50906774,
+    "taxon": 122637,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "f3d051cb4720204e6e6d8fe0fee4eaa763229e78292196821f8c1331ae897576",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 81909982,
+    "observation": 51549662,
+    "taxon": 225419,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "96969c61bad28e6100d98a29a5dc7b4e963b3c91724a3a49b4d886bd2f3b4e94",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 84755708,
+    "observation": 53294245,
+    "taxon": 221249,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "eb3e89f858daa0a31b8bd3ceee3b7cdc6888620200aedc8adff2b0cc64e758d0",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 100242941,
+    "observation": 62553769,
+    "taxon": 749025,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "e4c9238b292b05b6885b25bcc0156fb1c5c19a4839bee630c3001db9332ec16f",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 121838044,
+    "observation": 74540977,
+    "taxon": 466290,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "7ec9a99af5ed2ca7963f88e79d34f2badab268f8f898f06a13e7eae25f62b5a6",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 124482419,
+    "observation": 76082181,
+    "taxon": 1488068,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "a5069e88069562b17b39739e80cd8e3e74a6531de85a7d607478c2523e753f50",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 155831349,
+    "observation": 93976686,
+    "taxon": 326757,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "fc37ca9e4701b5c119d349c2835628cd7c379a4c1a968523a35d5477cfe2a32d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 159634495,
+    "observation": 96114108,
+    "taxon": 334223,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "194c0ffd06b2f24edfe280b56f9ce8bc0794dfe3267aa6dae1fe375c85e8b668",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 173979970,
+    "observation": 103883340,
+    "taxon": 334702,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "474369ae6bbc6c9af4421a0f52e29f7f668fea7cb56eea00c8590c2170cd5e2a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 174806947,
+    "observation": 104336762,
+    "taxon": 673969,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "8dfb41c5bbbbef2008db1a3eb6b6c09c5aceab57e660db177d2f73d1eb186eac",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 174889389,
+    "observation": 104381636,
+    "taxon": 1355527,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "dca07e3714b0516b24e1b4e68a321f602f9ef25795cd2fd42b9f1eec9ac23e42",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 175333952,
+    "observation": 104616271,
+    "taxon": 1270879,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "9d8776d2bb5ca3f2f111d5e303a2e2d5f3963bf3d590fc912e8a63e7454bd01a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 176360342,
+    "observation": 105149707,
+    "taxon": 545549,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "4f05d3c2fc08f1f07ba2768817be04099843afc9b3a89c496f29f9e782e57583",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 178509285,
+    "observation": 106278648,
+    "taxon": 1358652,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "89a58404e48afecb04070bec5d6ec5c77d1b17843d74b350de00bb7fd0dae6fe",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 180576555,
+    "observation": 107374013,
+    "taxon": 560514,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "b09ff24d07a0c70c35d674bcc9f131a3920f819aa6cb4e5c8714f5eee61aec59",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 181076784,
+    "observation": 107638763,
+    "taxon": 1293017,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "1056f44d03ec58a5ad67d7d897e3536a5c8a5a68684015c28215d11ba2153f5e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 191249852,
+    "observation": 113188392,
+    "taxon": 1199072,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "6c232775e035de2bc4874e1215e952980be6fa18dd3f875b555822dc686b4d68",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 217659144,
+    "observation": 128157124,
+    "taxon": 804510,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "1c554b7abed7d55c7f44fffe930e0f46c6b90e9a8f146a2df1460e32edcb10f5",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 249642154,
+    "observation": 145349504,
+    "taxon": 546156,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "05983378698e51ad3c7b9c4d168f19e56f505bc032cb747e676e1a39dc4ad400",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 252903966,
+    "observation": 147019407,
+    "taxon": 1530287,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "2ca85834674c4b8b96760535619d94ac92cb9ba3980e634c5b1e6fd9858de177",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 268693961,
+    "observation": 155439193,
+    "taxon": 342382,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "0930efe9ed4efdd0bacb455158e60c3207580990371e15754606bd93ea3b8c49",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 271533047,
+    "observation": 157005910,
+    "taxon": 1416568,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "c67059a15ec17e65376d85493dc1dde4259ee45574ef2842857fead892cd5db2",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 287714354,
+    "observation": 166162063,
+    "taxon": 1248196,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "72c0d85746ede87cc24e5ea7b11d8eef17f523feb12843cce33ae5919ae47723",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 303816656,
+    "observation": 174854994,
+    "taxon": 1438050,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "56076a9180362ada1f93eab2a5a0963dbb4730606383226c5d460a98e9a23e55",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 310897818,
+    "observation": 178645720,
+    "taxon": 1089854,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "34030cc49dc6f4f47007217336644840647c42351c1121c05d82204a56a3b405",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 346854294,
+    "observation": 196998236,
+    "taxon": 387806,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "9fc02af7efddcbab0255d8d997a8f723e20c61e70ff3139b4912c4b4a85e3bfc",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 346896467,
+    "observation": 197019457,
+    "taxon": 1523205,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "c5decde5b8e1f511fa12e00be25af1fe2bc2c49ab0836a2eb4f0c52e3cd2a59c",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 363153422,
+    "observation": 205385127,
+    "taxon": 1089915,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "21bed7cc09ecb3b9a77da74294fdc6c53f1c75da31cbbdb13459a37175c1718d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 387651040,
+    "observation": 219033171,
+    "taxon": 355716,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "b440d7b3be479020d4b0e4dc3fd04cec4e654a83bc363b24461d40cf8f5dcf6c",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 394451514,
+    "observation": 222665995,
+    "taxon": 210298,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "b128434937dcaae3ad7f1ea4e06064d368ca0591656f2bc0059e90be7679a921",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 397281652,
+    "observation": 224173990,
+    "taxon": 810569,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "c2cd4c40931a02734d14658989ba82bbaabf23e21c937bedbc79dfafe4a6bdb7",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 405643633,
+    "observation": 228581217,
+    "taxon": 1552692,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "395df142ce80213ecd36882d96568c1a14dbfb81b4b4348e73a4cfa75a02f1ed",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 414440168,
+    "observation": 233214174,
+    "taxon": 1459270,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "5d5e8c762f69652c9445ccbaab2f2e130c07814dede4c064715144fc09930b45",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 457333661,
+    "observation": 255225600,
+    "taxon": 430143,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "4752d990bf9e1dc7353d69f317b92db9f16edda576362511706df66110cf4d7d",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 462968644,
+    "observation": 258071432,
+    "taxon": 399194,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "51c2b2caf26cf0d7cffbfe876c4722b445bfdb08ff55e247901752fe47357a86",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 467661356,
+    "observation": 260416418,
+    "taxon": 387290,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "02079109842c27773a763fe8588a3a9df3b06f5e3bb7204d50acdc2f562d528e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 472456485,
+    "observation": 263032477,
+    "taxon": 386413,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:04+00:00",
+    "sha256": "8019f80921da6fa2ee160db72490f46d79b9148eeb2cdb60d6eeb85d0ef89f3a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 490274442,
+    "observation": 272514360,
+    "taxon": 779369,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "7e8175ffb966e494c8a7114dd6d705e0a1f972311cfc60b59fa612f694b679d4",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 493926949,
+    "observation": 274795846,
+    "taxon": 1005698,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:21:57+00:00",
+    "sha256": "cebe2359483507c05b02ac73f55226e5bcc4ea6cb19a1a873523874082ecf9b6",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 498874650,
+    "observation": 277835767,
+    "taxon": 823496,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:20:42+00:00",
+    "sha256": "5ea00b1e6ea5ca7871e917d55c0a79ac50c7e224559a164964194a53ddcb49bc",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 502880801,
+    "observation": 280018699,
+    "taxon": 525166,
+    "extension": "jpeg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "20f7433081730ed4757e45863be9e3921fe9173a447c293f445c5745571409bd",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 516607410,
+    "observation": 287317639,
+    "taxon": 1392082,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "a8787144836b9169fb0ddcdbbf51d6040f2b0988a558796e25c1a472b059992e",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 531376783,
+    "observation": 295183974,
+    "taxon": 509829,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:21:26+00:00",
+    "sha256": "f64bc10f7cec1de6de5bf0c3b19f5b5569a6e576f81ed49a2569a8dd9aad70ca",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 614051351,
+    "observation": 337746295,
+    "taxon": 271215,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "ad8eeba6dc3c80831199929190fbd08aa1e4f345d41eeb29b5cadffc16bbf09b",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 638475051,
+    "observation": 349964661,
+    "taxon": 1681017,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:23:36+00:00",
+    "sha256": "4bf6fab24cf72cd0f9022a4140a292b32558570277b55374fa1931b4aeb42c9a",
+    "usage": "collection",
+    "review": "agent_visual"
+  },
+  {
+    "photo": 653112985,
+    "observation": 358050896,
+    "taxon": 525163,
+    "extension": "jpg",
+    "checked": "2026-12-27T15:22:32+00:00",
+    "sha256": "d0f780b4056c5eae918284050ed1fbb1c4cbe2886160aa9b3e24552f34c9d93e",
+    "usage": "collection",
+    "review": "agent_visual"
   }
 ]

@@ -11,6 +11,12 @@ Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata C
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected names, parent usage keys and references. Crosswalk status assigned by Entomarium.
 Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.
 
+## Anatomy ontologies
+
+[AISM, 2026-02-14](https://github.com/insect-morphology/aism) · Giulio Montanaro, István Mikó, Jennifer C. Girón, Luis A. González Montaña, Sergei Tarasov.
+[COLAO, 2024-06-21](https://github.com/insect-morphology/colao) · Aaron Smith, Giulio Montanaro, Jennifer C. Girón, Ryan Lumen, Sergei Tarasov.
+Both ontology subsets retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected English labels, definitions and identifiers with editorial Chinese summaries. Source versions and OBO digests are in atlas.json.
+
 ## Ecological evidence
 
 The project supplies original bilingual descriptions (CC BY 4.0). Literature is cited only.
@@ -20,8 +26,8 @@ The project filtered records and reduced precision to month and continent. No co
 
 ## Insect photographs
 
-- Total redistributable images in this release: **857**
-- License distribution: cc-by: 675, cc0: 182
+- Total redistributable images in this release: **1013**
+- License distribution: cc-by: 810, cc0: 203
 - Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.
 - CC-BY images require the attribution shown; CC0 images are public-domain.
 - Derived WebP files preserve the full frame (no cropping of diagnostic structures).
@@ -351,3 +357,22 @@ See `app/package.json` (MIT-licensed Vite/TypeScript/Vitest/Playwright) and the 
 - [iNaturalist 421884237](https://www.inaturalist.org/observations/421884237) · @ecoman · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [iNaturalist 421884300](https://www.inaturalist.org/observations/421884300) · @themaskedlapwing · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [iNaturalist 421884320](https://www.inaturalist.org/observations/421884320) · @themaskedlapwing · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 149786156](https://www.inaturalist.org/observations/149786156) · @aperturesciencebylyn · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 306514954](https://www.inaturalist.org/observations/306514954) · @farmscape_ecology · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 173536976](https://www.inaturalist.org/observations/173536976) · @aperturesciencebylyn · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 5500667](https://www.inaturalist.org/observations/5500667) · @gabrielairu · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 250746681](https://www.inaturalist.org/observations/250746681) · @mhills33 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 110489880](https://www.inaturalist.org/observations/110489880) · @clorophonia117 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 345431528](https://www.inaturalist.org/observations/345431528) · @marshall_nz · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 265796377](https://www.inaturalist.org/observations/265796377) · @hanwen-zhang · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 36201061](https://www.inaturalist.org/observations/36201061) · @agujaceratops · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 66690275](https://www.inaturalist.org/observations/66690275) · @ecoman · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 418892847](https://www.inaturalist.org/observations/418892847) · @possumsend · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 256584606](https://www.inaturalist.org/observations/256584606) · @henry_id · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 185260687](https://www.inaturalist.org/observations/185260687) · @thebeachcomber · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 190651083](https://www.inaturalist.org/observations/190651083) · @priceofspiders · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 102156152](https://www.inaturalist.org/observations/102156152) · @thebeachcomber · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 328161778](https://www.inaturalist.org/observations/328161778) · @simon__taylor · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 199716107](https://www.inaturalist.org/observations/199716107) · @edivansza · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [iNaturalist 284083481](https://www.inaturalist.org/observations/284083481) · @f_biguzzi · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [iNaturalist 148723723](https://www.inaturalist.org/observations/148723723) · @manimiranda · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

@@ -72,6 +72,18 @@ def validate_atlas(atlas: dict, media: list[dict]) -> dict[str, int]:
         _localized(trait, "name", "scope", "definition", "limit", "positive", "negative")
         _require(_text(trait.get("group")) and isinstance(trait.get("aliases"), list)
                  and all(map(_text, trait["aliases"])), f"missing glossary metadata {tid}")
+        if tid.startswith(("aism.", "colao.")) or "ontology" in trait:
+            from .ontology import SOURCES
+            code = tid.upper().replace('.', ':')
+            meta = trait.get("ontology", {})
+            spec = SOURCES.get(code[0])
+            ref = 'obo.' + tid
+            _require(spec and code.startswith(spec[0] + ':') and
+                     (meta.get("id"), meta.get("version"), meta.get("sha256")) == (code, *spec[1:])
+                     and meta.get("license") == "https://creativecommons.org/licenses/by/4.0/"
+                     and trait["sources"] == [ref] and trait["aliases"] == [code]
+                     and sources.get(ref, {}).get("url") == "https://purl.obolibrary.org/obo/" + code.replace(":", "_"),
+                     f"ontology provenance mismatch {tid}")
         for lang in ("zh-CN", "en"):
             label = lang, trait["name"][lang].strip().casefold()
             _require(label not in names, f"duplicate term {label}")

@@ -1,0 +1,287 @@
+"""Local, resumable batch discovery. Only minimal projections enter the queue."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+import time
+from urllib.parse import urlencode, urlsplit
+
+import requests
+
+from . import config, inat, intake
+from .expansion import priority, now, save
+from .intake_stage import Session, encode
+from .validation import quality
+
+ROOT = config.CACHE / 'harvest'
+REVIEW = config.CACHE / 'expansion'
+
+
+class RateLimit(RuntimeError):
+    pass
+
+
+class Client(Session):
+    def __init__(self):
+        super().__init__()
+        self.next = {}
+        self.calls = Counter()
+
+    def get(self, url):
+        host = urlsplit(url).hostname
+        for attempt in range(config.MAX_RETRIES + 1):
+            time.sleep(max(0, self.next.get(host, 0) - time.monotonic()))
+            self.next[host] = time.monotonic() + config.MIN_INTERVAL
+            self.calls[host] += 1
+            try:
+                response = self.http.get(url, timeout=(10, config.REQUEST_TIMEOUT), allow_redirects=False)
+                if response.status_code == 429:
+                    raise RateLimit(f"Stop. {host} returned 429. Retry-After: {response.headers.get('Retry-After')}")
+                response.raise_for_status()
+                intake.require(response.status_code == 200, 'unexpected response')
+                return response
+            except requests.RequestException as exc:
+                if (exc.response is not None and exc.response.status_code < 500) or attempt == config.MAX_RETRIES:
+                    raise
+                time.sleep(config.BACKOFF_BASE * 2**attempt)
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def connect(root=ROOT):
+    root.mkdir(exist_ok=True, parents=True)
+    db = sqlite3.connect(root / 'jobs.sqlite', timeout=30)
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS jobs (
+            pid INTEGER PRIMARY KEY, oid INTEGER UNIQUE, tid INTEGER, ord INTEGER,
+            source TEXT, payload TEXT, state TEXT DEFAULT 'pending', reason TEXT DEFAULT '',
+            attempts INTEGER DEFAULT 0, digest TEXT, modified TEXT);
+        CREATE TABLE IF NOT EXISTS events (
+            stamp TEXT, task TEXT, status TEXT, detail TEXT);
+        CREATE TABLE IF NOT EXISTS pages (url TEXT PRIMARY KEY, stamp TEXT, tally TEXT);
+    """)
+    return db
+
+
+def event(db, task, status, detail):
+    db.execute('INSERT INTO events VALUES(?,?,?,?)', (now(), str(task), status, str(detail)))
+    print(now(), task, status, detail, flush=True)
+
+
+def reserved():
+    prior = intake.rows(intake.ROOT / 'photos.jsonl')
+    prior.extend(read(path)['photo'] for path in REVIEW.glob('candidate-*.json'))
+    blocked = read(intake.ROOT / 'quarantine.json')['excluded']
+    return {p['photo'] for p in prior + blocked}, {p['observation'] for p in prior}
+
+
+def enqueue(db, obs, order, url, denied, seen):
+    if obs['id'] in seen:
+        return 'known_observation'
+    if (obs.get('taxon') or {}).get('rank') != 'species' or obs.get('num_identification_disagreements'):
+        return 'identification'
+    if obs.get('license_code') not in config.ALLOWED_RELEASE_LICENSES:
+        return 'observation_rights'
+    reason = 'no_photo'
+    for photo in obs.get('photos') or []:
+        pid = photo['id']
+        if pid in denied:
+            reason = 'reserved'
+            continue
+        try:
+            p = intake.project_photo(obs, pid)
+            intake.credit(p)
+            intake.require(order == p['order'], 'order')
+        except (KeyError, ValueError, TypeError) as exc:
+            reason = str(exc).removesuffix(f' {pid}')[:60]
+            continue
+        result = db.execute('''INSERT OR IGNORE INTO jobs
+            (pid,oid,tid,ord,source,payload,modified) VALUES(?,?,?,?,?,?,?)''',
+            (pid, obs['id'], p['taxon'], order, url, json.dumps(p), now()))
+        return 'queued' if result.rowcount else 'repeated'
+    return reason
+
+
+def discover(db, client, pages):
+    denied, seen = reserved()
+    orders = priority(intake.rows(config.DERIVED/'media.jsonl') + intake.rows(intake.ROOT/'additions.jsonl'))
+    for page in pages:
+        for order in orders:
+            params = dict(taxon_id=order, photos='true', license='cc0,cc-by', photo_license='cc0,cc-by',
+                          quality_grade='research', per_page=100, order_by='votes', page=page)
+            url = config.INAT_BASE + '/observations?' + urlencode(params)
+            if db.execute('SELECT 1 FROM pages WHERE url=?', (url,)).fetchone():
+                continue
+            try:
+                results = client.get(url).json()['results']
+                with db:
+                    counts = Counter(enqueue(db, o, order, url, denied, seen) for o in results)
+                    db.execute('INSERT INTO pages VALUES(?,?,?)', (url, now(), json.dumps(counts)))
+                    event(db, url, 'complete', json.dumps(counts))
+            except (requests.RequestException, ValueError, KeyError) as exc:
+                with db:
+                    event(db, url, 'retry', type(exc).__name__)
+
+
+def plan(db, budget, max_per_species=3):
+    """Round robin by order and by independent observation depth within order."""
+    from collections import defaultdict
+    species = Counter()
+    stages = defaultdict(set)
+    depth = Counter()
+    candidates = [read(path)['photo'] for path in REVIEW.glob('candidate-*.json')]
+    frozen = intake.rows(intake.ROOT / 'photos.jsonl')
+    accepted = {p['photo'] for p in frozen}
+    for p in frozen + [r for r in candidates if r['photo'] not in accepted]:
+        species[p['taxon']] += 1
+        stages[p['taxon']].add(p['stage'])
+        depth[p['order']] += 1
+    denied, seen = reserved()
+    groups = defaultdict(list)
+    for raw, attempts in db.execute("""SELECT payload, attempts FROM jobs
+            WHERE state IN ('pending','retry') ORDER BY attempts, pid"""):
+        p = json.loads(raw)
+        if p['photo'] in denied or p['observation'] in seen:
+            continue
+        tid = p['taxon']
+        new_stage = bool(p['stage'] and p['stage'] not in stages[tid])
+        groups[tid].append(((attempts, not new_stage, not p['sex'], p['photo']), p))
+    orders = defaultdict(list)
+    for tid, rows in groups.items():
+        for extra, (rank, p) in enumerate(sorted(rows)):
+            place = species[tid] + extra
+            if place < max_per_species:
+                orders[p['order']].append(((place, rank), p))
+    picks = [(i, depth[oid], oid, p) for oid, items in orders.items()
+             for i, (_, p) in enumerate(sorted(items))]
+    return [p for _, _, _, p in sorted(picks)[:budget]]
+
+
+def mark(db, pid, state, reason):
+    with db:
+        db.execute('UPDATE jobs SET state=?,reason=?,modified=?,attempts=attempts+1 WHERE pid=?',
+                   (state, reason, now(), pid))
+        event(db, pid, state, reason)
+
+
+def download(db, client, p):
+    pid = p['photo']
+    digest, = db.execute('SELECT digest FROM jobs WHERE pid=?', (pid,)).fetchone()
+    store = ROOT / 'sha256'
+    store.mkdir(exist_ok=True)
+    if digest and len(digest) == 64 and all(ch in 'abcdef0123456789' for ch in digest):
+        path = store / digest
+        if path.exists() and quality.sha256_bytes(data := path.read_bytes()) == digest:
+            return data
+    raw = client.get(inat.photo_size_url(pid, 'large', p.get('file_ext', 'jpg'))).content
+    digest = quality.sha256_bytes(raw)
+    part = store / (digest + '.part')
+    part.write_bytes(raw)
+    part.replace(store / digest)
+    with db:
+        db.execute('UPDATE jobs SET digest=? WHERE pid=?', (digest, pid))
+    return raw
+
+
+def process(db, client, budget, max_per_species=3):
+    from .biodiversity import catalogue, align
+    from concurrent.futures import ThreadPoolExecutor
+    source = catalogue(client)
+    client.verify_terms()
+    todo = plan(db, budget, max_per_species)
+    REVIEW.mkdir(exist_ok=True, parents=True)
+    media = intake.rows(config.DERIVED / 'media.jsonl') + intake.rows(intake.ROOT / 'additions.jsonl')
+    media += [read(path)['media'] for path in REVIEW.glob('candidate-*.json')]
+    originals = {m['integrity']['sha256_original'] for m in media}
+    hashes = [m['phash'] for m in media]
+    matches = {}
+    # One worker for the checklist, one caller for images. Different hosts,
+    # each limited independently. Never parallelise requests to the same host.
+    registry = Client()
+
+    def lookup(t):
+        key = json.dumps([source['doi'], t['name'], t['ancestors']], sort_keys=True)
+        if key not in matches:
+            matches[key] = align(registry, t, source)
+        return matches[key]
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        for start in range(0, len(todo), 25):
+            batch = todo[start:start + 25]
+            try:
+                taxa = intake.index(client.records('taxa', [p['taxon'] for p in batch]), 'id')
+                obs = intake.index(client.records('observations', [p['observation'] for p in batch]), 'id')
+            except (ValueError, KeyError, requests.RequestException) as exc:
+                for p in batch:
+                    mark(db, p['photo'], 'retry', type(exc).__name__)
+                continue
+            pending = []
+            for p in batch:
+                try:
+                    t = intake.project_taxon(taxa[p['taxon']])
+                    intake.require(not t['unresolved_flags'] and t['name'] == p['name']
+                                   and t['ancestors']['order'][0] == p['order'], 'lineage')
+                    fresh = intake.project_photo(obs[p['observation']], p['photo'])
+                    intake.require(fresh == p, 'source_changed')
+                    t['checked'] = now()
+                    pending.append((p, t, pool.submit(lookup, t)))
+                except (ValueError, KeyError, TypeError) as exc:
+                    mark(db, p['photo'], 'hold', str(exc)[:100])
+            for p, t, task in pending:
+                pid = p['photo']
+                try:
+                    match = task.result()
+                    intake.require(match['exact'], 'checklist_not_exact')
+                    raw = download(db, client, p)
+                    sha = quality.sha256_bytes(raw)
+                    intake.require(sha not in originals, 'duplicate_sha256')
+                    m = encode(p, raw, now(), REVIEW)
+                    intake.require(quality.is_near_duplicate(m['phash'], hashes) is None, 'near_duplicate')
+                    p.update(checked=t['checked'], sha256_large=sha)
+                    url, = db.execute('SELECT source FROM jobs WHERE pid=?', (pid,)).fetchone()
+                    save(REVIEW / f'candidate-{pid}.json', dict(photo=p, media=m, taxon=t, match=match,
+                         query=url, decision='needs_visual_review'))
+                    hashes.append(m['phash'])
+                    originals.add(sha)
+                    mark(db, pid, 'review', '')
+                except requests.RequestException as exc:
+                    mark(db, pid, 'retry', type(exc).__name__)
+                except (ValueError, KeyError, TypeError) as exc:
+                    mark(db, pid, 'hold', str(exc)[:100])
+    with db:
+        event(db, 'requests', 'complete', json.dumps(client.calls + registry.calls))
+
+
+def stats(db):
+    tally = Counter()
+    for row, in db.execute('SELECT tally FROM pages'):
+        tally.update(json.loads(row))
+    return dict(pages=db.execute('SELECT COUNT(*) FROM pages').fetchone()[0], discovery=tally,
+                statuses=dict(db.execute('SELECT state,COUNT(*) FROM jobs GROUP BY state')),
+                reasons=dict(db.execute("SELECT reason,COUNT(*) FROM jobs WHERE reason<>'' GROUP BY reason")),
+                speciesCandidates=db.execute('SELECT COUNT(DISTINCT tid) FROM jobs').fetchone()[0],
+                forReview=db.execute("SELECT COUNT(DISTINCT tid) FROM jobs WHERE state='review'").fetchone()[0])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pages', nargs='+', type=int, choices=range(1, 101))
+    parser.add_argument('--budget', type=int, default=0, choices=range(401))
+    parser.add_argument('--depth', type=int, choices=range(1, 11), default=3)
+    args = parser.parse_args()
+    database = connect()
+    api = Client()
+    if args.pages:
+        api.verify_terms()
+        discover(database, api, args.pages)
+    if args.budget:
+        process(database, api, args.budget, args.depth)
+    print(json.dumps(stats(database), indent=2))
+

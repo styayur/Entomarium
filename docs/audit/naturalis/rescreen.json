@@ -1,0 +1,108 @@
+{
+  "scope": "observation annotations only",
+  "changes": [
+    {
+      "photo": 777595664,
+      "observation": 421694701,
+      "fields": {
+        "sex": [
+          null,
+          10
+        ]
+      },
+      "checked": "2026-12-27T15:15:18+00:00"
+    },
+    {
+      "photo": 777597793,
+      "observation": 421695864,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ],
+        "sex": [
+          null,
+          10
+        ]
+      },
+      "checked": "2026-12-27T15:15:18+00:00"
+    },
+    {
+      "photo": 777753615,
+      "observation": 421771721,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ],
+        "sex": [
+          null,
+          10
+        ]
+      },
+      "checked": "2026-12-27T15:15:19+00:00"
+    },
+    {
+      "photo": 777903091,
+      "observation": 421843432,
+      "fields": {
+        "sex": [
+          null,
+          10
+        ]
+      },
+      "checked": "2026-12-27T15:15:25+00:00"
+    },
+    {
+      "photo": 777951842,
+      "observation": 421867353,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ]
+      },
+      "checked": "2026-12-27T15:15:27+00:00"
+    },
+    {
+      "photo": 777985210,
+      "observation": 421884140,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ],
+        "sex": [
+          null,
+          10
+        ]
+      },
+      "checked": "2026-12-27T15:15:28+00:00"
+    },
+    {
+      "photo": 777984524,
+      "observation": 421884300,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ]
+      },
+      "checked": "2026-12-27T15:15:28+00:00"
+    },
+    {
+      "photo": 777984641,
+      "observation": 421884320,
+      "fields": {
+        "stage": [
+          null,
+          2
+        ]
+      },
+      "checked": "2026-12-27T15:15:28+00:00"
+    }
+  ],
+  "observations": 573,
+  "taxa": 322,
+  "published": 333
+}

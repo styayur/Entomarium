@@ -3,7 +3,7 @@
 ## Primary release source
 - **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo
   license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.
-  Release build: 2026-12-27T13:58:38+00:00 · v0.10.0.
+  Release build: 2026-12-27T15:24:04+00:00 · v0.10.0.
 
 ## Taxonomic names
 
@@ -11,6 +11,12 @@ Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata C
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected names, parent usage keys and references. Crosswalk status assigned by Entomarium.
 Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.
+
+## Anatomy ontologies
+
+[AISM, 2026-02-14](https://github.com/insect-morphology/aism) · Giulio Montanaro, István Mikó, Jennifer C. Girón, Luis A. González Montaña, Sergei Tarasov.
+[COLAO, 2024-06-21](https://github.com/insect-morphology/colao) · Aaron Smith, Giulio Montanaro, Jennifer C. Girón, Ryan Lumen, Sergei Tarasov.
+Both ontology subsets retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected English labels, definitions and identifiers with editorial Chinese summaries. Source versions and OBO digests are in atlas.json.
 
 ## Ecological evidence
 

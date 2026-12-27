@@ -107,6 +107,33 @@
           },
           "confidence": {
             "const": "teaching"
+          },
+          "ontology": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version",
+              "sha256",
+              "license"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(AISM|COLAO):[0-9]{7}$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "license": {
+                "const": "https://creativecommons.org/licenses/by/4.0/"
+              }
+            }
           }
         },
         "required": [
