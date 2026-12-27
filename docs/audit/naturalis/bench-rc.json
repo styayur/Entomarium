@@ -1,0 +1,213 @@
+{
+  "node": "v26.14.0",
+  "queries": [
+    "a",
+    "cephrenes",
+    "pamphila",
+    "瓢",
+    "dragonfly",
+    "蟋",
+    "vanessa",
+    "zygentoma",
+    "hemiptera",
+    "unknown"
+  ],
+  "search": [
+    {
+      "n": 3086,
+      "uniqueKeys": 3086,
+      "synthetic": 0,
+      "initMs": 8.733699999999999,
+      "scan": {
+        "medianMs": 34.101200000000006,
+        "counts": [
+          3086,
+          3,
+          3,
+          26,
+          3,
+          9,
+          9,
+          3,
+          178,
+          0
+        ]
+      },
+      "cached": {
+        "medianMs": 3.0603999999999587,
+        "counts": [
+          3086,
+          3,
+          3,
+          26,
+          3,
+          9,
+          9,
+          3,
+          178,
+          0
+        ]
+      }
+    },
+    {
+      "n": 3000,
+      "uniqueKeys": 3000,
+      "synthetic": 0,
+      "initMs": 3.0982999999999947,
+      "scan": {
+        "medianMs": 28.937700000000007,
+        "counts": [
+          3000,
+          3,
+          3,
+          26,
+          3,
+          9,
+          9,
+          3,
+          170,
+          0
+        ]
+      },
+      "cached": {
+        "medianMs": 3.120400000000018,
+        "counts": [
+          3000,
+          3,
+          3,
+          26,
+          3,
+          9,
+          9,
+          3,
+          170,
+          0
+        ]
+      }
+    },
+    {
+      "n": 10000,
+      "uniqueKeys": 10000,
+      "synthetic": 6914,
+      "initMs": 14.653900000000021,
+      "scan": {
+        "medianMs": 102.7150999999999,
+        "counts": [
+          10000,
+          11,
+          11,
+          90,
+          11,
+          32,
+          29,
+          9,
+          582,
+          0
+        ]
+      },
+      "cached": {
+        "medianMs": 11.053600000000188,
+        "counts": [
+          10000,
+          11,
+          11,
+          90,
+          11,
+          32,
+          29,
+          9,
+          582,
+          0
+        ]
+      }
+    }
+  ],
+  "eligibility": {
+    "photos": 2058,
+    "observations": 1984,
+    "species": 984,
+    "multipleStages": 142,
+    "lifeHistories": 12
+  },
+  "matrix": [
+    {
+      "trait": "forceps",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "elytra",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "haltere",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "scales",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "beak",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "waist",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "raptorial",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "saltatorial",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "odonate",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "lacewing",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "stick",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    },
+    {
+      "trait": "shield",
+      "positive": 1,
+      "negative": 0,
+      "unknown": 11
+    }
+  ],
+  "entropyIfExclusive": 0.41381685030363374,
+  "geography": {
+    "records": 1747,
+    "coordinates": 0,
+    "rawJSONLD": 873562,
+    "gzipJSONLD": 70486
+  }
+}

@@ -1,0 +1,1310 @@
+{
+  "browser": "161.0.8219.4",
+  "results": [
+    {
+      "path": "01-key.png",
+      "hash": "#/key?media=med%3A777984524",
+      "sha256": "8c152a491bcf4752b1003990b584e783b887172db45100cba72094d0ff16bda3",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 84,
+      "photos": [
+        "med_777984524.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 3,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"out\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"reset\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "10-matrix.png",
+      "hash": "#/key",
+      "sha256": "c8e4d0cde31ca3793a9c94b22f38288be50db66fad7e82e7a474f313ca226446",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 217,
+      "photos": [],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": "button[data-route=\"collection\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "标本馆 / Collection",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"about\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "关于 / About",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 3,
+            "examples": [
+              [
+                [
+                  "button[data-route=\"collection\"]"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              ],
+              [
+                [
+                  "button[data-route=\"about\"]"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              ],
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "11-stop.png",
+      "hash": "#/key",
+      "sha256": "dd90f391ed0dcf926cb3b48ed7a44142a3869f49c7e4ba6254b0faee1e399be3",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 104,
+      "photos": [],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 1,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "13-contrast.png",
+      "hash": "#/key",
+      "sha256": "97fc9e5469a7127e6e2f72bc573eb9040e7ec279fc18fd3ad663f1d0b4056a86",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 223,
+      "photos": [],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 1,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "12-evidence-exercise.png",
+      "hash": "#/practice?kind=custom&topic=evidence",
+      "sha256": "5ee44dee0c9f9dcdd1960c5f7ae806389537e0223eb46c24b81c39c90ffcde74",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 45,
+      "photos": [
+        "med_776917265.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 23,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 3,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"out\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"reset\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "02-evidence.png",
+      "hash": "#/morphology?media=med%3A777984524&trait=club",
+      "sha256": "8d339cc7348cb19bd1bf170f5adb74ff972b0e43fea39442e3c0b8673734b794",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 210,
+      "photos": [
+        "med_777984524.webp",
+        "med_777984524.webp",
+        "med_733347293.webp",
+        "med_174806468.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".wb-order",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(248, 250, 246)",
+            "images": [],
+            "ratio": 12.13,
+            "text": "鳞翅目 Lepidoptera\n膜翅目 Hymenoptera\n鞘翅目 Coleoptera\n双翅目 Dipt",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".wb-species",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(248, 250, 246)",
+            "images": [],
+            "ratio": 12.13,
+            "text": "Cephrenes augiades ×3\nOrocrambus flexuosellus ×5\nChloro",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[title=\"下一件 / Next specimen\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "→",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "output",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "500%",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"full\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 70, 60)",
+            "background": "rgb(220, 232, 224)",
+            "images": [],
+            "ratio": 8.26,
+            "text": "HD",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"marks\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 70, 60)",
+            "background": "rgb(220, 232, 224)",
+            "images": [],
+            "ratio": 8.26,
+            "text": "标注 / Marks",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".wb-album-note",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "不同观察记录可能来自不同个体。 / Different records may show different ",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".wb-credit > summary",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 70, 60)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 9.76,
+            "text": "影像来源与许可 / Photo credit & licence",
+            "underline": "none",
+            "display": "list-item"
+          },
+          {
+            "selector": "details:nth-child(2) > summary",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 70, 60)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 9.76,
+            "text": "缩放帮助 / Zoom controls",
+            "underline": "none",
+            "display": "list-item"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 27,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 12,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  ".wb-order"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              ],
+              [
+                [
+                  ".wb-species"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "03-cycle.png",
+      "hash": "#/ontogeny?taxon=inat%3A48484&stage=larva",
+      "sha256": "94a19784d1942e63373e437dc913bd8e63294f547653f9d4632173231f562758",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 123,
+      "photos": [
+        "med_159926870.webp",
+        "med_51000922.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".cycle-path",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "卵 / Egg\n→\n幼虫 / Larva\n→\n蛹 / Pupa\n→\n成虫 / Adult",
+            "underline": "none",
+            "display": "flex"
+          },
+          {
+            "selector": "section:nth-child(1) > div > .viewer.lens > .viewer-bar > button[data-a=\"out\"][title=\"缩小 / Zoom out\"][aria-label=\"缩小 / Zoom out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(1) > div > .viewer.lens > .viewer-bar > button[data-a=\"reset\"][title=\"复位 / Reset\"][aria-label=\"复位 / Reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(2) > div > .viewer.lens > .viewer-bar > button[data-a=\"out\"][title=\"缩小 / Zoom out\"][aria-label=\"缩小 / Zoom out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(2) > div > .viewer.lens > .viewer-bar > button[data-a=\"reset\"][title=\"复位 / Reset\"][aria-label=\"复位 / Reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 6,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  ".cycle-path"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "section:nth-child(1) > div > .viewer.lens > .viewer-bar > button[data-a=\"out\"][title=\"缩小 / Zoom out\"][aria-label=\"缩小 / Zoom out\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "04-distribution.png",
+      "hash": "#/ecology?taxon=inat:207583",
+      "sha256": "147cdd056164e1625eb7c5edb73f7c3ce0388f389b40392a5dde265cb7c3207e",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 115,
+      "photos": [
+        "med_775886622.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "a[href$=\"#/ontogeny\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "生命周期与虫态 / Life cycles and stages →",
+            "underline": "none",
+            "display": "inline"
+          },
+          {
+            "selector": "a[href$=\"#/ecology\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "← 浏览生境 / All habitats",
+            "underline": "none",
+            "display": "inline"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 26,
+        "incomplete": [
+          "color-contrast",
+          "link-in-text-block"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 3,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"out\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"reset\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          },
+          {
+            "id": "link-in-text-block",
+            "count": 2,
+            "examples": [
+              [
+                [
+                  "a[href$=\"#/ontogeny\"]"
+                ],
+                "Fix any of the following:\n  Element's contrast ratio could not be determined because of element overlap"
+              ],
+              [
+                [
+                  "a[href$=\"#/ecology\"]"
+                ],
+                "Fix any of the following:\n  Element's contrast ratio could not be determined because of element overlap"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "05-phylogeny.png",
+      "hash": "#/phylogeny?hypothesis=Palaeoptera&branch=Holometabola&A=Ephemeroptera&B=Odonata&example=forelegs",
+      "sha256": "3884ebd52e83a3a5436fb532d0b5803bad5fc95d5c4c49eaf91cbbb533d4f37f",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 166,
+      "photos": [
+        "med_39195854.webp",
+        "med_777977912.webp",
+        "med_777852712.webp",
+        "med_777423970.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-expand=\"Dicondylia\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-expand=\"Pterygota\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-expand=\"Neoptera\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-expand=\"Eumetabola\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-expand=\"Holometabola\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "a[href=\"#/tree?taxon=inat%3A48011\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "蜉蝣目 · Ephemeroptera →",
+            "underline": "none",
+            "display": "inline"
+          },
+          {
+            "selector": "a[href=\"#/tree?taxon=inat%3A47792\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "蜻蜓目 · Odonata →",
+            "underline": "none",
+            "display": "inline"
+          },
+          {
+            "selector": "a[href=\"#/tree?taxon=inat%3A48112\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "螳螂目 · Mantodea →",
+            "underline": "none",
+            "display": "inline"
+          },
+          {
+            "selector": "a[href=\"#/tree?taxon=inat%3A48763\"]",
+            "reason": "link-in-text-block",
+            "foreground": "rgb(49, 91, 80)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 7.17,
+            "text": "脉翅目 · Neuroptera →",
+            "underline": "none",
+            "display": "inline"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 24,
+        "incomplete": [
+          "color-contrast",
+          "link-in-text-block"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 6,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-expand=\"Dicondylia\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-expand=\"Pterygota\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          },
+          {
+            "id": "link-in-text-block",
+            "count": 4,
+            "examples": [
+              [
+                [
+                  "a[href=\"#/tree?taxon=inat%3A48011\"]"
+                ],
+                "Fix any of the following:\n  Element's contrast ratio could not be determined because of element overlap"
+              ],
+              [
+                [
+                  "a[href=\"#/tree?taxon=inat%3A47792\"]"
+                ],
+                "Fix any of the following:\n  Element's contrast ratio could not be determined because of element overlap"
+              ],
+              [
+                [
+                  "a[href=\"#/tree?taxon=inat%3A48112\"]"
+                ],
+                "Fix any of the following:\n  Element's contrast ratio could not be determined because of element overlap"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "06-practice.png",
+      "hash": "#/practice?kind=custom&topic=phylogeny&branch=Holometabola&hypothesis=Palaeoptera",
+      "sha256": "558600afaea186d81e254337a58a61cd92e85fa7617482c894e775ee00241ec0",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 28,
+      "photos": [],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 20,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 1,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "07-feedback.png",
+      "hash": "#/practice",
+      "sha256": "d3a4f5b438a87b77af3253b5992dcc2e6980d3b80036ba2457ced6ce6ef8bca3",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 74,
+      "photos": [
+        "med_777935456.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-a=\"reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 23,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 3,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"out\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ],
+              [
+                [
+                  "button[data-a=\"reset\"]"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "08-restored.png",
+      "hash": "#/progress",
+      "sha256": "2a79278f938fca6597e85c40fc7ddc425f27b1b93a09a1eb82ff25f55115a424",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 62,
+      "photos": [],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 25,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 1,
+            "examples": [
+              [
+                [
+                  ".icon-btn"
+                ],
+                "Fix any of the following:\n  Element content contains only non-text characters"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "path": "09-mobile.png",
+      "hash": "#/ontogeny?observations=inat%3A292160",
+      "sha256": "31165463d2da8812a6acd590b00a2d6057d57297d8232aa04af0f98a88754a83",
+      "labels": {
+        "imagesWithoutAlt": 0,
+        "unnamedControls": 0
+      },
+      "axLines": 1049,
+      "photos": [
+        "med_777961851.webp",
+        "med_186528377.webp"
+      ],
+      "overflow": 0,
+      "axe": {
+        "audit": [
+          {
+            "selector": "button[data-route=\"morphology\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "形态 / Morphology",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"comparison\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "对比 / Compare",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"key\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "检索 / Key",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"collection\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "标本馆 / Collection",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"ecology\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "生态 / Ecology",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "button[data-route=\"about\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "关于 / About",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": ".icon-btn",
+            "reason": "color-contrast",
+            "foreground": "rgb(85, 103, 96)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 5.63,
+            "text": "☾",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(1) > div > .viewer.lens > .viewer-bar > button[data-a=\"out\"][title=\"缩小 / Zoom out\"][aria-label=\"缩小 / Zoom out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(1) > div > .viewer.lens > .viewer-bar > button[data-a=\"reset\"][title=\"复位 / Reset\"][aria-label=\"复位 / Reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(2) > div > .viewer.lens > .viewer-bar > button[data-a=\"out\"][title=\"缩小 / Zoom out\"][aria-label=\"缩小 / Zoom out\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "−",
+            "underline": "none",
+            "display": "block"
+          },
+          {
+            "selector": "section:nth-child(2) > div > .viewer.lens > .viewer-bar > button[data-a=\"reset\"][title=\"复位 / Reset\"][aria-label=\"复位 / Reset\"]",
+            "reason": "color-contrast",
+            "foreground": "rgb(36, 54, 50)",
+            "background": "rgb(247, 248, 243)",
+            "images": [],
+            "ratio": 11.93,
+            "text": "↺",
+            "underline": "none",
+            "display": "block"
+          }
+        ],
+        "version": "4.10.3",
+        "passes": 26,
+        "incomplete": [
+          "color-contrast"
+        ],
+        "samples": [
+          {
+            "id": "color-contrast",
+            "count": 11,
+            "examples": [
+              [
+                [
+                  "button[data-route=\"morphology\"]"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              ],
+              [
+                [
+                  "button[data-route=\"comparison\"]"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              ],
+              [
+                [
+                  "button[data-route=\"key\"]"
+                ],
+                "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              ]
+            ]
+          }
+        ],
+        "violations": []
+      }
+    }
+  ],
+  "errors": []
+}

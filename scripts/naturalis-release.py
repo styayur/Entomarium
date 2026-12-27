@@ -42,8 +42,12 @@ def check():
               'independent-science.pollinators.json','benchmark-rc.json','benchmark-rc.zh-CN.md',
               'science-5.json','depth-current.json','depth-baseline.json','similarity-5.json',
               'visual-5.json','rescreen-5.json','queue-5.jsonl','acceptance-rc.json','browser-rc.json',
-              'engineering-rc.json','adjudication.md'):
+              'engineering-rc.json','adjudication.md','independent-code-final.md',
+              'independent-science.legacy.json','independent-science.recheck.json','coverage-by-rank.csv',
+              'depth-stable.json','bench-rc.json','perf-desktop.json','perf-mobile.json'):
         require(f in files and digest(AUDIT/f)==files[f],f)
+    for file,expected in files.items():
+        require(Path(file).name==file and digest(AUDIT/file)==expected,file)
     counts=read(AUDIT/'science-5.json')
     require(counts['manifestSHA256']==sha and counts['releaseScaleMet'] and not counts['errors'],'science')
     previous=read(AUDIT/'depth-baseline.json')
@@ -64,6 +68,19 @@ def check():
                 'unresolved conflict '+str(pid))
     sim=read(AUDIT/'similarity-5.json')
     size=counts['counts']['media']
+    require(counts['visibleSpeciesPhotos']>=3000 and counts['eligibleCounts']['media']==counts['visibleSpeciesPhotos'],
+            'uncertain identities or traces counted')
+    cross=read(AUDIT/'independent-science.legacy.json')
+    require(not cross['humanExpert'] and cross['coverage']['release']['photos']==size,'photo coverage')
+    for path,expected in cross['sourceSHA256'].items():
+        require(digest(ROOT/path)==expected,'changed after cross review '+path)
+    acceptance=read(AUDIT/'acceptance-rc.json')
+    require(acceptance['overall']=='PASS' and acceptance['measured']['counts']['media']==size
+            and acceptance['release_version']==doc['version'],'independent acceptance')
+    for form in ('desktop','mobile'):
+        runs=read(AUDIT/('perf-'+form+'.json'))['samples']
+        require(len(runs)==3 and all(0<r['lcp']<=2500 and 0<=r['cls']<=0.1
+            and 0<r['maxInteraction']<=200 and r['browse']['tiles']==size for r in runs),'performance '+form)
     require(sim['media']==size and sim['pairs']==size*(size-1)//2 and sim['review']['duplicates']==0
             and sim['review']['resolved']==len(sim['flags']),'similarity review')
     result=read(AUDIT/'benchmark-rc.json')
@@ -77,7 +94,8 @@ def check():
                 scores['controlRefusal']['hits']==c,'missing cases or unsafe controls')
     walk=read(AUDIT/'browser-rc.json')
     require(not walk['errors'] and len(walk['results'])>=13 and all(
-            not r['axe']['violations'] and r['overflow']<=1 for r in walk['results']),'browser')
+            not r['axe']['violations'] and r['overflow']<=1 and r['axLines']>0
+            and not any(r['labels'].values()) for r in walk['results']),'browser')
     require(not any(not r['reason'] for r in map(json.loads,(AUDIT/'queue-5.jsonl').read_bytes().splitlines())),
             'queue disposition')
     print('Verified scientific, assessment and RC review evidence for',sha)

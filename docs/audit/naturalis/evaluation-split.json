@@ -1,0 +1,54 @@
+{
+  "baseline": "a33d82c2ab8f29244a3f14abf4e633b42c5a7664",
+  "benchmark": "e1eb4f8a32ad0db1e2393b84a9e432534889f95c5cfafdd52698206491c8aa8a",
+  "observations": 20,
+  "controls": 4,
+  "extension": {
+    "benchmark": "136f815a037e6575eb4f20f3ba2a83203c362fceaa3250694b84e3a607fc9e3f",
+    "observations": 160,
+    "controls": 12
+  },
+  "split": {
+    "observations": 180,
+    "photos": 180,
+    "digests": 540,
+    "developmentFiles": {
+      "app/public/data": 11,
+      "app/src": 39,
+      "app/tests": 28,
+      "tests": 14,
+      "data/morphology": 6,
+      "data/quizzes": 1
+    },
+    "gallery": 1727,
+    "collisions": 0,
+    "nearPairs": 0,
+    "blindDigest": "a2d03084e3ab3a32370e7ac1ef7f1e097bf17f83ad33a30d96ea1f220af3e771"
+  },
+  "literature": {
+    "review": "ee2a4adb78289db5630e7a1e58731ce82fc6e2984d868f84a2ee0a853f587a92",
+    "matrix": "1.3.0",
+    "sources": 17,
+    "claims": 30,
+    "adult": 48,
+    "immature": 4,
+    "unverified": []
+  },
+  "localEvidence": {
+    "sourceLogs": 17,
+    "metadata": 180,
+    "webp": 360,
+    "large": 172,
+    "unavailableLargeV1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "scored": false
+}

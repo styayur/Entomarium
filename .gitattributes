@@ -19,4 +19,5 @@ LICENSE* text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
+docs/audit/naturalis/*.csv text eol=lf
 app/public/manifest.webmanifest text eol=lf

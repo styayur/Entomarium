@@ -1,14 +1,14 @@
-# Entomarium · Road to Naturalis
+# Entomarium · Naturalis
 
-[中文施工记录与证据](docs/NATURALIS.zh-CN.md) · [Scientific data policy](docs/SCIENTIFIC-DATA-POLICY.md)
+[进入馆藏](https://styayur.github.io/Entomarium/#/collection) · [多入口检索](https://styayur.github.io/Entomarium/#/key) · [中文报告](docs/NATURALIS.zh-CN.md) · [v0.15.0 下载](https://github.com/styayur/Entomarium/releases/tag/v0.15.0)
 
-**研发分支 · 内部快照 0.10.0**。正式站仍为 Phylogeny。新增多入口检索、七种视角与结构入口、独立虫态观察、大洲样本检索和五道冻结迁移题。358 个物种具有影像，857 张图来自 684 条独立观察。214 种有可用虫态注释，其中 17 种有不止一个虫态。9 份文献生活史独立计数。所有结果限于教学，不作为专业鉴定结论。
+**Naturalis 0.15.0** 收录 3,086 张开放照片。扣除 21 张迹证后，有 3,065 张可见影像中有 3,059 张具备种级身份记录并计入发行门槛，1,125 个具图物种对齐接受名。形态工作台提供 374 个术语和 469 个标注。142 个种名下可比较独立观察中的不同虫态。不同记录不证明同一个体连续发育。
 
-**Development snapshot 0.10.0**. The live links below still describe Phylogeny. This branch adds free character selection, reviewed photographic views, 214 species with independent stage records, regional sample exploration and a five-item frozen transfer set. Only 17 species have more than one annotated stage. Published sequences remain separate. See the [development record](docs/NATURALIS.zh-CN.md) before using the data.
+**Scientific scope.** This open natural history collection uses traceable source records, automated checks and AI review. It has no comprehensive human entomologist certification. Assisted identification frequently abstains. See the [frozen benchmark](docs/audit/naturalis/benchmark-rc.zh-CN.md) and [report a correction](https://github.com/styayur/Entomarium/issues/new). Do not include precise locations or private information.
 
 [Explore the evolutionary tree](https://styayur.github.io/Entomarium/#/phylogeny) or open the [taxonomic catalogue](https://styayur.github.io/Entomarium/#/tree). Compare two orders, switch among three early winged-insect hypotheses and follow references or a clade into practice. [Phylogeny API](https://styayur.github.io/Entomarium/api/v1/phylogeny.json) · [版本与科学边界](docs/PHYLOGENY.zh-CN.md)
 
-[Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Development builds include saved presets and recent scores in the portable backup. Importing an older backup leaves these two fields unchanged.
+[Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Backups include saved presets and recent scores in the portable backup. Importing an older backup leaves these two fields unchanged.
 
 **v0.6.0 Entomogenesis** See the [final report and evidence](docs/ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) for the full release matrix, coverage, verification steps and performance exception. The [construction log](docs/CONSTRUCTION-REPORT.zh-CN.md) preserves the original measurements.
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
@@ -16,11 +16,11 @@ See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DA
 
 Open [Specimen study](https://styayur.github.io/Entomarium/#/study) to keep one photograph in view while following its classification, marks, evidence, licence and related exercises. Compare another photograph or investigate the field account. Start with the [versioned public API](https://styayur.github.io/Entomarium/api/v1/index.json), the [data dictionary and offline examples](docs/OPEN-DATA.zh-CN.md) or the [review workflow](docs/CONTRIBUTIONS.zh-CN.md).
 
-The development collection covers 25 orders, 134 families, 314 genera and 358 photographed species. Its 857 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Reviewed accounts cover 80 species.
+The collection covers 25 orders, 267 families, 917 genera and 1,180 photographed species names. Its 3,086 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Ecological evidence covers 113 species.
 
 See the [Biodiversity intake](docs/BIODIVERSITY.zh-CN.md) for licence screening and collection updates.
 
-Explore [life history](https://styayur.github.io/Entomarium/#/ontogeny) for nine species. Compare separate observations or try a stage or ordering exercise. Each view has an observation annotation and each sequence has a species citation. See [development evidence](data/ecology/development.json) and the [source records](data/ecology/supplement.json).
+Explore [life history](https://styayur.github.io/Entomarium/#/ontogeny) for twelve species. Compare separate observations or try a stage or ordering exercise. Each view has an observation annotation and each sequence has a species citation. See [development evidence](data/ecology/development.json) and the [source records](data/ecology/supplement.json).
 
 Explore **Ecology** to filter by habitat or recorded continent. Read the source and life stage for each account before trying a field exercise. The [review](docs/audit/ecology-v0.5.zh-CN.md) distinguishes published claims from the [observation sample](docs/audit/geography-v0.5.zh-CN.md).
 

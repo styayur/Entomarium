@@ -196,6 +196,8 @@ def audit():
         speciesWithSynonyms=sum(bool(nodes[k]['synonyms']) for k in species),
         sexAnnotated=sum(bool(m['sex']) for m in media.values()),stageAnnotated=sum(bool(m['life_stage']) for m in media.values()),
         reviewedViews=len(views),traceOnly=sum(v=='trace' for v in views.values()),
+        visibleSpeciesPhotos=sum(bool(m["species"]) and m["identification_confidence"]=="research_grade"
+                                 and views.get(k)!="trace" for k,m in media.items()),
         diagnosticApprovals=sum(bool(m['adult_key']) for m in media.values()),
         hotspotMedia=len(set(h['media_id'] for h in atlas['hotspots'])),publishedLocations=len(locations),
         verifiedFileDigests=len(seen)-len(media),holdouts=len(frozen))
@@ -269,7 +271,7 @@ if __name__=='__main__':
     report['targets']=TARGETS
     # Unresolved names remain in the descriptive inventory, never in the release numerator.
     report['eligibleCounts']={**report['counts'],'species':report['alignedWithVisibleImages'],
-                              'media':report['counts']['media']-report['traceOnly']}
+                              'media':report['visibleSpeciesPhotos']}
     report['shortfall']={k:max(0,n-report['eligibleCounts'][k]) for k,n in TARGETS.items()}
     report['releaseScaleMet']=not errors and not any(report['shortfall'].values())
     report['manifestSHA256']=digest(D/'manifest.json')

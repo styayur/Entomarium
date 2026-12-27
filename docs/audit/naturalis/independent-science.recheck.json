@@ -1,0 +1,2566 @@
+{
+  "reviewedUTC": "2026-12-27",
+  "reviewer": "scientific_cross_review",
+  "humanExpert": false,
+  "redetermination": false,
+  "first_decisions_sha256": "68a3b9d273f457efcb5c955d0f28c2c162ba8b85defb054e45dda6a593829435",
+  "rechecked_decisions_sha256": "35c370a9de1a11c894d89b4ca8b8ccd943f720053ec71c8a3f9a71544a2d647e",
+  "legacy_sha256": "6f7e2f931fca0538fee3d5ff2202ee0df7b7e24ef597b19bbf7332e5ab93c97e",
+  "candidate_advice_sha256": "3f80a109660dc6c7c713ff188b021bde0c7bc429ca3626d9b39f37d2683011fb",
+  "initial_candidate_advice_by_rechecked_decision": {
+    "collection": {
+      "none": 1315,
+      "detail": 24,
+      "stage": 17,
+      "not-diagnostic": 3,
+      "related": 1
+    },
+    "hold": {
+      "hold": 42,
+      "none": 398,
+      "group": 64,
+      "related": 7,
+      "subjects": 36,
+      "sex": 2,
+      "detail": 51,
+      "ootheca": 9,
+      "privacy": 1,
+      "stage": 7,
+      "not-diagnostic": 13
+    }
+  },
+  "follow_up": [
+    {
+      "photo": 11626,
+      "observation": 5937,
+      "full": "0fbf12167d93c8266ba2e03300fd05b0dbcab57c23840b526502c8247fea5881",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1
+    },
+    {
+      "photo": 3966418,
+      "observation": 3424150,
+      "full": "f332d4120b1302bb69d5e5e4f2605481431e3bca345840d92915c36cad555f59",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 5189262,
+      "observation": 4317595,
+      "full": "6e39ef924477bce3d2ee7ef6f85fe702f93a22892fe866936f65c1ee6e8c5ac1",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 5
+    },
+    {
+      "photo": 10431926,
+      "observation": 7907042,
+      "full": "a06b1dd793a2402c9b93e5b7867d16a346c815235c97d9fe26c8e6dbf82c64f8",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 10964663,
+      "observation": 8266873,
+      "full": "ad7d80811ccf5acb7e11f1a11ccbf1daef48ded3880406a08422eb33e10ffd29",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2
+    },
+    {
+      "photo": 11000915,
+      "observation": 8291310,
+      "full": "8f8d4de54e2f5f0b82089e1a1ae99f159687d2f31b3a4b38aece10dea3d748c9",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 123
+    },
+    {
+      "photo": 12962093,
+      "observation": 9510516,
+      "full": "217666194393cbd0106f6912301dad229097515b00c964b5f0d8079576be661c",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3
+    },
+    {
+      "photo": 29250775,
+      "observation": 19068005,
+      "full": "24730477b85014eb17f11a025a4aa1d919d6c1e2103354c26d39892ac0351d67",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 7
+    },
+    {
+      "photo": 31118856,
+      "observation": 20169754,
+      "full": "c33d73493eb7f1d82bf92f37916da02296577c58ab9ac28abf4fa91bf4fa2a6a",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          5
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "见粉红色虫体与短翅芽。图中色彩仅适用于该次观察，雄性来自原记录。"
+    },
+    {
+      "photo": 97059742,
+      "observation": 60687717,
+      "full": "4b754f6d85244497783d41a0a17dc9ea566edb11d7d4471be957835cf432ea09",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2
+    },
+    {
+      "photo": 98936057,
+      "observation": 61800767,
+      "full": "0d0fcfbe45879878fb4db83f22df61476492a41d4fbe3af8b4d9a97db4781829",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 123931576,
+      "observation": 75731994,
+      "full": "0fe0fb59100a4a9925cbdf62b0fb9ef49e4db4e919906d708969a171053205b4",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 3
+    },
+    {
+      "photo": 156861993,
+      "observation": 94552794,
+      "full": "43a3aa2731024b34e4dd2e8e2588c1feead3cb9056cbae1a81e46248bb9adf11",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 5
+    },
+    {
+      "photo": 219032470,
+      "observation": 128924202,
+      "full": "0942e27fd45f405ef186c1fa8a1c608fd865a92f8945c914fa26115d6b13eb6a",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 253476501,
+      "observation": 147318626,
+      "full": "adbca30528bd0e248d5ad36f7120cef9aab7a72338bd5d4b22407809007331a1",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 3
+    },
+    {
+      "photo": 292469137,
+      "observation": 168737803,
+      "full": "cd5b3a842afe29b0372a284c35ddf689c00620772bdd6011de0a7b5b991ba665",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 301377012,
+      "observation": 173536476,
+      "full": "d6e889b87428c0fca904e5a1a0c602244f5c8f74ef6d07f9e78625f6d4f6311d",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1
+    },
+    {
+      "photo": 305358581,
+      "observation": 175692102,
+      "full": "8377723684d8902e727efc702e3d0cd4ad899a08262970124e407d1822bf4188",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 320355075,
+      "observation": 183610232,
+      "full": "7153c8c5e5d8dff468397921c9308d30068a87c69b50493ebcdbb3bb45c34747",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "有翅蜉蝣。前翅后缘可见细毛，蜉蝣复查另列，暂不用于成虫比较。"
+    },
+    {
+      "photo": 350766834,
+      "observation": 198955498,
+      "full": "eea154edfcc3b6246f4774a9a7909964f7badceaab7854f34d7bef3e4a15fd19",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "头部、胸部及触角特写，无法确认全身特征。"
+    },
+    {
+      "photo": 351152125,
+      "observation": 199148346,
+      "full": "53e96b788f674b6d2699fe6941df2b61dc2670bfe5cd6bad137452a2c9dcddd1",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2
+    },
+    {
+      "photo": 395205416,
+      "observation": 223053889,
+      "full": "d52bd4e58b077c24a2207daea3dfc259b63eeeb315076086d36e82f124fdf007",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 397163925,
+      "observation": 224118129,
+      "full": "451f30deba4a9c8b115083a17bf6a024f921b53de7aedfd82209a6719d42e2c6",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 5
+    },
+    {
+      "photo": 466544541,
+      "observation": 259851039,
+      "full": "ad840790b36b3c5ac1ad0fe9edc2e18d6438c49752531319df34b95b1d86b9a8",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 477844175,
+      "observation": 265979893,
+      "full": "22fcae9636e09e924dfb1db3cf7b6aa3d16f254414e76257be5400614187eefb",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 12,
+      "note": "原观察说明提到饲养至成虫。仅按本图记录幼虫，不宣称首次发现或完整连续发育档案。"
+    },
+    {
+      "photo": 483574122,
+      "observation": 269000829,
+      "full": "6af725a8f979a30a8826602c5d19163fbbc8c3b2d53aa296429c32ed67080832",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 523158295,
+      "observation": 290799178,
+      "full": "7c2bdc12c1a9ba1ffd5979cc55ed905d81e24c6b599f07510c61d18f5dacf38b",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 3
+    },
+    {
+      "photo": 543693214,
+      "observation": 301707481,
+      "full": "abafb3f517bd95a9fc41ee38278dff14e168216872ed5e92948f527d00d8f577",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "尾丝、腹侧外伸的成列结构及翅芽可见。原鉴定讨论所引文献题名吻合，未据此完成标本重鉴。"
+    },
+    {
+      "photo": 596867238,
+      "observation": 329291028,
+      "full": "1f4df1d2bdb3908a2c3a092d442e68279e874768db423eeab7597407934f0dc1",
+      "scope": "legacy",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "可见有翅蚁，性别依原观察，不据此指定品级。"
+    },
+    {
+      "photo": 763124961,
+      "observation": 414526756,
+      "full": "6a276b93d7bd491cd13dfe42895d537d755198eb885214a8b9375faff250bac0",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 3,
+      "note": "画面模糊，至少一只蚁清楚，紧邻另一浅色轮廓。不能把来源雄性标注套给整组。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 601104877,
+      "observation": 331361584,
+      "full": "7fe7ad5b5f8a7961f6d6462f81174b38840ef6280b9d5ec560245d040c11fc01",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source_image_count": 3,
+      "note": "至少四个个体，原观察描述有鉴定保留。群体图无法逐只确认。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 62660407,
+      "observation": 39489818,
+      "full": "152edc323887e62766818b5f15660ecc8a4647ea92c53eecec500071d96e3d8a",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "source_image_count": 4,
+      "note": "右上角有清晰邮箱水印，仅见一只蝇，不转录联系方式。",
+      "first_reason": "mixed",
+      "rechecked_reason": "label_privacy"
+    },
+    {
+      "photo": 715403870,
+      "observation": 390489463,
+      "full": "881626a6c060fe4342dfaf378559e305105497d901f742cd15ca5efb682ec540",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          5
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "枝上多只相互遮挡，见多处刺状突起和红色小点。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 441161085,
+      "observation": 247052314,
+      "full": "263a6c94623549c27b2bc9e808576deaaf3d8fd713f588675a1f5f1dcbf77429",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [],
+      "source_image_count": 1,
+      "note": "上方个体较清晰，右下角另有多个离焦的浅色个体。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 364283751,
+      "observation": 205973247,
+      "full": "3b318f33401b072ab3e55e733eabee0d36da0164622824245978f6541cb3c571",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [],
+      "source_image_count": 1,
+      "note": "反光背景中央能见小型有翅虫体和长触角。细节有限。",
+      "first_reason": "trace",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 460095748,
+      "observation": 256592625,
+      "full": "5ad8857473889a0f2c1a267ee0ff4f61dcc24662ddb3d984d1c2109644a30c5d",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [],
+      "source_image_count": 1,
+      "note": "叶面至少两只个体，下方失焦。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 617854393,
+      "observation": 339628266,
+      "full": "4ff30bef533aa451a4f35ab52cac983ae27af6c876bfd78f35f661911fdf1e1a",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "多只蚁同框，大小及头部比例不同，不逐一给定种名或性别。",
+      "first_reason": "mixed",
+      "rechecked_reason": "mixed"
+    },
+    {
+      "photo": 586347728,
+      "observation": 324000899,
+      "full": "ad75ce2be41fea5a5586e5477879648c39ca43d6e815f2560cb17328ec70db56",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "只见一个明确的有翅蚁主体，头胸部细节重叠。",
+      "first_reason": "mixed",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 306066086,
+      "observation": 176071263,
+      "full": "88a68ccf6e3eda56f856b2acbfb0b1b26942c116d0630e66c007d7ba2866de06",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          19
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "虫体仰卧、腿弯曲、翅与复眼可见。原观察标为死亡个体。",
+      "first_reason": "trace",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 370058725,
+      "observation": 209122200,
+      "full": "59e3ded30e44aad1905085fc30a770a4e50d3737f005ded707b4168b0989be56",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "可见虫体、两根触角和蓝黑色展开的翅。原观察标为活体及个体证据。",
+      "first_reason": "trace",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 357687372,
+      "observation": 202520376,
+      "full": "46eeb68fbaeae166cf462b0748aca08ea137f21bed27e2e6643843beb8e3aa38",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 3,
+      "note": "手指遮住尾端，仅见一个清晰的绿色主体。",
+      "first_reason": "mixed",
+      "rechecked_reason": "partial"
+    },
+    {
+      "photo": 228611933,
+      "observation": 134146477,
+      "full": "27caae7cae5cd90a1f03a0110dcc8019494acb84ceb0b617f4c262135636bfd1",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "半鞘翅后端膜区已发育，来源标为成虫。画面清晰度有限。",
+      "first_reason": "stage",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 408091234,
+      "observation": 229871836,
+      "full": "0c27058663744924077c13bf1260776dd2874efaad3320d63cbf51d51ac16635",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "水面上方见一只豆娘，下方暗色轮廓与其倒影一致。",
+      "first_reason": "mixed",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 473365813,
+      "observation": 263490622,
+      "full": "fd8cc2f8b544f4c256021cbcf11b1e6a3e7a642ba5aa007e0872cccb7b6ff855",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [],
+      "source_image_count": 1,
+      "note": "虫体和附肢可见，浅色部分过曝，未能核实品级。",
+      "first_reason": "trace",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 89349348,
+      "observation": 56085962,
+      "full": "5315bb05969e9c4579f0bb8b20a3df9d3e7b11c946be827243bc62c8a359c88b",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [],
+      "source_image_count": 2,
+      "note": "一只可辨的绿色螽斯，旁侧棕色长刺由植物表面伸出。",
+      "first_reason": "mixed",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 453528851,
+      "observation": 253304989,
+      "full": "552b13c8d088de24cec224c053469a8bed8b79eefd74df7e438275fdc7c1f82d",
+      "scope": "mismatch",
+      "decision": "hold",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          6
+        ]
+      ],
+      "source_image_count": 6,
+      "note": "可见头部、附肢和分节的腹部，原记录为幼虫。",
+      "first_reason": "trace",
+      "rechecked_reason": "detail"
+    },
+    {
+      "photo": 251720816,
+      "observation": 146416614,
+      "full": "1673522764ab7e76a43e6e835f17c1c2d898d8b9465ea95ffbd7c374af7ddabe",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          5
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "detail"
+    },
+    {
+      "photo": 731223985,
+      "observation": 398601285,
+      "full": "dff9cec2fac19cc87cf1a510d793d038bc2e3827663d33fd0af44f0f042de21f",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "detail"
+    },
+    {
+      "photo": 102347178,
+      "observation": 63739904,
+      "full": "aba80c90ef6dac1947189a89fa1f7bb52493ea20a866b1b134c8449b839cc406",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2,
+      "advice": "stage"
+    },
+    {
+      "photo": 282659010,
+      "observation": 163425947,
+      "full": "c5f4b7f5f65c9fc4dcca0cc310a8ac43872321932bbbe4d2b61a10d95ae41748",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1,
+      "advice": "detail"
+    },
+    {
+      "photo": 318162514,
+      "observation": 182473990,
+      "full": "036a971479d4e06b9a52b878228559e966f12700fab39eed92262a624d15b20f",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 4,
+      "advice": "stage"
+    },
+    {
+      "photo": 536231091,
+      "observation": 297736802,
+      "full": "0eb7004c4a0ab474638b2f3de14e1d05cb1def145d65d96ca6f476c69f7fd430",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "not-diagnostic"
+    },
+    {
+      "photo": 279725502,
+      "observation": 161814604,
+      "full": "64d28f62edab41487fbfc7bf9086c9b376b49c42536db5d52c920310d82bc8e3",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "stage"
+    },
+    {
+      "photo": 182166232,
+      "observation": 108220765,
+      "full": "937a852c271b0001b7580f2f3fdcaa2acf2749af4cab4e6d5fe427cbad8b9ceb",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1,
+      "advice": "stage"
+    },
+    {
+      "photo": 298470194,
+      "observation": 171970825,
+      "full": "92587d1f947df025307e93ae2b66d535297350e9b5b7dceca75fca1e0c4ac5aa",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          22,
+          30
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "原记录同时标个体及卵，虫态和性别限成虫。相关照片 298470383 未同时入藏。",
+      "advice": "related"
+    },
+    {
+      "photo": 131250403,
+      "observation": 80097713,
+      "full": "ae80f073cf59ffd9301e2a66c734956501d275adfd149011588e5084af735519",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          16
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "stage"
+    },
+    {
+      "photo": 267819650,
+      "observation": 154952862,
+      "full": "16ce33da231dce159c0a276128a4d6c877e7babc368014d37186ec92d78d4a03",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3,
+      "advice": "stage"
+    },
+    {
+      "photo": 351913486,
+      "observation": 199542521,
+      "full": "9af40c1f84e55b34d73138191e308f14e963e8a8ccc2ad36b02c0a8842197d24",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          16
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "stage"
+    },
+    {
+      "photo": 631418868,
+      "observation": 346408775,
+      "full": "95b993b19e58c848e122c4164ec70abb2fcb3a973bf01667e1bf7a4d7ed3a6fb",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 3,
+      "note": "筒巢上端伸出深色头部和足，无法观察腹部。与另两组同日记录的个体独立性未知。",
+      "advice": "detail"
+    },
+    {
+      "photo": 470196445,
+      "observation": 261693870,
+      "full": "0c3de1e5d2e900af425177d7851a2d09e01a8cfa459aa7ff91e78ccaf6a8561d",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          6
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "detail"
+    },
+    {
+      "photo": 162558110,
+      "observation": 97717538,
+      "full": "1ef564f49f173b0ddd67e78829bfed077c7110cd68b041a90611c4c9e5d34884",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "表面灰尘及腿部截断影响判断，成虫、雌性由原记录提供。",
+      "advice": "detail"
+    },
+    {
+      "photo": 92212543,
+      "observation": 57792023,
+      "full": "333135e99eaf2264649f83f61782ae35fa6f608b17304becdcb945910d0c8cb7",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2,
+      "advice": "stage"
+    },
+    {
+      "photo": 482678446,
+      "observation": 268520337,
+      "full": "d8f1c6c0862cedb84cae55446e6b85a8e008a5d0fc9d50de633822b15a1c0941",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "not-diagnostic"
+    },
+    {
+      "photo": 719517535,
+      "observation": 392602170,
+      "full": "dc5de7a41f23e61f7c91b62d02b7ce4a82897defd70a6b88c4e3acddcc23375b",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 5,
+      "advice": "detail"
+    },
+    {
+      "photo": 600494944,
+      "observation": 331066590,
+      "full": "a66669a7f19363e6660c546a6154bf4d031b72f7c9202138a163ac641d6616e9",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 4,
+      "advice": "detail"
+    },
+    {
+      "photo": 356002979,
+      "observation": 201652665,
+      "full": "2f6e75082cb2d0c45007f79a919729904e3091192dde67cb07783e5e90561b4a",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3,
+      "advice": "detail"
+    },
+    {
+      "photo": 247634949,
+      "observation": 144299063,
+      "full": "fc35904d0393024ead305991492d494bbdf31623a17ee637ff4da62235fb18b4",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "detail"
+    },
+    {
+      "photo": 325456993,
+      "observation": 186255471,
+      "full": "e5fd24340cca8c0f442ea225294cfd4b1e5ae92ade737ffd71253abe5bf93d26",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "detail"
+    },
+    {
+      "photo": 461257157,
+      "observation": 257160839,
+      "full": "dc87f652fff340e13fa825365efed386e854026a7e4853e43a4dc7ca8242b44a",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "stage"
+    },
+    {
+      "photo": 613833398,
+      "observation": 337641253,
+      "full": "c93348be4b4e628ac221d193c2b142e74fbc3752bd33388eea11e2404799d10f",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 3,
+      "advice": "detail"
+    },
+    {
+      "photo": 138196023,
+      "observation": 84104058,
+      "full": "5fcea095f4dad2005b08f0d6a8582329dd0e842f70b33465e27752cd57f85015",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          4
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 7,
+      "advice": "stage"
+    },
+    {
+      "photo": 742431138,
+      "observation": 404293497,
+      "full": "ce42c281c111b742d07d5ee5a5fec8f7080fd49d2633c1a25a886705dfd4e17c",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 4,
+      "note": "翅向两侧分开，无法代表通常姿态。原记录未标生死状态。",
+      "advice": "detail"
+    },
+    {
+      "photo": 631418762,
+      "observation": 346408771,
+      "full": "41573c916d7884e6bbf6ae9ac7a69ce09742dde326778ade50647badd965c17a",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "note": "筒巢左端露出部分头、足。与另两组同日记录的个体独立性未知。",
+      "advice": "detail"
+    },
+    {
+      "photo": 768123145,
+      "observation": 417029349,
+      "full": "8e647bf0456390655bfe8194a27ce796a65a5b2026df1eba1ee02dacf0b29450",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "not-diagnostic"
+    },
+    {
+      "photo": 218421735,
+      "observation": 128581162,
+      "full": "4ecefd61877aa8b2934360260a5b814a5240948beedb6213829944f07cba69a8",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "detail"
+    },
+    {
+      "photo": 641331894,
+      "observation": 351435283,
+      "full": "1e7d42fbd49afa1fc1b440567357e6cbb51f682afef531a6ccac7a133544600c",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          6
+        ]
+      ],
+      "source_image_count": 7,
+      "advice": "detail"
+    },
+    {
+      "photo": 585737616,
+      "observation": 323691092,
+      "full": "f935404fc9b7ce03f6a5e8d5db9d10bb4eaccd1d89bb8bdd7910daba7d482eb0",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "detail"
+    },
+    {
+      "photo": 157697826,
+      "observation": 95025801,
+      "full": "90aba045990305197d355a721c4638feb7db8104721de88c1867a1cdb4144b07",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2,
+      "advice": "stage"
+    },
+    {
+      "photo": 362172393,
+      "observation": 204871359,
+      "full": "6ca1ad381ad041d77ceb4c3ca4ef16512234fe8edf228c9bd426cd7d13e4aa62",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3,
+      "advice": "detail"
+    },
+    {
+      "photo": 497306322,
+      "observation": 276949679,
+      "full": "219f3130fc3401fb3ebe333e8d19ce77af22087b702f2ec743641b52e2ac9ac7",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 5,
+      "advice": "detail"
+    },
+    {
+      "photo": 604181230,
+      "observation": 332863602,
+      "full": "d8426f50079f1efa3cb56cd889b302526f85cc0947c8d345859c7406c4f2afdc",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1,
+      "note": "同一观察者与 604180678 间隔约 24 分钟。不以时间间隔确认独立个体。",
+      "advice": "stage"
+    },
+    {
+      "photo": 258171672,
+      "observation": 149794652,
+      "full": "1d4ea8bfa245fb8609e016907b6d448b7a5b11f77e1b9863bc313ec7f0a89bde",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2,
+      "advice": "stage"
+    },
+    {
+      "photo": 267857349,
+      "observation": 154989289,
+      "full": "949fb6c6210625334ef2dafcb210acfd8d7d8f424a71975fa17ac56a640940b0",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3,
+      "advice": "detail"
+    },
+    {
+      "photo": 39925352,
+      "observation": 25755403,
+      "full": "ce15294bc36e9e166a43312d30524cca689d8e8040710c7332f6ce4f7123cec4",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "stage"
+    },
+    {
+      "photo": 488956788,
+      "observation": 271812414,
+      "full": "913374b679fc0db6baa270c464b93b5b03688b3a924d403d33c620b1291f1f1c",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 6,
+      "advice": "stage"
+    },
+    {
+      "photo": 631417186,
+      "observation": 346408767,
+      "full": "5bd58f01b04d41aeb5bcfddbdadcd584b832f04fdf3fcdef74bc4d1974f40d9a",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "note": "幼虫头和部分足露出筒巢，腹部受遮。与另两组同日记录的个体独立性未知。",
+      "advice": "detail"
+    },
+    {
+      "photo": 721975923,
+      "observation": 393869886,
+      "full": "0bf30238f79ad1f61819483536f560cd0518748f0231654efcb8afb18f262ee5",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 3,
+      "advice": "detail"
+    },
+    {
+      "photo": 303726738,
+      "observation": 174804395,
+      "full": "ef1e6161af553aef34c73c17d33a2cde16e3886f690243400ee8a1e39c9e2c78",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 8,
+      "advice": "detail"
+    },
+    {
+      "photo": 604180678,
+      "observation": 332863359,
+      "full": "3e4e5910ced500d354c21cccead9e1f1840b102d2e92e69ee15032d8b1896a7c",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 1,
+      "note": "与 604181230 同日同观察者，均未标虫态，不外推为同一个体的连续记录。",
+      "advice": "stage"
+    },
+    {
+      "photo": 335264865,
+      "observation": 191151302,
+      "full": "2c9924926dac71334795ab8df2193043a633c6aacd639ba467c8aef043c87a0f",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "detail"
+    },
+    {
+      "photo": 404844586,
+      "observation": 228157772,
+      "full": "6da91ba8db7b16dd7dd4776c2e1616dc758a44d98b3d7b559c0c2f3ae45a08b3",
+      "scope": "caution",
+      "decision": "collection",
+      "detail": "enlarged",
+      "live": [],
+      "source_image_count": 2,
+      "advice": "stage"
+    }
+  ],
+  "winged_mayflies": [
+    {
+      "photo": 39195854,
+      "observation": 25314586,
+      "full": "a3f21a86252f43545859836a7dd6683712715c9944c3b493d74f7593d14d83e7",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 341242085,
+      "observation": 194174000,
+      "full": "73d1b8e915eec198d0d374e77a786940ee3b883d45919618bb23bb9709c3971c",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 320355075,
+      "observation": 183610232,
+      "full": "7153c8c5e5d8dff468397921c9308d30068a87c69b50493ebcdbb3bb45c34747",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "stage_review",
+      "note": "前翅烟灰色，翅脉呈浅色网格，后缘有一列明显细毛，需排除亚成虫。"
+    },
+    {
+      "photo": 341908034,
+      "observation": 194501916,
+      "full": "b844987dc7d6ca2bbd3052241039f74c38dc1e7d6e50a2df8780c784762e7640",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "stage_review",
+      "note": "前翅外缘及后缘有细长缘毛，前足较短。不能仅凭翅面斑纹定为亚成虫。"
+    },
+    {
+      "photo": 357348429,
+      "observation": 202344375,
+      "full": "70dc946b463d2df426adf41cc990262ae8513a772c0258ef1fda4a05b0d7170a",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 6
+    },
+    {
+      "photo": 405643633,
+      "observation": 228581217,
+      "full": "302a7f1950c8bf6aec86af47bd98326655aaa74cfdb45f6b3869aa3fa2cdb3b8",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 5
+    },
+    {
+      "photo": 414440168,
+      "observation": 233214174,
+      "full": "a6ddd481b64bd83db686a0203868ea47b82c9b3af1c21718a2805b5f657713c9",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 490274442,
+      "observation": 272514360,
+      "full": "6f566a100feccca928793f78ec2184325540f70bb1d39f5f1badf118b5a88dc9",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "limited",
+      "note": "翅膜呈灰色，翅缘毛不能准确分辨。"
+    },
+    {
+      "photo": 40379286,
+      "observation": 26028255,
+      "full": "50db917f13a3d18fd6d91168912c2f202e3b1016cfa935ea3903dcbb1800109a",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 3
+    },
+    {
+      "photo": 53505681,
+      "observation": 34028235,
+      "full": "0e20a51af907cb3335489a2534eef926ebaff5d5ae3cc35dfc21f972d5291d7f",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "limited",
+      "note": "原图模糊。讨论提到翅脉不清，后翅难见。"
+    },
+    {
+      "photo": 66422805,
+      "observation": 41861047,
+      "full": "1660d5c801aba70475ae988b1cf3f0e7f8e892070564c1ae51eb3a9c1914666f",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 195275867,
+      "observation": 115702314,
+      "full": "d7770fbe844a00aa92c7da0ce91fee0eb3cc86a45a142863b011b3b601007fcf",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 457617675,
+      "observation": 255363029,
+      "full": "210c4fd6eb93f8448daf9b84fe18ada37e9cf3773dec46f0553dc08d2b0a5bb4",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 3,
+      "advice": "limited",
+      "note": "观察讨论提到色彩特殊，不作典型体色。"
+    },
+    {
+      "photo": 517731609,
+      "observation": 287921864,
+      "full": "18ca2a9bbc72e4b4b586a5d4f7e998139d69e2d51d926819dd790b59441188d4",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 334271013,
+      "observation": 190652488,
+      "full": "998de15d83ddfdbb52a3cbfa3baa5d0a642c1d3bf87c8efad00cf94889b0e7a0",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 312973910,
+      "observation": 179743042,
+      "full": "711d29106f0e286bf1655a9b9054c8f975e6cee4865b2171cd7a91e72bfc7dfb",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "limited",
+      "note": "翅面深灰，仅凭颜色不能排除亚成虫。"
+    },
+    {
+      "photo": 407767771,
+      "observation": 229702509,
+      "full": "afe365505022e702e67ffb780933e3dbc3908e8826addd8492ca948e7b21255a",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 295294722,
+      "observation": 170268544,
+      "full": "651bc09be0bb787122499db48a967cdc124e6c6e2e0f1f88614e02ee3916dde6",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "stage_conflict",
+      "note": "前翅有深色横脉及明显中央浅斑，对应该种亚成虫检索特征，与成虫标签冲突。"
+    },
+    {
+      "photo": 252692639,
+      "observation": 146913301,
+      "full": "039d2727fed767f0235611b158d4b3e15d17c86199d89f6445de110bee36ffda",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 3,
+      "advice": "limited",
+      "note": "原观察先讨论近似种，随后依据翅前缘色斑支持当前鉴定。"
+    },
+    {
+      "photo": 711038095,
+      "observation": 388243233,
+      "full": "f9c12da27aae49918e405cda9c8eb81cd123c63ab43dfefdcc8093e9f1d6dd76",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 8498130,
+      "observation": 6700138,
+      "full": "f1fbbd3a424b61a09a5e159526f89497fbd512fe9146e72d165678f29e109600",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 668947406,
+      "observation": 366352496,
+      "full": "589d75a1f0d11ed88816f59dac2db1d1db12a3b348857d9efd351b6da61308b5",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 60560277,
+      "observation": 38131967,
+      "full": "3a4fbdec2ebfdcb842295bbff6b4697450e78321e967f86057f8fcf922a969ae",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 182648307,
+      "observation": 108479258,
+      "full": "7dd8a3e3c869cab2ae6d08b921205d09d9963fa4952169899386295c91b85d8a",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 687993264,
+      "observation": 376294318,
+      "full": "468dc7347d2141fc265357f0ac53ffba542f2f3d92b8fbde1020ff39e90be5e1",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "taxon_review",
+      "note": "三个现行鉴定同意 E. varia，但讨论在 E. varia 与 E. blanda 间犹豫。画面难见翅面。"
+    },
+    {
+      "photo": 78524126,
+      "observation": 49466216,
+      "full": "4a2b43b11651b4e441716d80328f5fd1bc782b5f29258b51bc4a8b37de785c97",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "limited",
+      "note": "清晰度低，翅端在画外。"
+    },
+    {
+      "photo": 668275091,
+      "observation": 365998980,
+      "full": "88ac678e9bfe0364133bed5cf74a26c434907d2c1acad076f9467de148d74cbe",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 128950023,
+      "observation": 78771023,
+      "full": "968957f485c37426eb5b7f77f4898917a125890f0734539aceae793ccd8979b1",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          19
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "limited",
+      "note": "有细丝缠绕且尾端受损，不能据此判定正常尾丝特征。"
+    },
+    {
+      "photo": 53128989,
+      "observation": 33802401,
+      "full": "f23c7c6beef867323bea6c8094bb4ed9ae8a2051c5aae7d8fb419936504dcb5a",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "limited",
+      "note": "清晰度低，翅面细节不足。"
+    },
+    {
+      "photo": 508584420,
+      "observation": 283053600,
+      "full": "90fea828b4080c8e803456648dcd14ca729165cc2769d8adde5942f6f9e77978",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 2
+    },
+    {
+      "photo": 632162617,
+      "observation": 346770012,
+      "full": "cafe9b1685b43e4f1bfe8d295d6f6a8ec81a8704c74a8f74a4e35ee6ffda561d",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 3
+    },
+    {
+      "photo": 38354421,
+      "observation": 24799843,
+      "full": "6512ea3a9709c162ceb7545ba7bc5b586d801f407684d1a46aee9d2318e827df",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "limited",
+      "note": "原观察讨论提到尾丝缺失，不据此判定正常尾丝数量。"
+    },
+    {
+      "photo": 39925352,
+      "observation": 25755403,
+      "full": "ce15294bc36e9e166a43312d30524cca689d8e8040710c7332f6ce4f7123cec4",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source_image_count": 4,
+      "advice": "limited",
+      "note": "翅端未入镜，无法准确核实翅缘毛。"
+    },
+    {
+      "photo": 749510518,
+      "observation": 407821810,
+      "full": "7000985641170b96fb2964791a4b2d38ce476f3965c114fe78066edb1971d73e",
+      "source_stage": "adult",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          2
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 254925740,
+      "observation": 148077078,
+      "full": "9c13f24d452d8d6f23d0b24742236eba9273cbe853ca2564447d01af788cc219",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "source_image_count": 7
+    },
+    {
+      "photo": 344964490,
+      "observation": 196001175,
+      "full": "92a992754f372780167064c24e4a38aec46f0ad463908f8edd3b3d48084b790d",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 17,
+      "advice": "limited",
+      "note": "仅面部及部分胸部，不能独立确认虫态。"
+    },
+    {
+      "photo": 405818480,
+      "observation": 228675017,
+      "full": "738f1ac401d974780ed5fe6a11f2fe104291a3797eedbe87a9788eb7ca23b059",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 193327639,
+      "observation": 114488135,
+      "full": "409d4235a1736774521399583bbfcdaddac364e357cd1e3b3669051600cfcfc0",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ]
+      ],
+      "source_image_count": 2,
+      "advice": "limited",
+      "note": "原观察讨论近似种及地区，不能凭照片完全排除近似种。"
+    },
+    {
+      "photo": 279725502,
+      "observation": 161814604,
+      "full": "64d28f62edab41487fbfc7bf9086c9b376b49c42536db5d52c920310d82bc8e3",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "consistent_pattern",
+      "note": "前翅深色横脉及中央浅区与原亚成虫标签相符。"
+    },
+    {
+      "photo": 131250403,
+      "observation": 80097713,
+      "full": "ae80f073cf59ffd9301e2a66c734956501d275adfd149011588e5084af735519",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ]
+      ],
+      "source_image_count": 4
+    },
+    {
+      "photo": 351913486,
+      "observation": 199542521,
+      "full": "9af40c1f84e55b34d73138191e308f14e963e8a8ccc2ad36b02c0a8842197d24",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ]
+      ],
+      "source_image_count": 1,
+      "advice": "limited",
+      "note": "腹部末端不完整，未见尾丝，不据此判定正常尾丝特征。"
+    },
+    {
+      "photo": 461257157,
+      "observation": 257160839,
+      "full": "dc87f652fff340e13fa825365efed386e854026a7e4853e43a4dc7ca8242b44a",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "source_image_count": 1
+    },
+    {
+      "photo": 488956788,
+      "observation": 271812414,
+      "full": "913374b679fc0db6baa270c464b93b5b03688b3a924d403d33c620b1291f1f1c",
+      "source_stage": "subimago",
+      "detail": "native",
+      "live": [
+        [
+          1,
+          16
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "source_image_count": 6,
+      "advice": "consistent_pattern",
+      "note": "可辨前翅中央浅区和深色横脉，与原亚成虫标签相符。"
+    }
+  ],
+  "counts": {
+    "follow_up": 91,
+    "follow_up_native": 28,
+    "first_reasons_revised": 11,
+    "winged_mayflies": 43,
+    "distinct_photos": 127,
+    "distinct_observations": 127
+  }
+}

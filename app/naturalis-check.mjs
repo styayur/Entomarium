@@ -39,7 +39,27 @@ try{
       results.at(-1).axe=await page.evaluate(async()=>{
         const res=await window.axe.run(document,{runOnly:{type:'tag',
           values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-        return {version:res.testEngine.version,passes:res.passes.length,
+        const audit = res.incomplete.flatMap(r=>r.nodes.map(n=>{
+          const el=document.querySelector(n.target[0]);
+          if(!el)return {selector:n.target[0],reason:'missing'};
+          const style=getComputedStyle(el);
+          let src=el,back,images=[];
+          while(src){
+            const st=getComputedStyle(src);
+            if(st.backgroundImage!=='none')images.push(src.className);
+            back=st.backgroundColor;
+            if(back.startsWith('rgb('))break;
+            src=src.parentElement;
+          }
+          const lum=rgb=>rgb.match(/[\d.]+/g).slice(0,3).reduce((sum,ch,i)=>{
+            const n=Number(ch)/255;return sum+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+          },0);
+          const fg=lum(style.color),bg=lum(back);
+          return {selector:n.target[0],reason:r.id,foreground:style.color,background:back,images,
+            ratio:Math.round(100*(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05))/100,
+            text:el.innerText?.slice(0,55),underline:style.textDecorationLine,display:style.display};
+        }));
+        return {audit,version:res.testEngine.version,passes:res.passes.length,
           incomplete:res.incomplete.map(r=>r.id),
           samples:res.incomplete.map(r=>({id:r.id,count:r.nodes.length,
             examples:r.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])})),

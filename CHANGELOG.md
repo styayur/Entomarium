@@ -1,8 +1,29 @@
 # Changelog
 
-## Unreleased · Road to Naturalis
+## v0.15.0 Naturalis Stable
 
-Internal dataset 0.10.0 adds 29 photographed species, 15 descriptive terms, Darwin Core observation export, reviewed photo viewpoints and portable session records. Five distinct test observations support a limited transfer exercise. The source snapshot, visual review and acceptance history are recorded in [the development report](docs/NATURALIS.zh-CN.md).
+### 中文
+
+从[馆藏](https://styayur.github.io/Entomarium/#/collection)按视角、虫态或分类找到照片，在形态工作台对照标本、结构与来源。1,125 个带图物种对齐接受名，3,086 张照片中有 3,065 张可见影像，其中 3,059 张具备种级身份记录并计入发行门槛，另有 21 张迹证。374 个术语、469 个热点和 142 个跨虫态档案可供教学。记录号不同不能证明为不同个体。观察地区不代表天然分布。
+
+[多入口检索](https://styayur.github.io/Entomarium/#/key)展示支持、冲突和缺失证据。原基准 20 例全部拒答。扩展集 160 例仅给出 2 次暂定目，均正确。没有可靠的种级通用鉴定成绩。采用自动化与独立 AI 复核，未经全面人类昆虫学专家认证。[结果与限制](https://github.com/styayur/Entomarium/blob/v0.15.0/docs/NATURALIS.zh-CN.md) · [提交科学纠错](https://github.com/styayur/Entomarium/issues/new)
+
+### English
+
+Explore independent stage observations, compare annotated structures, inspect regional ecology and check the provenance of every photograph. Of 3,086 images, 3,065 show the subject. Of those, 3,059 carry species-level determinations and count toward the release threshold. The remaining 21 show traces or obscured subjects. The release covers 1,125 checklist-aligned species with images and 374 sourced morphology terms.
+
+The general key explains support and conflicts and often abstains. It declined all 20 original observations and returned two correct provisional orders in 160 extended cases. No species-level performance is established. [Read the evaluation](https://github.com/styayur/Entomarium/blob/v0.15.0/docs/audit/naturalis/benchmark-rc.zh-CN.md). Automated checks and independent AI review were used. There is no comprehensive human specialist certification.
+
+### 下载与验证 · Download and verify
+
+核对 SHA256SUMS.txt 后解压开放数据包，在解包根目录执行以下命令。Verify the archive against SHA256SUMS.txt, extract the open-data archive and run the offline verifier at its root.
+
+```sh
+python -I -S -B scripts/verify-open.py
+python -I -S -B examples/study.py
+```
+
+The open-data archive includes Darwin Core terms in JSON-LD, the character matrix, taxonomy mappings, credit records and an internal inventory. The dist archive includes WebP images. Each photo retains its own CC0 or CC BY terms. Application code is AGPL-3.0. Pillow was removed from the processing dependencies.
 
 ## v0.9.0 Phylogeny
 

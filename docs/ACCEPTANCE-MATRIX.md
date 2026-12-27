@@ -6,7 +6,7 @@ The owner authorizes AI scientific review and an independent AI code review in a
 
 | Gate | Required evidence |
 |---|---|
-| G1 | `python -I -S -B scripts/naturalis-audit.py --release` checks at least 1,000 aligned species with visible material, 3,000 eligible photos and 350 sourced terms. Check attribution, original and derivative digests, aliases, provenance changes, privacy, depth gains and resolved holds. |
+| G1 | `python -I -S -B scripts/naturalis-audit.py --release` checks at least 1,000 aligned species with visible material, 3,000 eligible photos with a visible subject and species-level source identification and 350 sourced terms. Check attribution, original and derivative digests, aliases, provenance changes, privacy, depth gains and resolved holds. |
 | G2 | Independent AI visual and semantic reports, documented conflict decisions and all cases of both frozen benchmark sets. Preserve unsuccessful cases. Check leakage, refusals, explanations, limitations and corrections. |
 | G3 | All verification commands below, full unit and integration suites, retry and interruption tests, npm and Python audits, CodeQL, three engines, real-scale measurements, offline reload and a v0.9.0 state upgrade. |
 | G4 | Desktop and mobile viewports, focus and keyboard, contrast, names and alt text, browser journeys and screenshots. Record actual equipment. When devices or speech output are unavailable, document executable substitutes and retain untested status. |
