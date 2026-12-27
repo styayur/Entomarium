@@ -40,12 +40,20 @@ it('binds reviewed statements, distinguishes representative forms and preserves 
   expect(result.candidates.find(c=>c.order==='Orthoptera')!.conflicts[0].claim.sources.length).toBeGreaterThan(0);
   expect(diagnose(forms,[adult,wing])).toEqual(result);
   expect(result.next?.known).toBeGreaterThan(1);
-  expect(diagnose(forms,[adult,wing,fact('mouth','chew')]).tentative).toBeNull();
+  const combination=diagnose(forms,[adult,wing,fact('mouth','chew')]);
+  // Chewing alone is shared. Rigid covers conflict with the cited membranous
+  // forewings of both the odonate and winged hymenopteran reference forms.
+  expect(diagnose(forms,[adult,fact('mouth','chew')]).tentative).toBeNull();
+  for(const order of ['Hymenoptera','Odonata']){
+    expect(combination.candidates.find(c=>c.order===order)?.conflicts.map(c=>c.value)).toContain('membrane');
+  }
+  expect(combination.tentative).toBe('Coleoptera');
   expect(diagnose(forms,[adult]).retained.length).toBe(12);
 });
 it('does not apply adult comparisons to missing, disputed, mixed or invalid evidence',()=>{
   const leg=fact('hindleg','jump');
   for(const trial of [[leg],[leg,fact('stage','immature')],[adult,fact('wing','other')],
+    [adult,fact('prolegs','present'),fact('eyes','triangle'),fact('foreleg','grasp')],
     [adult,fact('wing','covers'),fact('wing','membrane')],[adult,fact('__proto__','x')]]){
     const result=diagnose(forms,trial);
     expect(result.applicable).toBe(false);
@@ -56,6 +64,12 @@ it('does not apply adult comparisons to missing, disputed, mixed or invalid evid
     expect(diagnose(forms,[adult,{...leg,evidence}]).supported).toHaveLength(0);
   }
   expect(diagnose(forms,[adult,fact('habit','predator')]).supported).toHaveLength(0);
+});
+it('keeps membrane-winged alternatives and ranks positive structural evidence only',()=>{
+  const result=diagnose(forms,[adult,fact('wing','membrane'),fact('coupling','hooks')]);
+  expect(result.ranked[0]).toEqual({order:'Hymenoptera',axes:2});
+  expect(result.ranked.map(c=>c.order)).toContain('Diptera');
+  expect(result.tentative).toBeNull();
 });
 it('requires the stated reference for every character',()=>{
   const morphology=source('morphology');

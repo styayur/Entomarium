@@ -23,7 +23,15 @@ try{
     await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
     const path=name+'.png';
     const bytes=await page.screenshot({path:dir+'/'+path,fullPage:true});
+    const ax=await page.locator('body').ariaSnapshot();
+    const labels=await page.evaluate(()=>({
+      imagesWithoutAlt:document.querySelectorAll('img:not([alt])').length,
+      unnamedControls:[...document.querySelectorAll('input,textarea,select,button')].filter(e=>
+        e.getClientRects().length&&!e.labels?.length&&!e.innerText?.trim()&&
+        !e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.title).length,
+    }));
     results.push({path,hash:new URL(page.url()).hash,sha256:createHash('sha256').update(bytes).digest('hex'),
+      labels,axLines:ax.split('\n').length,
       photos:await page.evaluate(()=>[...document.images].map(i=>i.currentSrc.split('/').at(-1)).filter(Boolean)),
       overflow:await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth))});
     if(axe){
@@ -33,6 +41,8 @@ try{
           values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
         return {version:res.testEngine.version,passes:res.passes.length,
           incomplete:res.incomplete.map(r=>r.id),
+          samples:res.incomplete.map(r=>({id:r.id,count:r.nodes.length,
+            examples:r.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])})),
           violations:res.violations.map(r=>({id:r.id,impact:r.impact,url:r.helpUrl,
             targets:r.nodes.map(n=>[n.target,n.failureSummary])}))};
       });

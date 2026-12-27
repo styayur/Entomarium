@@ -14,6 +14,26 @@ from pipeline.validation import quality
 
 
 class BatchTests(unittest.TestCase):
+    def test_concurrent_downloads_share_one_checked_cache_entry(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from contextlib import closing
+        import sqlite3
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with closing(harvest.connect(root)) as db:
+                db.executemany('INSERT INTO jobs(pid) VALUES(?)',[(p,) for p in range(1,6)])
+                db.commit()
+            barrier=Barrier(5)
+            def download(pid):
+                client=Mock()
+                client.get.side_effect=lambda url: (barrier.wait(10),Mock(content=b'cache-body'))[1]
+                with closing(sqlite3.connect(root/'jobs.sqlite')) as worker:
+                    return harvest.download(worker,client,dict(photo=pid),root=root)
+            with ThreadPoolExecutor(max_workers=5) as pool:
+                self.assertEqual(list(pool.map(download,range(1,6))),[b'cache-body']*5)
+            self.assertEqual([p.name for p in (root/'sha256').iterdir()],[quality.sha256_bytes(b'cache-body')])
+
     def test_stage_discovery_is_scoped_to_cited_cycles(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(harvest,'ROOT',Path(tmp)):
             cycles=harvest.read(harvest.config.ROOT/'app/public/data/ecology.json')['ontogeny']['cycles']
@@ -72,7 +92,8 @@ class BatchTests(unittest.TestCase):
     def test_limited_hosts_and_retry(self):
         client = harvest.Client()
         limited = Mock(status_code=429, headers={'Retry-After':'120'})
-        good = Mock(status_code=200)
+        good = Mock(status_code=200,headers={})
+        good.iter_content.return_value=[b'{}']
         with patch('pipeline.harvest.time.sleep') as sleep, patch.object(client.http,'get',
                 side_effect=[requests.Timeout(), good, limited]) as get:
             self.assertIs(client.get('https://example.com/terms'),good)
@@ -80,6 +101,17 @@ class BatchTests(unittest.TestCase):
             with self.assertRaises(harvest.RateLimit):
                 client.get('https://example.com/terms')
             self.assertEqual(get.call_count,3)
+            good.close.assert_called_once()
+            limited.close.assert_called_once()
+
+    def test_oversized_downloads_never_enter_cache(self):
+        for headers in ({'Content-Length':'16000001'},{},{'Content-Length':'3'}):
+            response=Mock(status_code=200,headers=headers)
+            response.iter_content.return_value=[b'a'*8_000_001]*2
+            api=harvest.Client()
+            with patch.object(api.http,'get',return_value=response),self.assertRaisesRegex(ValueError,'large'):
+                api.get(harvest.inat.photo_size_url(1234))
+            response.close.assert_called_once()
 
     def test_resume_content_addressed_download(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(harvest,'ROOT',Path(folder)):
@@ -102,7 +134,8 @@ class BatchTests(unittest.TestCase):
     def test_pause_on_repeated_outage_and_reset_after_success(self):
         api=harvest.Client()
         registry=harvest.Client(api.stop)
-        good=Mock(status_code=200)
+        good=Mock(status_code=200,headers={})
+        good.iter_content.return_value=[b'{}']
         fail=requests.exceptions.SSLError('handshake')
         with patch('pipeline.harvest.config.MAX_RETRIES',0), patch('pipeline.harvest.time.sleep'), \
                 patch.object(api.http,'get',side_effect=[fail,good,fail,fail]) as get:

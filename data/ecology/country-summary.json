@@ -1,0 +1,1647 @@
+{
+  "snapshot": "2026-12-27T18:08:58+00:00",
+  "catalogue": {
+    "source": "https://www.inaturalist.org/places/inaturalist-places.csv.zip",
+    "checked": "2026-12-26T17:38:46+00:00",
+    "sha256": "b86ee05656636e6c21c0ccb5a37ee415387401143b52bb36793013890b4b0c62"
+  },
+  "geography_sha256": "ed8f3277593e05215f1784840b65c7812df7e45fa64f12ffb540ecd0b484b739",
+  "threshold": 2,
+  "groups": [
+    {
+      "taxon_id": "inat:100756",
+      "place": 6966,
+      "name": "Indonesia"
+    },
+    {
+      "taxon_id": "inat:1010151",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:1015765",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1031012",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1038471",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1038598",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1051136",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1064041",
+      "place": 8057,
+      "name": "Austria"
+    },
+    {
+      "taxon_id": "inat:1071237",
+      "place": 6973,
+      "name": "Italy"
+    },
+    {
+      "taxon_id": "inat:1122055",
+      "place": 7375,
+      "name": "Trinidad and Tobago"
+    },
+    {
+      "taxon_id": "inat:1128152",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:117293",
+      "place": 6966,
+      "name": "Indonesia"
+    },
+    {
+      "taxon_id": "inat:1188556",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:119086",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:119248",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:1195335",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:120295",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:121308",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:121821",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:122204",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1224450",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:1225445",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:122637",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:123758",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1243550",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:124431",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1248196",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:124856",
+      "place": 7182,
+      "name": "Chile"
+    },
+    {
+      "taxon_id": "inat:126101",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:1270879",
+      "place": 7077,
+      "name": "Sri Lanka"
+    },
+    {
+      "taxon_id": "inat:127669",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:128012",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1287130",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1296769",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:130139",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1303206",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:1308091",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:1319084",
+      "place": 6924,
+      "name": "Costa Rica"
+    },
+    {
+      "taxon_id": "inat:134119",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1358652",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1365516",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1371569",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1376178",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:1392082",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:1401656",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1413593",
+      "place": 7346,
+      "name": "Kyrgyzstan"
+    },
+    {
+      "taxon_id": "inat:1416568",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:141749",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:141761",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:1423699",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:143948",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:145554",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1464536",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:1473187",
+      "place": 7094,
+      "name": "Greece"
+    },
+    {
+      "taxon_id": "inat:1473907",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:1473952",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:148145",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:1484576",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1505368",
+      "place": 7003,
+      "name": "Panama"
+    },
+    {
+      "taxon_id": "inat:1519177",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:1528711",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1538982",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1546047",
+      "place": 6966,
+      "name": "Indonesia"
+    },
+    {
+      "taxon_id": "inat:1550204",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:155504",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1562675",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:1569944",
+      "place": 7512,
+      "name": "Ecuador"
+    },
+    {
+      "taxon_id": "inat:1602167",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:1606041",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:1617709",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:1620666",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:1622453",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:1637445",
+      "place": 7513,
+      "name": "Peru"
+    },
+    {
+      "taxon_id": "inat:1715490",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:1715798",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:179752",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:194690",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:197079",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:198923",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:198925",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:200017",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:201859",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:201913",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:201975",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:202000",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:207583",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:207783",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:210214",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:218870",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:225419",
+      "place": 6712,
+      "name": "Canada"
+    },
+    {
+      "taxon_id": "inat:231104",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:244226",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:244263",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:244457",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:256693",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:257122",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:259850",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:265998",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:270749",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:270970",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:271162",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:292160",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:293566",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:296462",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:299261",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:300315",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:307016",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:307359",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:307999",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:308234",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:308673",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:308903",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:311111",
+      "place": 7003,
+      "name": "Panama"
+    },
+    {
+      "taxon_id": "inat:311163",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:311581",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:320253",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:320914",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:323615",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:324163",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:324273",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:324273",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:326791",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:326851",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:333727",
+      "place": 7346,
+      "name": "Kyrgyzstan"
+    },
+    {
+      "taxon_id": "inat:334223",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:337089",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:337961",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:342899",
+      "place": 6973,
+      "name": "Italy"
+    },
+    {
+      "taxon_id": "inat:355014",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:355029",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:355716",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:355798",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:357820",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:358082",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:358084",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:358092",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:359844",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:362332",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:362333",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:363204",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:366868",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:371500",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:372248",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:380120",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:380330",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:384872",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:385416",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:385681",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:386057",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:387556",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:387835",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:388118",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:388754",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:389292",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:391177",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:394064",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:394124",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:395360",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:395569",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:395789",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:396986",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:397176",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:397466",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:397880",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:398776",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:399173",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:399194",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:399218",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:407345",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:407832",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:408499",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:408639",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:410460",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:416524",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:416812",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:428358",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:430143",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:446775",
+      "place": 6924,
+      "name": "Costa Rica"
+    },
+    {
+      "taxon_id": "inat:447150",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:451755",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:452500",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:460388",
+      "place": 7155,
+      "name": "Malaysia"
+    },
+    {
+      "taxon_id": "inat:460876",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:461199",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:461512",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:466290",
+      "place": 6774,
+      "name": "Spain"
+    },
+    {
+      "taxon_id": "inat:468017",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:468832",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:469367",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:473901",
+      "place": 7155,
+      "name": "Malaysia"
+    },
+    {
+      "taxon_id": "inat:473975",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:475403",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:477384",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:479052",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:480036",
+      "place": 7512,
+      "name": "Ecuador"
+    },
+    {
+      "taxon_id": "inat:480103",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:481364",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:482038",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:482055",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:486843",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:487546",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:488475",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:490205",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:490476",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:492290",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:492315",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:496317",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:496899",
+      "place": 7783,
+      "name": "Madagascar"
+    },
+    {
+      "taxon_id": "inat:49761",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:503857",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:504487",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:504991",
+      "place": 7236,
+      "name": "Switzerland"
+    },
+    {
+      "taxon_id": "inat:507532",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:510228",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:511376",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:51666",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:518237",
+      "place": 10296,
+      "name": "Jersey"
+    },
+    {
+      "taxon_id": "inat:51923",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:52101",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:52158",
+      "place": 6793,
+      "name": "Mexico"
+    },
+    {
+      "taxon_id": "inat:522072",
+      "place": 6967,
+      "name": "Thailand"
+    },
+    {
+      "taxon_id": "inat:522255",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:52480",
+      "place": 7207,
+      "name": "Germany"
+    },
+    {
+      "taxon_id": "inat:52482",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:525161",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:52766",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:533156",
+      "place": 6924,
+      "name": "Costa Rica"
+    },
+    {
+      "taxon_id": "inat:534015",
+      "place": 8241,
+      "name": "Bulgaria"
+    },
+    {
+      "taxon_id": "inat:538128",
+      "place": 7512,
+      "name": "Ecuador"
+    },
+    {
+      "taxon_id": "inat:539097",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:543675",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:544842",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:545461",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:545967",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:546226",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:546256",
+      "place": 8051,
+      "name": "Denmark"
+    },
+    {
+      "taxon_id": "inat:548375",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:549064",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:550113",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:555993",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:559180",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:560648",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:565021",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:56835",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:569546",
+      "place": 8860,
+      "name": "Ukraine"
+    },
+    {
+      "taxon_id": "inat:569849",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:577848",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:578476",
+      "place": 7161,
+      "name": "Russia"
+    },
+    {
+      "taxon_id": "inat:578625",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:58561",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:59895",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:603263",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:61256",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:61658",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:62060",
+      "place": 6857,
+      "name": "United Kingdom"
+    },
+    {
+      "taxon_id": "inat:622538",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:622624",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:622708",
+      "place": 7375,
+      "name": "Trinidad and Tobago"
+    },
+    {
+      "taxon_id": "inat:623152",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:623543",
+      "place": 7013,
+      "name": "Papua New Guinea"
+    },
+    {
+      "taxon_id": "inat:625873",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:626728",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:631013",
+      "place": 7146,
+      "name": "Zimbabwe"
+    },
+    {
+      "taxon_id": "inat:631080",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:633046",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:633796",
+      "place": 6924,
+      "name": "Costa Rica"
+    },
+    {
+      "taxon_id": "inat:653234",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:657291",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:658573",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:665281",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:685287",
+      "place": 6986,
+      "name": "South Africa"
+    },
+    {
+      "taxon_id": "inat:701183",
+      "place": 7375,
+      "name": "Trinidad and Tobago"
+    },
+    {
+      "taxon_id": "inat:702605",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:702861",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:707725",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:71034",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:713893",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:716431",
+      "place": 7161,
+      "name": "Russia"
+    },
+    {
+      "taxon_id": "inat:732673",
+      "place": 7513,
+      "name": "Peru"
+    },
+    {
+      "taxon_id": "inat:732964",
+      "place": 6753,
+      "name": "France"
+    },
+    {
+      "taxon_id": "inat:736036",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:742288",
+      "place": 6924,
+      "name": "Costa Rica"
+    },
+    {
+      "taxon_id": "inat:743488",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:743892",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:743897",
+      "place": 6903,
+      "name": "China"
+    },
+    {
+      "taxon_id": "inat:746022",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:746551",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:747739",
+      "place": 7155,
+      "name": "Malaysia"
+    },
+    {
+      "taxon_id": "inat:749118",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:749910",
+      "place": 6966,
+      "name": "Indonesia"
+    },
+    {
+      "taxon_id": "inat:750006",
+      "place": 6681,
+      "name": "India"
+    },
+    {
+      "taxon_id": "inat:750339",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:750963",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:751173",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:761409",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:772845",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:782724",
+      "place": 8241,
+      "name": "Bulgaria"
+    },
+    {
+      "taxon_id": "inat:792133",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:794429",
+      "place": 7190,
+      "name": "Argentina"
+    },
+    {
+      "taxon_id": "inat:81926",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:82175",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:823496",
+      "place": 6774,
+      "name": "Spain"
+    },
+    {
+      "taxon_id": "inat:829402",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:829480",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:83929",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:841620",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:84332",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:847037",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:849203",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:84932",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:85206",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:85227",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:85230",
+      "place": 6803,
+      "name": "New Zealand"
+    },
+    {
+      "taxon_id": "inat:85362",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:854652",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:856423",
+      "place": 8860,
+      "name": "Ukraine"
+    },
+    {
+      "taxon_id": "inat:898422",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:903788",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:905318",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:908888",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:910892",
+      "place": 1,
+      "name": "United States"
+    },
+    {
+      "taxon_id": "inat:911038",
+      "place": 7161,
+      "name": "Russia"
+    },
+    {
+      "taxon_id": "inat:911267",
+      "place": 6737,
+      "name": "Japan"
+    },
+    {
+      "taxon_id": "inat:947160",
+      "place": 6878,
+      "name": "Brazil"
+    },
+    {
+      "taxon_id": "inat:956877",
+      "place": 7003,
+      "name": "Panama"
+    },
+    {
+      "taxon_id": "inat:965084",
+      "place": 6744,
+      "name": "Australia"
+    },
+    {
+      "taxon_id": "inat:978091",
+      "place": 6744,
+      "name": "Australia"
+    }
+  ]
+}

@@ -10,7 +10,8 @@ const text=m=>[...names.get(m.taxon_id),m.species,m.family,m.common_zh,m.common_
   ...taxon.get(m.taxon_id).synonyms].join(' ').toLowerCase();
 const queries=['a','cephrenes','pamphila','瓢','dragonfly','蟋','vanessa','zygentoma','hemiptera','unknown'];
 function measure(n){
-  const rows=Array.from({length:n},(_,i)=>media[i%media.length]);
+  const rows=Array.from({length:n},(_,i)=>i<media.length?media[i]:
+    {...media[i%media.length],media_id:'synthetic:'+i});
   const start=performance.now(), index=new Map(rows.map(m=>[m.media_id,text(m)]));
   const init=performance.now()-start;
   function run(convert){
@@ -25,9 +26,9 @@ function measure(n){
   }
   const scan=run(text), cached=run(m=>index.get(m.media_id));
   if(JSON.stringify(scan.counts)!==JSON.stringify(cached.counts))throw Error('search mismatch');
-  return {n,initMs:init,scan,cached};
+  return {n,uniqueKeys:index.size,synthetic:Math.max(0,n-media.length),initMs:init,scan,cached};
 }
-const photos=media.filter(m=>m.life_stage && m.annotation_source && ['cc0','cc-by'].includes(m.observation_license)
+const photos=media.filter(m=>taxonomy.imageObservations?.[m.media_id]?.view!=='trace'&&m.life_stage && m.annotation_source && ['cc0','cc-by'].includes(m.observation_license)
   && m.identification_confidence==='research_grade' && taxon.get(m.taxon_id).rank==='species');
 const species=new Map();
 for(const m of photos){

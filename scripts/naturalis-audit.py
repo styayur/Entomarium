@@ -42,12 +42,16 @@ def audit():
     traits = index(atlas['traits'],'id')
     locations = index(read(D/'geography.json')['observations'],'observation')
     holdouts = read(ROOT/'data/review/identification-v1.json')
+    extension = ROOT/'data/review/identification-v2.json'
     errors = []
     def check(ok, message):
         if not ok:
             errors.append(message)
     check(digest(ROOT/'data/review/identification-v1.json') ==
           'e1eb4f8a32ad0db1e2393b84a9e432534889f95c5cfafdd52698206491c8aa8a', 'benchmark drift')
+    check(digest(extension)=='136f815a037e6575eb4f20f3ba2a83203c362fceaa3250694b84e3a607fc9e3f',
+          'expanded benchmark drift')
+    holdouts['cases'].extend(read(extension)['cases'])
     check(media.keys()==records.keys(), 'credit coverage')
     check(len({t['name']['en'].casefold() for t in traits.values()})==len(traits), 'duplicate term')
     for key,t in traits.items():
@@ -107,7 +111,19 @@ def audit():
             check(lineage['family']==m['family'] and lineage['order']==m['order']
                   and lineage['class']=='Insecta', 'lineage '+key)
             species[m['taxon_id']].append(m)
+    reviewed = index(read(ROOT/'data/review/observations.json'),'photo')
+    for hold in read(ROOT/'data/review/stage-holds.json'):
+        photo=media[hold['media']]
+        check(photo['life_stage'] is None and not photo['adult_key'] and photo['files']['full_sha256']==hold['full']
+              and photo['source_page_url']==hold['source'], 'stage hold '+hold['media'])
+    for retired in read(ROOT/'data/intake/quarantine.json')['withdrawn']:
+        check(f"med:{retired['photo']}" not in media,'withdrawal '+str(retired['photo']))
+    for pid,row in reviewed.items():
+        key=f'med:{pid}'
+        check(row['full']==media[key]['files']['full_sha256'],'stale visual assessment '+key)
+        views[key]=row['view']
     frozen=index(holdouts['cases'],'observation')
+    check(set(index(holdouts['cases'],'photo')).isdisjoint(evidence),'holdout photo leakage')
     check(observations.isdisjoint(frozen) and all(c['sha256'] not in seen and c['full'] not in seen
           for c in frozen.values()), 'holdout leakage')
     for oid,r in locations.items():
@@ -129,7 +145,10 @@ def audit():
     check({'COL:'+r['key'] for r in synonyms}.isdisjoint(authorities),
           'frozen synonym appears as accepted usage')
     admissions=index(read(ROOT/'data/intake/naturalis.json'),'photo')
-    ledgers=index(read(ROOT/'docs/audit/naturalis/visual-4.json'),'photo')
+    ledger_paths=sorted((ROOT/'docs/audit/naturalis').glob('visual-*.json'))
+    ledgers=index([r for path in ledger_paths for r in read(path)],'photo')
+    check({pid for pid,row in ledgers.items() if row['decision']=='collection'}==admissions.keys(),
+          'missing or extra admission decision')
     admitted_observations=set()
     historical={int(m['source_record_id']) for m in media.values() if int(m['source_photo_id']) not in admissions}
     for pid,receipt in admissions.items():
@@ -141,7 +160,7 @@ def audit():
         admitted_observations.add(oid)
     for pid,row in ledgers.items():
         check(row['decision'] in ('collection','hold') and (row['decision']=='collection')==(pid in admissions)
-              and row['observation'] not in frozen,'review isolation '+str(pid))
+              and (row['decision']=='hold' or row['observation'] not in frozen),'review isolation '+str(pid))
         if row['decision']=='collection':
             p=media['med:'+str(pid)]
             check(row['observation']==int(p['source_record_id']) and row['sha256']==p['integrity']['sha256_original']
@@ -157,7 +176,8 @@ def audit():
               and 'COL:'+target['key']==node['authority'] and target['name']==node['accepted'],
               'accepted usage '+key)
     stage_records={r['source_record_id']:r for items in species.values() for r in items
-                   if r['life_stage'] and r['annotation_source'] and r['observation_license'] in RIGHTS}
+                   if r['life_stage'] and r['annotation_source'] and r['observation_license'] in RIGHTS
+                   and views.get(r['media_id'])!='trace'}
     by_species=defaultdict(set)
     for row in stage_records.values():
         by_species[row['taxon_id']].add(row['life_stage'])
@@ -167,13 +187,16 @@ def audit():
         independentAdmissions=len(admitted_observations),
         licenses=licenses,observations=len(observations),identification=confidence,
         alignedSpecies=len(set(authorities)),alignment=Counter(nodes[k]['status'] for k in species),
+        alignedWithVisibleImages=len({nodes[k]['authority'] for k,items in species.items()
+            if nodes[k]['status']=='aligned' and any(views.get(m['media_id'])!='trace' for m in items)}),
         stageRecords=dict(observations=len(stage_records),species=len(by_species),
             multipleStages=sum(len(s)>1 for s in by_species.values()),
             stages=Counter(m['life_stage'] for m in stage_records.values())),
         observationDepth=Counter(len({m['source_record_id'] for m in images}) for images in species.values()),
         speciesWithSynonyms=sum(bool(nodes[k]['synonyms']) for k in species),
         sexAnnotated=sum(bool(m['sex']) for m in media.values()),stageAnnotated=sum(bool(m['life_stage']) for m in media.values()),
-        reviewedViews=len(views),diagnosticApprovals=sum(bool(m['adult_key']) for m in media.values()),
+        reviewedViews=len(views),traceOnly=sum(v=='trace' for v in views.values()),
+        diagnosticApprovals=sum(bool(m['adult_key']) for m in media.values()),
         hotspotMedia=len(set(h['media_id'] for h in atlas['hotspots'])),publishedLocations=len(locations),
         verifiedFileDigests=len(seen)-len(media),holdouts=len(frozen))
 
@@ -186,18 +209,23 @@ def coverage(media,nodes,species,orders):
     habitat={f['taxon_id'] for f in facts if f['habitats']}
     ecology={f['taxon_id'] for f in facts}
     marks={s['media_id'] for s in read(D/'atlas.json')['hotspots']}
-    views={r['media_id']:r['label']['en'] for r in read(ROOT/'data/review/viewpoints.json')}
-    pairs={p[k]['name'] for p in read(D/'morphology.json')['pairs'] for k in ('left','right')}
+    views={}
+    for r in read(ROOT/'data/review/viewpoints.json'):
+        angle=r['label']['en'].split(' · ')[0].lower()
+        if angle in ('dorsal','ventral','lateral','frontal','oblique'):
+            views.setdefault(r['media_id'],angle)
+    views.update({'med:'+str(r['photo']):r['view'] for r in read(ROOT/'data/review/observations.json')})
+    pairs={(p[k]['rank'],p[k]['name']) for p in read(D/'morphology.json')['pairs'] for k in ('left','right')}
     profiles=[]
     for tid, images in species.items():
         t=nodes[tid]
         genus=nodes[t['parent']]
         family=nodes[genus['parent']]
         order=images[0]['order']
-        records={m['source_record_id'] for m in images}
-        stages={m['life_stage'] for m in images if m['life_stage']}
-        viewpoints={views[m['media_id']] for m in images if m['media_id'] in views}
-        confusion=bool({t['name'],family['name'],genus['name']} & pairs)
+        records={m['source_record_id'] for m in images if views.get(m['media_id'])!='trace'}
+        stages={m['life_stage'] for m in images if m['life_stage'] and views.get(m['media_id'])!='trace'}
+        viewpoints={views.get(m['media_id']) for m in images} & {'dorsal','lateral','ventral','frontal','oblique'}
+        confusion=bool({('species',t['name']),('family',family['name']),('genus',genus['name']),('order',order)} & pairs)
         annotated=sum(m['media_id'] in marks for m in images)
         gaps=[]
         if len(records)<2:gaps.append('single_observation')
@@ -223,7 +251,8 @@ def coverage(media,nodes,species,orders):
         summary[name]=dict(images=len(items),species=len(ids),genera=len(genera),
                            families=len({nodes[k]['parent'] for k in genera}),
                            observations=len({r['source_record_id'] for r in items}))
-    return dict(orders=summary,missingTaxa=[t['id'] for t in nodes.values() if t['count']==0],
+    return dict(orders=summary,unmappedPairRanks=sorted(n for r,n in pairs if r not in {'species','genus','family','order'}),
+        missingTaxa=[t['id'] for t in nodes.values() if t['count']==0],
         gapCounts=Counter(k for r in profiles for k in r['gaps']),
         scope='Missing stage labels are descriptive only. Absence and developmental applicability are not inferred.',
         priorities=sorted(profiles,key=lambda p:(-p['priority'],p['taxon'])))
@@ -239,7 +268,8 @@ if __name__=='__main__':
     report['errors']=errors
     report['targets']=TARGETS
     # Unresolved names remain in the descriptive inventory, never in the release numerator.
-    report['eligibleCounts']={**report['counts'],'species':report['alignedSpecies']}
+    report['eligibleCounts']={**report['counts'],'species':report['alignedWithVisibleImages'],
+                              'media':report['counts']['media']-report['traceOnly']}
     report['shortfall']={k:max(0,n-report['eligibleCounts'][k]) for k,n in TARGETS.items()}
     report['releaseScaleMet']=not errors and not any(report['shortfall'].values())
     report['manifestSHA256']=digest(D/'manifest.json')

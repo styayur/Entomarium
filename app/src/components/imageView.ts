@@ -1,5 +1,6 @@
 import type { Media } from '../core/types';
-import { t } from '../core/i18n';
+import { getDataset } from '../core/store';
+import { t, getMode } from '../core/i18n';
 import '../styles/workbench.css';
 
 export interface ViewerMark {
@@ -38,6 +39,13 @@ export function createImageViewer(media: Media, opts: ViewerOpts = {}) {
   status.className = 'lens-status';
   status.setAttribute('role', 'status');
   wrap.append(stage, bar, status);
+  const review=getDataset().taxonomy.imageObservations?.[media.media_id];
+  if(review?.note){
+    const caption=document.createElement('p');
+    caption.className='caveat';
+    caption.textContent=getMode()==='en'&&review.note_en?review.note_en:review.note;
+    wrap.append(caption);
+  }
 
   function control(action: string, text: string, name: string, run: () => void) {
     const b = document.createElement('button');

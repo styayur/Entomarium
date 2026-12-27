@@ -1,0 +1,785 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.17248816",
+  "title": "OdonTraits Europe",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "authors": [
+    "Greet De Knijf",
+    "Jason Bried",
+    "Thore Engel",
+    "Martin Jeanmougin",
+    "Colin Fontaine",
+    "Reto Schmucki",
+    "Lisa Nicvert"
+  ],
+  "original_md5": {
+    "ecological": "12bda982e04225b1c48177bc9af3ceca",
+    "imago": "5499a38d28d9caa7792c6f9bd6de34cb",
+    "larvae_exuvia": "aa0abc8dda1ec1eaeaf29f0ee39a738a"
+  },
+  "changes": "Exact-name subset, selected measurements, bilingual summaries and local identifiers.",
+  "scope": "European reference intervals. Exuvia total includes caudal lamellae in Zygoptera. No life-history linkage.",
+  "rows": [
+    {
+      "name": "Aeshna mixta",
+      "taxon": "inat:93437",
+      "adult_mm": [
+        56.0,
+        64.0
+      ],
+      "exuvia_mm": [
+        29.0,
+        37.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        7,
+        10
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为7月至10月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from July to October, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Calopteryx splendens",
+      "taxon": "inat:51824",
+      "adult_mm": [
+        45.0,
+        48.0
+      ],
+      "exuvia_mm": [
+        27.0,
+        38.0
+      ],
+      "habitat": "streams and rivers",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为溪流与河流。",
+          "en": "The European account associates this species with streams and rivers."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Calopteryx virgo",
+      "taxon": "inat:61536",
+      "adult_mm": [
+        45.0,
+        49.0
+      ],
+      "exuvia_mm": [
+        23.0,
+        34.0
+      ],
+      "habitat": "streams and rivers",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为溪流与河流。",
+          "en": "The European account associates this species with streams and rivers."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Chalcolestes parvidens",
+      "taxon": "inat:433429",
+      "adult_mm": [
+        44.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        23.0,
+        29.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        11
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至11月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to November, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Coenagrion scitulum",
+      "taxon": "inat:129033",
+      "adult_mm": [
+        30.0,
+        33.0
+      ],
+      "exuvia_mm": [
+        14.0,
+        21.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Cordulegaster boltonii",
+      "taxon": "inat:85057",
+      "adult_mm": [
+        74.0,
+        85.0
+      ],
+      "exuvia_mm": [
+        35.0,
+        47.0
+      ],
+      "habitat": "streams and rivers",
+      "flight": [
+        6,
+        8
+      ],
+      "oviposition": "sediment",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为溪流与河流。",
+          "en": "The European account associates this species with streams and rivers."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为6月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from June to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入溪流底部沉积物。",
+          "en": "In the European dataset the female places eggs in streambed sediment."
+        }
+      }
+    },
+    {
+      "name": "Crocothemis erythraea",
+      "taxon": "inat:85030",
+      "adult_mm": [
+        36.0,
+        45.0
+      ],
+      "exuvia_mm": [
+        17.0,
+        19.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        9
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至9月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to September, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Enallagma cyathigerum",
+      "taxon": "inat:99901",
+      "adult_mm": [
+        29.0,
+        36.0
+      ],
+      "exuvia_mm": [
+        20.0,
+        25.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        9
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至9月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to September, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Ischnura elegans",
+      "taxon": "inat:61508",
+      "adult_mm": [
+        30.0,
+        34.0
+      ],
+      "exuvia_mm": [
+        18.0,
+        21.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        9
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至9月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to September, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Ischnura senegalensis",
+      "taxon": "inat:52053",
+      "adult_mm": [
+        28.0,
+        31.0
+      ],
+      "exuvia_mm": null,
+      "habitat": "generalist",
+      "flight": [
+        3,
+        11
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为多种静水与流水环境。",
+          "en": "The European account associates this species with a variety of standing and flowing waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为3月至11月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from March to November, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Lindenia tetraphylla",
+      "taxon": "inat:433885",
+      "adult_mm": [
+        69.0,
+        80.0
+      ],
+      "exuvia_mm": [
+        42.0,
+        45.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        6,
+        7
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为6月至7月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from June to July, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Onychogomphus forcipatus",
+      "taxon": "inat:132663",
+      "adult_mm": [
+        46.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        22.0,
+        26.0
+      ],
+      "habitat": "streams and rivers",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为溪流与河流。",
+          "en": "The European account associates this species with streams and rivers."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Onychogomphus uncatus",
+      "taxon": "inat:133787",
+      "adult_mm": [
+        50.0,
+        53.0
+      ],
+      "exuvia_mm": [
+        22.0,
+        26.0
+      ],
+      "habitat": "southern streams and rivers",
+      "flight": [
+        6,
+        8
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为地中海地区的溪流与河流。",
+          "en": "The European account associates this species with Mediterranean streams and rivers."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为6月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from June to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Orthetrum albistylum",
+      "taxon": "inat:107942",
+      "adult_mm": [
+        45.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        18.0,
+        25.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Orthetrum cancellatum",
+      "taxon": "inat:62067",
+      "adult_mm": [
+        44.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        19.0,
+        29.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        5,
+        8
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至8月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to August, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Orthetrum sabina",
+      "taxon": "inat:107974",
+      "adult_mm": [
+        43.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        17.0,
+        23.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        4,
+        9
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为4月至9月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from April to September, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Pantala flavescens",
+      "taxon": "inat:108344",
+      "adult_mm": [
+        45.0,
+        55.0
+      ],
+      "exuvia_mm": null,
+      "habitat": "generalist",
+      "flight": [
+        6,
+        12
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为多种静水与流水环境。",
+          "en": "The European account associates this species with a variety of standing and flowing waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为6月至12月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from June to December, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Pyrrhosoma nymphula",
+      "taxon": "inat:61152",
+      "adult_mm": [
+        33.0,
+        36.0
+      ],
+      "exuvia_mm": [
+        17.0,
+        21.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        4,
+        7
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为4月至7月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from April to July, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Somatochlora sahlbergi",
+      "taxon": "inat:112805",
+      "adult_mm": [
+        48.0,
+        50.0
+      ],
+      "exuvia_mm": [
+        18.0,
+        22.0
+      ],
+      "habitat": "oligotrophic",
+      "flight": [
+        7,
+        7
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为贫营养水体。",
+          "en": "The European account associates this species with nutrient-poor waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为7月，不含极早或极晚记录。",
+          "en": "In Europe, the main flight month is July, excluding outliers."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Sympecma paedisca",
+      "taxon": "inat:325393",
+      "adult_mm": [
+        36.0,
+        39.0
+      ],
+      "exuvia_mm": [
+        23.0,
+        25.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        3,
+        12
+      ],
+      "oviposition": "endophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为3月至12月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from March to December, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为把卵产入基质内部，通常为植物组织。",
+          "en": "In the European dataset the female inserts eggs into a substrate, usually plant tissue."
+        }
+      }
+    },
+    {
+      "name": "Sympetrum fonscolombii",
+      "taxon": "inat:113507",
+      "adult_mm": [
+        33.0,
+        40.0
+      ],
+      "exuvia_mm": [
+        15.0,
+        20.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        4,
+        12
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为4月至12月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from April to December, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Sympetrum meridionale",
+      "taxon": "inat:337499",
+      "adult_mm": [
+        35.0,
+        40.0
+      ],
+      "exuvia_mm": [
+        14.0,
+        17.0
+      ],
+      "habitat": "temporary waters",
+      "flight": [
+        5,
+        9
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为临时性水体。",
+          "en": "The European account associates this species with temporary waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至9月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to September, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Sympetrum vulgatum",
+      "taxon": "inat:132657",
+      "adult_mm": [
+        35.0,
+        40.0
+      ],
+      "exuvia_mm": [
+        15.0,
+        19.0
+      ],
+      "habitat": "eutrophic",
+      "flight": [
+        7,
+        10
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为富营养水体。",
+          "en": "The European account associates this species with nutrient-rich waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为7月至10月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from July to October, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    },
+    {
+      "name": "Trithemis annulata",
+      "taxon": "inat:114463",
+      "adult_mm": [
+        32.0,
+        38.0
+      ],
+      "exuvia_mm": [
+        16.0,
+        20.0
+      ],
+      "habitat": "generalist",
+      "flight": [
+        5,
+        11
+      ],
+      "oviposition": "exophytic",
+      "facts": {
+        "habitat": {
+          "zh-CN": "欧洲资料中的偏好生境为多种静水与流水环境。",
+          "en": "The European account associates this species with a variety of standing and flowing waters."
+        },
+        "seasonality": {
+          "zh-CN": "欧洲的主要飞行期为5月至11月，不含极早或极晚记录。",
+          "en": "The main European flight season runs from May to November, excluding unusually early or late records."
+        },
+        "oviposition": {
+          "zh-CN": "欧洲记录的产卵方式为将卵落在水面或飞行时放卵。",
+          "en": "In the European dataset the female drops eggs onto water or releases them in flight."
+        }
+      }
+    }
+  ]
+}

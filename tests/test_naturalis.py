@@ -22,12 +22,26 @@ class Naturalis(unittest.TestCase):
             self.assertEqual(r["@id"], r["occurrenceID"])
             self.assertFalse(set(r) - {"@id", "@type", "occurrenceID", "taxonID", "basisOfRecord",
                                        "scientificName", "license", "recordedBy", "continent", "month",
-                                       "lifeStage", "sex"})
+                                       "lifeStage", "sex","identificationRemarks"})
+            self.assertTrue(r["identificationRemarks"])
+            self.assertFalse(r.get("lifeStage")=="egg" and r.get("sex"))
         with self.assertRaises(ValueError):
             occurrences({**self.tables, "geography": {**geo, "observations": geo["observations"] * 2}})
 
     def test_rare_orders_first(self):
         self.assertEqual(priority([{"order": "Diptera"}])[-1], next(k for k,v in ORDERS.items() if v=="Diptera"))
+
+    def test_withheld_mayfly_annotations(self):
+        photos = {m['media_id']:m for m in self.tables['media']}
+        entries = {r['@id']:r for r in occurrences(self.tables)['@graph']}
+        self.assertNotIn('med:687993264', photos)
+        self.assertNotIn('https://www.inaturalist.org/observations/376294318', entries)
+        for pid in (295294722, 320355075, 341908034):
+            mid = f'med:{pid}'
+            self.assertIsNone(photos[mid]['life_stage'])
+            self.assertFalse(photos[mid]['adult_key'])
+            self.assertNotIn('lifeStage', entries.get(photos[mid]['source_page_url'], {}))
+            self.assertIn('亚成虫', self.tables['taxonomy']['imageObservations'][mid]['note'])
 
     def test_collection_boundary(self):
         admitted = json.loads(Path("data/intake/naturalis.json").read_bytes())

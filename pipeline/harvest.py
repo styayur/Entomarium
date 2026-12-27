@@ -5,8 +5,9 @@ import argparse
 from collections import Counter
 import json
 import sqlite3
+import tempfile
 import time
-from threading import Event
+from threading import Event, Lock
 from urllib.parse import urlencode, urlsplit
 
 import requests
@@ -29,28 +30,45 @@ class SourceUnavailable(RuntimeError):
 
 
 class Client(Session):
-    def __init__(self, stop=None):
+    def __init__(self, stop=None, *, object_limiter=None):
         super().__init__()
         self.next = {}
         self.calls = Counter()
         self.failures = Counter()
         self.stop = stop or Event()
+        self.object_limiter = object_limiter
 
     def get(self, url):
         host = urlsplit(url).hostname
         for attempt in range(config.MAX_RETRIES + 1):
-            time.sleep(max(0, self.next.get(host, 0) - time.monotonic()))
+            if self.object_limiter and url.startswith(config.INAT_PHOTO_BASE+'/'):
+                self.object_limiter()
+            else:
+                time.sleep(max(0, self.next.get(host, 0) - time.monotonic()))
             if self.stop.is_set():
                 raise SourceUnavailable('Intake paused by a source. Check the last response before resuming.')
             self.next[host] = time.monotonic() + config.MIN_INTERVAL
             self.calls[host] += 1
             try:
-                response = self.http.get(url, timeout=(10, config.REQUEST_TIMEOUT), allow_redirects=False)
-                if response.status_code == 429:
-                    self.stop.set()
-                    raise RateLimit(f"Stop. {host} returned 429. Retry-After: {response.headers.get('Retry-After')}")
-                response.raise_for_status()
-                intake.require(response.status_code == 200, 'unexpected response')
+                response = self.http.get(url, timeout=(10, config.REQUEST_TIMEOUT), allow_redirects=False, stream=True)
+                try:
+                    if response.status_code == 429:
+                        self.stop.set()
+                        raise RateLimit(f"Stop. {host} returned 429. Retry-After: {response.headers.get('Retry-After')}")
+                    response.raise_for_status()
+                    intake.require(response.status_code == 200, 'unexpected response')
+                    limit = 16_000_000 if url.startswith(config.INAT_PHOTO_BASE + '/') else 48_000_000
+                    size = response.headers.get('Content-Length')
+                    if size:
+                        intake.require(0 <= int(size) <= limit, 'response too large')
+                    data = bytearray()
+                    for part in response.iter_content(65536):
+                        intake.require(len(data) + len(part) <= limit, 'response too large')
+                        data.extend(part)
+                    response._content = bytes(data)
+                    response._content_consumed = True
+                finally:
+                    response.close()
                 self.failures[host] = 0
                 return response
             except requests.RequestException as exc:
@@ -71,6 +89,7 @@ def read(path):
 def connect(root=ROOT):
     root.mkdir(exist_ok=True, parents=True)
     db = sqlite3.connect(root / 'jobs.sqlite', timeout=30)
+    db.execute('PRAGMA mmap_size=67108864')
     db.executescript("""
         CREATE TABLE IF NOT EXISTS jobs (
             pid INTEGER PRIMARY KEY, oid INTEGER UNIQUE, tid INTEGER, ord INTEGER,
@@ -102,6 +121,13 @@ def reserved(candidates=None):
     prior.extend(r['photo'] for r in candidates)
     blocked = read(intake.ROOT / 'quarantine.json')['excluded']
     return {p['photo'] for p in prior + blocked}, {p['observation'] for p in prior}
+
+
+def benchmark_cases():
+    assets = intake.index(read(config.ROOT/'docs/audit/naturalis/evaluation-v1-assets.json'),'photo')
+    return [dict(assets.get(row['photo'],{}),**row)
+            for name in ('identification-v1.json','identification-v2.json')
+            for row in read(config.DATA/'review'/name)['cases']]
 
 
 def enqueue(db, obs, order, url, denied, seen, requested=None):
@@ -177,7 +203,8 @@ def discover(db, client, pages, stages=False):
                     event(db, url, 'retry', type(exc).__name__)
 
 
-def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_only=False):
+def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_only=False,
+         sizes=None, reservations=()):
     """Round robin by order and by independent observation depth within order."""
     from collections import defaultdict
     species = Counter()
@@ -186,20 +213,25 @@ def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_
     frozen = intake.rows(intake.ROOT / 'photos.jsonl')
     if staged is None:
         staged = pending_reviews(frozen)
-    candidates = [item['photo'] for item in staged]
-    accepted = {p['photo'] for p in frozen}
+    # Held, benchmark and undecided records reserve IDs but contribute no coverage.
     existing_observations = set()
-    for p in frozen + [r for r in candidates if r['photo'] not in accepted]:
-        if p['observation'] in existing_observations:
+    excluded = {r['photo'] for r in read(intake.ROOT/'quarantine.json')['withdrawn']}
+    excluded.update(r['photo'] for r in read(config.DATA/'review/observations.json') if r['view']=='trace')
+    stage_holds = {r['media'] for r in read(config.DATA/'review/stage-holds.json')}
+    for p in frozen:
+        if p['photo'] in excluded or p['observation'] in existing_observations:
             continue
         existing_observations.add(p['observation'])
         species[p['taxon']] += 1
-        stages[p['taxon']].add(p['stage'])
+        if f"med:{p['photo']}" not in stage_holds:
+            stages[p['taxon']].add(p['stage'])
         depth[p['order']] += 1
+    # Limit the number in flight without treating any as positive evidence.
+    slots = Counter(p['taxon'] for p in reservations)
     denied, seen = reserved(staged)
     # Discovered species remain distinct from accepted coverage. Never reschedule
     # an observation reserved for benchmark assessment.
-    holdouts = read(config.DATA/'review/identification-v1.json')['cases']
+    holdouts = benchmark_cases()
     seen.update(row['observation'] for row in holdouts)
     denied.update(row['photo'] for row in holdouts)
     aliases = {a['canonical'] for rows in read(config.RELEASE_TAXA/'col-synonyms.json').values() for a in rows}
@@ -231,7 +263,18 @@ def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_
             label = intake.STAGES.get(p['stage'])
             documented = label in (profile.get('missingDocumentedStages') or [])
             new_sex = bool(p['sex'] and intake.SEX.get(p['sex']) not in profile['sex'])
-            rank = (not documented, not new_stage, not new_sex, -profile['priority'], attempts, -p['photo'])
+            size = (sizes or {}).get(p['photo'])
+            if size and size < config.MIN_SHORT_SIDE:
+                continue
+            quality_band = 2 if size and size >= 900 else 1 if size is None or size >= 600 else 0
+            gaps = profile['gaps']
+            # Rights, community ID, accepted name and independent observation
+            # are hard filters. A view gap is an opportunity, never an inferred pose.
+            score = (20 * (species[tid] == 1) + 16 * documented + 10 * new_stage
+                     + 5 * new_sex + 5 * ('missing_confusion_evidence' in gaps)
+                     + 3 * ('views_unreviewed' in gaps or 'single_view_label' in gaps)
+                     + quality_band + int(bool(p['stage'])) + int(bool(p['sex'])))
+            rank = (-score, -profile['priority'], attempts, -p['photo'])
             groups[tid].append((rank, p))
             continue
         # Give an isolated transient failure one early recovery slot, then
@@ -241,10 +284,9 @@ def plan(db, budget, max_per_species=3, supplement=False, *, staged=None, retry_
     orders = defaultdict(list)
     for tid, rows in groups.items():
         for extra, (rank, p) in enumerate(sorted(rows)):
-            place = species[tid] + extra
+            place = species[tid] + slots[tid] + extra
             if place < max_per_species:
-                priority = (extra, rank, place) if supplement else (place, rank)
-                orders[p['order']].append((priority, p))
+                orders[p['order']].append(((place, rank), p))
     picks = [(i, depth[oid], oid, p) for oid, items in orders.items()
              for i, (_, p) in enumerate(sorted(items))]
     return [p for _, _, _, p in sorted(picks)[:budget]]
@@ -257,20 +299,32 @@ def mark(db, pid, state, reason):
         event(db, pid, state, reason)
 
 
-def download(db, client, p):
+_cache_commit = Lock()
+
+
+def download(db, client, p, *, root=None):
     pid = p['photo']
     digest, = db.execute('SELECT digest FROM jobs WHERE pid=?', (pid,)).fetchone()
-    store = ROOT / 'sha256'
+    store = (root or ROOT) / 'sha256'
     store.mkdir(exist_ok=True)
     if digest and len(digest) == 64 and all(ch in 'abcdef0123456789' for ch in digest):
         path = store / digest
-        if path.exists() and quality.sha256_bytes(data := path.read_bytes()) == digest:
+        if path.exists() and path.stat().st_size <= 16_000_000 and quality.sha256_bytes(data := path.read_bytes()) == digest:
             return data
     raw = client.get(inat.photo_size_url(pid, 'large', p.get('file_ext', 'jpg'))).content
+    intake.require(0 < len(raw) <= 16_000_000, 'invalid image size')
     digest = quality.sha256_bytes(raw)
-    part = store / (digest + '.part')
-    part.write_bytes(raw)
-    part.replace(store / digest)
+    with tempfile.NamedTemporaryFile(dir=store, suffix='.part', delete=False) as f:
+        part = store / f.name
+    try:
+        part.write_bytes(raw)
+        dest = store / digest
+        with _cache_commit:
+            if not (dest.is_file() and dest.stat().st_size == len(raw)
+                    and quality.sha256_bytes(dest.read_bytes()) == digest):
+                part.replace(dest)
+    finally:
+        part.unlink(missing_ok=True)
     with db:
         db.execute('UPDATE jobs SET digest=? WHERE pid=?', (digest, pid))
     return raw

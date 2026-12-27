@@ -1,5 +1,23 @@
 # Acceptance matrix
 
+## Naturalis 0.15.0
+
+The owner authorizes AI scientific review and an independent AI code review in an isolated context. Human entomologist certification is optional and has not been obtained. The [review record](audit/naturalis/rc-review.json) binds the frozen dataset to evidence files. It cannot replace a successful CI run, create a GitHub approval or certify production.
+
+| Gate | Required evidence |
+|---|---|
+| G1 | `python -I -S -B scripts/naturalis-audit.py --release` checks at least 1,000 aligned species with visible material, 3,000 eligible photos and 350 sourced terms. Check attribution, original and derivative digests, aliases, provenance changes, privacy, depth gains and resolved holds. |
+| G2 | Independent AI visual and semantic reports, documented conflict decisions and all cases of both frozen benchmark sets. Preserve unsuccessful cases. Check leakage, refusals, explanations, limitations and corrections. |
+| G3 | All verification commands below, full unit and integration suites, retry and interruption tests, npm and Python audits, CodeQL, three engines, real-scale measurements, offline reload and a v0.9.0 state upgrade. |
+| G4 | Desktop and mobile viewports, focus and keyboard, contrast, names and alt text, browser journeys and screenshots. Record actual equipment. When devices or speech output are unavailable, document executable substitutes and retain untested status. |
+| G5 | Two independent builds for one revision and matching archives including inventory checks. Verify the extracted exchange offline. Anonymous public downloads are checked again after publication. |
+| G6 | An independent context checks the PR changes and retests fixes. Resolve blockers and bind review to the reviewed revision. Observe all GitHub protection rules. |
+| G7 | After merge, require green main CI and CodeQL before Pages. Compare deployed and packaged data, run production paths, then tag that commit and publish bilingual notes and checksums as Latest. Verify tag, release, anonymous downloads, site, offline use and upgrade independently. |
+
+CI checks the version-specific inputs with `scripts/naturalis-release.py`. The post-merge workflow is authoritative for G7. The status of the checkout before a release cannot attest to future downloads.
+
+## Daily regression checks
+
 | Scope | Reproduction | Blocking failure |
 |---|---|---|
 | Graph and exchange | python -I -S -B scripts/verify-open.py and python -m pipeline.contributions audit | stale graph, credits, stale or missing projections, unreviewed corpus change |

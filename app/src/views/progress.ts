@@ -3,7 +3,7 @@ import { getDataset } from '../core/store';
 import { getMode, orderLabel, t } from '../core/i18n';
 import {
   MAX_BACKUP_BYTES, REVIEW_DAYS, evidenceReview, conceptEvidence, clearLearning, exportLearning, getProgress, importLearning,
-  learningSummary, previewImport, type Count,
+  learningSummary, partialJournalBackup, previewImport, type Count,
 } from '../core/learning';
 
 function label(zh: string, en: string) { return t({ 'zh-CN': zh, en }); }
@@ -225,7 +225,8 @@ export function renderProgress(root: HTMLElement) {
     try { backup=exportLearning(); }
     catch { message(label('备份超出限制或无法读取练习记录，未导出。','Backup too large or session records unreadable. Export cancelled.'));return; }
     a.href = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
-    a.download = 'entomarium-' + new Date().toISOString().slice(0, 10) + '.json';
+    if(partialJournalBackup())message(label('本机练习记录暂时无法读取。备份仅含可读取的内容。','Saved sessions are unreadable. Only accessible data is included.'));
+    a.download = (partialJournalBackup()?'entomarium-partial-':'entomarium-') + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
   };

@@ -23,10 +23,15 @@ class GeographyTests(unittest.TestCase):
         blocked = set(map(int, self.proof["blocked"]))
         self.assertEqual(len(ids), len(items))
         self.assertEqual(ids, whole - blocked)
-        self.assertEqual(self.public["counts"], dict(total=len(whole), published=915, withheld=len(blocked),
-                                                    continent=910, month=915))
-        self.assertEqual(Counter(r["license"] for r in items), {"cc-by": 658, "cc0": 257})
-        self.assertEqual(len({r["taxon_id"] for r in items}), 771)
+        self.assertEqual(blocked - whole, {376294318})
+        self.assertEqual(self.public["counts"], dict(total=len(whole), published=1747, withheld=len(blocked & whole),
+                                                    continent=1742, month=1747))
+        self.assertEqual(Counter(r["license"] for r in items), {"cc-by": 1272, "cc0": 475})
+        self.assertEqual(len({r["taxon_id"] for r in items}), 787)
+        self.assertEqual(len(self.public["countryAggregates"]),327)
+        for r in self.public["countryAggregates"]:
+            self.assertEqual(set(r),{"taxon_id","place","name"})
+            self.assertGreaterEqual(len({a["observer"] for a in items if a["taxon_id"]==r["taxon_id"]}),2)
         self.assertEqual(len(self.public["continents"]), 6)
         self.assertEqual(self.public["licenses"]["cc-by"]["url"], "https://creativecommons.org/licenses/by/4.0/")
         self.assertEqual(self.public["licenses"]["cc0"]["url"], "https://creativecommons.org/publicdomain/zero/1.0/")

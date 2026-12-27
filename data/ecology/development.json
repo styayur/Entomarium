@@ -416,12 +416,6 @@
       "sha256": "7d937fe2cfa0b9d379fc1faaff0a3de0b9a66aa866a066805bae7f761670de9e"
     },
     {
-      "taxon_id": "inat:67760",
-      "media_id": "med:146417702",
-      "stage": "egg",
-      "sha256": "ea3e036c720e29e44d6d0f3c3f67f2afced90fe166826cff18c738586950a925"
-    },
-    {
       "taxon_id": "inat:81923",
       "media_id": "med:219745011",
       "stage": "egg",

@@ -33,4 +33,6 @@ collected or transmitted. The realistic concerns are:
 
 ## Supported versions
 
+Naturalis v0.15.0 removes Pillow from the processing pipeline and release dependencies. [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) was tracked as Dependabot alert 18 on the earlier default branch. Check the alert on the merged revision. Earlier source distributions keep their original dependency files. Build in a fresh environment with the current requirements. Record decoder tests and dependency audits independently of GitHub's alert state.
+
 Security fixes target the [latest stable release](https://github.com/styayur/Entomarium/releases/latest). Include the affected version or commit and a minimal, redacted example.

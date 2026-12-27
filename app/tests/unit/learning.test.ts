@@ -4,7 +4,7 @@ import {
   MAX_BACKUP_BYTES, REVIEW_DAYS, alreadyAnswered, clearLearning, exportLearning, favoriteIds,
   getProgress, importLearning, initializeLearning, isFavorite, learningSummary, markObserved,
   pickPractice, previewImport, recordAnswer, recordPractice, resetProgress, toggleFavorite,
-  type PracticeRef,
+  sessionJournal, saveJournal, partialJournalBackup, type PracticeRef,
 } from '../../src/core/learning';
 import * as store from '../../src/core/store';
 
@@ -221,6 +221,20 @@ describe('untrusted files and storage failures', () => {
     expect(Object.hasOwn({}, 'polluted')).toBe(false);
     initializeLearning(media, oldQuizzes);
     expect(exportLearning()).toBe(original);
+  });
+
+  it('retries a protected journal read before exporting the full v0.9 session backup',()=>{
+    localStorage.setItem('ema.sessions',JSON.stringify({saved:[],history:[]}));
+    const store=localStorage;
+    vi.stubGlobal('localStorage',{
+      getItem:vi.fn((key:string)=>store.getItem(key)).mockImplementationOnce(()=>{throw Error('Temporary read failure');}),
+      setItem:store.setItem.bind(store),
+    });
+    expect(JSON.parse(exportLearning()).sessions).toBeUndefined();
+    expect(partialJournalBackup()).toBe(true);
+    expect(JSON.parse(exportLearning()).sessions).toEqual({saved:[],history:[]});
+    expect(partialJournalBackup()).toBe(false);
+    expect(saveJournal(sessionJournal())).toBe(true);
   });
 
   it('restores session presets and history, preserves them on legacy import and rejects malformed data',()=>{

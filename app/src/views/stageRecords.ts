@@ -11,7 +11,7 @@ export function records(){
   const species=new Set(taxonomy.nodes.filter(n=>n.rank==='species').map(n=>n.id));
   const bySpecies=new Map<string,Map<string,Media[]>>();
   for(const m of media){
-    if(!species.has(m.taxon_id)||!m.life_stage||!m.annotation_source||
+    if(taxonomy.imageObservations?.[m.media_id]?.view==='trace'||!species.has(m.taxon_id)||!m.life_stage||!m.annotation_source||
       !['cc0','cc-by'].includes(m.observation_license||'')||m.identification_confidence!=='research_grade')continue;
     const rows=bySpecies.get(m.taxon_id)??new Map<string,Media[]>();
     const views=rows.get(m.source_record_id)??[];
@@ -49,7 +49,9 @@ export function stageRecords(page:HTMLElement, id:string, {cycles,sources}:Devel
   top.append(heading,list,link('#/ontogeny',tr('文献生活史','Published life histories')));
   page.replaceChildren(top);
   const active=species.find(x=>x.key===id)??(!id?species[0]:undefined);
-  for(const {key,rows} of species)list.add(new Option(rows[0][0].species+' · '+rows.length,key));
+  const aligned=new Set(getDataset().taxonomy.nodes.filter(n=>n.status==='aligned').map(n=>n.id));
+  for(const {key,rows} of species)list.add(new Option(rows[0][0].species+' · '+rows.length+
+    (aligned.has(key)?'':tr(' · 来源用名待核',' · name under review')),key));
   list.onchange=()=>{location.hash=stageLink(list.value).hash;};
   if(!active){
     list.selectedIndex=-1;
@@ -100,7 +102,8 @@ export function stageRecords(page:HTMLElement, id:string, {cycles,sources}:Devel
     const choose=document.createElement('select');
     choose.setAttribute('aria-label',panes.children.length?tr('对照记录','Comparison record'):tr('观察记录','Observation record'));
     for(const [i,[m]] of rows.entries()){
-      const sex=m.sex==='male'?tr('雄','Male'):m.sex==='female'?tr('雌','Female'):tr('性别未注','Sex unrecorded');
+      const sex=m.life_stage==='egg'?tr('不对卵标性别','Sex not assigned to eggs'):
+        m.sex==='male'?tr('雄','Male'):m.sex==='female'?tr('雌','Female'):tr('性别未注','Sex unrecorded');
       choose.add(new Option([String(i+1),labels[m.life_stage!]||m.life_stage,sex].join(' · ')));
     }
     choose.selectedIndex=initial;

@@ -23,14 +23,16 @@ class Exchange(unittest.TestCase):
             self.assertEqual(content, (PUBLIC/index["path"]/name).read_bytes())
 
     def test_offline_verifier_is_standalone(self):
+        import runpy
+        import tarfile
+        from hashlib import sha256
+        package=runpy.run_path(str(ROOT/'scripts/package-release.py'))
         with tempfile.TemporaryDirectory() as d:
-            fs = Path(d)
-            for folder in ("api", "data"):
-                shutil.copytree(PUBLIC/folder, fs/folder)
-            for name in ("ATTRIBUTIONS.json","pipeline/__init__.py","pipeline/graph.py",
-                         "pipeline/exchange.py","scripts/verify-open.py","examples/study.py"):
-                (fs/name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT/name, fs/name)
+            fs = Path(d)/'unpacked'
+            archive=Path(d)/'test.tar.gz'
+            package['archive'](archive,package['data_inputs'](PUBLIC)+package['credits'](),0,inventory=True)
+            with tarfile.open(archive) as tar:
+                tar.extractall(fs,filter='data')
             call = [sys.executable, "-I", "-S", "-B", "scripts/verify-open.py"]
             subprocess.run(call, cwd=fs, check=True, capture_output=True)
             example = subprocess.check_output(call[:-1]+["examples/study.py"],cwd=fs)
@@ -40,6 +42,14 @@ class Exchange(unittest.TestCase):
             (fs/"ATTRIBUTIONS.json").write_text(json.dumps(notices))
             bad = subprocess.run(call, cwd=fs, capture_output=True)
             self.assertNotEqual(bad.returncode, 0)
+            self.assertIn(b'unlisted release resource',bad.stderr)
+            inventory=fs/'SHA256SUMS.txt'
+            rows=inventory.read_text().splitlines()
+            changed=sha256((fs/'ATTRIBUTIONS.json').read_bytes()).hexdigest()
+            inventory.write_text('\n'.join(changed+'  ATTRIBUTIONS.json' if row.endswith('  ATTRIBUTIONS.json')
+                                           else row for row in rows)+'\n')
+            bad=subprocess.run(call,cwd=fs,capture_output=True)
+            self.assertNotEqual(bad.returncode,0)
             self.assertIn(b'credit mismatch', bad.stderr)
 
     def test_mixed_versions_and_stale_bytes_fail(self):

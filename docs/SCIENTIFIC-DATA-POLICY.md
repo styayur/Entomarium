@@ -1,6 +1,20 @@
 # Scientific data policy
 
-## Naturalis development
+## Scope and review authority
+
+Entomarium supports open education, natural history collections and assisted identification. A source identification retains its original scope. Results are provisional. [Report corrections](https://github.com/styayur/Entomarium/issues/new) with the observation or evidence ID, field and source. Omit precise locations and personal details.
+
+1. Automated checks validate every release record, its authority mapping, licence, attribution, hashes, references, privacy and structure. These checks do not determine a species.
+2. Scientific AI review compares images, original observations and cited sources. Distinguish contact sheets from full-size inspection, species-specific evidence from higher-rank tendencies, and observed traits from inference, variation, unknown and inapplicable states.
+3. A separate AI context reviews the science independently, including high-risk cases and stratified samples. Another isolated context reviews code. Record coverage, access limits, conflicts and the reviewed revision. No agent may represent a human reviewer.
+4. Resolve disagreements against the original records and literature. Preserve the competing evidence, withhold uncertain labels, and quarantine unresolved identities. A majority vote cannot supply missing evidence.
+5. The owner approved this process for v0.15.0. Human entomologist review is a separate optional activity. No comprehensive human specialist certification is claimed or required. Publish this limitation alongside a correction route.
+
+Count observations by source ID. A second record does not guarantee a different individual. Retain traces and cases for teaching but exclude them from the visible-photo threshold. Suppress contested stages in all projections. A verified hotspot on an egg case concerns the case itself. Never infer a complete life history from unrelated images. A lack of stage data supplies no evidence of adulthood.
+
+Keep record-level geography at continent and month. A separate species and country summary requires at least two distinct eligible public observers in the same country. Omit record IDs, dates, counts, exact coordinates and sensitive records from that summary. Sampling cannot establish native range. Keep regional trait codes separate from capture-site measurements.
+
+## Reproducible intake
 
 For collection-scale intake, start with a clean worktree and an up-to-date public build.
 
@@ -12,7 +26,7 @@ For collection-scale intake, start with a clean worktree and an up-to-date publi
 4. Compare the source record, original and renditions before granting independent approval. The `agent_thumbnail` ledger records a preliminary collection decision only. Keep photos with uncertain subjects, derivative works or conflicting evidence on hold. For offline replay, use `python -m pipeline.admit docs/audit/naturalis/visual-4.json` and then add `--write` to apply a verified delta. A fresh clone can validate published files without raw downloads. Reprocessing unpublished candidates requires the private cache.
 5. Rebuild with `python -m pipeline.build`. Run `python -m pipeline.rescreen` separately to stage fresh location evidence. Review the minimal projection, proof, annotation changes and privacy holds in `data/cache/rescreen` before applying them. A new annotation difference stops the run unless an exact reviewed diff is supplied with `--reviewed`. Never publish raw responses, precise locations, database files or rejected photographs.
 6. Rebuild and regenerate notices with `python scripts/gen-notices.py`. Verify the resulting files and review the changed hashes before updating the corpus lock. Use `node scripts/identification-benchmark.mjs` for the split check. Only a frozen RC uses `--rc` for scoring. An absent stage never silently becomes an adult. Explanations require an independent reading of the cited material.
-7. Generate a local worksheet with `python -I -S -B scripts/review-naturalis.py data/cache/naturalis-review.html`. Inspect the local full rendition, linked original, cited record and taxonomic reference. Export notes before closing the page. Its unsigned output records observations only. Authenticate independent review on the PR against the exact reviewed revision.
+7. Generate a local worksheet with `python -I -S -B scripts/review-naturalis.py data/cache/naturalis-review.html`. Inspect the local full rendition, linked original, cited record and taxonomic reference. Export notes before closing the page. Its unsigned output records observations only. Link independent review evidence to the PR and its reviewed revision.
 
 The development command `python scripts/snapshot-open.py data/cache/snapshot` takes a clean commit and a new output directory. It creates and verifies a local data archive without photographs. It has no release or deployment privileges.
 

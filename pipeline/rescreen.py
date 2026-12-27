@@ -66,11 +66,20 @@ def batches(client, proof, kind, ids):
             yield data[key], ref['checked']
 
 
-def refresh(client, approved):
+def refresh(client, approved, catalogue=None):
     WORK.mkdir(exist_ok=True)
     client.verify_terms()
     data = read(geo.ROOT/'geography.json')
     proof = read(geo.ROOT/'geography-source.json')
+    countries = {}
+    if catalogue:
+        broad = read(catalogue)
+        require(all(broad[k]==v for k,v in proof['catalogue'].items()), 'place catalogue receipt drift')
+        countries = {int(r['id']):r['name'] for r in broad['places']
+                     if r['admin_level']=='0' and r['place_type']=='12'}
+        require(len(countries)==247, 'incomplete country list')
+    pooled=defaultdict(set)
+    traces={r['photo'] for r in read(config.DATA/'review/observations.json') if r['view']=='trace'}
     media = read(config.RELEASE_MEDIA/'media.json')
     geo.build_geography(media)
     refs, _ = geo._references(media)
@@ -106,6 +115,11 @@ def refresh(client, approved):
         if not row['withheld'] and row['continent'] is None:
             current['continent'] = None
         row.update(current, checked=stamp)
+        if countries and not row['withheld'] and row['continent'] and all(
+                p['photo'] not in traces for p in groups[oid]):
+            found=set(o.get('place_ids') or []) & countries.keys()
+            if len(found)==1:
+                pooled[row['taxon_id'],found.pop()].add(row['observer'])
     require({r['photo'] for r in changes} == approved.keys(), 'expected changes missing')
     proof['continents'], places = receipt(client, proof['continents']['source'])
     require(places.keys() == geo.CONTINENTS.keys() and all(
@@ -124,14 +138,20 @@ def refresh(client, approved):
     proof.update(geography_sha256=hashlib.sha256((WORK/'geography.json').read_bytes()).hexdigest(),
                  intake_sha256=hashlib.sha256(revised).hexdigest())
     dump(WORK/'geography-source.json', proof)
+    if countries:
+        summary=[dict(taxon_id=tid,place=k,name=countries[k]) for (tid,k),people in sorted(pooled.items())
+                 if len(people)>=2]
+        dump(WORK/'country-summary.json',dict(snapshot=proof['snapshot'],catalogue=proof['catalogue'],
+             geography_sha256=proof['geography_sha256'],threshold=2,groups=summary))
     dump(WORK/'changes.json', dict(scope='observation annotations only', changes=changes,
          observations=len(eligible), taxa=len(screen), published=len(records)-len(proof['blocked'])))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalogue',type=Path,help='Broad places projection of the reviewed places catalogue')
     parser.add_argument('--reviewed', type=Path, help='Explicitly reviewed [photo, field diff, timestamp] changes')
     args = parser.parse_args()
     reviewed = read(args.reviewed)['changes'] if args.reviewed else []
-    refresh(Client(), {pid: fields for pid,fields,_ in reviewed})
+    refresh(Client(), {pid: fields for pid,fields,_ in reviewed},args.catalogue)
 

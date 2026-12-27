@@ -94,7 +94,7 @@ def main() -> int:
         records = {r['source']: r for r in geo['observations']}
         projected = load(api, 'occurrences.jsonld')['@graph']
         allowed = {'@id', '@type', 'occurrenceID', 'taxonID', 'scientificName', 'recordedBy',
-                   'basisOfRecord', 'license', 'continent', 'month', 'lifeStage', 'sex'}
+                   'basisOfRecord', 'license', 'continent', 'month', 'lifeStage', 'sex','identificationRemarks'}
         check('api.occurrences', len(projected) == len(records) == len(geo['observations'])
               and {p['@id'] for p in projected} == records.keys()
               and all(set(p) <= allowed and p['@id'] == p['occurrenceID']

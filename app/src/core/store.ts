@@ -60,6 +60,14 @@ export async function load(): Promise<Dataset> {
     get<Atlas>('atlas.json'),
     get<Taxonomy>('taxonomy.json'),
   ]);
+  // Apply display and teaching limits before indexing the offline subset.
+  for(const item of media){
+    if(taxonomy.imageObservations?.[item.media_id]?.view==='trace'){
+      item.life_stage=null;
+      item.sex=null;
+    }
+    if(item.life_stage==='egg')item.sex=null;
+  }
   // Rebuild legacy exposure using the full catalogue before offline filtering.
   initializeLearning(media, quizzes);
   dataset = { taxa, media, quizzes, orders, morphology, atlas, taxonomy, manifest };

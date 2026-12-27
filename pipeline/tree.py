@@ -143,6 +143,19 @@ def build_tree(taxa, media):
     result = {"schema_version":1,"source":source,"nodes":list(nodes.values()), "families":read("family-key.json"), "genera":read("genus-key.json")}
     result["phylogeny"] = read("phylogeny.json")
     result["recordViews"] = []
+    notes = {}
+    photos = {m["media_id"]:m for m in media}
+    for row in json.loads((DATA/"review/observations.json").read_bytes()):
+        mid = "med:"+str(row["photo"])
+        require(mid in photos and mid not in notes and row["full"]==photos[mid]["files"]["full_sha256"]
+                and row["view"] in {"dorsal","lateral","ventral","frontal","oblique","uncertain","trace","egg"},
+                "invalid or stale image annotation "+mid)
+        notes[mid] = {k:v for k,v in row.items() if k in ("view","note","note_en")}
+    for hold in json.loads((DATA/"review/stage-holds.json").read_bytes()):
+        mid = hold["media"]
+        require(not photos[mid]["life_stage"] and not photos[mid]["adult_key"], "stage hold leaked")
+        notes.setdefault(mid, {"view":"uncertain"}).update(note=hold["note"], note_en=hold["note_en"])
+    result["imageObservations"] = notes
     for entry in json.loads((DATA/"intake/biodiversity-v0.7.json").read_bytes()):
         if entry.get("usage") != "source_lineage":
             continue

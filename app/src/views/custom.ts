@@ -32,6 +32,19 @@ export function customPractice(root:HTMLElement) {
   search.setAttribute('aria-label',search.placeholder);
   const selection=new Set(paths.keys());
   const nodes=ds.taxonomy.nodes.filter(n=>n.count>0);
+  const children=new Map<string,typeof nodes>();
+  const descendants=new Map<string,string[]>();
+  for(const node of nodes){
+    if(!node.parent)continue;
+    const branch=children.get(node.parent)??[];
+    branch.push(node);
+    children.set(node.parent,branch);
+  }
+  for(const [id,path] of paths)for(const n of path.values()){
+    const ids=descendants.get(n.id)??[];
+    ids.push(id);
+    descendants.set(n.id,ids);
+  }
   const rows:{box:HTMLInputElement;ids:string[]}[]=[];
   function sync(){
     scopeCount.textContent=selection.size+' / '+paths.size+' '+tr('种','species');
@@ -41,8 +54,8 @@ export function customPractice(root:HTMLElement) {
     }
   }
   function addBranch(id:string,parent:HTMLElement){
-    for(const n of nodes.filter(x=>x.parent===id)){
-      const ids=[...paths].filter(([,p])=>p.get(n.rank)?.id===n.id).map(([k])=>k);
+    for(const n of children.get(id)??[]){
+      const ids=descendants.get(n.id)??[];
       if(!ids.length)continue;
       const line=el('div','','scope-line'), box=el('input'), label=el('label');
       const title=[n.zh,n.name].filter(Boolean).join(' · ');

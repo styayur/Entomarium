@@ -96,9 +96,10 @@ export function sessionJournal():Journal{
     protectJournal=true;
     return {saved:[],history:[]};
   }
-  if(text===null)return {saved:[],history:[]};
+  if(text===null){protectJournal=false;return {saved:[],history:[]};}
   const data=parse(text);
   validateJournal(data);
+  protectJournal=false;
   return data;
 }
 
@@ -335,6 +336,10 @@ export function exportLearning(): string {
   const text=JSON.stringify(protectJournal && !unsavedJournal ? state : {...state,sessions});
   check(new TextEncoder().encode(text).length<=MAX_BACKUP_BYTES);
   return text;
+}
+
+export function partialJournalBackup(){
+  return protectJournal;
 }
 
 function backup(text: string): Backup {

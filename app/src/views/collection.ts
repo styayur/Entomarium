@@ -27,6 +27,20 @@ export function renderCollection(root: HTMLElement) {
   const favBtn = document.createElement('button'); favBtn.className = 'chip'; favBtn.textContent = '★ ' + s('collection');
   favBtn.setAttribute('aria-pressed', String(onlyFav));
   favBtn.addEventListener('click', () => { onlyFav = !onlyFav; favBtn.setAttribute('aria-pressed', String(onlyFav)); paint(); });
+  const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
+  const poses=new Map([['dorsal',tr('背面','Dorsal')],['lateral',tr('侧面','Lateral')],
+    ['frontal',tr('正面','Frontal')],['ventral',tr('腹面','Ventral')],['oblique',tr('斜向','Oblique')],
+    ['trace',tr('间接迹证','Trace only')],['egg',tr('卵或卵群','Eggs')],['uncertain',tr('角度未确认','Unresolved view')]]);
+  const filter=(label:string,options:Map<string,string>)=>{
+    const select=document.createElement('select');select.className='select';
+    select.setAttribute('aria-label',label);select.add(new Option(label,''));
+    for(const [value,name] of options)select.add(new Option(name,value));
+    select.onchange=()=>paint();toolbar.append(select);return select;
+  };
+  const pose=filter(tr('全部视角','All views'),poses);
+  const phase=filter(tr('全部虫态','All stages'),new Map([['adult',tr('成虫','Adult')],['larva',tr('幼虫','Larva')],
+    ['nymph',tr('若虫','Nymph')],['egg',tr('卵','Egg')],['pupa',tr('蛹','Pupa')],
+    ['teneral',tr('初羽化','Teneral')],['subimago',tr('亚成虫','Subimago')]]));
   toolbar.appendChild(favBtn);
   root.appendChild(toolbar);
 
@@ -73,6 +87,9 @@ export function renderCollection(root: HTMLElement) {
     });
     let list = query.trim() ? searchMedia(query, filterOrder || undefined) :
       filterOrder ? mediaByOrder(filterOrder) : ds.media;
+    const notes=ds.taxonomy.imageObservations;
+    if(pose.value)list=list.filter(m=>notes?.[m.media_id]?.view===pose.value);
+    if(phase.value)list=list.filter(m=>m.life_stage===phase.value&&notes?.[m.media_id]?.view!=='trace');
     if (onlyFav) list = list.filter(m=>isFavorite(m.media_id));
     status.textContent=list.length ? list.length+' '+t({'zh-CN':'张符合条件的图像',en:'matching photographs'}) :
       t({'zh-CN':'没有匹配的照片。试试学名、异名，或清除筛选。',en:'No matching photographs. Try a scientific name, synonym or clear the filters.'});
@@ -134,17 +151,53 @@ export function renderCollection(root: HTMLElement) {
       [s('family'), m.family || '—'],
       [m.species ? s('species') : t({'zh-CN':'记录名',en:'Record'}), display(m) + (m.common_zh ? ` (${m.common_zh})` : '')],
     ];
-    info.innerHTML = `<h3 class="sci">${display(m)}</h3>
-      ${(m.common_zh || m.common_en) ? `<p class="muted">${[m.common_zh, m.common_en].filter(Boolean).join(' / ')} <span class="faint micro">community-unverified</span></p>` : ''}
-      <table class="lin">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
-      ${diag ? `<div class="detail-diag"><span class="micro">形态 features</span><ul>${(getMode() === 'en' ? diag.features_en : diag.features_zh).map((f) => `<li>${f}</li>`).join('')}</ul></div>` : ''}
-      ${po ? `<p class="detail-prog"><span class="micro">${s('accuracy')} (${orderLabel(m.order, m.order_zh || m.order)})</span> <span class="score"></span></p>` : ''}
-      <div class="detail-src"><span class="micro">${s('source')} / ${s('license')}</span>
-        <div>· <a target="_blank" rel="noopener noreferrer" href="${m.source_page_url}">iNaturalist #${m.source_record_id}</a></div>
-        <div>· <a target="_blank" rel="noopener noreferrer" href="${m.license.url || ''}">${m.license.name} ${m.license.version}</a></div>
-        <div class="faint creator"></div>
-        <div class="faint mono">Input SHA256 ${m.integrity.sha256_original.slice(0, 16)}…</div>
-      </div>`;
+    function add<K extends keyof HTMLElementTagNameMap>(parent:HTMLElement,tag:K,text='',cls=''){
+      const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e;
+    }
+    add(info,'h3',display(m),'sci');
+    if(m.common_zh||m.common_en){
+      const p=add(info,'p',[m.common_zh,m.common_en].filter(Boolean).join(' / '),'muted');
+      add(p,'span',' community-unverified','faint micro');
+    }
+    const table=add(info,'table','','lin');
+    for(const [name,value] of rows){
+      const row=add(table,'tr');add(row,'th',name);add(row,'td',value);
+    }
+    const taxon=ds.taxonomy.nodes.find(n=>n.id===m.taxon_id);
+    if(m.species&&taxon?.status!=='aligned')
+      add(info,'p',t({'zh-CN':'来源用名，接受名仍待复核。',en:'Source name. Accepted usage under review.'}),'caveat');
+    const observations=ds.taxonomy.imageObservations;
+    const pose=observations?.[m.media_id]?.view;
+    if(pose)add(info,'p',poses.get(pose)??pose,'muted');
+    const alternatives=ds.media.filter(other=>other.taxon_id===m.taxon_id&&other.source_record_id!==m.source_record_id
+      &&observations?.[other.media_id]?.view!==pose);
+    if(m.species&&alternatives.length){
+      const next=alternatives[0],otherView=observations?.[next.media_id]?.view;
+      const link=add(info,'a',t({'zh-CN':'比较另一条观察',en:'Compare another record'})+
+        (otherView?' · '+poses.get(otherView):''),'btn');
+      link.href='#/morphology?media='+encodeURIComponent(m.media_id)+'&with='+encodeURIComponent(next.media_id);
+    }
+    if(diag){
+      const block=add(info,'div','','detail-diag');
+      add(block,'span',t({'zh-CN':'形态特征',en:'Features'}),'micro');
+      const ul=add(block,'ul');
+      for(const feature of getMode()==='en'?diag.features_en:diag.features_zh)add(ul,'li',feature);
+    }
+    if(po){
+      const progress=add(info,'p','','detail-prog');
+      add(progress,'span',s('accuracy')+' ('+orderLabel(m.order,m.order_zh||m.order)+') ','micro');
+      add(progress,'span','','score');
+    }
+    const src=add(info,'div','','detail-src');
+    add(src,'span',s('source')+' / '+s('license'),'micro');
+    for(const [url,label] of [[m.source_page_url,'iNaturalist #'+m.source_record_id],
+        [m.license.url||'',m.license.name+' '+m.license.version]]){
+      if(!url.startsWith('https://'))continue;
+      const a=add(add(src,'div','· '),'a',label);
+      a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    }
+    add(src,'div','','faint creator');
+    add(src,'div','Input SHA256 '+m.integrity.sha256_original.slice(0,16)+'…','faint mono');
     if(diag){
       const block=info.querySelector('.detail-diag')!;
       block.querySelectorAll('li').forEach((li,i)=>li.append(

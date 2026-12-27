@@ -26,6 +26,7 @@ export interface Ecology {
 }
 interface Observation {taxon_id:string;continent:number|null;month:number|null;source:string;license:string;observation:number;observer:string}
 export interface Geography {
+  countryAggregates?:{taxon_id:string;place:number;name:string}[];
   schema_version:1; observations:Observation[]; continents:Record<string,{name:string}>;
   licenses:Record<string,{url:string;name:string}>;
 }
@@ -136,7 +137,7 @@ function evidence(x:Entry,db:Ecology,refs:Record<string,Citation>,title:string){
     if(more?.startsWith('https://'))p.append(' · ',link(tr('核查文本','Reviewed text'),more));
     d.append(p);
   }
-  d.append(el('small',tr('代理交叉核查，未获专家签署','Cross-checked by agents, pending expert review')+' · '+db.evidence[x.id].anchor));
+  d.append(el('small',tr('AI 交叉复核，未经专家认证','AI cross-review, no expert certification')+' · '+db.evidence[x.id].anchor));
   item.append(el('h4',title),el('p',t(x.summary)),el('p',t(x.region),'muted'),d);
   return item;
 }
@@ -160,6 +161,20 @@ function subject(root:HTMLElement,db:Ecology,geo:Geography,id:string){
   const records=geo.observations.filter(r=>r.taxon_id===id);
   if(stageRecords().has(id))left.append(stageLink(id));
   distribution(left,geo,records);
+  const regions=geo.countryAggregates?.filter(r=>r.taxon_id===id);
+  if(regions?.length){
+    const evidence=el('details');
+    evidence.append(el('summary',tr('国家或地区观察汇总','Country or territory records')));
+    const list=el('ul');
+    for(const place of regions){
+      const row=el('li');
+      row.append(link(place.name,'https://www.inaturalist.org/places/'+place.place));
+      list.append(row);
+    }
+    evidence.append(list,el('small',tr('每项至少有两名观察者的可公开记录。采样不均，此表不代表自然分布或完整名录。',
+      'Each area has records by at least two public observers. Sampling is uneven. This list cannot establish native range or completeness.')));
+    left.append(evidence);
+  }
   const lessons=db.supplement.records.filter(x=>x.taxon_id===id);
   for(const x of lessons){
     const rec=x;

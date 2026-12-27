@@ -1,6 +1,7 @@
 """Build fresh, reproducible public archives from a clean checkout and verified dist."""
 import argparse
 from gzip import GzipFile
+from io import BytesIO
 import hashlib
 import json
 from pathlib import Path
@@ -15,21 +16,38 @@ def command(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True, encoding="utf-8").strip()
 
 
-def archive(dest, inputs, epoch):
+def archive(dest, inputs, epoch, *, inventory=False):
+    if len({n for n,_ in inputs}) != len(inputs):
+        raise ValueError("Duplicate archive path")
     with dest.open("xb") as output, GzipFile(fileobj=output, filename="", mode="wb", mtime=0) as gz:
         with tarfile.open(fileobj=gz, mode="w|") as tar:
+            items = []
             for name,path in sorted(inputs):
                 info = tarfile.TarInfo(name)
                 info.size = path.stat().st_size
                 info.mtime = epoch
                 with path.open("rb") as f:
                     tar.addfile(info, f)
+                if inventory:
+                    items.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {name}\n")
+            if inventory:
+                content = "".join(items).encode()
+                info = tarfile.TarInfo("SHA256SUMS.txt")
+                info.size, info.mtime = len(content), epoch
+                tar.addfile(info, BytesIO(content))
 
 
 def data_inputs(public):
     data = [("data/"+p.name,p) for p in (public/"data").glob("*.json")]
     data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
     data += [('api/v1/'+p.name,p) for p in (public/'api/v1').iterdir()]
+    data += [('morphology/'+name,ROOT/'data/morphology'/name)
+             for name in ('character-matrix.json','odontraits.json','pollinators.json')]
+    tax = ROOT/'data/taxonomy'
+    resources = json.loads((tax/'col-source.json').read_bytes())['sha256']
+    data += [('taxonomy/'+name,tax/name) for name in ['col-source.json', *resources]]
+    data += [('review/'+name,ROOT/'data/review'/name)
+             for name in ('observations.json','viewpoints.json','stage-holds.json')]
     data += [(p,ROOT/p) for p in ('pipeline/__init__.py','pipeline/graph.py','pipeline/exchange.py',
                                     'scripts/verify-open.py','examples/study.py','docs/OPEN-DATA.zh-CN.md',
                                     'CHANGELOG.md')]
@@ -68,10 +86,17 @@ def main():
     prefix = f"entomarium-v{version}-"
     epoch = int(command("git","show","-s","--format=%ct","HEAD"))
     subprocess.run([sys.executable,"scripts/verify-release.py"],cwd=ROOT,check=True)
+    report = out/(prefix+"acceptance.json")
     subprocess.run([sys.executable,"scripts/acceptance.py","--data",str(DIST/"data"),"--assets",str(DIST),
-                    "--label",args.sha,"--out",str(out/(prefix+"acceptance.json"))],cwd=ROOT,check=True)
+                    "--label",args.sha,"--out",str(report)],cwd=ROOT,check=True)
+    # Keep the actual check time in the CI log. The public receipt describes
+    # the source revision and archive paths, independent of the runner.
+    receipt = json.loads(report.read_bytes())
+    print("Acceptance executed at", receipt.pop("generated_at"))
+    receipt.update(source_commit_epoch=epoch, data_dir="dist/data", assets_dir="dist")
+    report.write_bytes((json.dumps(receipt,sort_keys=True,ensure_ascii=False,indent=2)+"\n").encode())
     archive(out/(prefix+"licenses.tar.gz"),credits(),epoch)
-    archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch)
+    archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch,inventory=True)
     dist = [("dist/"+p.relative_to(DIST).as_posix(),p) for p in DIST.rglob("*") if p.is_file()]
     archive(out/(prefix+"dist.tar.gz"),dist+credits(),epoch)
     files = sorted(out.iterdir())

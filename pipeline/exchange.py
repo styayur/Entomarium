@@ -62,15 +62,22 @@ def occurrences(tables):
                  "basisOfRecord": "HumanObservation", "scientificName": node["name"],
                  "taxonID": "https://www.inaturalist.org/taxa/" + node["id"].split(":")[1],
                  "recordedBy": r["observer"], "license": geo["licenses"][r["license"]]["url"]}
+        entry["identificationRemarks"] = ("Source name aligned with the Catalogue of Life snapshot"
+            if node["status"]=="aligned" else "Source usage only. Accepted name under review")
         if r["continent"] is not None:
             entry["continent"] = geo["continents"][str(r["continent"])]["name"]
         if r["month"] is not None:
             entry["month"] = r["month"]
+        if all(tables["taxonomy"].get("imageObservations",{}).get(m["media_id"],{}).get("view")=="trace"
+               for m in photos):
+            entry["identificationRemarks"] += ". Trace only. No individual stage or sex inferred."
+            result[oid] = entry
+            continue
         for field, term in (("life_stage", "lifeStage"), ("sex", "sex")):
             values = {m[field] for m in photos}
             if len(values) != 1:
                 raise ValueError("conflicting annotations " + oid)
-            if photos[0][field]:
+            if photos[0][field] and not (term=="sex" and photos[0]["life_stage"]=="egg"):
                 entry[term] = photos[0][field]
         result[oid] = entry
     return {"@context": {"@vocab": "http://rs.tdwg.org/dwc/terms/", "dwc": "http://rs.tdwg.org/dwc/terms/",

@@ -1,12 +1,13 @@
 """Apply a hash-bound visual review ledger to the frozen collection, offline."""
 from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import json
 from pathlib import Path
 import tempfile
 
 from . import config, intake
-from .harvest import read, REVIEW, ROOT
+from .harvest import benchmark_cases, read, REVIEW, ROOT
 from .intake import require, index, rows
 from .intake_stage import encode
 from .validation.quality import is_near_duplicate, sha256_bytes
@@ -24,7 +25,7 @@ def lines(records):
     return b''.join((json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n').encode() for x in records)
 
 
-def prepare(ledger):
+def prepare(ledger, *, stage=REVIEW, cache=ROOT):
     """Check the entire delta, including re-encoding, before touching tracked files."""
     tax = config.RELEASE_TAXA
     col = read(tax/'col-source.json')
@@ -40,18 +41,19 @@ def prepare(ledger):
     synonyms = [alias for group in read(tax/'col-synonyms.json').values() for alias in group]
     reserved_names = {alias['canonical'] for alias in synonyms}
     reserved_keys = {alias['key'] for alias in synonyms}
-    holdouts = read(config.DATA/'review/identification-v1.json')['cases']
+    holdouts = benchmark_cases()
     denied = {r['photo'] for r in read(src/'quarantine.json')['excluded'] + holdouts}
     observations.update(r['observation'] for r in holdouts)
     prior = rows(config.DERIVED/'media.jsonl') + rows(src/'additions.jsonl')
     prior_media = index(prior, 'source_photo_id')
-    hashes = [m['phash'] for m in prior]
+    hashes = [m['phash'] for m in prior] + [r['phash'] for r in holdouts]
     shas = {r['sha256_large'] for r in photos.values()} | {r['sha256'] for r in holdouts}
     chosen = []
     for pid, row in index(ledger, 'photo').items():
         require(type(pid) is int and row['decision'] in ('collection','hold')
                 and row.get('review') == 'agent_thumbnail', 'unknown decision')
         if row['decision'] != 'collection':
+            require(pid not in photos, 'cannot retract a released image via intake')
             continue
         if pid in photos:
             current = photos[pid]
@@ -60,7 +62,7 @@ def prepare(ledger):
                     and current['taxon']==row['taxon'] and files['full_sha256']==row['full']
                     and files['thumb_sha256']==row['thumb'], 'changed prior approval')
             continue
-        entry = read(REVIEW/f'candidate-{pid}.json')
+        entry = read(stage/f'candidate-{pid}.json')
         p,m,t,x = (entry[k] for k in ('photo','media','taxon','match'))
         tid = t['id']
         require(p['photo'] == pid and pid not in denied and p['observation'] not in observations
@@ -88,16 +90,9 @@ def prepare(ledger):
         sha = p['sha256_large']
         require(row['sha256'] == sha and sha not in shas and len(sha)==64 and
                 all(c in '0123456789abcdef' for c in sha), 'changed or duplicate input')
-        raw = (ROOT/'sha256'/sha).read_bytes()
-        require(sha256_bytes(raw) == sha and is_near_duplicate(m['phash'],hashes) is None, 'byte conflict')
-        with tempfile.TemporaryDirectory() as tmp:
-            expected = encode(p,raw,m['fetched_at'],Path(tmp))
-            require(m == expected and m['files']['full_sha256']==row['full']
-                    and m['files']['thumb_sha256']==row['thumb'], f'processing drift {pid}')
-        for role in ('full','thumb'):
-            path = Path(m['files'][role+'_webp'])
-            require(not (config.APP_ASSETS.parent/path).exists()
-                    and digest(REVIEW/path)==row[role], f'derivative conflict {pid}')
+        require(is_near_duplicate(m['phash'],hashes) is None, 'byte conflict')
+        require(m['files']['full_sha256']==row['full']
+                and m['files']['thumb_sha256']==row['thumb'], f'processing drift {pid}')
         chosen.append((p,m,t,x))
         names.add(t['name'])
         keys.add(usage['key'])
@@ -105,10 +100,28 @@ def prepare(ledger):
         observations.add(p['observation'])
         shas.add(sha)
         hashes.append(m['phash'])
+
+    def verify(item):
+        p,m,_,_ = item
+        pid,sha = p['photo'],p['sha256_large']
+        path = cache/'sha256'/sha
+        require(path.stat().st_size <= 16_000_000, 'excessive original')
+        raw = path.read_bytes()
+        require(sha256_bytes(raw) == sha, 'byte conflict')
+        with tempfile.TemporaryDirectory() as tmp:
+            expected = encode(p,raw,m['fetched_at'],Path(tmp))
+            require(m == expected, f'processing drift {pid}')
+        for role in ('full','thumb'):
+            path = Path(m['files'][role+'_webp'])
+            require(not (config.APP_ASSETS.parent/path).exists()
+                    and digest(stage/path)==m['files'][role+'_sha256'], f'derivative conflict {pid}')
+
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        list(workers.map(verify, chosen))
     return chosen
 
 
-def publish(chosen):
+def publish(chosen, *, stage=REVIEW):
     if not chosen:
         return
     src, tax = intake.ROOT, config.RELEASE_TAXA
@@ -126,7 +139,7 @@ def publish(chosen):
     for p,m,t,x in chosen:
         for role in ('full','thumb'):
             path = Path(m['files'][role+'_webp'])
-            files.append((REVIEW/path, config.APP_ASSETS.parent/path))
+            files.append((stage/path, config.APP_ASSETS.parent/path))
         m['review'] = dict(status='approved', approved_for=['index','collection'],
             reviewer='Entomarium automated checks and agent visual review',
             notes='Collection only. No expert redetermination or adult key approval.')
@@ -164,11 +177,16 @@ def publish(chosen):
     edits[tax/'col-source.json'] = data(col)
     backup = {p:p.read_bytes() for p in edits}
     copied = []
+
+    def copy_checked(pair):
+        original, target = pair
+        with target.open('xb') as dest:
+            copied.append(target)
+            dest.write(original.read_bytes())
+
     try:
-        for original, target in files:
-            with target.open('xb') as dest:
-                copied.append(target)
-                dest.write(original.read_bytes())
+        with ThreadPoolExecutor(max_workers=6) as workers:
+            list(workers.map(copy_checked, files))
         for path, content in edits.items():
             path.write_bytes(content)
     except BaseException:
@@ -183,9 +201,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('ledger', type=Path)
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--queue',type=Path)
     args = parser.parse_args()
-    selected = prepare(read(args.ledger))
+    stage = args.queue/'review' if args.queue else REVIEW
+    selected = prepare(read(args.ledger), stage=stage, cache=args.queue or ROOT)
     if args.write:
-        publish(selected)
+        publish(selected, stage=stage)
     print('Applied' if args.write else 'Prepared', len(selected))
 

@@ -12,6 +12,19 @@
     "scope": {
       "const": "recorded_observations"
     },
+    "countryAggregates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["taxon_id", "place", "name"],
+        "properties": {
+          "taxon_id": { "type": "string", "pattern": "^inat:[0-9]+$" },
+          "place": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
     "observations": {
       "type": "array",
       "items": {
@@ -88,6 +101,7 @@
     "evidence": {
       "type": "object",
       "properties": {
+        "catalogue": { "const": "https://www.inaturalist.org/places/inaturalist-places.csv.zip" },
         "checked": {
           "type": "string",
           "minLength": 1

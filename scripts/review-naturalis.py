@@ -17,7 +17,10 @@ def packet(folder):
     dataset=PUBLIC/'data'
     records={m['media_id']:m for m in read(dataset/'media.json')}
     nodes={n['id']:n for n in read(dataset/'taxonomy.json')['nodes']}
-    ledger=read(ROOT/'docs/audit/naturalis/visual-4.json')
+    ledger=[r for path in sorted((ROOT/'docs/audit/naturalis').glob('visual-*.json')) for r in read(path)]
+    expected={r['photo'] for r in read(ROOT/'data/intake/naturalis.json')}
+    if len({r['photo'] for r in ledger})!=len(ledger) or {r['photo'] for r in ledger if r['decision']=='collection'}!=expected:
+        raise ValueError('Incomplete or duplicated review ledger')
     rows=[]
     for item in ledger:
         if item['decision']!='collection':

@@ -31,16 +31,16 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     dest = out/f'entomarium-dev-{commit[:12]}-open-data.tar.gz'
-    package['archive'](dest,inputs,epoch)
+    package['archive'](dest,inputs,epoch,inventory=True)
     checksum = sha256(dest.read_bytes()).hexdigest()
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         repeat = root/'repeat.tar.gz'
-        package['archive'](repeat,inputs,epoch)
+        package['archive'](repeat,inputs,epoch,inventory=True)
         if sha256(repeat.read_bytes()).hexdigest()!=checksum:
             raise SystemExit('Non-reproducible archive')
         with tarfile.open(dest,'r:gz') as tar:
-            if tar.getnames()!=sorted(names) or any(not m.isfile() for m in tar):
+            if tar.getnames()!=sorted(names)+['SHA256SUMS.txt'] or any(not m.isfile() for m in tar):
                 raise SystemExit('Invalid archive inventory')
             tar.extractall(root/'extracted',filter='data')
         for name,p in inputs:
@@ -51,7 +51,7 @@ def main():
     if git('git','rev-parse','HEAD')!=commit or git('git','status','--porcelain'):
         raise SystemExit('Checkout changed during verification')
     (out/'SHA256SUMS.txt').write_bytes(f'{checksum}  {dest.name}\n'.encode())
-    print(commit,checksum,len(inputs),dest)
+    print(commit,checksum,len(inputs)+1,dest)
 
 
 if __name__ == '__main__':

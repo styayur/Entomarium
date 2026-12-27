@@ -75,3 +75,22 @@ test('evidence tasks cite the mark and persist after a reload',async({page})=>{
   await page.reload();
   await expect(page.getByText('Evidence review',{exact:true})).toBeVisible();
 });
+
+test('European measurements preserve uncertainty, stage and source boundaries',async({page})=>{
+  await page.goto('./#/key');
+  const panel=page.locator('.matrix-panel');
+  await panel.locator(':scope > summary').click();
+  const details=panel.locator('details').filter({hasText:'OdonTraits Europe'});
+  await details.locator('summary').click();
+  const size=details.locator('input').first();
+  await size.fill('55');
+  await expect(details.getByRole('link',{name:'Pantala flavescens'})).toBeVisible();
+  await expect(details.getByRole('link',{name:'Aeshna mixta'})).toHaveCount(0);
+  await details.locator('input').last().fill('1');
+  await expect(details.getByRole('link',{name:'Aeshna mixta'})).toBeVisible();
+  await details.locator('select').selectOption('exuvia_mm');
+  await size.fill('33');
+  await expect(details.getByRole('link',{name:'Pantala flavescens'})).toHaveCount(0);
+  await expect(details.getByRole('link',{name:'Aeshna mixta'})).toBeVisible();
+  await expect(panel.locator('.matrix-output details')).toHaveCount(0);
+});

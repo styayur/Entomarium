@@ -71,9 +71,18 @@ class EcologyTests(unittest.TestCase):
                for k in keys for x in d[k]]
         self.assertEqual(len(ids), len(set(ids)))
         result = ecology.build_ecology(self.media, self.tree, self.atlas)
-        self.assertEqual(set(result["evidence"]), set(ids))
+        regional=[r for r in result['facts'] if r['id'] not in ids]
+        self.assertEqual(len(regional),116)
+        for row in regional:
+            self.assertEqual(row['region']['en'],'Europe')
+            self.assertEqual(result['evidence'][row['id']]['digest'],ecology.digest(row))
+            self.assertTrue(set(row['sources']) <= {'odontraits','redlist_traits','safeguard'})
+            self.assertTrue(set(row['habitats']) <= result['habitats'].keys())
+        self.assertEqual(set(result["evidence"]), set(ids)|{r['id'] for r in regional})
         cycles = result["ontogeny"]["cycles"]
-        self.assertEqual(result["counts"], dict(counts, life_cycles=len(cycles),
+        self.assertEqual(result["counts"], dict(counts, life_cycles=len(cycles),ecology_sources=counts['ecology_sources']+3,
+                         ecology_species=len({r['taxon_id'] for r in result['facts']}),habitats=len(result['habitats']),
+                         ecology_facts=len(result['facts']),
                          stage_views=sum(len(c["views"]) for c in cycles)))
         media = copy.deepcopy(self.media)
         picked = cycles[0]["views"][0]
