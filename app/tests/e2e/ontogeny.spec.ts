@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+test('independent life-stage views, cited notes and a scoped ordering exercise',async({page})=>{
+  await page.goto('./#/ontogeny?taxon=inat:48484');
+  await page.locator('[data-lang=en]').click();
+  await page.locator('[data-stage=larva]').click();
+  await expect(page.locator('.cycle-view img').first()).toHaveAttribute('src',/159926870/);
+  await page.getByLabel('Compare stages',{exact:true}).selectOption('life.harmonia.pupa');
+  await expect(page.locator('.cycle-view')).toHaveCount(2);
+  await expect(page.locator('.cycle-view').last().locator('img').first()).toHaveAttribute('src',/51000922/);
+  await page.locator('.cycle-view summary').first().click();
+  await expect(page.locator('.cycle-view details a').first()).toHaveAttribute('href',/^https:/);
+  await page.getByText(/Life cycle practice/).click();
+  await page.selectOption('[name=format]','sequence');
+  await page.selectOption('[name=form]','incomplete');
+  await page.locator('.session-start').click();
+  await expect(page.locator('.session [role=status]')).toContainText('Only 0');
+  await page.selectOption('[name=form]','complete');
+  await page.locator('.session-start').click();
+  for(const label of ['Egg','Larva','Pupa','Adult'])await page.locator('.sequence-step').filter({hasText:label}).click();
+  await page.locator('.sequence-submit').click();
+  await expect(page.locator('[data-correct=true]')).toBeVisible();
+});

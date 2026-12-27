@@ -1,0 +1,295 @@
+{
+  "sources": {
+    "niph": {
+      "title": "Norwegian Institute of Public Health · Long-tailed silverfish",
+      "url": "https://www.fhi.no/en/pe/skadedyrveilederen/other-insects/long-tailed-silverfish/",
+      "section": "Appearance and development, figures 2–4"
+    },
+    "zygentoma": {
+      "title": "NC State · Zygentoma",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-zygentoma/",
+      "section": "Development and life history"
+    },
+    "ncroach": {
+      "title": "NC State · Biology and Behavior of the German Cockroach",
+      "url": "https://content.ces.ncsu.edu/biology-behavior-of-the-german-cockroach",
+      "section": "Life cycle, stages 1–3 and figures 3–7"
+    },
+    "ufbeetle": {
+      "title": "UF/IFAS · Popillia japonica",
+      "url": "https://ask.ifas.ufl.edu/publication/IN630",
+      "section": "Life cycle, larval instars and pupation"
+    }
+  },
+  "silverfish": {
+    "id": "life.silverfish",
+    "taxon_id": "inat:546132",
+    "scientific_name": "Ctenolepisma longicaudatum",
+    "sources": [
+      "niph",
+      "zygentoma"
+    ],
+    "stages": [
+      "egg",
+      "juvenile",
+      "adult"
+    ],
+    "metamorphosis": "ametabolous",
+    "summary": {
+      "zh-CN": "卵孵出小型幼体，逐渐长成无翅成虫，无蛹期。",
+      "en": "Eggs hatch into small juveniles that gradually grow into wingless adults without pupation."
+    },
+    "limit": {
+      "zh-CN": "挪威资料记录本种幼体。无变态的分型依据衣鱼目资料；成熟后仍可蜕皮。",
+      "en": "The Norwegian account describes the juveniles. Classification as ametabolous follows the order account. Moulting may continue in adults."
+    }
+  },
+  "notes": {
+    "inat:546132": [
+      {
+        "stage": "juvenile",
+        "sources": [
+          "niph"
+        ],
+        "summary": {
+          "zh-CN": "初期幼体缺鳞，颜色较浅。",
+          "en": "The youngest juveniles are pale and lack scales."
+        }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "niph"
+        ],
+        "summary": {
+          "zh-CN": "体表有鳞，灰色斑驳，尾丝长。",
+          "en": "Adults have mottled grey scales and long tail filaments."
+        }
+      }
+    ],
+    "inat:121237": [
+      {
+        "stage": "egg",
+        "sources": [
+          "ncroach"
+        ],
+        "summary": {
+          "zh-CN": "雌虫在腹末携带卵鞘，常接近孵化才释放。",
+          "en": "The female often carries the egg case at the abdominal tip until close to hatching."
+        }
+      },
+      {
+        "stage": "nymph",
+        "sources": [
+          "ncroach"
+        ],
+        "summary": {
+          "zh-CN": "常见五或六个若虫龄期，个体随蜕皮增大，尚无完整的翅。",
+          "en": "Typically five or six nymphal instars increase in size without full wings."
+        }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "ncroach"
+        ],
+        "summary": {
+          "zh-CN": "成虫具翅，雄虫通常比雌虫瘦、体色浅。形态存在重叠，照片性别仅用来源注释。",
+          "en": "Adults have wings. Males tend to be slimmer and paler than females. These traits overlap. Only source annotations supply photo sex."
+        }
+      }
+    ],
+    "inat:67760": [
+      {
+        "stage": "larva",
+        "sources": [
+          "ufbeetle"
+        ],
+        "summary": {
+          "zh-CN": "幼虫共三龄。秋季许多个体达到三龄，入土越冬，翌春回到根部取食。",
+          "en": "Three larval instars. Many reach the third by autumn, overwinter in soil and resume feeding at roots in spring."
+        }
+      },
+      {
+        "stage": "pupa",
+        "sources": [
+          "ufbeetle"
+        ],
+        "summary": {
+          "zh-CN": "通常在近地表的土壤内化蛹，季节进程随气候变化。",
+          "en": "Pupation usually occurs in soil near the surface. Seasonal timing varies with climate."
+        }
+      }
+    ],
+    "inat:48484": [
+      {
+        "stage": "larva",
+        "sources": [
+          "umharmonia"
+        ],
+        "summary": {
+          "zh-CN": "依次经历四个幼虫龄期，第四龄结束后化蛹。",
+          "en": "Four larval instars precede pupation."
+        }
+      }
+    ],
+    "inat:81923": [
+      {
+        "stage": "nymph",
+        "sources": [
+          "ufhaly"
+        ],
+        "summary": {
+          "zh-CN": "部分初孵若虫聚集在卵块附近，蜕皮后分散取食。",
+          "en": "Newly hatched nymphs may cluster by the eggs before moulting and dispersing to feed."
+        }
+      }
+    ],
+    "inat:55719": [
+      {
+        "stage": "larva",
+        "sources": [
+          "ufdrone2"
+        ],
+        "summary": {
+          "zh-CN": "三个幼虫龄期，幼虫生活在水中。",
+          "en": "The aquatic larval stage contains three instars."
+        }
+      }
+    ]
+  },
+  "views": [
+    {
+      "taxon_id": "inat:48484",
+      "media_id": "med:51000922",
+      "stage": "pupa",
+      "sha256": "ee9fd52d5edc9b817e32a392d25db13e90e988ba025feee4b3bbc60edf839c8f"
+    },
+    {
+      "taxon_id": "inat:48484",
+      "media_id": "med:534957063",
+      "stage": "pupa",
+      "sha256": "9d0338bb9d5170475ff07310c664d73194f6957ee2525b9cf86ff378f826a0e9"
+    },
+    {
+      "taxon_id": "inat:48548",
+      "media_id": "med:76175304",
+      "stage": "pupa",
+      "sha256": "a8b2226fd0be767187e8b9593d8a264fe41f28a16bb166ab618f6bf60e0b863e"
+    },
+    {
+      "taxon_id": "inat:51702",
+      "media_id": "med:107976532",
+      "stage": "pupa",
+      "sha256": "c106353e0fe184fbfc26b68f4b445de82833ee448da70a0cb2897b13e1e1aa54"
+    },
+    {
+      "taxon_id": "inat:48484",
+      "media_id": "med:159926870",
+      "stage": "larva",
+      "sha256": "4bdc7c389c34df2f516e83ea04f3623098a274e040e10ca70be41d5784e0c509"
+    },
+    {
+      "taxon_id": "inat:48548",
+      "media_id": "med:3347095",
+      "stage": "larva",
+      "sha256": "c5c2e741930ed75e19dab4d5a154ae5097aae45fe1341b006c888dc0bad7bb15"
+    },
+    {
+      "taxon_id": "inat:51702",
+      "media_id": "med:293906568",
+      "stage": "larva",
+      "sha256": "2a4a4d66c1e4d25ba8af8d89d729c51b4c96c7c412de4e96336183e9b2e20bdf"
+    },
+    {
+      "taxon_id": "inat:67760",
+      "media_id": "med:241875206",
+      "stage": "larva",
+      "sha256": "5d24b2984baad5a202d4d27ed6a04d19ae30a97dfc223eaa583efc4c04b86b42"
+    },
+    {
+      "taxon_id": "inat:67760",
+      "media_id": "med:28109213",
+      "stage": "larva",
+      "sha256": "1fff638b4be82d79097fe67e6a391153cb94d71bb7d6332ba4b6a92e00d108f8"
+    },
+    {
+      "taxon_id": "inat:81923",
+      "media_id": "med:50310926",
+      "stage": "nymph",
+      "sha256": "a123087330d873b732f201d26673963dda01a509b0ae0022c45f6cde47f674c0"
+    },
+    {
+      "taxon_id": "inat:82231",
+      "media_id": "med:370205124",
+      "stage": "nymph",
+      "sha256": "6036d0d802e74f622529fdb89634b5e5101c6fcc505c97920b71de813da0ffde"
+    },
+    {
+      "taxon_id": "inat:82231",
+      "media_id": "med:778169714",
+      "stage": "nymph",
+      "sha256": "3755f4d02345606cf18e44c5c18b03840268bc789ecea5084e4e18e5116529bf"
+    },
+    {
+      "taxon_id": "inat:121237",
+      "media_id": "med:523760673",
+      "stage": "nymph",
+      "sha256": "7ec279ae7e2036cfe2cd60763d4ef2c14a1e18c8d99c94e2059fe3fe6223d83a"
+    },
+    {
+      "taxon_id": "inat:51702",
+      "media_id": "med:117983040",
+      "stage": "egg",
+      "sha256": "7d937fe2cfa0b9d379fc1faaff0a3de0b9a66aa866a066805bae7f761670de9e"
+    },
+    {
+      "taxon_id": "inat:67760",
+      "media_id": "med:146417702",
+      "stage": "egg",
+      "sha256": "ea3e036c720e29e44d6d0f3c3f67f2afced90fe166826cff18c738586950a925"
+    },
+    {
+      "taxon_id": "inat:81923",
+      "media_id": "med:219745011",
+      "stage": "egg",
+      "sha256": "9d55c1e760b915496365bbedc76519b45fe499263a79ca7071b54cfdd0f02e4b"
+    },
+    {
+      "taxon_id": "inat:48484",
+      "media_id": "med:550380119",
+      "stage": "adult",
+      "sha256": "d2cd461f046a0453c34983944750b9ab6f6ba5a0f8e6e9b6728ae9e8a674cb7d"
+    },
+    {
+      "taxon_id": "inat:51702",
+      "media_id": "med:375875478",
+      "stage": "adult",
+      "sha256": "cf7d322b3056107f46ed0d02ff237ae4da871a09e9f14ccfb2c8da0ec43adeb3"
+    },
+    {
+      "taxon_id": "inat:55719",
+      "media_id": "med:294431071",
+      "stage": "adult",
+      "sha256": "65d670b14e56a595d38dd5949a2ae1ca99314b0b9339ceeb4b1a921956032639"
+    },
+    {
+      "taxon_id": "inat:67760",
+      "media_id": "med:24740020",
+      "stage": "adult",
+      "sha256": "287b3d3b66dbaddbdd811be17d081100ad8dcaa508cc2ac5e599a0c48dda28b3"
+    },
+    {
+      "taxon_id": "inat:81923",
+      "media_id": "med:567586624",
+      "stage": "adult",
+      "sha256": "126f23c9914473ea636d88b63ec415105c0c08f99dd15e6be78ab1b2c92bd25a"
+    },
+    {
+      "taxon_id": "inat:121237",
+      "media_id": "med:465310060",
+      "stage": "adult",
+      "sha256": "a76b0ca8de5056f78dcef593c38c1e6f95c185e171ac8b1a4f77888f05635598"
+    }
+  ]
+}

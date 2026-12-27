@@ -173,5 +173,8 @@ def build_ecology(media, tree, atlas):
             evidence[r["id"]]=dict(status="cross_checked",anchor=r["anchor"],
                                    confidence="source_report",digest=r["sha256"])
     supplement=dict(supplement,status="cross_checked")
-    return dict(accounts,supplement=supplement,evidence=evidence,counts=counts)
+    from .development import ontogeny
+    development = ontogeny(supplement, tree, media)
+    counts.update(life_cycles=len(development["cycles"]),stage_views=sum(len(r["views"]) for r in development["cycles"]))
+    return dict(accounts,supplement=supplement,evidence=evidence,counts=counts,ontogeny=development)
 

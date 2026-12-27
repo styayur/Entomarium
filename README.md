@@ -1,4 +1,4 @@
-# Entomarium · Biodiversity
+# Entomarium · Ontogeny
 
 [Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Session presets and recent scores stay local and are separate from the portable learning backup.
 
@@ -11,6 +11,8 @@ Open [Specimen study](https://styayur.github.io/Entomarium/#/study) to keep one 
 The current collection covers 25 orders, 122 families, 289 genera and 329 photographed species. Its 828 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Reviewed accounts cover 80 species.
 
 See the [Biodiversity intake](docs/BIODIVERSITY.zh-CN.md) for licence screening and collection updates.
+
+Explore [life history](https://styayur.github.io/Entomarium/#/ontogeny) for nine species. Compare separate observations or try a stage or ordering exercise. Each view has an observation annotation and each sequence has a species citation. See [development evidence](data/ecology/development.json) and the [source records](data/ecology/supplement.json).
 
 Explore **Ecology** to filter by habitat or recorded continent. Read the source and life stage for each account before trying a field exercise. The [review](docs/audit/ecology-v0.5.zh-CN.md) distinguishes published claims from the [observation sample](docs/audit/geography-v0.5.zh-CN.md).
 

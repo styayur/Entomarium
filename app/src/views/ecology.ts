@@ -18,6 +18,7 @@ interface Account extends Entry {
 interface Taxon {taxon_id:string; scientific_name:string}
 interface Relation extends Entry {from:Taxon;to:Taxon}
 export interface Ecology {
+  ontogeny:import('../core/cycles').Development;
   schema_version:1; sources:Record<string,Citation>; facts:Account[]; relationships:Relation[];
   habitats:Record<string,Text>; supplement:Omit<Supplement,'records'> & {records:Account[]};
   evidence: Record<string,{anchor:string|string[];status:string}>;
@@ -254,7 +255,7 @@ function browse(root:HTMLElement,db:Ecology,geo:Geography){
 }
 export function renderEcology(root:HTMLElement){
   const holder=el('section',tr('读取资料…','Loading field notes…'),'ecology');
-  root.append(holder);
+  root.append(link(tr('生命周期与虫态','Life cycles and stages')+' →','#/ontogeny'),holder);
   const p=new URLSearchParams(location.hash.split('?')[1]);
   Promise.all([verifiedData<Ecology>('ecology'),verifiedData<Geography>('geography')]).then(([db,geo])=>{
     if(!holder.isConnected)return;

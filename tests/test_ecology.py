@@ -54,7 +54,14 @@ class EcologyTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         result = ecology.build_ecology(self.media, self.tree, self.atlas)
         self.assertEqual(set(result["evidence"]), set(ids))
-        self.assertEqual(result["counts"], counts)
+        cycles = result["ontogeny"]["cycles"]
+        self.assertEqual(result["counts"], dict(counts, life_cycles=len(cycles),
+                         stage_views=sum(len(c["views"]) for c in cycles)))
+        media = copy.deepcopy(self.media)
+        picked = cycles[0]["views"][0]
+        next(m for m in media if m["media_id"] == picked["media_id"])["life_stage"] = None
+        with self.assertRaisesRegex(ValueError, "stage evidence drift"):
+            ecology.build_ecology(media, self.tree, self.atlas)
         self.assertNotIn("held", result)
         self.assertEqual(result["supplement"]["status"], "cross_checked")
 
