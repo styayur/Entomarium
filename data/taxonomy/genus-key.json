@@ -1,0 +1,39 @@
+[
+  {
+    "family": "Coccinellidae",
+    "left": {
+      "media_id": "med:777821460",
+      "image_sha256": "f598580faa5ee2a4a36e212180a9e6075a00dcffd2a6f44ed89c4915e9780c47",
+      "features": {
+        "zh-CN": "这张图的黑色鞘翅上各有一块红斑。",
+        "en": "Each dark elytron carries a red patch in this view."
+      },
+      "genus": "Harmonia",
+      "species": "Harmonia axyridis"
+    },
+    "right": {
+      "media_id": "med:777824369",
+      "image_sha256": "881875224e8982463a06c248c151f99eb5a193d357cd485e5471177e7467ea4a",
+      "features": {
+        "zh-CN": "这张图的红色鞘翅上散布黑斑，近基部可见浅色。",
+        "en": "Black spots lie on red wing covers, with a pale area near their base in this view."
+      },
+      "genus": "Coccinella",
+      "species": "Coccinella septempunctata"
+    },
+    "limit": {
+      "zh-CN": "只对照两张成虫照片。异色瓢虫也有红底黑斑型。若不是图中型态或无法核对，停在科级。",
+      "en": "Compare only these photographed adults. Harmonia axyridis also has red forms with black spots. Retain the family if the pattern is uncertain."
+    },
+    "sources": [
+      {
+        "title": "UF/IFAS · Harmonia axyridis",
+        "url": "https://ask.ifas.ufl.edu/publication/IN361"
+      },
+      {
+        "title": "Animal Diversity Web · Coccinella septempunctata",
+        "url": "https://animaldiversity.org/accounts/Coccinella_septempunctata/"
+      }
+    ]
+  }
+]

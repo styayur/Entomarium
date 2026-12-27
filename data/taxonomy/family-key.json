@@ -293,5 +293,42 @@
         "url": "https://northinlet.sc.edu/wp-content/uploads/2022/03/Dragonfly-field-guide.pdf#page=7"
       }
     ]
+  },
+  {
+    "id": "family:neuroptera",
+    "order": "Neuroptera",
+    "confidence": "moderate",
+    "left": {
+      "media_id": "med:777423970",
+      "image_sha256": "a08d01b19fd0a4a61b7838a9f6f56c6156c32711d2813f985ae120b5a1af33c1",
+      "features": {
+        "zh-CN": "头后有细长的前胸，粗大的前足在头旁折叠，翅脉成网。",
+        "en": "Look for a long prothorax and thick grasping forelegs folded by the head, with a network of wing veins."
+      },
+      "family": "Mantispidae"
+    },
+    "right": {
+      "media_id": "med:776832622",
+      "image_sha256": "3b6366fd246fe1d83127355489bf395c1a012be37934239ca442aafb0643620a",
+      "features": {
+        "zh-CN": "前胸短，前足纤细，透明翅上有密集的网状脉。",
+        "en": "A short prothorax and slender forelegs accompany a dense network of veins on clear wings."
+      },
+      "family": "Chrysopidae"
+    },
+    "limit": {
+      "zh-CN": "仅限这两个脉翅目代表型。绿色本身不能区分草蛉与其他类群。",
+      "en": "Restricted to these two neuropteran forms. Body colour alone is unreliable."
+    },
+    "sources": [
+      {
+        "title": "UF/IFAS · Mantidflies",
+        "url": "https://entnemdept.ufl.edu/projex/gallery/dl/beneficial_arthropods_predators/text/mantidflies.htm"
+      },
+      {
+        "title": "UC IPM · Green lacewings",
+        "url": "https://ipm.ucanr.edu/natural-enemies/green-lacewings/"
+      }
+    ]
   }
 ]

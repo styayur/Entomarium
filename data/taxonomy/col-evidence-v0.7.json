@@ -1,0 +1,35 @@
+{
+  "url": "https://api.gbif.org/v2/species/match?scientificName=Usazoros+hubbardi&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&rank=SPECIES&class=Insecta&verbose=true",
+  "doi": "10.48580/dgyy9",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "Usazoros hubbardi",
+  "classification": {
+    "domain": "Eukaryota",
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "subphylum": "Hexapoda",
+    "class": "Insecta",
+    "order": "Zoraptera",
+    "family": "Zorotypidae",
+    "subfamily": "Zorotypinae",
+    "genus": "Usazoros",
+    "species": "Usazoros hubbardi"
+  },
+  "usage": {
+    "key": "8N2QQ",
+    "name": "Usazoros hubbardi (Caudell, 1918)",
+    "canonicalName": "Usazoros hubbardi",
+    "authorship": "(Caudell, 1918)",
+    "rank": "SPECIES",
+    "code": "ZOOLOGICAL",
+    "status": "ACCEPTED",
+    "genericName": "Usazoros",
+    "specificEpithet": "hubbardi",
+    "type": "SCIENTIFIC",
+    "formattedName": "<i>Usazoros</i> <i>hubbardi</i> (Caudell, 1918)"
+  },
+  "exact": true,
+  "checked": "2026-12-27T05:51:01.631510+00:00",
+  "taxon": 1371569,
+  "registry_checked": "2026-12-27T05:50:58.902407+00:00"
+}

@@ -34,7 +34,7 @@ CANON_ORDERS = {"Blattodea","Coleoptera","Dermaptera","Diptera","Hemiptera","Hym
                 "Lepidoptera","Mantodea","Neuroptera","Odonata","Orthoptera","Phasmatodea"}
 
 ADDITIONAL_ORDERS = {"Trichoptera","Ephemeroptera","Psocodea","Plecoptera","Megaloptera","Mecoptera",
-                     "Zygentoma","Thysanoptera","Raphidioptera","Embioptera","Siphonaptera","Strepsiptera"}
+                     "Zygentoma","Thysanoptera","Raphidioptera","Embioptera","Siphonaptera","Strepsiptera","Zoraptera"}
 CHECKS: list[dict] = []
 MEAS: dict = {}
 

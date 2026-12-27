@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": "iNaturalist",
   "snapshot": "2026-12-26T17:53:59+00:00",
-  "geography_sha256": "87c52ad54cc3d018a6c2f843d288804150a953dc3a42118e27edfe9cfe25d891",
-  "intake_sha256": "2b3bc18d527d023bb3ee6fde28751b52038e84b0328e4d891594e55c8496c4dc",
+  "geography_sha256": "6a36a2d8042082502dda0cc616fecdd471db74c97d054fba36ce3857e7fc8b2b",
+  "intake_sha256": "82e6fddb6be6aeb64ff03b739b1b581cb5519cdc36cd9a1cd744a0406329d95e",
   "catalogue": {
     "source": "https://www.inaturalist.org/places/inaturalist-places.csv.zip",
     "checked": "2026-12-26T17:38:46+00:00",
@@ -1086,6 +1086,171 @@
     ],
     "421888019": [
       "conservation_review"
+    ],
+    "149786156": [
+      "pending_screening"
+    ],
+    "306514954": [
+      "pending_screening"
+    ],
+    "173536976": [
+      "pending_screening"
+    ],
+    "362670075": [
+      "pending_screening"
+    ],
+    "294190932": [
+      "pending_screening"
+    ],
+    "232961050": [
+      "pending_screening"
+    ],
+    "93815257": [
+      "pending_screening"
+    ],
+    "279044705": [
+      "pending_screening"
+    ],
+    "52701761": [
+      "pending_screening"
+    ],
+    "97703101": [
+      "pending_screening"
+    ],
+    "11988477": [
+      "pending_screening"
+    ],
+    "5500667": [
+      "pending_screening"
+    ],
+    "250746681": [
+      "pending_screening"
+    ],
+    "110489880": [
+      "pending_screening"
+    ],
+    "197012437": [
+      "pending_screening"
+    ],
+    "345431528": [
+      "pending_screening"
+    ],
+    "265796377": [
+      "pending_screening"
+    ],
+    "36201061": [
+      "pending_screening"
+    ],
+    "66690275": [
+      "pending_screening"
+    ],
+    "418892847": [
+      "pending_screening"
+    ],
+    "256584606": [
+      "pending_screening"
+    ],
+    "185260687": [
+      "pending_screening"
+    ],
+    "190651083": [
+      "pending_screening"
+    ],
+    "102156152": [
+      "pending_screening"
+    ],
+    "328161778": [
+      "pending_screening"
+    ],
+    "259705370": [
+      "pending_screening"
+    ],
+    "199716107": [
+      "pending_screening"
+    ],
+    "284083481": [
+      "pending_screening"
+    ],
+    "148723723": [
+      "pending_screening"
+    ],
+    "32512211": [
+      "pending_screening"
+    ],
+    "297060446": [
+      "pending_screening"
+    ],
+    "48021550": [
+      "pending_screening"
+    ],
+    "66911574": [
+      "pending_screening"
+    ],
+    "96104635": [
+      "pending_screening"
+    ],
+    "2922882": [
+      "pending_screening"
+    ],
+    "169520569": [
+      "pending_screening"
+    ],
+    "141218990": [
+      "pending_screening"
+    ],
+    "18391241": [
+      "pending_screening"
+    ],
+    "32098032": [
+      "pending_screening"
+    ],
+    "209199282": [
+      "pending_screening"
+    ],
+    "421975055": [
+      "pending_screening"
+    ],
+    "291117932": [
+      "pending_screening"
+    ],
+    "50935892": [
+      "pending_screening"
+    ],
+    "72370855": [
+      "pending_screening"
+    ],
+    "88722075": [
+      "pending_screening"
+    ],
+    "129317931": [
+      "pending_screening"
+    ],
+    "306466708": [
+      "pending_screening"
+    ],
+    "109338570": [
+      "pending_screening"
+    ],
+    "305270481": [
+      "pending_screening"
+    ],
+    "212700015": [
+      "pending_screening"
+    ],
+    "48571043": [
+      "pending_screening"
+    ],
+    "169808391": [
+      "pending_screening"
+    ],
+    "16441957": [
+      "pending_screening"
+    ],
+    "314253397": [
+      "pending_screening"
+    ],
+    "259235454": [
+      "pending_screening"
     ]
   },
   "screening": {

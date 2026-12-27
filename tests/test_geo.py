@@ -23,7 +23,7 @@ class GeographyTests(unittest.TestCase):
         blocked = set(map(int, self.proof["blocked"]))
         self.assertEqual(len(ids), len(items))
         self.assertEqual(ids, whole - blocked)
-        self.assertEqual(self.public["counts"], dict(total=600, published=314, withheld=286,
+        self.assertEqual(self.public["counts"], dict(total=len(whole), published=314, withheld=len(blocked),
                                                     continent=311, month=314))
         self.assertEqual(Counter(r["license"] for r in items), {"cc-by": 215, "cc0": 99})
         self.assertEqual(len({r["taxon_id"] for r in items}), 202)

@@ -505,8 +505,8 @@
         "en": "A spiny foreleg folds to grip prey between opposing surfaces."
       },
       "limit": {
-          "zh-CN": "螳蛉也有捕捉足。头和前胸的形状仍可能误导，需另查翅缘的分叉脉。",
-          "en": "Mantisflies also have grasping forelegs. Head and prothorax shape can mislead. Check for forked veins along the wing margin."
+        "zh-CN": "螳蛉也有捕捉足。头和前胸的形状仍可能误导，需另查翅缘的分叉脉。",
+        "en": "Mantisflies also have grasping forelegs. Head and prothorax shape can mislead. Check for forked veins along the wing margin."
       },
       "positive": {
         "zh-CN": "螳螂合拢的带刺前足",
@@ -892,8 +892,8 @@
       ],
       "group": "antennae",
       "scope": {
-          "zh-CN": "典型成虫及若虫",
-          "en": "Typical adults and nymphs"
+        "zh-CN": "典型成虫及若虫",
+        "en": "Typical adults and nymphs"
       },
       "definition": {
         "zh-CN": "头部成对的感觉附肢，常用于感知气味。",
@@ -915,8 +915,8 @@
       "sources": [
         "ant",
         "head",
-          "mouth",
-          "stage"
+        "mouth",
+        "stage"
       ],
       "verification": "source-checked",
       "confidence": "teaching"
@@ -5117,6 +5117,636 @@
       ],
       "verification": "source-checked",
       "confidence": "teaching"
+    },
+    {
+      "id": "carina",
+      "name": {
+        "zh-CN": "脊突",
+        "en": "Carina"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "表面隆起的一道线状棱。",
+        "en": "Elevated line tracing a ridge across a surface."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "凸棱",
+        "en": "Raised edge"
+      },
+      "negative": {
+        "zh-CN": "凹槽",
+        "en": "Recessed channel"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "sulcus",
+      "name": {
+        "zh-CN": "沟",
+        "en": "Sulcus"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "沿表面延伸的下陷带。",
+        "en": "A channel below the surrounding surface."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "凹槽",
+        "en": "Recessed channel"
+      },
+      "negative": {
+        "zh-CN": "凸棱",
+        "en": "Raised edge"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "fovea",
+      "name": {
+        "zh-CN": "深窝",
+        "en": "Fovea"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "边界清楚，向内凹陷的深坑。",
+        "en": "A sharply bounded pit drops into the cuticle."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "有陡壁的凹坑",
+        "en": "Steep-sided pit"
+      },
+      "negative": {
+        "zh-CN": "孤立小突起",
+        "en": "Isolated bump"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "tubercle",
+      "name": {
+        "zh-CN": "小瘤突",
+        "en": "Tubercle"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "小而局限的凸起，顶部可圆或呈锥形。",
+        "en": "A localized bump with a rounded or cone-shaped summit."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "孤立小突起",
+        "en": "Isolated bump"
+      },
+      "negative": {
+        "zh-CN": "有陡壁的凹坑",
+        "en": "Steep-sided pit"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "emarginate",
+      "name": {
+        "zh-CN": "凹缘",
+        "en": "Emarginate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "外缘向内缺入，形成浅口或切迹。",
+        "en": "A notch interrupts the outline and points inward."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "内凹的端缘",
+        "en": "Notched end"
+      },
+      "negative": {
+        "zh-CN": "平截末端",
+        "en": "Squared tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "truncate",
+      "name": {
+        "zh-CN": "截形",
+        "en": "Truncate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "末端像被横向截去，留下平直边缘。",
+        "en": "The tip ends abruptly in a straight cross edge."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "平截末端",
+        "en": "Squared tip"
+      },
+      "negative": {
+        "zh-CN": "内凹的端缘",
+        "en": "Notched end"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "bifurcate",
+      "name": {
+        "zh-CN": "二叉形",
+        "en": "Bifurcate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "一条结构在末端分成两支。",
+        "en": "One structure divides into two branches."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "分叉的端部",
+        "en": "Forked end"
+      },
+      "negative": {
+        "zh-CN": "逐渐收尖的末端",
+        "en": "Tapered point"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "acuminate",
+      "name": {
+        "zh-CN": "渐尖形",
+        "en": "Acuminate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "轮廓逐步变窄直至尖端。",
+        "en": "The outline narrows gradually to a point."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "逐渐收尖的末端",
+        "en": "Tapered point"
+      },
+      "negative": {
+        "zh-CN": "分叉的端部",
+        "en": "Forked end"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "rugose",
+      "name": {
+        "zh-CN": "皱纹状",
+        "en": "Rugose"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "表面有起伏的褶皱。",
+        "en": "Uneven folds give the surface a wrinkled texture."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "多条皱褶",
+        "en": "Series of wrinkles"
+      },
+      "negative": {
+        "zh-CN": "细密刻划纹",
+        "en": "Hairline scratches"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "aciculate",
+      "name": {
+        "zh-CN": "针划纹状",
+        "en": "Aciculate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "甲虫外部形态描述",
+        "en": "Describing beetle surfaces"
+      },
+      "definition": {
+        "zh-CN": "表面密布极细的划痕状纹理。",
+        "en": "Very fine linear marks resemble needle scratches."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "细密刻划纹",
+        "en": "Hairline scratches"
+      },
+      "negative": {
+        "zh-CN": "多条皱褶",
+        "en": "Series of wrinkles"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "tergite",
+      "name": {
+        "zh-CN": "背板",
+        "en": "Tergite"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "体节背侧的硬化片。",
+        "en": "The hardened plate on the dorsal face of a segment."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "腹节背面的硬片",
+        "en": "Dorsal abdominal plate"
+      },
+      "negative": {
+        "zh-CN": "腹节下方的硬片",
+        "en": "Ventral abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "sternite",
+      "name": {
+        "zh-CN": "腹板",
+        "en": "Sternite"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "体节腹侧的硬化片。",
+        "en": "The hardened plate on the ventral face of a segment."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "腹节下方的硬片",
+        "en": "Ventral abdominal plate"
+      },
+      "negative": {
+        "zh-CN": "腹节背面的硬片",
+        "en": "Dorsal abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "hypopygium",
+      "name": {
+        "zh-CN": "下生殖板",
+        "en": "Hypopygium"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "蚁腹部最末一片腹板。",
+        "en": "The last ventral abdominal plate in ants."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "腹末下方的板",
+        "en": "Terminal ventral plate"
+      },
+      "negative": {
+        "zh-CN": "腹节背面的硬片",
+        "en": "Dorsal abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "acidopore",
+      "name": {
+        "zh-CN": "泌酸孔",
+        "en": "Acidopore"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "蚁亚科腹末排放蚁酸的开口。",
+        "en": "An opening for acid discharge at the abdominal tip in formicine ants."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "蚁酸喷出口",
+        "en": "Acid outlet"
+      },
+      "negative": {
+        "zh-CN": "腹节背面的硬片",
+        "en": "Dorsal abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "propodeal_spine",
+      "name": {
+        "zh-CN": "并胸腹节刺",
+        "en": "Propodeal spine"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "自并胸腹节伸出的刺突。",
+        "en": "A spine projecting from the propodeum."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "并胸腹节的尖突",
+        "en": "Propodeal projection"
+      },
+      "negative": {
+        "zh-CN": "腹节下方的硬片",
+        "en": "Ventral abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "metanotal_groove",
+      "name": {
+        "zh-CN": "后胸背沟",
+        "en": "Metanotal groove"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "位于中胸背板与并胸腹节间的横向凹陷。",
+        "en": "A transverse depression between the mesonotum and propodeum."
+      },
+      "limit": {
+        "zh-CN": "先确定体节与背腹方向。局部遮挡时保留疑问。",
+        "en": "Locate the segment and orient the body first. Leave concealed structures unresolved."
+      },
+      "positive": {
+        "zh-CN": "中胸背板后方的凹沟",
+        "en": "Groove behind the mesonotum"
+      },
+      "negative": {
+        "zh-CN": "腹节下方的硬片",
+        "en": "Ventral abdominal plate"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "reticulate",
+      "name": {
+        "zh-CN": "网纹状",
+        "en": "Reticulate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "多条表面纹路相接并围成网格。",
+        "en": "Linked elements of the surface sculpture enclose a mesh."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "围成小格的纹路",
+        "en": "Network enclosing cells"
+      },
+      "negative": {
+        "zh-CN": "细密刻划纹",
+        "en": "Hairline scratches"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "reticulate_punctate",
+      "name": {
+        "zh-CN": "网纹刻点状",
+        "en": "Reticulate-punctate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "蚁类形态术语",
+        "en": "Ant morphology"
+      },
+      "definition": {
+        "zh-CN": "网纹之间还有独立的小刻点。",
+        "en": "Discrete punctures occupy the spaces within a sculptured network."
+      },
+      "limit": {
+        "zh-CN": "斜光与视角会改变轮廓和明暗。需核实实际起伏，不能单独定种。",
+        "en": "Check relief from another angle. Light can change apparent contours. This character alone cannot resolve species."
+      },
+      "positive": {
+        "zh-CN": "网格中带小凹点",
+        "en": "Pitted spaces inside a mesh"
+      },
+      "negative": {
+        "zh-CN": "细密刻划纹",
+        "en": "Hairline scratches"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "antgloss03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
     }
   ],
   "hotspots": [
@@ -5146,9 +5776,9 @@
       "id": "spot.777984524.forewing",
       "media_id": "med:777984524",
       "trait_id": "forewing",
-        "x": 0.22,
-        "y": 0.681,
-        "r": 0.052,
+      "x": 0.22,
+      "y": 0.681,
+      "r": 0.052,
       "verification": "visual-checked",
       "full_sha256": "5c0982fb0b6eab477b302014e0596eb9dfdfc4d07b82ca7f259415172591a163",
       "order": "Lepidoptera"
@@ -6155,9 +6785,9 @@
       "order": "Orthoptera"
     },
     {
-        "id": "spot.777882261.antenna",
+      "id": "spot.777882261.antenna",
       "media_id": "med:777882261",
-        "trait_id": "antenna",
+      "trait_id": "antenna",
       "x": 0.3931,
       "y": 0.2421,
       "r": 0.0692,
@@ -7178,9 +7808,9 @@
       "order": "Neuroptera"
     },
     {
-        "id": "spot.777119567.antenna",
+      "id": "spot.777119567.antenna",
       "media_id": "med:777119567",
-        "trait_id": "antenna",
+      "trait_id": "antenna",
       "x": 0.3109,
       "y": 0.2516,
       "r": 0.0966,
@@ -8234,8 +8864,8 @@
         "en": "Do you see a triangular head, long prothorax and folding spiny forelegs together?"
       },
       "hint": {
-          "zh-CN": "找前足相对的刺列。若翅透明、网脉密且翅缘有分叉脉，选“不确定”，再检查螳蛉。",
-          "en": "Look for opposing spines. If the wings are clear with dense veins that fork at the margin, choose “Unsure” and check for a mantisfly."
+        "zh-CN": "找前足相对的刺列。若翅透明、网脉密且翅缘有分叉脉，选“不确定”，再检查螳蛉。",
+        "en": "Look for opposing spines. If the wings are clear with dense veins that fork at the margin, choose “Unsure” and check for a mantisfly."
       }
     },
     {

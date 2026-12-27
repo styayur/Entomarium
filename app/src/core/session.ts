@@ -88,7 +88,7 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings) {
   }
   if(wants('taxonomy'))for(const id of chosen)classify(id);
   if(wants('identify'))for(const m of ds.media){
-    if(chosen.has(m.taxon_id)&&m.review?.approved_for?.includes('quiz'))classify(m.taxon_id,m);
+    if(chosen.has(m.taxon_id)&&(m.review?.approved_for?.includes('quiz')||ds.taxonomy.recordViews?.includes(m.media_id)))classify(m.taxon_id,m);
   }
   for(const item of bank.items){
     if(item.mode!==(c.level==='advanced'?'reasoning':'discovery'))continue;

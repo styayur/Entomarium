@@ -85,7 +85,9 @@ def _project(media, data, proof):
     require(records.keys() == refs.keys(), "observation coverage mismatch")
     require({str(oid): r["withheld"] for oid, r in records.items() if r["withheld"]} == proof["blocked"],
             "withdrawn or restricted observation status changed")
-    eligible = {oid for oid, ref in refs.items() if ref["license"] in ALLOWED and ref["resolved"]}
+    # Additional intake batches have no geographical claims until independently screened.
+    pending = {int(oid) for oid, reasons in proof["blocked"].items() if reasons == ["pending_screening"]}
+    eligible = {oid for oid, ref in refs.items() if ref["license"] in ALLOWED and ref["resolved"]} - pending
     taxa = {int(refs[oid]["taxon_id"][5:]) for oid in eligible}
     screen = proof["screening"]
     require(screen.keys() == {f"inat:{tid}" for tid in taxa}
@@ -107,7 +109,10 @@ def _project(media, data, proof):
         stamp = _time(row["checked"])
         require(latest[oid] <= stamp == checked_obs.get(oid, latest[oid]), f"stale observation {oid}")
         reasons = set(row["withheld"])
-        if oid not in eligible:
+        if oid in pending:
+            require(reasons == {"pending_screening"} and ref["license"] in ALLOWED and ref["resolved"],
+                    "invalid deferred geography")
+        elif oid not in eligible:
             expected_block = "license_restricted" if ref["license"] not in ALLOWED else "unresolved_identification"
             require(reasons == {expected_block}, f"missing admission block {oid}")
         else:
