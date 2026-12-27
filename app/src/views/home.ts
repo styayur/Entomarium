@@ -14,7 +14,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const m = getMode();
   const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
   hero.innerHTML = `
-    <p class="kicker">Entomarium · v${ds.manifest.version} — Biodiversity</p>
+    <p class="kicker">Entomarium · v${ds.manifest.version} — Ontogeny</p>
     <h1>${m === 'en' ? 'Identify a real insect specimen' : m === 'zh-CN' ? '观察一件昆虫标本' : '昆虫观察室 · Specimen study'}</h1>
     <p class="sub">${m === 'en' ? 'Inspect the wings, antennae and legs. Which order fits the evidence?' : '放大照片，观察翅、触角和足，再试着判断它属于哪个目。'}</p>`;
   root.appendChild(hero);
@@ -40,6 +40,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const items: [string, string, string][] = [
     ['study',tr('标本工作台','Specimen study'),tr('从一张照片追溯证据','Trace evidence from a photograph')],
     ['practice',tr('练习','Practice'),tr('辨识、推理与盲检索','Identify, reason and key')],
+    ['ontogeny',tr('个体发育','Life history'),tr('对照虫态与生活史','Compare stages and life cycles')],
     ['ecology',tr('生态','Ecology'),tr('生境与生活史','Habitats and life histories')],
     ['progress',tr('进度','Progress'),tr('复习与本地存档','Review and save progress')],
     ['taxonomy',tr('分类','Taxonomy'),tr('按目归置标本','Sort by order')],

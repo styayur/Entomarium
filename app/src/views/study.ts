@@ -124,7 +124,11 @@ export function renderStudy(root:HTMLElement){
     notes.append(context,tasks,nature);
     const unavailable=(area:HTMLElement)=>()=>area.replaceChildren(el('p',tr('资料无法校验。请联网刷新。','Cannot verify data. Reconnect and reload.'),'caveat'));
     if(m.species){
-      verifiedData<Ecology>('ecology').then(db=>field(account,m,db)).catch(unavailable(account));
+      verifiedData<Ecology>('ecology').then(db=>{
+        field(account,m,db);
+        if(db.ontogeny.cycles.some(c=>c.taxon_id===m.taxon_id))nature.append(
+          link(tr('生命周期','Life history')+' →','#/ontogeny?taxon='+enc(m.taxon_id)+'&stage='+(m.life_stage||'')));
+      }).catch(unavailable(account));
     }else account.append(el('p',tr('鉴定未到种，不能套用物种生态。','Species ecology requires a resolved species.')));
     verifiedData<Bank>('practice').then(db=>lessons(train,m,db)).catch(unavailable(train));
     network.append(el('p',tr('正在核对关联记录…','Checking linked records…'),'muted'));

@@ -99,6 +99,7 @@ export function renderProgress(root: HTMLElement) {
   const terms = new Map(ds.atlas.traits.map(v => [v.id, t(v.name)]));
   const pairs = new Map(ds.morphology.pairs.map(v => [v.id, label(v.zh, v.en)]));
   const modes = new Map([
+    ['cycle',label('生活史','Life cycles')],['stage',label('发育阶段','Developmental stages')],
     ['identify',label('分级辨识','Identification by rank')],['taxonomy',label('分类学','Taxonomy')],
     ['morphology',label('形态学','Morphology')],['ecology',label('生态学','Ecology')],
     ['recognition', label('标本辨识', 'Specimen recognition')],

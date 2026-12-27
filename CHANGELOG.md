@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.0 Ontogeny
+
+Explore nine cited species life cycles, compare stages across independent observations, and practise stage identification, sequence and metamorphosis.
+
 ## v0.7.0 Biodiversity
 
 Adds licence-aware source discovery, a Zoraptera record, more specimen views and life stages, and extended comparative keys and morphology.

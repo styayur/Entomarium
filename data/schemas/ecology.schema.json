@@ -487,6 +487,57 @@
         "minimum": 1
       },
       "minProperties": 1
+    },
+    "ontogeny": {
+      "type": "object",
+      "required": [
+        "cycles",
+        "sources"
+      ],
+      "properties": {
+        "sources": {
+          "type": "object"
+        },
+        "cycles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "taxon_id",
+              "scientific_name",
+              "stages",
+              "sources",
+              "views",
+              "notes",
+              "confidence"
+            ],
+            "properties": {
+              "metamorphosis": {
+                "enum": [
+                  "complete",
+                  "incomplete",
+                  "ametabolous"
+                ]
+              },
+              "stages": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 3,
+                "items": {
+                  "enum": [
+                    "egg",
+                    "larva",
+                    "pupa",
+                    "adult",
+                    "nymph",
+                    "juvenile"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "required": [

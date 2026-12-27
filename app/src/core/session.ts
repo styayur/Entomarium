@@ -1,3 +1,4 @@
+import { cycleTasks, selectCycles, type Development } from './cycles';
 import type { Dataset, Media, TaxonomyNode } from './types';
 import { getProgress, learningSummary, isUnseen, type PracticeRef } from './learning';
 import { t } from './i18n';
@@ -7,12 +8,12 @@ import type { Supplement } from '../views/fieldGame';
 export const tr = (zh:string,en:string) => t({'zh-CN':zh,en});
 export const ranks = () => ({order:tr('目','Order'), family:tr('科','Family'), genus:tr('属','Genus'), species:tr('种','Species')});
 export interface Settings {
-  taxa:string[]; topic:string; rank:keyof ReturnType<typeof ranks>; format:string;
+  stage:string;form:string;taxa:string[]; topic:string; rank:keyof ReturnType<typeof ranks>; format:string;
   level:string; count:number; review:string; unseen:boolean;
 }
 export interface Task extends PracticeRef {
   taxa:string[]; prompt:string; answer:string; options:[string,string][];
-  detail:string; refs:{title:string;url:string}[]; spot?:string; typed?:boolean;
+  detail:string; refs:{title:string;url:string}[]; spot?:string; typed?:boolean;sequence?:string[];
 }
 export function shuffled<T>(values:T[]) {
   const copy=values.slice();
@@ -36,9 +37,11 @@ export function ancestry(nodes:TaxonomyNode[]) {
   }
   return paths;
 }
-export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings) {
+export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,development:Development) {
   const paths=ancestry(ds.taxonomy.nodes);
-  const chosen=new Set(c.taxa.filter(id=>paths.has(id)));
+  const scope=c.form||c.stage?selectCycles(development,c).map(r=>r.taxon_id):c.taxa;
+  const chosen=new Set(scope.filter(id=>paths.has(id)));
+
   const photos=new Map(ds.media.map(m=>[m.media_id,m]));
   const pool:Task[]=[];
   const wants=(mode:string)=>c.topic==='mixed'||mode===c.topic;
@@ -46,6 +49,8 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings) {
   const heldOut=new Set(bank.items.filter(q=>q.split==='test').flatMap(q=>q.observationIds));
   function add(q:Task) {
     if(!wants(q.mode)||!q.taxa.length||!q.taxa.every(id=>chosen.has(id)))return;
+    if(c.format==='sequence'&&!q.sequence)return;
+    if(c.stage&&q.mode!=='cycle'&&(!q.mediaIds.length||q.mediaIds.some(id=>photos.get(id)?.life_stage!==c.stage)))return;
     if(c.review==='errors'&&last[q.id]?.correct!==false)return;
     const score=scores[q.trait];
     if(c.review==='weak'&&(!score||score.correct/score.answered>=0.75))return;
@@ -56,6 +61,7 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings) {
     if(!q.typed&&q.options.length<2)return;
     pool.push(q);
   }
+  if(wants('cycle')||wants('stage'))cycleTasks(development,c,add);
   const names=new Map<string,TaxonomyNode>();
   for(const id of chosen){
     const n=paths.get(id)?.get(c.rank);

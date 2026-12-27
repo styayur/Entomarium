@@ -1,3 +1,4 @@
+import { forms, stages } from '../core/cycles';
 import { getDataset, getMedia } from '../core/store';
 import { recordPractice } from '../core/learning';
 import { ancestry, buildSession, ranks, tr, type Settings, type Task } from '../core/session';
@@ -98,12 +99,20 @@ export function customPractice(root:HTMLElement) {
     label.append(node);controls.append(label);fields.set(key,node);
     return node;
   }
-  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),mixed:tr('混合','Mixed')};
+  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),mixed:tr('混合','Mixed')};
   const topic=select('topic',tr('内容','Topic'),topics);
   const rank=select('rank',tr('辨识层级','Identify to'),ranks());
-  const format=select('format',tr('题型','Format'),{any:tr('自动','Automatic'),choice:tr('单选','Choice'),typed:tr('学名填答','Scientific name')});
+  const format=select('format',tr('题型','Format'),{any:tr('自动','Automatic'),sequence:tr('排序','Sequence'),choice:tr('单选','Choice'),typed:tr('学名填答','Scientific name')});
   const level=select('level',tr('难度','Difficulty'),{basic:tr('基础','Basic'),advanced:tr('进阶','Advanced')});
   const review=select('review',tr('选题','Selection'),{all:tr('全部','All'),errors:tr('上次答错','Last missed'),weak:tr('薄弱点 < 75%','Weak topics < 75%')});
+  const stageFilter=select('stage',tr('发育阶段','Stage'),{'':tr('不限','Any'),...stages()});
+  const formFilter=select('form',tr('变态类型','Development'),{'':tr('不限','Any'),...forms()});
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  if(params.get('topic')==='cycle'){
+    topic.value='cycle';
+    const tid=params.get('taxon');
+    if(tid&&paths.has(tid)){selection.clear();selection.add(tid);sync();}
+  }
   const count=el('input'),unseen=el('input'),name=el('input');
   count.type='number';count.min='1';count.max='100';count.value='10';count.name='count';
   unseen.type='checkbox';unseen.name='unseen';
@@ -111,7 +120,7 @@ export function customPractice(root:HTMLElement) {
   qty.append(count);fresh.append(unseen,tr('仅未见观察（排除同次观察的其他角度）','Unseen observations only, excluding other views'));
   name.placeholder=tr('为配置命名','Preset name');name.maxLength=55;name.setAttribute('aria-label',name.placeholder);
   function settings():Settings{
-    return {taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
+    return {stage:stageFilter.value,form:formFilter.value,taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
       format:format.value,review:review.value,unseen:unseen.checked,count:count.valueAsNumber};
   }
   function restore(c:Settings){
@@ -147,7 +156,7 @@ export function customPractice(root:HTMLElement) {
     const config=settings();start.disabled=true;
     try{
       const [bank,eco]=await Promise.all([verifiedData<Bank>('practice'),verifiedData<Ecology>('ecology')]);
-      const queue=buildSession(ds,bank,eco.supplement,config);
+      const queue=buildSession(ds,bank,eco.supplement,config,eco.ontogeny);
       if(!box.isConnected)return;
       status.textContent=queue.length<config.count?
         tr('符合条件的题目不足，仅有 '+queue.length+' 道。可调整范围、层级或题型。','Only '+queue.length+' eligible questions. Adjust scope, rank or format.'):'';
@@ -198,16 +207,30 @@ function showTask(root:HTMLElement,q:Task,next:(correct:boolean)=>void){
   controls.append(prompt,answers,feedback);panel.append(controls);root.append(panel);prompt.tabIndex=-1;prompt.focus();
   function submit(id:string){
     const right=id===q.answer;
+    const label=(key:string)=>q.options.find(([k])=>k===key)![1];
     recordPractice(q,right,id);
     answers.replaceChildren();
-    const result=el('h3',(right?tr('正确','Correct'):tr('再看一次','Look again'))+' · '+q.options.find(([k])=>k===q.answer)![1]);
+    const result=el('h3',(right?tr('正确','Correct'):tr('再看一次','Look again'))+' · '+(q.sequence?q.sequence.map(label).join(" → "):label(q.answer)));
     result.dataset.correct=String(right);result.tabIndex=-1;
     feedback.append(result,el('p',q.detail));
     if(m)feedback.append(credit(m),link(tr('标本工作台','Specimen study'),'#/study?media='+encodeURIComponent(m.media_id)));
     for(const source of q.refs)feedback.append(el('br'),link(source.title,source.url));
     feedback.append(el('br'),button(tr('继续','Continue')+' →',()=>next(right),'btn learn-next'));result.focus();
   }
-  if(q.typed){
+  if(q.sequence){
+    const order:string[]=[];
+    const draw=()=>{
+      const line=el('p',order.map(k=>stages()[k]).join(' → '));
+      line.setAttribute('aria-live','polite');answers.replaceChildren(line);
+      for(const [id,label] of q.options){
+        if(!order.includes(id))answers.append(button(label,()=>{order.push(id);draw();},'btn sequence-step'));
+      }
+      if(order.length===q.options.length)answers.append(button(tr('核对顺序','Check order'),()=>submit(order.join('.')),'btn sequence-submit'));
+      if(order.length)answers.append(button(tr('撤回一步','Undo'),()=>{order.pop();draw();}));
+      answers.querySelector('button')?.focus({preventScroll:true});
+    };
+    draw();
+  }else if(q.typed){
     const input=el('input');input.placeholder=tr('输入拉丁学名','Scientific name');input.setAttribute('aria-label',input.placeholder);
     const check=()=>submit(q.options.find(([,v])=>v.toLowerCase()===input.value.trim().toLowerCase())?.[0]||'unknown');
     input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)check();};
