@@ -3,11 +3,11 @@
   "branch": "road/naturalis",
   "base": "ceebd580b13b396742fae366a9c69842ca84b0d9",
   "pr": "https://github.com/styayur/Entomarium/pull/23",
-  "currentCommit": "4da547c0fd002ca4c259c650a22a168d6dcaddcc",
-  "updated": "2026-12-27T15:56:20+00:00",
+  "currentCommit": "611cb7225c2191f6374b2daaad7caa995b7eb66a",
+  "updated": "2026-12-27T17:04:28+00:00",
   "stage": "Expansion / Diagnosis / Metamorphosis / Biogeography / Cognition · development",
   "internalVersion": "0.10.0",
-  "datasetManifestSHA256": "e09465d9accde6e34399a50003413545d87dfad288eda96825ab874639c35e6b",
+  "datasetManifestSHA256": "935eb9a42965993b62afe845287af26d40671b0051a27186629f6ceaae41959d",
   "counts": {
     "ecology_species": 80,
     "ecology_facts": 178,
@@ -17,23 +17,23 @@
     "field_modes": 4,
     "field_records": 27,
     "ecology_sources": 95,
-    "life_cycles": 9,
+    "life_cycles": 12,
     "stage_views": 22,
-    "published_observations": 333,
+    "published_observations": 915,
     "orders": 25,
-    "species": 861,
-    "species_taxa": 861,
-    "families": 230,
-    "genera": 698,
+    "species": 1180,
+    "species_taxa": 1180,
+    "families": 267,
+    "genera": 917,
     "practice_items": 449,
     "practice_modes": 5,
     "family_keys": 8,
-    "nodes": 1825,
+    "nodes": 2399,
     "synonyms": 1044,
     "traits": 374,
     "hotspots": 275,
     "annotated_media": 188,
-    "media": 1360,
+    "media": 1727,
     "quizzes": 243,
     "quizzes_train": 174,
     "quizzes_test": 69,
@@ -73,49 +73,49 @@
     "traits": 350
   },
   "eligibleCounts": {
-    "species": 806,
-    "media": 1360,
+    "species": 1125,
+    "media": 1727,
     "traits": 374
   },
   "shortfall": {
-    "species": 194,
-    "media": 1640,
+    "species": 0,
+    "media": 1273,
     "traits": 0
   },
-  "observations": 1187,
+  "observations": 1554,
   "licenses": {
-    "cc0": 255,
-    "cc-by": 1105
+    "cc0": 314,
+    "cc-by": 1413
   },
   "stageRecords": {
-    "observations": 758,
-    "species": 681,
-    "multipleStages": 17,
+    "observations": 1014,
+    "species": 909,
+    "multipleStages": 31,
     "stages": {
       "pupa": 4,
-      "larva": 17,
-      "adult": 679,
-      "egg": 9,
-      "nymph": 45,
-      "subimago": 3,
-      "teneral": 1
+      "larva": 20,
+      "adult": 900,
+      "egg": 11,
+      "nymph": 71,
+      "subimago": 4,
+      "teneral": 4
     }
   },
   "individualSeries": 0,
   "alignment": {
-    "aligned": 806,
+    "aligned": 1125,
     "review": 55
   },
   "coverageGaps": {
-    "views_unreviewed": 855,
-    "missing_confusion_evidence": 131,
-    "no_public_continent": 650,
-    "documented_stage_missing": 4,
-    "no_habitat": 834,
-    "no_ecology": 781,
-    "single_observation": 612,
+    "views_unreviewed": 1174,
+    "missing_confusion_evidence": 177,
+    "no_public_continent": 412,
+    "documented_stage_missing": 7,
+    "no_habitat": 1153,
+    "no_ecology": 1100,
+    "single_observation": 883,
     "check_name": 55,
-    "no_hotspot": 579,
+    "no_hotspot": 852,
     "single_view_label": 6
   },
   "dataAudit": "science-4.json",
@@ -169,6 +169,63 @@
     "resolve expert and code review",
     "freeze RC and validate all gates before publishing"
   ],
-  "lastGreenCI": 52132153411,
-  "lastGreenCodeQL": 52132153328
+  "resumeBase": "a33d82c2ab8f29244a3f14abf4e633b42c5a7664",
+  "auditRevision": "611cb7225c2191f6374b2daaad7caa995b7eb66a",
+  "growth": "growth-4.json",
+  "harvest": "harvest-4.json",
+  "supplementalScreen": "rescreen-2.json",
+  "similarity": "similarity-4.json",
+  "digests": "SHA256SUMS.txt",
+  "matrix": "1.2.0",
+  "ci": 52140391120,
+  "codeql": 52140391124,
+  "localChecks": {
+    "pythonTargeted": 34,
+    "harvestAfterStageDiscovery": 13,
+    "vitestTargeted": 6,
+    "playwrightFirst": {
+      "passed": 28,
+      "timeout": 2
+    },
+    "webkitSerialRepeat": 12,
+    "playwrightParallelRerun": 30,
+    "walk": "walk-6.json",
+    "scenes": 13,
+    "axeViolations": 0,
+    "manualReviewPending": [
+      "color-contrast",
+      "link-in-text-block",
+      "physical mobile device",
+      "screen reader"
+    ]
+  },
+  "openData": {
+    "kind": "development-local",
+    "files": 41,
+    "filename": "entomarium-dev-611cb7225c21-open-data.tar.gz",
+    "sha256": "b3d3998c9f09c20b0f11c277c004fe95c68fe14dbcf2efcb87f98cb4a7e005db",
+    "extractedVerified": true,
+    "reproducible": true,
+    "public": false
+  },
+  "review": {
+    "worksheet": 870,
+    "independent": false,
+    "requestedReviewers": 0,
+    "independentAssessment": "pending"
+  },
+  "productionManifest": "acdc49159ae21c720515be2db90fc9996e580e188dd76a1db486495e6371ec61",
+  "ciResult": "success",
+  "codeqlResult": "success",
+  "followup": "followup-17.json",
+  "pendingJobs": 4247,
+  "presentationScreenshots": {
+    "path": "screens-17.json",
+    "photos": 13,
+    "captures": 13,
+    "localArchive": "entomarium-611cb72-browser.zip",
+    "sha256": "414ab82c5556545d44585c13554a0a41c35a3da2fbb6977ba31ee926afbc8594"
+  },
+  "lastGreenCI": 52140391120,
+  "lastGreenCodeQL": 52140391124
 }

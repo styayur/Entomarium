@@ -2,6 +2,121 @@
 
 研发分支 road/naturalis，ZeroVer。0.10 至 0.14 只作内部里程碑。未过强制验收时保留原正式版本。
 
+## Naturalis II 施工与发行报告 · 2026-12-27 UTC
+
+**BLOCKED**　[PR #23](https://github.com/styayur/Entomarium/pull/23) 保持草稿。内部数据版本仍为 0.10.0。没有冻结 RC、合并、创建 v0.15.0 标签、发行或部署。[正式版 v0.9.0](https://github.com/styayur/Entomarium/releases/tag/v0.9.0) 与[生产馆](https://styayur.github.io/Entomarium/) 保持原状。现场匿名取得的 [manifest](https://styayur.github.io/Entomarium/data/manifest.json) 散列为 `acdc49159ae21c720515be2db90fc9996e580e188dd76a1db486495e6371ec61`。文末保留的旧报告仅代表当时状态。
+
+### 规模与科学口径
+
+以 `scripts/naturalis-growth.py` 对两个 Git 快照和当前数据做相同统计。带图种名按物种级分类单元去重。计入发行目标的物种还要求接受名和稳定标识对齐。研究级是平台的鉴定等级，目级、冲突和未确认条目不补足有效物种数。新入馆影像一条观察只取一张。同一物种的第二次观察只增加观察深度。完整[逐目对照](audit/naturalis/growth-4.json)保留了各自的科、属、接受名、观察和虫态覆盖。
+
+|指标|v0.9.0|恢复点 a33d82c|当前开发数据|v0.15.0 最低目标|
+|---|---:|---:|---:|---:|
+|带图种名|329|358|1180|—|
+|去重且接受名对齐的物种|274|303|1125|1000|
+|馆藏影像|828|857|1727|3000|
+|独立观察|655|684|1554|—|
+|可追溯形态术语|144|159|374|350|
+|目|25|25|25|—|
+|科|122|134|267|—|
+|属|289|314|917|—|
+|有阶段注释的种名|193|214|909|—|
+|跨虫态的种名|17|17|31|—|
+|有性别注释的图|148|158|582|—|
+|文献发育顺序|9|9|12|—|
+|核过的发育阶段图|22|22|22|—|
+|公开地理观察|314|314|915|—|
+|生态资料物种|80|80|80|—|
+|生态事实|178|178|178|—|
+|生态关系|8|8|8|—|
+|定位图|188|188|188|—|
+|结构标注|275|275|275|—|
+|异名记录|1044|1044|1044|—|
+
+自恢复点新增 870 条图像观察，其中 822 条扩充种名，48 条补充独立观察。55 个历史名称待定。1,719 张图为研究级记录，7 张只有目级，1 张物种未确认。CC BY 1,413 张，CC0 314 张，署名和来源字段通过逐图检查。1,044 条异名仅覆盖 199 个种名，无法由此证明全部异名已被发现。883 个种名仅有一次观察，6 张图有复核视角标签。具备成虫检索资格的 512 张约占 29.6%，有定位的 188 张占 10.9%。这些是用途标签和标注覆盖率，不能替代独立鉴定。
+
+[相似度复核](audit/naturalis/similarity-4.json)核验 3,454 个文件散列，筛查 1,490,401 对图和镜像候选，未触发复核阈值。同源全图对缩略图的对照有 1 对超出 dHash 阈值，仍有漏检风险。89 页发现共 6,216 条唯一候选，717 条程序拦截，4,261 条排队。1,238 条进入目检队列，其中本轮已筛 1,224 条，保留 870 条、暂缓 354 条。其余 14 条含 12 条预留样本和 2 条恢复后的候选。5 条网络失败均完成重试。14 组文献虫态检索新增的 111 条候选仍在队列中，97 条为成虫、14 条为其他阶段。
+
+<details><summary>25 个目逐项变化，v0.9.0 → 开发数据</summary>
+
+|目|对齐种|影像|观察|科|属|
+|---|---:|---:|---:|---:|---:|
+|Blattodea|24 → 72|66 → 116|50 → 100|11 → 14|19 → 56|
+|Coleoptera|22 → 67|79 → 127|61 → 109|13 → 21|25 → 67|
+|Dermaptera|19 → 64|53 → 101|40 → 88|6 → 9|14 → 45|
+|Diptera|24 → 73|74 → 124|55 → 105|12 → 25|26 → 65|
+|Embioptera|1 → 6|2 → 9|2 → 9|1 → 3|1 → 4|
+|Ephemeroptera|1 → 41|2 → 44|2 → 44|1 → 11|1 → 30|
+|Hemiptera|18 → 66|54 → 105|44 → 95|11 → 28|23 → 70|
+|Hymenoptera|37 → 83|93 → 140|81 → 128|10 → 13|34 → 63|
+|Lepidoptera|38 → 93|98 → 155|83 → 140|13 → 21|42 → 91|
+|Mantodea|18 → 64|54 → 103|42 → 91|9 → 17|19 → 48|
+|Mecoptera|1 → 40|2 → 44|1 → 43|1 → 6|1 → 11|
+|Megaloptera|1 → 14|2 → 18|2 → 18|1 → 2|1 → 10|
+|Neuroptera|22 → 58|60 → 98|41 → 79|6 → 9|20 → 47|
+|Odonata|22 → 81|59 → 121|53 → 115|7 → 12|17 → 51|
+|Orthoptera|17 → 79|51 → 115|41 → 105|5 → 13|18 → 73|
+|Phasmatodea|0 → 45|60 → 107|44 → 91|6 → 12|19 → 54|
+|Plecoptera|1 → 48|2 → 49|1 → 48|1 → 10|1 → 30|
+|Psocodea|1 → 40|2 → 42|1 → 41|1 → 19|1 → 32|
+|Raphidioptera|1 → 14|2 → 18|2 → 18|1 → 2|1 → 11|
+|Siphonaptera|1 → 3|2 → 5|1 → 4|1 → 2|1 → 3|
+|Strepsiptera|1 → 1|2 → 2|1 → 1|1 → 1|1 → 1|
+|Thysanoptera|1 → 20|2 → 23|1 → 22|1 → 3|1 → 16|
+|Trichoptera|1 → 50|2 → 55|1 → 54|1 → 12|1 → 36|
+|Zoraptera|1 → 1|3 → 3|3 → 3|1 → 1|1 → 1|
+|Zygentoma|1 → 2|2 → 3|2 → 3|1 → 1|1 → 2|
+
+</details>
+
+### 证据与生产线
+
+- [筛选统计](audit/naturalis/harvest-4.json)记录发现、重试与拦截。[iNaturalist API](https://api.inaturalist.org/v1/docs/)同时检查观察许可和照片许可。作者与作品页逐图见[署名表](../ATTRIBUTIONS.json)。来源 JPEG 的散列对应实际下载的 large 版本。全图和缩略图另列 SHA-256。软件授权不替代第三方数据授权。
+- 通过 [GBIF](https://techdocs.gbif.org/en/openapi/) 查询[固定版 Catalogue of Life](https://doi.org/10.48580/dgyy9)，核对接受名、层级、版本与许可。新接口返回的 *Labidura truncata* 与已冻结的 *L. riparia* 异名记录共享标识，保持隔离。*Hemerobius stigma* 也因异名冲突暂缓。冲突和[缩略图判断](audit/naturalis/visual-4.json)保留在案。平台研究级加精确名称匹配仍不能证明图中个体的物种。
+- [其他接口试探](audit/naturalis/probes10.jsonl)与[复核指南](SCIENTIFIC-DATA-POLICY.md)分列机构来源、权利边界和复现步骤。GBIF 记录许可不能替代关联媒体许可。BHL 返回 403 后未绕过限制。开放馆藏、Commons、BOLD、EOL 和名称解析服务均未作整库授权处理。未把跨站转载、生成图或多种尺寸当作新观察。
+- 本轮按物种稀缺性、学名冲突、已发表发育顺序缺失阶段、性别注释、易混组证据和生态记录排队。SQLite 保留每条任务，分主机限速、退避和重试。429 停止采集。连续网络失败耗尽重试后暂停并保留未处理任务。内容寻址缓存复核原始字节，增量入库重新编码并比较两种文件。原件和敏感响应留在公开树外。独立验收器只读本地冻结文件，日常旧阈值与正式目标分离。
+- [术语](../app/public/data/atlas.json)增加了与 [AISM](https://github.com/insect-morphology/aism)、[COLAO](https://obofoundry.org/ontology/colao.html) 的来源绑定，保留本体标识、版本与出处。新增中文释义属教学表述。矩阵区分字符、状态、适用域、推断和出处，参考 [TDWG SDD](https://www.tdwg.org/standards/sdd/) 的分层思路，未宣称实现 SDD XML 交换。
+
+### 鉴定、发育、生态与学习
+
+- 鉴定矩阵 1.2.0 覆盖 12 个成虫代表型，区分实见、文献、变化、未知、不适用和争议。未确认成虫时暂停成虫推理。4 条幼体线索只指向文献阅读。成虫优先比较现有候选中具有相斥文献状态的结构，显示能区分的候选对数和各自的来源。未知、可变状态和生态背景均不作排除依据。支持按任意顺序修订、撤销、查词与定位。保留 8 组科级入口和 12 组易混对照。可靠度不足时拒绝下结论。尚无可靠的通用属种级解算，也没有拟合概率。
+- [鉴定基准](../data/review/identification-v1.json)在开发前期 `d078796` 冻结，基线为 `a33d82c`。20 条独立观察和 4 个控制用例通过分割、输入字节和基线校验。冻结观察缺少明确成虫确认，不能用物种标签反推虫态。保留全部困难样本，禁止根据结果补题。按约定仅在 RC 运行完整测量。各级准确性、Top-k、误排、拒绝、观察步数、耗时、解释的独立评价和相对基线的变化均尚无 RC 实测值。
+- 文献顺序增加[Noctua pronuba](https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EM9139.pdf)、[Leptocorisa acuta](https://ask.ifas.ufl.edu/publication/IN1067)与[Aedes albopictus](https://www.cdc.gov/mosquitoes/about/life-cycle-of-Aedes-mosquitoes.html)。适用范围分别见[发育档案](../data/ecology/development.json)。同种独立照片、文献阶段和单个个体连续追踪分别记录。连续个体证据仍为 0。未将观察平台的阶段标签自动编为鉴定题。
+- 先按[原始变更表](audit/naturalis/rescreen.json)处理历史 8 条性别或虫态变化，再[复核 1,173 个分类单元、1,472 条观察](audit/naturalis/rescreen-2.json)，照片投影与冻结文件逐字节一致。1,554 条观察中 639 条依许可、敏感性或鉴定状态不公开，915 条公开月份及署名，910 条具有可确定大洲。CC BY 658 条，CC0 257 条，涉及 771 个分类单元。观察点不能代表完整分布或丰度，未公开精确位置。有阶段标签的 1,014 条独立观察中，卵 11、幼虫 20、若虫 71、蛹 4、成虫 900、亚成虫和新羽化各 4。80 种生态资料、178 条事实和 8 条关系沿用原有审查范围。海拔与生境推断、适应因果、国家级公开精度和性二型可靠诊断仍缺充分依据。
+- 证据判断练习关联具体标注与出处，支持反馈、复习、进度导出及恢复。自定义训练统一排除练习与测验的测试观察，未见模式同样隔离。5 条迁移题保持独立。记录只反映本机作答，复杂学习模型和学习成效均未作推断。
+
+### 工程验收与可复现材料
+
+|门禁|本轮证据与缺口|
+|---|---|
+|G1 科学数据|[独立只读验收](audit/naturalis/science-4.json)报告结构和散列错误为 0。影像规模尚差 1,273 张。新增资料待独立原件与来源复核。|
+|G2 鉴定|冻结检查通过。未进入 RC，尚无独立评分与解释复核。|
+|G3 学习|自定义训练与留出观察隔离已修复，浏览器复验涵盖练习、反馈与档案恢复。未做完整 RC 迁移和学习效果研究。|
+|G4 工程与安全|本地 34 项定向 Python 测试通过。新增定向虫态检索后另跑 13 项采集测试通过。分支 [CI 52140391120](https://github.com/styayur/Entomarium/actions/runs/52140391120) 通过应用构建、离线数据检查和 E2E。[CodeQL 52140391124](https://github.com/styayur/Entomarium/actions/runs/52140391124) 的 Python、JavaScript / TypeScript 和 Actions 分析均已通过。未完成 RC 跨版本、断网升级和大规模压力验收。|
+|G5 体验|[实操取证](audit/naturalis/walk-6.json)覆盖 13 个 Chromium 场景，包括键盘、冲突证据、生命周期、分布、反馈和恢复。首次三浏览器并发测试有 2 个 WebKit 等待超时，28 项通过。WebKit 串行两轮 12 项和整组并行 30 项复测均通过，超时根因未能稳定复现。axe 4.10.3 未报告违规，颜色对比和正文链接仍需人工判定。移动端为视口和 WebKit 模拟。未实测实体移动设备或屏幕阅读器。|
+|G6 数据交换|[JSON-LD](../app/public/api/v1/occurrences.jsonld)采用 Darwin Core 兼容字段。图谱、CSV、JSONL、许可和署名通过离线核验。本地开发包 `entomarium-dev-611cb7225c21-open-data.tar.gz` 两次构建散列相同，解压后 41 个文件逐一复核，SHA-256 为 `b3d3998c9f09c20b0f11c277c004fe95c68fe14dbcf2efcb87f98cb4a7e005db`。v0.15.0 正式附件及其匿名下载未验证。|
+|G7 发行|PR 仍为草稿，未收到真实代码和科学数据审查。未合并、打标、上传附件、发布中英文发行说明或部署，无法验证新版本生产升级及发行身份。|
+
+[Pillow 公告 GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) 查询时无已修复版本。分支移除 Pillow，引入锁定的 imagecodecs 与 NumPy，检查解码、尺寸、历史散列兼容、重编码与离线构建。对分支环境实际安装的 13 个 Python 包运行 pip-audit，对干净安装的前端依赖运行 npm audit，均未报告已知漏洞。主线 Dependabot #18 仍开放。不得以分支审计结果宣称生产已经修复。
+
+本轮保留按需载入、双尺寸图像和现有离线缓存策略。media.json 为 3,517,381 字节，全图与缩略图分别为 161,454,202 与 32,431,644 字节。本地 Vite 构建的主脚本 gzip 后为 76.29 kB。大文件验证、离线换版和实际弱网仍需量化。现有公开地理精度只支持洲、月，未引入 H3。没有支持引入 WebAssembly 或使用未校准概率的实测证据。
+
+### 定向复核与截图
+
+[后续隔离记录](audit/naturalis/followup-17.json)单独记录数据提交后的 14 条未成熟阶段候选。7 张触发相似度拦截，另外 7 张与网络恢复后的 2 张均核读过渲染图，全部保留在隔离区。其中两笔 *Noctua pronuba* 卵块观察来自同一观察者，附着物形态相似，不能认定彼此独立。两笔 *Aedes albopictus* 记录也可能存在关联。卵和幼体都需要进一步核实种级鉴定依据。这些记录对馆藏数字贡献为 0。队列还有 4,247 条待处理，候选来源未耗尽。
+
+第二轮截图在每个场景中滚动至页首，避免整页截图的悬浮导航遮挡正文。[场景、图号及散列](audit/naturalis/screens-17.json)与本地 `data/cache/walk-nat6/` 对应。重点包括 `13-contrast.png` 的候选比较、`03-cycle.png` 的阶段比较、`04-distribution.png` 的采样说明、`09-mobile.png` 的移动视口和 `12-evidence-exercise.png` 的证据判断。图片仍按所列署名与许可使用。
+
+### 复核与恢复
+
+- [检查点](audit/naturalis/checkpoint.json)的 currentCommit 锚定被测代码与数据提交，之后的文档提交记录验收证据。[SHA-256](audit/naturalis/SHA256SUMS.txt)基于 Git 文件内容，包含数据清单、基准、锁文件和关键凭据。逐图散列在 [ATTRIBUTIONS.json](../ATTRIBUTIONS.json) 与 [media.json](../app/public/data/media.json) 中。
+- 在对应提交执行 `python scripts/snapshot-open.py data/cache/open-check`，输出路径应为空且未创建。该开发包包含数据、许可和离线校验工具，不含照片二进制。浏览器图片保留原作者权利。用 `python -I -S -B scripts/review-naturalis.py data/cache/naturalis-review.html` 生成逐图复核页，批注文件不会自动批准任何记录。
+- 恢复时先核对 [采集队列](audit/naturalis/harvest-4.json)和[隔离判断](audit/naturalis/visual-4.json)。按[规程](SCIENTIFIC-DATA-POLICY.md)重新生成覆盖队列，优先处理记录少的目、同种独立观察、已发表但缺图的虫态与缺少定位的易混组。检查原件、权利和证据适用范围后再更新清单。独立审查人需在当前 PR 明确审查提交、依据、反例和范围。所有门禁仍按原要求执行。
+
+---
+
+## 旧检查点与历史记录
+
 ## P0 冻结与缺口
 
 2026-12-27，main、本地与 v0.9.0 解引用均为 ceebd580b13b396742fae366a9c69842ca84b0d9。Latest 为 [v0.9.0](https://github.com/styayur/Entomarium/releases/tag/v0.9.0)，附件 5 个。[Pages 8878193536](https://github.com/styayur/Entomarium/actions/runs/52085304546/job/161052865002) 成功，匿名读取 data/manifest.json 与本地 SHA-256 均为 acdc49159ae21c720515be2db90fc9996e580e188dd76a1db486495e6371ec61。开放依赖 PR #1、2、3、4、6、9、10 保持独立。用 git worktree add --detach ../entomarium-p0 ceebd58 复现。data 树 9f5dfc0b97aaf2150634f45fb938770b037e4e83，app/public 树 4e4dc6cabbd6e263b2bc9159dd5e4a4852cf24ab。
