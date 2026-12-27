@@ -1,0 +1,93 @@
+{
+  "product": "e3a2f1cd0c30482de04d7973c8b5f3d879ec1eec",
+  "manifest": "73c0ca3ffcfcfc3fed185b5e6d100a4bb08752a151395835056f65b4ebc4a1a7",
+  "platform": "Windows x64",
+  "python": "3.12",
+  "node": "26.14.0",
+  "tests": {
+    "python": 143,
+    "typescript": "tsc --noEmit",
+    "eslint": "pass",
+    "vitest": 41,
+    "build": "vite 8.4.6",
+    "acceptance": 71,
+    "recovery": "tests/test_harvest.py covers retries, outages, resume, concurrency, oversized content and sensitivity with simulated responses",
+    "browsers": [
+      "Chromium",
+      "Firefox",
+      "WebKit iPhone 13 emulation"
+    ],
+    "casesPerEngine": 63,
+    "earlier": "First pass 168/189. Fixed ambiguous comparison navigation, allowed time for 52 catalogue batches and engine startup. 21/21 rerun.",
+    "frozen": "188/189 passed with two workers. WebKit timed out waiting for a stable No button on question 9. The unchanged test passed 5/5 serial runs. CI must also pass all engines."
+  },
+  "security": {
+    "npm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "python": 13,
+    "knownPythonVulnerabilities": 0,
+    "pillow": false,
+    "dependabot": 18,
+    "advisory": "GHSA-rr9w-vmjp-9cg9",
+    "codeql": "Required in GitHub checks on the PR and by job dependency on main"
+  },
+  "upgrade": {
+    "previousArchiveSHA256": "122bde47239f9602ffecd532b432b637bbe53340c2743aac37c9913357b8a664",
+    "previousManifestSHA256": "acdc49159ae21c720515be2db90fc9996e580e188dd76a1db486495e6371ec61",
+    "result": {
+      "oldVersion": "0.9.0",
+      "newVersion": "0.15.0",
+      "keys": [
+        "entomarium-v0.15.0-bffb4515016c10a6"
+      ],
+      "progressPreserved": true,
+      "offlineReload": true,
+      "compared": [
+        "progress",
+        "favorites",
+        "learning",
+        "sessions"
+      ]
+    }
+  },
+  "accessibility": {
+    "scenarios": 13,
+    "axe": "4.10.3",
+    "automaticViolations": 0,
+    "keyboard": [
+      "Focus character summary and press Enter",
+      "Select adult and forewing cover",
+      "Inspect conflict and evidence",
+      "Change to immature, confirm abstention",
+      "Choose conflicting features, move focus to pair selector",
+      "Activate photographed structure and open its citation",
+      "Export, clear, restore progress, reload",
+      "Compare independent stages at 390x844"
+    ],
+    "additionalCSSChecks": 60,
+    "minComputedRatio": 5.63,
+    "manual": "Reviewed the mobile stage page, evidence viewer and route links. Six flagged links in navigation use arrows and spacing. Computed solid foreground vs background only. No contrast certification.",
+    "substitute": "Chromium accessibility snapshots, Playwright names and focus, axe-core, keyboard and touch emulation",
+    "physicalPhone": "untested",
+    "spokenScreenReader": "untested"
+  },
+  "reproducibility": {
+    "source": "e3a2f1cd0c30482de04d7973c8b5f3d879ec1eec",
+    "builds": 2,
+    "method": "Two clean detached worktrees. Independent pipeline builds, notice generation, npm ci, TypeScript and Vite builds, checks and fresh archives. Main workflow repeats this on the merge revision.",
+    "identical": true,
+    "sha256sums": "eebd5c5c03caa2fec0dcc554142f2de8b96ebff847cd7cba5e6b31bdb46c19f2",
+    "files": {
+      "entomarium-v0.15.0-acceptance.json": "29c372b0fb4e48006eb54226dcb4b1dbcb255abd24c48b5fca1205a992cc23da",
+      "entomarium-v0.15.0-dist.tar.gz": "3c2a5ce27fa20726bb52795c144a21f24b4e21404755a95aa0e2089e45315e4b",
+      "entomarium-v0.15.0-licenses.tar.gz": "80bfaa2c185bcf6faaada304265bd44950eaa2571b9fc3c12097c080a5f3c538",
+      "entomarium-v0.15.0-open-data.tar.gz": "f2018137983d58ca6fe13d03e23e5b8d5d6ae8752b71e32cf0bcceab65c5bdb2"
+    }
+  }
+}

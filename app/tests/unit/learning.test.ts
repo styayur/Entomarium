@@ -4,7 +4,7 @@ import {
   MAX_BACKUP_BYTES, REVIEW_DAYS, alreadyAnswered, clearLearning, exportLearning, favoriteIds,
   getProgress, importLearning, initializeLearning, isFavorite, learningSummary, markObserved,
   pickPractice, previewImport, recordAnswer, recordPractice, resetProgress, toggleFavorite,
-  type PracticeRef,
+  sessionJournal, saveJournal, partialJournalBackup, type PracticeRef,
 } from '../../src/core/learning';
 import * as store from '../../src/core/store';
 
@@ -221,6 +221,36 @@ describe('untrusted files and storage failures', () => {
     expect(Object.hasOwn({}, 'polluted')).toBe(false);
     initializeLearning(media, oldQuizzes);
     expect(exportLearning()).toBe(original);
+  });
+
+  it('retries a protected journal read before exporting the full v0.9 session backup',()=>{
+    localStorage.setItem('ema.sessions',JSON.stringify({saved:[],history:[]}));
+    const store=localStorage;
+    vi.stubGlobal('localStorage',{
+      getItem:vi.fn((key:string)=>store.getItem(key)).mockImplementationOnce(()=>{throw Error('Temporary read failure');}),
+      setItem:store.setItem.bind(store),
+    });
+    expect(JSON.parse(exportLearning()).sessions).toBeUndefined();
+    expect(partialJournalBackup()).toBe(true);
+    expect(JSON.parse(exportLearning()).sessions).toEqual({saved:[],history:[]});
+    expect(partialJournalBackup()).toBe(false);
+    expect(saveJournal(sessionJournal())).toBe(true);
+  });
+
+  it('restores session presets and history, preserves them on legacy import and rejects malformed data',()=>{
+    const settings={taxa:['inat:48484'],count:4,review:'all',level:'basic',topic:'cycle',
+      rank:'species',unseen:false,format:'sequence',stage:'',form:'complete',hypothesis:'Palaeoptera',branch:''};
+    const sessions={saved:[{name:'Life cycles',settings}],history:[{date:12345,total:3,score:2,settings}]};
+    localStorage.setItem('ema.sessions',JSON.stringify(sessions));
+    const text=exportLearning();
+    clearLearning();
+    expect(JSON.parse(localStorage.getItem('ema.sessions')!).saved).toHaveLength(0);
+    importLearning(text);
+    importLearning(JSON.stringify({progress:legacy,favorites:[]}));
+    expect(JSON.parse(exportLearning()).sessions).toEqual(sessions);
+    const before=exportLearning();
+    expect(()=>importLearning(text.replace('"score":2','"score":4'))).toThrow();
+    expect(exportLearning()).toBe(before);
   });
 
   it('preserves unrecognized storage and still reads independently valid favorites', () => {

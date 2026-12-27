@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
+import { populatePrevious, verifyPreserved } from './upgrade-state.mjs';
 
 const previous = resolve(process.argv[2]);
 const current = resolve('dist');
@@ -36,8 +37,10 @@ try {
   await page.locator('.quizcard .opt').first().click();
   await page.locator('.feedback').waitFor();
   const progress=()=>page.evaluate(()=>localStorage.getItem('ema.progress'));
+  assert.equal(JSON.parse(await progress()).answered,1);
+  const stored=oldVersion==='0.9.0'?await populatePrevious(page,url):null;
   const original=await progress();
-  assert.equal(JSON.parse(original).answered,1);
+  assert.equal(JSON.parse(original).answered,stored?2:1);
   root=current;
   await page.evaluate(async()=>{
     const registration=await navigator.serviceWorker.ready;
@@ -50,13 +53,16 @@ try {
   await page.waitForFunction(v=>document.querySelector('.kicker')?.textContent.includes(v),newVersion);
   await page.waitForLoadState('networkidle');
   assert.equal(await progress(),original);
+  if(stored)await verifyPreserved(page,stored);
   const keys=await page.evaluate(()=>caches.keys());
   assert(keys.every(k=>!k.startsWith('entomarium-v'+oldVersion)));
   await page.context().setOffline(true);
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('.quizcard img')?.naturalWidth>0);
   assert.equal(await progress(),original);
-  console.log(JSON.stringify({oldVersion,newVersion,keys,progressPreserved:true,offlineReload:true}));
+  if(stored)await verifyPreserved(page,stored);
+  console.log(JSON.stringify({oldVersion,newVersion,keys,progressPreserved:true,offlineReload:true,
+    compared:stored?Object.keys(stored):['progress']}));
 } finally {
   await browser.close();
   server.close();

@@ -9,6 +9,7 @@ const BASE = import.meta.env.BASE_URL || '/';
 const url = (p: string) => `${BASE}data/${p}`;
 
 interface Indices {
+  searchText: Map<string,string>;
   mediaById: Map<string, Media>;
   taxonById: Map<string, Taxon>;
   mediaByOrder: Map<string, Media[]>;
@@ -59,6 +60,14 @@ export async function load(): Promise<Dataset> {
     get<Atlas>('atlas.json'),
     get<Taxonomy>('taxonomy.json'),
   ]);
+  // Apply display and teaching limits before indexing the offline subset.
+  for(const item of media){
+    if(taxonomy.imageObservations?.[item.media_id]?.view==='trace'){
+      item.life_stage=null;
+      item.sex=null;
+    }
+    if(item.life_stage==='egg')item.sex=null;
+  }
   // Rebuild legacy exposure using the full catalogue before offline filtering.
   initializeLearning(media, quizzes);
   dataset = { taxa, media, quizzes, orders, morphology, atlas, taxonomy, manifest };
@@ -92,7 +101,13 @@ function buildIndices(ds: Dataset): Indices {
     const arr = quizzesByMode.get(q.mode) || [];
     arr.push(q); quizzesByMode.set(q.mode, arr);
   }
-  return { mediaById, taxonById, mediaByOrder, quizzesByMode };
+  const aliases=new Map(ds.taxonomy.nodes.map(n=>[n.id,n.synonyms]));
+  const searchText=new Map(ds.media.map(m=>{
+    const names=taxonById.get(m.taxon_id)?.name_evidence?.map(n=>n.zh)??[];
+    return [m.media_id,[...names,m.species,m.family,m.common_zh,m.common_en,m.order,m.order_zh,
+      ...(aliases.get(m.taxon_id)??[])].join(' ').toLowerCase()];
+  }));
+  return { searchText, mediaById, taxonById, mediaByOrder, quizzesByMode };
 }
 
 export function getDataset(): Dataset { if (!dataset) throw new Error('not loaded'); return dataset; }
@@ -115,9 +130,5 @@ export function searchMedia(query: string, orderFilter?: string): Media[] {
   const q = query.trim().toLowerCase();
   const src = orderFilter ? (mediaByOrder(orderFilter) || []) : getDataset().media;
   if (!q) return src;
-  return src.filter((m) => {
-    const names = getTaxon(m.taxon_id)?.name_evidence?.map(n=>n.zh) || [];
-    const hay = [...names, m.species, m.family, m.common_zh, m.common_en, m.order, m.order_zh].join(' ').toLowerCase();
-    return hay.includes(q);
-  });
+  return src.filter(m=>indices?.searchText.get(m.media_id)?.includes(q));
 }

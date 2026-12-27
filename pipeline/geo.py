@@ -82,6 +82,21 @@ def _project(media, data, proof):
             and data["source"] == proof["source"] == "iNaturalist", "invalid geography source")
     refs, latest = _references(media)
     records = index(data["observations"], "observation")
+    # Keep the original batches verifiable when an already withheld observation
+    # is retired after the geography snapshot. Never project it or count it.
+    active_count = len(refs)
+    retired = {r["photo"]: r["screened"] for r in json.loads(
+        (INTAKE/"quarantine.json").read_bytes())["withdrawn"] if "screened" in r}
+    for photo in rows(INTAKE/"photos.jsonl"):
+        oid = retired.get(photo["photo"])
+        if oid is None or oid not in records:
+            continue
+        require(oid == photo["observation"] and oid not in refs and records[oid]["withheld"]
+                and records[oid]["withheld"] != ["pending_screening"], "invalid archived screening")
+        refs[oid] = dict(source=f"https://www.inaturalist.org/observations/{oid}",
+                         taxon_id=f"inat:{photo['taxon']}", license=photo["observation_license"],
+                         observer=photo["observer"], resolved=True)
+        latest[oid] = _time(photo["checked"])
     require(records.keys() == refs.keys(), "observation coverage mismatch")
     require({str(oid): r["withheld"] for oid, r in records.items() if r["withheld"]} == proof["blocked"],
             "withdrawn or restricted observation status changed")
@@ -139,7 +154,7 @@ def _project(media, data, proof):
             "changes": "Only directly recorded continent membership and calendar month retained.",
             "limits": "Sampling is uneven. These records cannot establish native range or peak activity.",
         },
-        "counts": {"total": len(refs), "published": len(public), "withheld": len(refs) - len(public),
+        "counts": {"total": active_count, "published": len(public), "withheld": active_count - len(public),
                    **{k: sum(r[k] is not None for r in public) for k in ("continent", "month")}},
     }
 
@@ -151,4 +166,29 @@ def build_geography(media):
     require(sha256(raw).hexdigest() == proof["geography_sha256"]
             and sha256((INTAKE / "photos.jsonl").read_bytes()).hexdigest() == proof["intake_sha256"],
             "changed geography or observation snapshot")
-    return _project(media, json.loads(raw), proof)
+    public = _project(media, json.loads(raw), proof)
+    summary_path = ROOT/'country-summary.json'
+    if summary_path.exists():
+        require(sha256(summary_path.read_bytes()).hexdigest() ==
+                '13c17edf36787be455c653f295cea4bac7c1bc810e2fad6c638cc1c50a5d64c4',
+                'country aggregate requires fresh review')
+        summary=json.loads(summary_path.read_bytes())
+        require(summary['catalogue']==proof['catalogue'] and summary['threshold']==2 and
+                summary['snapshot']==proof['snapshot'] and summary['geography_sha256']==proof['geography_sha256'],
+                'country summary snapshot mismatch')
+        seen=set()
+        people={}
+        for r in public['observations']:
+            if r['continent']:
+                people.setdefault(r['taxon_id'],set()).add(r['observer'])
+        for group in summary['groups']:
+            key=(group['taxon_id'],group['place'])
+            require(set(group)=={'taxon_id','place','name'} and key not in seen
+                    and type(key[1]) is int and key[1]>0 and isinstance(group['name'],str)
+                    and 0 < len(group['name']) <= 100 and len(people.get(key[0],()))>=2,
+                    'invalid country summary')
+            seen.add(key)
+        public['countryAggregates']=summary['groups']
+        public['evidence']['changes']='Only continent and month per record. Separate country counts require two distinct public observers per species and country.'
+        public['evidence']['catalogue']=proof['catalogue']['source']
+    return public

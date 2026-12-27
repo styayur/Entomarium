@@ -17,6 +17,7 @@
 .learn-feedback:not(:empty){margin:1.6rem 0 2rem;padding-top:1rem;border-top:2px solid var(--accent);line-height:1.65}
 .learn-feedback h3{font:600 1.35rem/1.45 var(--font-serif)}
 .learn-feedback p{max-width:80ch;margin:.4rem 0}
+.learn-feedback a{text-decoration:underline;text-underline-offset:3px}
 .learn-feedback details{margin:.65rem 0}
 .learn-feedback summary{cursor:pointer;color:var(--accent)}
 .learn-next{margin-top:1rem}

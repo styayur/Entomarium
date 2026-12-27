@@ -49,6 +49,8 @@ export interface Taxon {
 export interface Media {
   sex?: string | null;
   life_stage?: string | null;
+  annotation_source?: string | null;
+  observation_license?: string | null;
   adult_key?: boolean;
   media_id: string;
   kind: 'specimen' | 'observation' | 'illustration';
@@ -126,6 +128,7 @@ export interface Taxonomy {
   phylogeny:import('./phylogeny').Phylogeny;
   schema_version:1; nodes:TaxonomyNode[]; families:FamilyKey[];
   recordViews?:string[];
+  imageObservations?:Record<string,{view:string;note?:string;note_en?:string}>;
   genera?: {family:string;left:GenusArm;right:GenusArm;limit:LocalizedText;sources:FamilyKey['sources']}[];
   source:{history?:{id:string;source:string;display:string}[]; changes?:string; release:string; citation:string; license:string; retrieved:string; doi:string};
 }
@@ -175,6 +178,7 @@ export interface MorphologyPayload {
 }
 
 export interface AtlasTrait {
+  ontology?: {id:string;version:string;sha256:string;license:string};
   id: string;
   name: LocalizedText;
   aliases: string[];
@@ -190,6 +194,8 @@ export interface AtlasTrait {
 }
 
 export interface Hotspot {
+  full_sha256: string;
+  order?: string;
   id: string;
   media_id: string;
   trait_id: string;

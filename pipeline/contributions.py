@@ -119,8 +119,11 @@ def keys_for(pid):
 
 
 def public_json():
+    # Bundled teaching references travel inside JS and are not data URLs.
+    for filename in ("viewpoints.json", "transfer-v1.json"):
+        yield "bundle/" + filename, read(REVIEW / filename)
     for parent in (PUBLIC / "data", PUBLIC / "api/v1"):
-        for path in sorted(parent.rglob("*.json")):
+        for path in sorted([*parent.rglob("*.json"), *parent.rglob("*.jsonld")]):
             yield path.relative_to(PUBLIC).as_posix(), read(path)
 
 
@@ -133,6 +136,12 @@ def impact(mid):
     retired = index(history["withdrawn"], "photo").get(pid)
     targets = keys_for(pid)
     refs = {name: result for name, obj in public_json() if (result := list(references(obj, targets)))}
+    linked = PUBLIC / "api/v1/occurrences.jsonld"
+    if linked.exists() and not retired:
+        url = f"https://www.inaturalist.org/observations/{photo['observation']}"
+        paths = list(references(read(linked), {url}))
+        if paths:
+            refs["api/v1/occurrences.jsonld"] = paths
     notices = read(config.ROOT / "ATTRIBUTIONS.json")
     return {"media_id": mid, "observation": photo["observation"], "taxon_id": f"inat:{photo['taxon']}",
             "retirement": retired, "public_references": refs,

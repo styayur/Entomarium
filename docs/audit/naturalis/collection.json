@@ -1,0 +1,211 @@
+{
+  "queries": [
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47157&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:42:00+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47198&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:40:07+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47201&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:41:38+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47208&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:41:12+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47504&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:33:51+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47651&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:38:31+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47744&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:39:22+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47792&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:39:53+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47793&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:39:08+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47794&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:34:06+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47822&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:40:51+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47864&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:34:20+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48011&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:34:43+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48112&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:39:38+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48301&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:35:27+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48763&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:40:21+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=49369&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:35:41+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=56834&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:35:55+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=62164&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:36:20+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=81769&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:40:35+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83187&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:36:34+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83200&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:38:16+00:00",
+      "results": 8,
+      "staged": 0
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83201&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:36:49+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83202&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:37:38+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83204&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=1",
+      "checked": "2026-12-27T13:38:14+00:00",
+      "results": 77,
+      "staged": 1
+    }
+  ],
+  "excluded": {
+    "74027867": "people in background",
+    "161102172": "low contrast",
+    "586486144": "partial view on host",
+    "322159591": "human clinical image",
+    "338534567": "human hand",
+    "45149827": "multiple individuals",
+    "454823809": "people in frame",
+    "8658322": "multiple individuals",
+    "61309091": "people in frame"
+  },
+  "log": [
+    "review 74027867 Thaumatoperla alpina",
+    "review 156861993 Negha inflata",
+    "review 3966418 Nigronia serricornis",
+    "hold 278754696 duplicate",
+    "review 543693214 Acanthametropus nikolskyi",
+    "hold 174045379 crosswalk",
+    "hold 180721570 crosswalk",
+    "hold 113318835 crosswalk",
+    "hold 3698245 photo reference mismatch for 3698245: unexpected host, rendition or ID",
+    "hold 75493432 duplicate",
+    "review 97059742 Lepisma saccharinum",
+    "review 397163925 Orobittacus obscurus",
+    "review 161102172 Diradius vandykei",
+    "hold 259022387 duplicate",
+    "review 10964663 Mystacides azureus",
+    "review 253476501 Echmepteryx stylesi",
+    "review 11000915 Scirtothrips dorsalis",
+    "hold 544841876 crosswalk",
+    "hold 736233866 duplicate",
+    "hold 703039433 crosswalk",
+    "hold 44611352 crosswalk",
+    "hold 229092509 crosswalk",
+    "review 586486144 Dipterophagus daci",
+    "hold 35214562 duplicate",
+    "hold 279118166 duplicate",
+    "review 322159591 Tunga penetrans",
+    "review 31118856 Chortophaga viridifasciata",
+    "hold 728432155 invalid or small image 728432155",
+    "hold 91111717 duplicate",
+    "review 483574122 Doru aculeatum",
+    "review 29250775 Sphaerocoris annulus",
+    "review 338534567 Ovalimantis maculata",
+    "review 45149827 Cratilla lineata",
+    "review 454823809 Acrophylla alta",
+    "review 5189262 Climaciella brunnea",
+    "review 98936057 Panchlora kozaneki",
+    "review 8658322 Geminaria canalis",
+    "hold 422526180 crosswalk",
+    "hold 2951723 photo reference mismatch for 2951723: unexpected host, rendition or ID",
+    "review 61309091 Lasiorhynchus barbicornis",
+    "hold 211654606 duplicate",
+    "review 123931576 Dicarnosis erythrocephala",
+    "hold 68055096 crosswalk",
+    "review 477844175 Thysania agrippina"
+  ]
+}

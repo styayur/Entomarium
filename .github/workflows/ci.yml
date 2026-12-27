@@ -32,6 +32,11 @@ jobs:
           python scripts/verify-release.py
           python -I -S -B scripts/verify-open.py
           python scripts/acceptance.py --out "$RUNNER_TEMP/acceptance.json"
+          python -I -S -B scripts/naturalis-audit.py
+          if [[ "$(python -c 'import json; print(json.load(open("app/package.json"))["version"])')" == 0.15.0* ]]; then
+            python -I -S -B scripts/naturalis-audit.py --release
+            python -I -S -B scripts/naturalis-release.py
+          fi
           python -m unittest discover -s tests
           python -m pipeline.build
           python scripts/gen-notices.py
@@ -55,6 +60,8 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - name: Install
         run: npm ci
+      - name: Verify frozen identification split and baseline without scoring
+        run: node ../scripts/identification-benchmark.mjs
       - name: Lint
         run: |
           npm run lint
@@ -96,11 +103,19 @@ jobs:
       - name: Run e2e
         run: npm run test:e2e
 
-  # ---- Deploy to GitHub Pages (project site under /Entomarium/) ----
+  security:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/codeql.yml
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+  # Deploy only after the same revision passes every CodeQL suite.
   pages:
     name: Deploy GitHub Pages
     runs-on: ubuntu-latest
-    needs: [data, app, e2e]
+    needs: [data, app, e2e, security]
     if: github.ref == 'refs/heads/main'
     permissions:
       pages: write
@@ -139,6 +154,15 @@ jobs:
           mkdir app/dist
           tar -xf "$RUNNER_TEMP/site/artifact.tar" -C app/dist
           python scripts/package-release.py "$RUNNER_TEMP/release" --sha "$GITHUB_SHA"
+          git worktree add --detach "$RUNNER_TEMP/rebuild" "$GITHUB_SHA"
+          (
+            cd "$RUNNER_TEMP/rebuild"
+            python -m pipeline.build
+            python scripts/gen-notices.py
+            (cd app && npm ci && npm run build)
+            python scripts/package-release.py "$RUNNER_TEMP/repeated" --sha "$GITHUB_SHA"
+          )
+          cmp "$RUNNER_TEMP/release/SHA256SUMS.txt" "$RUNNER_TEMP/repeated/SHA256SUMS.txt"
           cd "$RUNNER_TEMP/release"
           sha256sum -c SHA256SUMS.txt
       - name: Verify production without credentials

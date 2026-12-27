@@ -1,3 +1,4 @@
+import { stageRecords, stageLink, records } from './stageRecords';
 import { getMedia } from '../core/store';
 import { verifiedData } from '../core/verified';
 import { t } from '../core/i18n';
@@ -20,6 +21,7 @@ export function renderOntogeny(root:HTMLElement){
   verifiedData<Ecology>('ecology').then(db=>{
     const {cycles,sources}=db.ontogeny;
     const params=new URLSearchParams(location.hash.split('?')[1]);
+    if(params.has('observations'))return stageRecords(page,params.get('observations')||'',db.ontogeny);
     const cycle=cycles.find(r=>r.taxon_id===params.get('taxon'))??cycles[0];
     const labels=stages();
     const current=params.get('stage')||'';
@@ -32,6 +34,7 @@ export function renderOntogeny(root:HTMLElement){
     const top=el('header','','learn-head');
     top.append(el('h1',tr('个体发育','Life history'),'section-title'),choose,
       link(tr('发育练习','Life cycle practice')+' →','#/practice?kind=custom&topic=cycle&taxon='+encodeURIComponent(cycle.taxon_id)));
+    top.append(stageLink(records().has(cycle.taxon_id)?cycle.taxon_id:''));
     const trail=el('nav','','cycle-path'), plate=el('div','','cycle-plate'),compare=el('select');
     trail.setAttribute('aria-label',tr('阶段顺序','Stage sequence'));
     compare.setAttribute('aria-label',tr('并排比较','Compare stages'));

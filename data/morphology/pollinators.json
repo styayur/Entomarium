@@ -1,0 +1,221 @@
+{
+  "files": {
+    "tblTrait.csv": {
+      "doi": "10.5281/zenodo.23084371",
+      "md5": "c09e72c9b61813b486436cce2752c6be"
+    },
+    "metadata_syrphid_trait_data.html": {
+      "doi": "10.5281/zenodo.8300431",
+      "md5": "dad303c289cc876fbaddf54eae0f8ecc"
+    },
+    "syrphid_traits_20240326.txt": {
+      "doi": "10.5281/zenodo.8300431",
+      "md5": "4e540d9f2821835066f8e2deaa8574f6"
+    },
+    "bee_trait_20240922.csv": {
+      "doi": "10.5281/zenodo.8300431",
+      "md5": "ebff50f16f841882cca330fbb4aa4588"
+    },
+    "ListOfTraits.csv": {
+      "doi": "10.5281/zenodo.8300431",
+      "md5": "518828f9bcee537a8d14d692df25901b"
+    }
+  },
+  "scope": "Selected categorical fields for European species accounts. No inference to individuals.",
+  "rows": [
+    {
+      "taxon": "inat:57516",
+      "name": "Bombus terrestris",
+      "file": "bee_trait_20240922.csv",
+      "traits": {
+        "BuzzPollinator": "yes"
+      }
+    },
+    {
+      "taxon": "inat:334985",
+      "name": "Brenthis ino",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Grassland",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Woody",
+        "OverwinteringStage": "Egg"
+      }
+    },
+    {
+      "taxon": "inat:217396",
+      "name": "Colias palaeno",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Wetland",
+        "Elevation": "VeryLow",
+        "HostPlantType": "Woody",
+        "OverwinteringStage": "Caterpillar"
+      }
+    },
+    {
+      "taxon": "inat:52482",
+      "name": "Episyrphus balteatus",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_trees": "yes",
+        "larval_microhabitat_upward_climbing_lianas": "yes",
+        "larval_microhabitat_herb_layer": "yes",
+        "larval_food_type": "zoophagous"
+      }
+    },
+    {
+      "taxon": "inat:320786",
+      "name": "Eristalis arbustorum",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:52490",
+      "name": "Eristalis pertinax",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:61851",
+      "name": "Eristalis similis",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_trees": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:55719",
+      "name": "Eristalis tenax",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:52486",
+      "name": "Helophilus pendulus",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:121993",
+      "name": "Lampides boeticus",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Heath and scrub",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Woody",
+        "OverwinteringStage": "Pupa"
+      }
+    },
+    {
+      "taxon": "inat:55655",
+      "name": "Lycaena phlaeas",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Grassland",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Herbaceous",
+        "OverwinteringStage": "Caterpillar"
+      }
+    },
+    {
+      "taxon": "inat:55653",
+      "name": "Maniola jurtina",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Grassland",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Grasses",
+        "OverwinteringStage": "Caterpillar"
+      }
+    },
+    {
+      "taxon": "inat:342901",
+      "name": "Meliscaeva cinctella",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_trees": "yes",
+        "larval_food_type": "zoophagous"
+      }
+    },
+    {
+      "taxon": "inat:70211",
+      "name": "Myathropa florea",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_trees": "yes",
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes"
+      }
+    },
+    {
+      "taxon": "inat:355014",
+      "name": "Rhingia campestris",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_dung": "yes",
+        "larval_microhabitat_submerged_sedimet": "yes",
+        "larval_food_type": "saprophagous"
+      }
+    },
+    {
+      "taxon": "inat:52488",
+      "name": "Syrphus ribesii",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_trees": "yes",
+        "larval_microhabitat_upward_climbing_lianas": "yes",
+        "larval_microhabitat_herb_layer": "yes",
+        "larval_food_type": "zoophagous"
+      }
+    },
+    {
+      "taxon": "inat:49133",
+      "name": "Vanessa atalanta",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Forest",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Herbaceous",
+        "OverwinteringStage": "Adult"
+      }
+    },
+    {
+      "taxon": "inat:48548",
+      "name": "Vanessa cardui",
+      "file": "tblTrait.csv",
+      "traits": {
+        "BiotopePreference": "Urban",
+        "Elevation": "Intermediate",
+        "HostPlantType": "Herbaceous",
+        "OverwinteringStage": "Adult"
+      }
+    },
+    {
+      "taxon": "inat:363754",
+      "name": "Volucella inanis",
+      "file": "syrphid_traits_20240326.txt",
+      "traits": {
+        "larval_microhabitat_nests_of_social_insects": "yes"
+      }
+    }
+  ]
+}

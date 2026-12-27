@@ -1,0 +1,77 @@
+{
+  "counts": {
+    "species": 1180,
+    "media": 1727,
+    "traits": 374
+  },
+  "reviewDecisions": {
+    "collection": 870,
+    "hold": 354
+  },
+  "independentAdmissions": 899,
+  "licenses": {
+    "cc0": 314,
+    "cc-by": 1413
+  },
+  "observations": 1554,
+  "identification": {
+    "research_grade": 1719,
+    "order_only": 7,
+    "species_unconfirmed": 1
+  },
+  "alignedSpecies": 1125,
+  "alignment": {
+    "aligned": 1125,
+    "review": 55
+  },
+  "stageRecords": {
+    "observations": 1014,
+    "species": 909,
+    "multipleStages": 31,
+    "stages": {
+      "pupa": 4,
+      "larva": 20,
+      "adult": 900,
+      "egg": 11,
+      "nymph": 71,
+      "subimago": 4,
+      "teneral": 4
+    }
+  },
+  "observationDepth": {
+    "3": 42,
+    "2": 247,
+    "1": 883,
+    "4": 2,
+    "7": 2,
+    "5": 2,
+    "6": 2
+  },
+  "speciesWithSynonyms": 199,
+  "sexAnnotated": 582,
+  "stageAnnotated": 1091,
+  "reviewedViews": 6,
+  "diagnosticApprovals": 512,
+  "hotspotMedia": 188,
+  "publishedLocations": 915,
+  "verifiedFileDigests": 3454,
+  "holdouts": 20,
+  "errors": [],
+  "targets": {
+    "species": 1000,
+    "media": 3000,
+    "traits": 350
+  },
+  "eligibleCounts": {
+    "species": 1125,
+    "media": 1727,
+    "traits": 374
+  },
+  "shortfall": {
+    "species": 0,
+    "media": 1273,
+    "traits": 0
+  },
+  "releaseScaleMet": false,
+  "manifestSHA256": "935eb9a42965993b62afe845287af26d40671b0051a27186629f6ceaae41959d"
+}

@@ -1,7 +1,7 @@
 import { topology } from '../core/phylogeny';
 import { forms, stages } from '../core/cycles';
 import { getDataset, getMedia } from '../core/store';
-import { recordPractice } from '../core/learning';
+import { recordPractice, sessionJournal, saveJournal, type Journal } from '../core/learning';
 import { ancestry, buildSession, ranks, tr, type Settings, type Task } from '../core/session';
 import { verifiedData } from '../core/verified';
 import type { Bank } from './practice';
@@ -21,14 +21,6 @@ function button(label:string,click:()=>void,cls='btn') {
 function link(label:string,href:string){
   const a=el('a',label);a.href=href;return a;
 }
-interface Log {saved:{name:string;settings:Settings}[]; history:{date:number;score:number;total:number;settings:Settings}[]}
-function log():Log{
-  try{
-    const data=JSON.parse(localStorage.getItem('ema.sessions')||'null');
-    if(Array.isArray(data?.saved)&&Array.isArray(data.history))return data;
-  }catch{ /* private browsing */ }
-  return {saved:[],history:[]};
-}
 export function customPractice(root:HTMLElement) {
   const ds=getDataset(), paths=ancestry(ds.taxonomy.nodes);
   const box=el('section','','session'), header=el('header','','learn-head');
@@ -40,6 +32,19 @@ export function customPractice(root:HTMLElement) {
   search.setAttribute('aria-label',search.placeholder);
   const selection=new Set(paths.keys());
   const nodes=ds.taxonomy.nodes.filter(n=>n.count>0);
+  const children=new Map<string,typeof nodes>();
+  const descendants=new Map<string,string[]>();
+  for(const node of nodes){
+    if(!node.parent)continue;
+    const branch=children.get(node.parent)??[];
+    branch.push(node);
+    children.set(node.parent,branch);
+  }
+  for(const [id,path] of paths)for(const n of path.values()){
+    const ids=descendants.get(n.id)??[];
+    ids.push(id);
+    descendants.set(n.id,ids);
+  }
   const rows:{box:HTMLInputElement;ids:string[]}[]=[];
   function sync(){
     scopeCount.textContent=selection.size+' / '+paths.size+' '+tr('种','species');
@@ -49,8 +54,8 @@ export function customPractice(root:HTMLElement) {
     }
   }
   function addBranch(id:string,parent:HTMLElement){
-    for(const n of nodes.filter(x=>x.parent===id)){
-      const ids=[...paths].filter(([,p])=>p.get(n.rank)?.id===n.id).map(([k])=>k);
+    for(const n of children.get(id)??[]){
+      const ids=descendants.get(n.id)??[];
       if(!ids.length)continue;
       const line=el('div','','scope-line'), box=el('input'), label=el('label');
       const title=[n.zh,n.name].filter(Boolean).join(' · ');
@@ -100,7 +105,7 @@ export function customPractice(root:HTMLElement) {
     label.append(node);controls.append(label);fields.set(key,node);
     return node;
   }
-  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),phylogeny:tr('演化关系','Phylogeny'),contrast:tr('比较形态','Comparative form'),mixed:tr('混合','Mixed')};
+  const topics={evidence:tr('观察证据是否充分','Evidence sufficiency'),identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),phylogeny:tr('演化关系','Phylogeny'),contrast:tr('比较形态','Comparative form'),mixed:tr('混合','Mixed')};
   const topic=select('topic',tr('内容','Topic'),topics);
   const rank=select('rank',tr('辨识层级','Identify to'),ranks());
   const format=select('format',tr('题型','Format'),{any:tr('自动','Automatic'),sequence:tr('排序','Sequence'),choice:tr('单选','Choice'),typed:tr('学名填答','Scientific name')});
@@ -109,6 +114,7 @@ export function customPractice(root:HTMLElement) {
   const stageFilter=select('stage',tr('发育阶段','Stage'),{'':tr('不限','Any'),...stages()});
   const formFilter=select('form',tr('变态类型','Development'),{'':tr('不限','Any'),...forms()});
   const params=new URLSearchParams(location.hash.split('?')[1]);
+  if(params.get('topic')==='evidence')topic.value='evidence';
   if(params.get('topic')==='cycle'){
     topic.value='cycle';
     const tid=params.get('taxon');
@@ -132,7 +138,7 @@ export function customPractice(root:HTMLElement) {
   count.type='number';count.min='1';count.max='100';count.value='10';count.name='count';
   unseen.type='checkbox';unseen.name='unseen';
   const qty=el('label',tr('题数','Questions')),fresh=el('label','','wide');
-  qty.append(count);fresh.append(unseen,tr('仅未见观察（排除同次观察的其他角度）','Unseen observations only, excluding other views'));
+  qty.append(count);fresh.append(unseen,tr('仅未见的训练观察（排除同次观察的其他角度和迁移题）','Unseen training observations only, excluding other views and transfer items'));
   name.placeholder=tr('为配置命名','Preset name');name.maxLength=55;name.setAttribute('aria-label',name.placeholder);
   function settings():Settings{
     return {branch:branch.value,hypothesis:hypothesis.value,stage:stageFilter.value,form:formFilter.value,taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
@@ -145,10 +151,17 @@ export function customPractice(root:HTMLElement) {
     count.value=String(c.count);unseen.checked=c.unseen;sync();
     form.scrollIntoView({block:'nearest'});
   }
-  const journal=log(),history=el('div','','session-history');
+  let journal:Journal={saved:[],history:[]};
+  let protectedJournal=false;
+  try { journal=sessionJournal(); }
+  catch { protectedJournal=true;status.textContent=tr('旧记录无法读取，已保护原件。','Previous sessions unavailable. Original records protected.'); }
+  const history=el('div','','session-history');
   function save(){
-    try{localStorage.setItem('ema.sessions',JSON.stringify(journal));}
-    catch{status.textContent=tr('存储不可用，本次记录暂存内存。','Storage unavailable. Session kept in memory.');}
+    if(protectedJournal){
+      status.textContent=tr('旧记录已保护，本次仅在内存中保存。','Original sessions protected. Current changes stay in memory.');
+      records();return;
+    }
+    if(!saveJournal(journal))status.textContent=tr('存储不可用，本次记录暂存内存。','Storage unavailable. Session kept in memory.');
     records();
   }
   function records(){

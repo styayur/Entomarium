@@ -1,5 +1,5 @@
 /* One atomic shell per build. Never evict another Pages project's cache. */
-const VERSION = 'entomarium-v0.9.0-__BUNDLE__';
+const VERSION = 'entomarium-v0.15.0-__BUNDLE__';
 const SCOPE = self.registration.scope;
 const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice','ecology','geography'];
 const absolute = path => new URL(path, SCOPE).href;

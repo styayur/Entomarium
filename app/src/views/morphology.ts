@@ -1,3 +1,4 @@
+import viewpoints from '../../../data/review/viewpoints.json';
 import { citation } from '../components/citation';
 import { adultKeyApplicable } from '../core/key';
 import type { AtlasTrait, Hotspot, Media } from '../core/types';
@@ -59,10 +60,16 @@ function traitNotes(trait: AtlasTrait) {
   const grade = trait.grade === 'supporting' ? text('支持鉴定', 'Supporting evidence') : text('辅助特征', 'Auxiliary trait');
   section.append(title, el('p', '', t(trait.definition)),
     el('p', 'wb-scope', grade + ' · ' + t(trait.scope)), el('p', 'caveat', t(trait.limit)));
+  if (trait.ontology) {
+    const o=trait.ontology;
+    section.append(el('p','wb-scope',o.id+' · '+o.version+' · '),external('CC BY 4.0',o.license));
+    if(t(trait.definition)!==trait.definition.en)references.append(el('p','',trait.definition.en));
+  } else {
   if (trait.aliases.length) references.append(el('p', '', text('别名', 'Aliases') + ' · ' + trait.aliases.join(' / ')));
   references.append(el('p', '', text('正例', 'Example') + ' · ' + t(trait.positive)),
     el('p', '', text('反例', 'Contrast') + ' · ' + t(trait.negative)),
     el('p', '', text('资料已核对', 'Source checked') + ' · ' + trait.id));
+  }
   const list = el('ul');
   for (const id of trait.sources) {
     const ref = getDataset().atlas.sources[id];
@@ -117,7 +124,7 @@ function glossary(openPhoto: (media: Media, trait: string) => void) {
   }
   function search() {
     const needle = input.value.toLowerCase().trim();
-    const matches = traits.filter(trait => [trait.id, ...Object.values(trait.name), ...trait.aliases]
+    const matches = traits.filter(trait => [trait.id, ...Object.values(trait.name), ...trait.aliases, ...Object.values(trait.definition)]
       .some(name => name.toLowerCase().includes(needle)));
     results.replaceChildren();
     results.scrollTop = 0;
@@ -273,6 +280,23 @@ export function renderMorphology(root: HTMLElement, onStudy?: (m:Media)=>void) {
     lookup.open();
   });
   top.append(el('h2', 'section-title', onStudy ? text('标本工作台','Specimen study') : s('navMorphology')), terms, compare);
+  const views=el('select','select wb-views');
+  const prompt=text('按视角或结构观察','Explore views and structures');
+  views.setAttribute('aria-label',prompt);
+  views.add(new Option(prompt,''));
+  for(const row of viewpoints){
+    const media=getMedia(row.media_id);
+    if(media?.files.full_sha256!==row.full_sha256)continue;
+    if(row.trait_id&&!marks.get(row.media_id)?.some(h=>h.trait_id===row.trait_id))continue;
+    views.add(new Option(t(row.label),row.media_id+'|'+row.trait_id));
+  }
+  views.onchange=()=>{
+    if(!views.value)return;
+    const [mid,trait]=views.value.split('|');
+    primary.show(getMedia(mid)!,trait,'stage');
+    views.selectedIndex=0;
+  };
+  if(views.options.length>1)top.append(views);
   bench.append(top, panes, legend(), lookup.dialog);
   function notice(zh: string, en: string) {
     const note = el('p', 'wb-notice', text(zh, en));

@@ -1,0 +1,95 @@
+{
+  "seed": "ceebd580b13b396742fae366a9c69842ca84b0d9",
+  "samples": {
+    "cc0/key": {
+      "population": 73,
+      "id": "med:775631251",
+      "order": "Dermaptera",
+      "species": "Cosmiella eridana",
+      "credit": "iNaturalist observation by @stephankleinfelder",
+      "url": "https://www.inaturalist.org/observations/420739994",
+      "stage": "adult",
+      "full": "fb5a52b2c23e7bf78f451c7d3538aedbc70f78306ef7baa11837f0e14c6f6125",
+      "note": "Paired forceps and dorsal body visible."
+    },
+    "cc0/hotspot": {
+      "population": 27,
+      "id": "med:777946518",
+      "order": "Diptera",
+      "species": "Episyrphus balteatus",
+      "credit": "iNaturalist observation by @hhkaaks",
+      "url": "https://www.inaturalist.org/observations/421864554",
+      "stage": "adult",
+      "full": "c85b769d580903075b0b56a98c65817c076ec1c863888ed7674d73ef6673db4f",
+      "note": "Compound eye and transparent wing visible at both marks."
+    },
+    "cc-by/hotspot": {
+      "population": 161,
+      "id": "med:777336690",
+      "order": "Mantodea",
+      "species": "Orthodera novaezealandiae",
+      "credit": "marius",
+      "url": "https://www.inaturalist.org/observations/421566899",
+      "stage": null,
+      "full": "1792168e4f3b5d29e9723c766bc53ac10b2e6582f2ada48972075a26d5711356",
+      "note": "Head centred on the mark. Stage unknown. Correctly excluded from adult key."
+    },
+    "cc-by/key": {
+      "population": 273,
+      "id": "med:777870344",
+      "order": "Hymenoptera",
+      "species": "Lissopimpla excelsa",
+      "credit": "Elspeth Swan",
+      "url": "https://www.inaturalist.org/observations/421829462",
+      "stage": null,
+      "full": "38fbea75196a1ecfd07cc65a98c708186c792d51e8bc73cc2cdf080d621e0de6",
+      "note": "Wings and slender waist visible."
+    },
+    "cc-by/collection": {
+      "population": 95,
+      "id": "med:777975039",
+      "order": "Mantodea",
+      "species": "Schizocephala bicornis",
+      "credit": "Jigu",
+      "url": "https://www.inaturalist.org/observations/421879688",
+      "stage": null,
+      "full": "9e9232abd2c864aacd0fe4d8f3301f90ae8ba297e19e3ceb0ad437bd3888d1d6",
+      "note": "Very narrow subject against gravel. Keep out of adult key."
+    },
+    "cc0/stage": {
+      "population": 52,
+      "id": "med:3347095",
+      "order": "Lepidoptera",
+      "species": "Vanessa cardui",
+      "credit": "iNaturalist observation by @joan_carles",
+      "url": "https://www.inaturalist.org/observations/2922882",
+      "stage": "larva",
+      "full": "c5c2e741930ed75e19dab4d5a154ae5097aae45fe1341b006c888dc0bad7bb15",
+      "note": "Spiny larval body consistent with larva annotation."
+    },
+    "cc-by/stage": {
+      "population": 135,
+      "id": "med:51000922",
+      "order": "Coleoptera",
+      "species": "Harmonia axyridis",
+      "credit": "Katja Schulz",
+      "url": "https://www.inaturalist.org/observations/32512211",
+      "stage": "pupa",
+      "full": "ee9fd52d5edc9b817e32a392d25db13e90e988ba025feee4b3bbc60edf839c8f",
+      "note": "Rounded attached pupa."
+    },
+    "cc0/collection": {
+      "population": 27,
+      "id": "med:777890077",
+      "order": "Hymenoptera",
+      "species": "Oecophylla smaragdina",
+      "credit": "iNaturalist observation by @sturuss",
+      "url": "https://www.inaturalist.org/observations/421838504",
+      "stage": null,
+      "full": "9e437b1cae0b00c0cb3ca2df262828537303890becdb841e2937736536102138",
+      "note": "Tiny distant subjects on leaf. Retain key exclusion."
+    }
+  },
+  "method": "Minimum SHA256(seed + media_id) per license x first matching use of hotspot, adult_key, life_stage, collection. Agent thumbnail inspection. No species redetermination or expert review.",
+  "revision": "ad0720a"
+}

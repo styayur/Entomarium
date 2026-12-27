@@ -1,0 +1,65 @@
+[
+  {
+    "media_id": "med:777700796",
+    "trait_id": "forceps",
+    "label": {
+      "zh-CN": "背面 · 腹末尾铗",
+      "en": "Dorsal · forceps"
+    },
+    "full_sha256": "203be7b49ef661498b049c500effb95f13c17f633822438834bad27d8860c74a"
+  },
+  {
+    "media_id": "med:770239543",
+    "trait_id": "",
+    "label": {
+      "zh-CN": "腹面 · 足折叠遮挡",
+      "en": "Ventral · legs folded"
+    },
+    "full_sha256": "dc6c2211fd20628b946bbbc44c3ebeb84a94584dc2a7093cfdd07613dcb7e97c"
+  },
+  {
+    "media_id": "med:777823296",
+    "trait_id": "tibia",
+    "label": {
+      "zh-CN": "侧面 · 后足胫节",
+      "en": "Lateral · hind tibia"
+    },
+    "full_sha256": "71c32c52c2e48193a5eed8eb8c30fb718279cb98c836fa76780c7de7e9a86231"
+  },
+  {
+    "media_id": "med:777971136",
+    "trait_id": "vein",
+    "label": {
+      "zh-CN": "翅脉 · 脉序",
+      "en": "Wings · venation"
+    },
+    "full_sha256": "74c7716077cfd4269e4caa60f07781bf9b733960665422e05a6c0969f65019be"
+  },
+  {
+    "media_id": "med:777927634",
+    "trait_id": "mandible",
+    "label": {
+      "zh-CN": "口器 · 上颚",
+      "en": "Mouthparts · mandibles"
+    },
+    "full_sha256": "d146ecd01a5847a1f7b53104a180837fd250ba6511f2d140830ffc04c2a6af97"
+  },
+  {
+    "media_id": "med:777700796",
+    "trait_id": "antenna",
+    "label": {
+      "zh-CN": "头部 · 触角",
+      "en": "Head · antennae"
+    },
+    "full_sha256": "203be7b49ef661498b049c500effb95f13c17f633822438834bad27d8860c74a"
+  },
+  {
+    "media_id": "med:777950514",
+    "trait_id": "femur",
+    "label": {
+      "zh-CN": "足部 · 腿节",
+      "en": "Legs · femur"
+    },
+    "full_sha256": "f6af0f7ae76b541a703e32eabb13cd570f29fbbc9c2137b15cbf05a6e3908223"
+  }
+]

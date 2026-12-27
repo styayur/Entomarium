@@ -1,0 +1,35 @@
+[
+  {
+    "media": "med:320355075",
+    "full": "7153c8c5e5d8dff468397921c9308d30068a87c69b50493ebcdbb3bb45c34747",
+    "note": "原观察标注为成虫。前翅后缘有细毛，不能排除亚成虫，暂不用于虫态比较。",
+    "note_en": "The observation reports an adult. A fine fringe on the forewing leaves the subimago stage unresolved. Excluded from stage comparisons.",
+    "source": "https://www.inaturalist.org/observations/183610232",
+    "reference": "https://ephemeroptera-galactica.com/pubs/pub_e/pubedmundsg1988p509.pdf#page=2"
+  },
+  {
+    "media": "med:341908034",
+    "full": "b844987dc7d6ca2bbd3052241039f74c38dc1e7d6e50a2df8780c784762e7640",
+    "note": "原观察标注为成虫。前翅后缘有细毛，不能排除亚成虫，暂不用于虫态比较。",
+    "note_en": "The observation reports an adult. A fine fringe on the forewing leaves the subimago stage unresolved. Excluded from stage comparisons.",
+    "source": "https://www.inaturalist.org/observations/194501916",
+    "reference": "https://ephemeroptera-galactica.com/pubs/pub_e/pubedmundsg1988p509.pdf#page=2"
+  },
+  {
+    "media": "med:295294722",
+    "full": "651bc09be0bb787122499db48a967cdc124e6c6e2e0f1f88614e02ee3916dde6",
+    "note": "原观察标注为成虫。前翅深色横脉与中央浅斑也见于亚成虫，暂不用于虫态比较。",
+    "note_en": "Reported as an adult. Dark crossveins and a central pale area are consistent with a subimago. Excluded from stage comparisons.",
+    "source": "https://www.inaturalist.org/observations/170268544",
+    "reference": "https://www.ephemeroptera-galactica.com/pubs/pub_e/pubelliottj1983p1.pdf#page=56"
+  },
+  {
+    "media": "med:146417702",
+    "full": "ea3e036c720e29e44d6d0f3c3f67f2afced90fe166826cff18c738586950a925",
+    "note": "来源推测为受损成虫体内掉出的卵，未确认。不能据此判断自然产卵状态。",
+    "note_en": "The observer suggested these might be eggs from a damaged adult. Unconfirmed and unsuitable as evidence of natural egg laying.",
+    "source": "https://www.inaturalist.org/observations/88722075",
+    "reference": "https://www.inaturalist.org/observations/88722075",
+    "reported": "egg"
+  }
+]

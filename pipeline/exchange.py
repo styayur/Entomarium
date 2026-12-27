@@ -42,6 +42,49 @@ def rights(tables,version):
             "observation_changes":geo["evidence"]["changes"],"observations":observed}
 
 
+def occurrences(tables):
+    """Darwin Core terms for cleared observations only. Never reconstruct withheld locations."""
+    geo = tables["geography"]
+    nodes = {n["id"]: n for n in tables["taxonomy"]["nodes"]}
+    media = {}
+    for m in tables["media"]:
+        media.setdefault(m["source_record_id"], []).append(m)
+    result = {}
+    for r in geo["observations"]:
+        oid = str(r["observation"])
+        node = nodes[r["taxon_id"]]
+        photos = media[oid]
+        if (oid in result or r["license"] not in ("cc-by", "cc0") or not r["observer"]
+                or any(m["taxon_id"] != node["id"] or m["source_page_url"] != r["source"]
+                       or m["observation_license"] != r["license"] for m in photos)):
+            raise ValueError("ambiguous occurrence " + oid)
+        entry = {"@id": r["source"], "@type": "dwc:Occurrence", "occurrenceID": r["source"],
+                 "basisOfRecord": "HumanObservation", "scientificName": node["name"],
+                 "taxonID": "https://www.inaturalist.org/taxa/" + node["id"].split(":")[1],
+                 "recordedBy": r["observer"], "license": geo["licenses"][r["license"]]["url"]}
+        entry["identificationRemarks"] = ("Source name aligned with the Catalogue of Life snapshot"
+            if node["status"]=="aligned" else "Source usage only. Accepted name under review")
+        if r["continent"] is not None:
+            entry["continent"] = geo["continents"][str(r["continent"])]["name"]
+        if r["month"] is not None:
+            entry["month"] = r["month"]
+        if all(tables["taxonomy"].get("imageObservations",{}).get(m["media_id"],{}).get("view")=="trace"
+               for m in photos):
+            entry["identificationRemarks"] += ". Trace only. No individual stage or sex inferred."
+            result[oid] = entry
+            continue
+        for field, term in (("life_stage", "lifeStage"), ("sex", "sex")):
+            values = {m[field] for m in photos}
+            if len(values) != 1:
+                raise ValueError("conflicting annotations " + oid)
+            if photos[0][field] and not (term=="sex" and photos[0]["life_stage"]=="egg"):
+                entry[term] = photos[0][field]
+        result[oid] = entry
+    return {"@context": {"@vocab": "http://rs.tdwg.org/dwc/terms/", "dwc": "http://rs.tdwg.org/dwc/terms/",
+                         "license": "http://purl.org/dc/terms/license"},
+            "@graph": [result[k] for k in sorted(result)]}
+
+
 def exports(tables,version):
     graph = build_graph(tables,version)
     validate_graph(graph)
@@ -58,6 +101,8 @@ def exports(tables,version):
              "licenses.json":encode(rights(tables,version))}
     if "phylogeny" in tables["taxonomy"]:
         files["phylogeny.json"]=encode(dict(tables["taxonomy"]["phylogeny"],version=version))
+    if tuple(map(int, version.split("-")[0].split(".")[:2])) >= (0, 10):
+        files["occurrences.jsonld"] = encode(occurrences(tables))
     counts={"nodes":len(graph["nodes"]),"edges":len(graph["edges"]),
             "kinds":dict(Counter(n["kind"] for n in graph["nodes"]))}
     files["index.json"]=encode({"schema_version":1,"version":version,

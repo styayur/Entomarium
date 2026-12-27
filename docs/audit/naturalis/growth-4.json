@@ -1,0 +1,926 @@
+{
+  "v0.9.0": {
+    "manifestSHA256": "acdc49159ae21c720515be2db90fc9996e580e188dd76a1db486495e6371ec61",
+    "version": "0.9.0",
+    "totals": {
+      "names": 329,
+      "accepted": 274,
+      "images": 828,
+      "observations": 655,
+      "genera": 289,
+      "families": 122,
+      "stageSpecies": 193,
+      "multiStageSpecies": 17
+    },
+    "counts": {
+      "ecology_species": 80,
+      "ecology_facts": 178,
+      "relationships": 8,
+      "habitats": 9,
+      "field_items": 27,
+      "field_modes": 4,
+      "field_records": 27,
+      "ecology_sources": 95,
+      "life_cycles": 9,
+      "stage_views": 22,
+      "published_observations": 314,
+      "orders": 25,
+      "species": 329,
+      "species_taxa": 329,
+      "families": 122,
+      "genera": 289,
+      "practice_items": 449,
+      "practice_modes": 5,
+      "family_keys": 8,
+      "nodes": 776,
+      "synonyms": 1044,
+      "traits": 144,
+      "hotspots": 275,
+      "annotated_media": 188,
+      "media": 828,
+      "quizzes": 243,
+      "quizzes_train": 174,
+      "quizzes_test": 69,
+      "confusable_groups": 12,
+      "media_in_quizzes": 231
+    },
+    "licenses": {
+      "cc0": 175,
+      "cc-by": 653
+    },
+    "observedSex": 148,
+    "identification": {
+      "research_grade": 820,
+      "order_only": 7,
+      "species_unconfirmed": 1
+    },
+    "orders": {
+      "Blattodea": {
+        "names": 24,
+        "accepted": 24,
+        "images": 66,
+        "observations": 50,
+        "genera": 19,
+        "families": 11,
+        "stageSpecies": 16,
+        "multiStageSpecies": 2
+      },
+      "Coleoptera": {
+        "names": 27,
+        "accepted": 22,
+        "images": 79,
+        "observations": 61,
+        "genera": 25,
+        "families": 13,
+        "stageSpecies": 15,
+        "multiStageSpecies": 3
+      },
+      "Dermaptera": {
+        "names": 20,
+        "accepted": 19,
+        "images": 53,
+        "observations": 40,
+        "genera": 14,
+        "families": 6,
+        "stageSpecies": 10,
+        "multiStageSpecies": 1
+      },
+      "Diptera": {
+        "names": 28,
+        "accepted": 24,
+        "images": 74,
+        "observations": 55,
+        "genera": 26,
+        "families": 12,
+        "stageSpecies": 18,
+        "multiStageSpecies": 0
+      },
+      "Embioptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 2,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Ephemeroptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 2,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Hemiptera": {
+        "names": 23,
+        "accepted": 18,
+        "images": 54,
+        "observations": 44,
+        "genera": 23,
+        "families": 11,
+        "stageSpecies": 16,
+        "multiStageSpecies": 2
+      },
+      "Hymenoptera": {
+        "names": 42,
+        "accepted": 37,
+        "images": 93,
+        "observations": 81,
+        "genera": 34,
+        "families": 10,
+        "stageSpecies": 23,
+        "multiStageSpecies": 0
+      },
+      "Lepidoptera": {
+        "names": 45,
+        "accepted": 38,
+        "images": 98,
+        "observations": 83,
+        "genera": 42,
+        "families": 13,
+        "stageSpecies": 37,
+        "multiStageSpecies": 5
+      },
+      "Mantodea": {
+        "names": 20,
+        "accepted": 18,
+        "images": 54,
+        "observations": 42,
+        "genera": 19,
+        "families": 9,
+        "stageSpecies": 10,
+        "multiStageSpecies": 0
+      },
+      "Mecoptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Megaloptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 2,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Neuroptera": {
+        "names": 23,
+        "accepted": 22,
+        "images": 60,
+        "observations": 41,
+        "genera": 20,
+        "families": 6,
+        "stageSpecies": 11,
+        "multiStageSpecies": 0
+      },
+      "Odonata": {
+        "names": 23,
+        "accepted": 22,
+        "images": 59,
+        "observations": 53,
+        "genera": 17,
+        "families": 7,
+        "stageSpecies": 9,
+        "multiStageSpecies": 0
+      },
+      "Orthoptera": {
+        "names": 19,
+        "accepted": 17,
+        "images": 51,
+        "observations": 41,
+        "genera": 18,
+        "families": 5,
+        "stageSpecies": 7,
+        "multiStageSpecies": 3
+      },
+      "Phasmatodea": {
+        "names": 22,
+        "accepted": 0,
+        "images": 60,
+        "observations": 44,
+        "genera": 19,
+        "families": 6,
+        "stageSpecies": 9,
+        "multiStageSpecies": 1
+      },
+      "Plecoptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Psocodea": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Raphidioptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 2,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Siphonaptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Strepsiptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Thysanoptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Trichoptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Zoraptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 3,
+        "observations": 3,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 0,
+        "multiStageSpecies": 0
+      },
+      "Zygentoma": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 2,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      }
+    }
+  },
+  "a33d82c2ab8f29244a3f14abf4e633b42c5a7664": {
+    "manifestSHA256": "d7c001ac38dfdd289c5f9d7f322c91876ce8e7539d8fd277f8422c29a0196283",
+    "version": "0.10.0",
+    "totals": {
+      "names": 358,
+      "accepted": 303,
+      "images": 857,
+      "observations": 684,
+      "genera": 314,
+      "families": 134,
+      "stageSpecies": 214,
+      "multiStageSpecies": 17
+    },
+    "counts": {
+      "ecology_species": 80,
+      "ecology_facts": 178,
+      "relationships": 8,
+      "habitats": 9,
+      "field_items": 27,
+      "field_modes": 4,
+      "field_records": 27,
+      "ecology_sources": 95,
+      "life_cycles": 9,
+      "stage_views": 22,
+      "published_observations": 314,
+      "orders": 25,
+      "species": 358,
+      "species_taxa": 358,
+      "families": 134,
+      "genera": 314,
+      "practice_items": 449,
+      "practice_modes": 5,
+      "family_keys": 8,
+      "nodes": 842,
+      "synonyms": 1044,
+      "traits": 159,
+      "hotspots": 275,
+      "annotated_media": 188,
+      "media": 857,
+      "quizzes": 243,
+      "quizzes_train": 174,
+      "quizzes_test": 69,
+      "confusable_groups": 12,
+      "media_in_quizzes": 231
+    },
+    "licenses": {
+      "cc0": 182,
+      "cc-by": 675
+    },
+    "observedSex": 158,
+    "identification": {
+      "research_grade": 849,
+      "order_only": 7,
+      "species_unconfirmed": 1
+    },
+    "orders": {
+      "Blattodea": {
+        "names": 26,
+        "accepted": 26,
+        "images": 68,
+        "observations": 52,
+        "genera": 21,
+        "families": 12,
+        "stageSpecies": 17,
+        "multiStageSpecies": 2
+      },
+      "Coleoptera": {
+        "names": 27,
+        "accepted": 22,
+        "images": 79,
+        "observations": 61,
+        "genera": 25,
+        "families": 13,
+        "stageSpecies": 15,
+        "multiStageSpecies": 3
+      },
+      "Dermaptera": {
+        "names": 22,
+        "accepted": 21,
+        "images": 55,
+        "observations": 42,
+        "genera": 15,
+        "families": 6,
+        "stageSpecies": 11,
+        "multiStageSpecies": 1
+      },
+      "Diptera": {
+        "names": 29,
+        "accepted": 25,
+        "images": 75,
+        "observations": 56,
+        "genera": 27,
+        "families": 13,
+        "stageSpecies": 19,
+        "multiStageSpecies": 0
+      },
+      "Embioptera": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 3,
+        "genera": 2,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Ephemeroptera": {
+        "names": 3,
+        "accepted": 3,
+        "images": 4,
+        "observations": 4,
+        "genera": 3,
+        "families": 3,
+        "stageSpecies": 3,
+        "multiStageSpecies": 0
+      },
+      "Hemiptera": {
+        "names": 24,
+        "accepted": 19,
+        "images": 55,
+        "observations": 45,
+        "genera": 24,
+        "families": 12,
+        "stageSpecies": 17,
+        "multiStageSpecies": 2
+      },
+      "Hymenoptera": {
+        "names": 44,
+        "accepted": 39,
+        "images": 95,
+        "observations": 83,
+        "genera": 36,
+        "families": 11,
+        "stageSpecies": 25,
+        "multiStageSpecies": 0
+      },
+      "Lepidoptera": {
+        "names": 46,
+        "accepted": 39,
+        "images": 99,
+        "observations": 84,
+        "genera": 43,
+        "families": 13,
+        "stageSpecies": 38,
+        "multiStageSpecies": 5
+      },
+      "Mantodea": {
+        "names": 20,
+        "accepted": 18,
+        "images": 54,
+        "observations": 42,
+        "genera": 19,
+        "families": 9,
+        "stageSpecies": 10,
+        "multiStageSpecies": 0
+      },
+      "Mecoptera": {
+        "names": 3,
+        "accepted": 3,
+        "images": 4,
+        "observations": 3,
+        "genera": 3,
+        "families": 2,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Megaloptera": {
+        "names": 3,
+        "accepted": 3,
+        "images": 4,
+        "observations": 4,
+        "genera": 3,
+        "families": 1,
+        "stageSpecies": 3,
+        "multiStageSpecies": 0
+      },
+      "Neuroptera": {
+        "names": 25,
+        "accepted": 24,
+        "images": 62,
+        "observations": 43,
+        "genera": 21,
+        "families": 6,
+        "stageSpecies": 13,
+        "multiStageSpecies": 0
+      },
+      "Odonata": {
+        "names": 24,
+        "accepted": 23,
+        "images": 60,
+        "observations": 54,
+        "genera": 17,
+        "families": 7,
+        "stageSpecies": 9,
+        "multiStageSpecies": 0
+      },
+      "Orthoptera": {
+        "names": 20,
+        "accepted": 18,
+        "images": 52,
+        "observations": 42,
+        "genera": 19,
+        "families": 5,
+        "stageSpecies": 8,
+        "multiStageSpecies": 3
+      },
+      "Phasmatodea": {
+        "names": 23,
+        "accepted": 1,
+        "images": 61,
+        "observations": 45,
+        "genera": 20,
+        "families": 6,
+        "stageSpecies": 10,
+        "multiStageSpecies": 1
+      },
+      "Plecoptera": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 2,
+        "genera": 2,
+        "families": 2,
+        "stageSpecies": 2,
+        "multiStageSpecies": 0
+      },
+      "Psocodea": {
+        "names": 3,
+        "accepted": 3,
+        "images": 4,
+        "observations": 3,
+        "genera": 3,
+        "families": 3,
+        "stageSpecies": 3,
+        "multiStageSpecies": 0
+      },
+      "Raphidioptera": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 3,
+        "genera": 2,
+        "families": 2,
+        "stageSpecies": 2,
+        "multiStageSpecies": 0
+      },
+      "Siphonaptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Strepsiptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Thysanoptera": {
+        "names": 3,
+        "accepted": 3,
+        "images": 4,
+        "observations": 3,
+        "genera": 2,
+        "families": 1,
+        "stageSpecies": 3,
+        "multiStageSpecies": 0
+      },
+      "Trichoptera": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 2,
+        "genera": 2,
+        "families": 2,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Zoraptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 3,
+        "observations": 3,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 0,
+        "multiStageSpecies": 0
+      },
+      "Zygentoma": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 3,
+        "genera": 2,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      }
+    }
+  },
+  "working": {
+    "manifestSHA256": "935eb9a42965993b62afe845287af26d40671b0051a27186629f6ceaae41959d",
+    "version": "0.10.0",
+    "totals": {
+      "names": 1180,
+      "accepted": 1125,
+      "images": 1727,
+      "observations": 1554,
+      "genera": 917,
+      "families": 267,
+      "stageSpecies": 909,
+      "multiStageSpecies": 31
+    },
+    "counts": {
+      "ecology_species": 80,
+      "ecology_facts": 178,
+      "relationships": 8,
+      "habitats": 9,
+      "field_items": 27,
+      "field_modes": 4,
+      "field_records": 27,
+      "ecology_sources": 95,
+      "life_cycles": 12,
+      "stage_views": 22,
+      "published_observations": 915,
+      "orders": 25,
+      "species": 1180,
+      "species_taxa": 1180,
+      "families": 267,
+      "genera": 917,
+      "practice_items": 449,
+      "practice_modes": 5,
+      "family_keys": 8,
+      "nodes": 2399,
+      "synonyms": 1044,
+      "traits": 374,
+      "hotspots": 275,
+      "annotated_media": 188,
+      "media": 1727,
+      "quizzes": 243,
+      "quizzes_train": 174,
+      "quizzes_test": 69,
+      "confusable_groups": 12,
+      "media_in_quizzes": 231
+    },
+    "licenses": {
+      "cc0": 314,
+      "cc-by": 1413
+    },
+    "observedSex": 582,
+    "identification": {
+      "research_grade": 1719,
+      "order_only": 7,
+      "species_unconfirmed": 1
+    },
+    "orders": {
+      "Blattodea": {
+        "names": 72,
+        "accepted": 72,
+        "images": 116,
+        "observations": 100,
+        "genera": 56,
+        "families": 14,
+        "stageSpecies": 42,
+        "multiStageSpecies": 3
+      },
+      "Coleoptera": {
+        "names": 72,
+        "accepted": 67,
+        "images": 127,
+        "observations": 109,
+        "genera": 67,
+        "families": 21,
+        "stageSpecies": 61,
+        "multiStageSpecies": 3
+      },
+      "Dermaptera": {
+        "names": 65,
+        "accepted": 64,
+        "images": 101,
+        "observations": 88,
+        "genera": 45,
+        "families": 9,
+        "stageSpecies": 54,
+        "multiStageSpecies": 3
+      },
+      "Diptera": {
+        "names": 77,
+        "accepted": 73,
+        "images": 124,
+        "observations": 105,
+        "genera": 65,
+        "families": 25,
+        "stageSpecies": 68,
+        "multiStageSpecies": 0
+      },
+      "Embioptera": {
+        "names": 6,
+        "accepted": 6,
+        "images": 9,
+        "observations": 9,
+        "genera": 4,
+        "families": 3,
+        "stageSpecies": 3,
+        "multiStageSpecies": 0
+      },
+      "Ephemeroptera": {
+        "names": 41,
+        "accepted": 41,
+        "images": 44,
+        "observations": 44,
+        "genera": 30,
+        "families": 11,
+        "stageSpecies": 28,
+        "multiStageSpecies": 1
+      },
+      "Hemiptera": {
+        "names": 71,
+        "accepted": 66,
+        "images": 105,
+        "observations": 95,
+        "genera": 70,
+        "families": 28,
+        "stageSpecies": 65,
+        "multiStageSpecies": 3
+      },
+      "Hymenoptera": {
+        "names": 88,
+        "accepted": 83,
+        "images": 140,
+        "observations": 128,
+        "genera": 63,
+        "families": 13,
+        "stageSpecies": 71,
+        "multiStageSpecies": 0
+      },
+      "Lepidoptera": {
+        "names": 100,
+        "accepted": 93,
+        "images": 155,
+        "observations": 140,
+        "genera": 91,
+        "families": 21,
+        "stageSpecies": 92,
+        "multiStageSpecies": 5
+      },
+      "Mantodea": {
+        "names": 66,
+        "accepted": 64,
+        "images": 103,
+        "observations": 91,
+        "genera": 48,
+        "families": 17,
+        "stageSpecies": 57,
+        "multiStageSpecies": 2
+      },
+      "Mecoptera": {
+        "names": 40,
+        "accepted": 40,
+        "images": 44,
+        "observations": 43,
+        "genera": 11,
+        "families": 6,
+        "stageSpecies": 21,
+        "multiStageSpecies": 0
+      },
+      "Megaloptera": {
+        "names": 14,
+        "accepted": 14,
+        "images": 18,
+        "observations": 18,
+        "genera": 10,
+        "families": 2,
+        "stageSpecies": 14,
+        "multiStageSpecies": 2
+      },
+      "Neuroptera": {
+        "names": 59,
+        "accepted": 58,
+        "images": 98,
+        "observations": 79,
+        "genera": 47,
+        "families": 9,
+        "stageSpecies": 47,
+        "multiStageSpecies": 0
+      },
+      "Odonata": {
+        "names": 82,
+        "accepted": 81,
+        "images": 121,
+        "observations": 115,
+        "genera": 51,
+        "families": 12,
+        "stageSpecies": 67,
+        "multiStageSpecies": 1
+      },
+      "Orthoptera": {
+        "names": 81,
+        "accepted": 79,
+        "images": 115,
+        "observations": 105,
+        "genera": 73,
+        "families": 13,
+        "stageSpecies": 69,
+        "multiStageSpecies": 3
+      },
+      "Phasmatodea": {
+        "names": 67,
+        "accepted": 45,
+        "images": 107,
+        "observations": 91,
+        "genera": 54,
+        "families": 12,
+        "stageSpecies": 34,
+        "multiStageSpecies": 3
+      },
+      "Plecoptera": {
+        "names": 48,
+        "accepted": 48,
+        "images": 49,
+        "observations": 48,
+        "genera": 30,
+        "families": 10,
+        "stageSpecies": 26,
+        "multiStageSpecies": 0
+      },
+      "Psocodea": {
+        "names": 40,
+        "accepted": 40,
+        "images": 42,
+        "observations": 41,
+        "genera": 32,
+        "families": 19,
+        "stageSpecies": 39,
+        "multiStageSpecies": 1
+      },
+      "Raphidioptera": {
+        "names": 14,
+        "accepted": 14,
+        "images": 18,
+        "observations": 18,
+        "genera": 11,
+        "families": 2,
+        "stageSpecies": 10,
+        "multiStageSpecies": 0
+      },
+      "Siphonaptera": {
+        "names": 3,
+        "accepted": 3,
+        "images": 5,
+        "observations": 4,
+        "genera": 3,
+        "families": 2,
+        "stageSpecies": 2,
+        "multiStageSpecies": 0
+      },
+      "Strepsiptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 2,
+        "observations": 1,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      },
+      "Thysanoptera": {
+        "names": 20,
+        "accepted": 20,
+        "images": 23,
+        "observations": 22,
+        "genera": 16,
+        "families": 3,
+        "stageSpecies": 8,
+        "multiStageSpecies": 0
+      },
+      "Trichoptera": {
+        "names": 50,
+        "accepted": 50,
+        "images": 55,
+        "observations": 54,
+        "genera": 36,
+        "families": 12,
+        "stageSpecies": 29,
+        "multiStageSpecies": 1
+      },
+      "Zoraptera": {
+        "names": 1,
+        "accepted": 1,
+        "images": 3,
+        "observations": 3,
+        "genera": 1,
+        "families": 1,
+        "stageSpecies": 0,
+        "multiStageSpecies": 0
+      },
+      "Zygentoma": {
+        "names": 2,
+        "accepted": 2,
+        "images": 3,
+        "observations": 3,
+        "genera": 2,
+        "families": 1,
+        "stageSpecies": 1,
+        "multiStageSpecies": 0
+      }
+    }
+  }
+}

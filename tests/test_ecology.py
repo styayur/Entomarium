@@ -24,6 +24,24 @@ class EcologyTests(unittest.TestCase):
     def setUp(self):
         self.accounts, self.audit, self.field, self.review = copy.deepcopy(self.inputs)
 
+    def test_published_accounts_are_not_image_or_tracking_claims(self):
+        records=ecology.build_ecology(self.media,self.tree,self.atlas)["ontogeny"]
+        cycles={row["scientific_name"]:row for row in records["cycles"]}
+        for name,stages in (("Leptocorisa acuta",["egg","nymph","adult"]),
+                            ("Noctua pronuba",["egg","larva","pupa","adult"]),
+                            ("Aedes albopictus",["egg","larva","pupa","adult"])):
+            row=cycles[name]
+            self.assertEqual(row["stages"],stages)
+            self.assertEqual(row["confidence"],"source_report")
+            self.assertEqual(row["views"],[])
+            for ref in row["sources"]:
+                self.assertEqual(records["sources"][ref]["verification"],"text-reviewed")
+        media={m["media_id"]:m["source_record_id"] for m in self.media}
+        reserved={media[mid] for q in read(PUBLIC/"data","quizzes") if q["split"]=="test" for mid in q["media_ids"]}
+        reserved.update(oid for item in read(PUBLIC/"data","practice")["items"]
+                        if item["split"]=="test" for oid in item["observationIds"])
+        self.assertTrue(reserved.isdisjoint(media[v["media_id"]] for row in cycles.values() for v in row["views"]))
+
     def validate(self):
         return ecology.validate(self.accounts, self.audit, self.field, self.review,
                                 self.media, self.tree, self.atlas)
@@ -53,9 +71,18 @@ class EcologyTests(unittest.TestCase):
                for k in keys for x in d[k]]
         self.assertEqual(len(ids), len(set(ids)))
         result = ecology.build_ecology(self.media, self.tree, self.atlas)
-        self.assertEqual(set(result["evidence"]), set(ids))
+        regional=[r for r in result['facts'] if r['id'] not in ids]
+        self.assertEqual(len(regional),116)
+        for row in regional:
+            self.assertEqual(row['region']['en'],'Europe')
+            self.assertEqual(result['evidence'][row['id']]['digest'],ecology.digest(row))
+            self.assertTrue(set(row['sources']) <= {'odontraits','redlist_traits','safeguard'})
+            self.assertTrue(set(row['habitats']) <= result['habitats'].keys())
+        self.assertEqual(set(result["evidence"]), set(ids)|{r['id'] for r in regional})
         cycles = result["ontogeny"]["cycles"]
-        self.assertEqual(result["counts"], dict(counts, life_cycles=len(cycles),
+        self.assertEqual(result["counts"], dict(counts, life_cycles=len(cycles),ecology_sources=counts['ecology_sources']+3,
+                         ecology_species=len({r['taxon_id'] for r in result['facts']}),habitats=len(result['habitats']),
+                         ecology_facts=len(result['facts']),
                          stage_views=sum(len(c["views"]) for c in cycles)))
         media = copy.deepcopy(self.media)
         picked = cycles[0]["views"][0]

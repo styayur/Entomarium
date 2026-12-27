@@ -3,7 +3,7 @@
   "doi": "10.48580/dgyy9",
   "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "retrieved": "2026-12-27T05:51:01.631510+00:00",
+  "retrieved": "2026-12-27T17:58:49+00:00",
   "source": "https://api.gbif.org/v2/species/match",
   "dataset": "7ddf754f-d193-4cc9-b351-99906754a03b",
   "synonyms": "https://api.checklistbank.org/dataset/316165/taxon/{key}/synonyms",
@@ -19,14 +19,15 @@
   "synonym_retrieved": "2026-12-26T17:25:37.120+00:00",
   "checked_keys": 273,
   "sha256": {
-    "col-match.jsonl": "c5d853b3b68cf87bdc11602e4902f7d6d9efe9105a17f6f6e0ae94e20bf8a265",
+    "col-match.jsonl": "211e59978849e79dfc1b90db103f004b7aef9a171d135f167281d09da09df053",
     "col-synonyms.json": "7b2df5d6ab81b8dcead8b05b630a8686d299d44edbe5710de55900ce3061b0ec",
     "family-key.json": "cfb5e75c0feb747c082a0c7974a5738142ff3c92479b2be19ad483cbb1bc78c2",
     "col-evidence-v0.4.json": "cdac3e2ea7651baab2d142452ad67bec65514d7ad4572817f6a7345dd4cea081",
     "order-names.json": "9e5671570cdaa376011f8ed1d2af65217dd39deddbbf09b2a4609b1b0aa25e38",
     "order_ids.json": "27383ed46802b35aada8c4ce9e341da2ea6c1227c0993c19d32f330dfb2b9e30",
     "genus-key.json": "f878eef2457e62b95ef9e12b41cf99a0c8b4487437e5441cb56018ca6601de44",
-    "col-evidence-v0.7.json": "c943428e46a838d028bedb57dc1a2fc19ec044792253b976961cba7f12152567"
+    "col-evidence-v0.7.json": "c943428e46a838d028bedb57dc1a2fc19ec044792253b976961cba7f12152567",
+    "col-evidence-naturalis.json": "5e6b056797c47e545b021d90bae5c69ed5fc6cddf8b551da696b3966da69050f"
   },
   "updates": [
     {
@@ -50,6 +51,13 @@
       "matched_species": 1,
       "checked_keys": 0,
       "evidence": "col-evidence-v0.7.json"
+    },
+    {
+      "version": "0.10.0",
+      "retrieved": "2026-12-27T17:58:49+00:00",
+      "matched_species": 1023,
+      "checked_keys": 0,
+      "evidence": "col-evidence-naturalis.json"
     }
   ]
 }

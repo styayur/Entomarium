@@ -27,7 +27,7 @@ def write_rows(path: Path, data):
             f.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
-def encode(p, raw, fetched, root):
+def encode(p, raw, fetched, root, *, exclude_hashes=()):
     """Input is the published large JPEG rendition. Hash exactly these bytes."""
     pid, oid = p["photo"], p["observation"]
     credit(p)
@@ -38,6 +38,8 @@ def encode(p, raw, fetched, root):
             f"unconfirmed species {pid}")
     im = quality.decode(raw)
     require(im and im.format == "JPEG" and quality.dimension_ok(im), f"invalid or small image {pid}")
+    perceptual = quality.phash(im)
+    require(quality.is_near_duplicate(perceptual, exclude_hashes) is None, 'near_duplicate')
     files = {}
     ext = p.get("file_ext", "jpg")
     log = [f"fetched large.{ext} ({len(raw)}B, {im.width}x{im.height})"]
@@ -62,7 +64,7 @@ def encode(p, raw, fetched, root):
             "integrity": {"sha256_original": quality.sha256_bytes(raw), "bytes_original": len(raw)},
             "image": {"width": im.width, "height": im.height,
                       "format_original": "jpeg", "format_derived": "webp"},
-            "files": files, "phash": quality.phash(im), "processing_log": log,
+            "files": files, "phash": perceptual, "processing_log": log,
             "review": {"status": "auto-approved", "approved_for": ["index", "collection"],
                        "reviewer": "pipeline/intake-v1",
                        "notes": "Photo and observation rights, community ID and lineage checked. Collection only."}}

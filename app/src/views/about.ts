@@ -69,8 +69,12 @@ export function renderAbout(root: HTMLElement) {
 
   const note = document.createElement('p'); note.className = 'disclaimer';
   note.textContent = m === 'en'
-    ? 'A simplified educational tool. Not a professional identification service. Verify before scientific use.'
-    : '本工具为简化教学用途，非专业鉴定服务；科研使用请自行核验。灵感源自自然史标本文化，代码与内容均为独立原创，不含任何第三方游戏素材。';
+    ? 'This educational collection links to open records and literature. Automated checks and AI reviews cover different aspects of the evidence. The collection has no comprehensive human entomologist certification. Suggested identifications apply only to the forms and stages shown. '
+    : '本馆用于开放科学教育与辅助鉴定，可追溯至开放观察和文献。科学内容经过程序检查与 AI 辅助复核，尚未获得全面的人类昆虫学专家认证。候选结论只适用于注明的类群和虫态，证据不足时请保留疑问。';
+  const feedback=document.createElement('a');
+  feedback.href='https://github.com/styayur/Entomarium/issues/new?title=Scientific%20correction%20';
+  feedback.textContent=m==='en'?'Report a correction with the record ID and source':'提交科学纠错（请附记录编号和依据）';
+  note.append(feedback);
   root.appendChild(note);
 
   (document.getElementById('ema-reset') as HTMLButtonElement).addEventListener('click', () => { resetProgress(); toast('进度已重置 progress reset'); renderAbout(root); });

@@ -1,0 +1,125 @@
+{
+  "scope": "After the data commit. Candidate metadata only. No images, locations or independent determinations published.",
+  "observed": "2026-12-27T16:59:07+00:00",
+  "targeted": {
+    "hold": 7,
+    "review": 7
+  },
+  "queue": {
+    "hold": 724,
+    "pending": 4247,
+    "review": 1245
+  },
+  "review": "agent inspection of rendered images",
+  "excludedNearDuplicates": [
+    74531318,
+    171394916,
+    207304721,
+    484338201,
+    524399450,
+    685789909,
+    711323477
+  ],
+  "withheld": [
+    {
+      "photo": 91998123,
+      "observation": 57662663,
+      "name": "Aedes albopictus",
+      "source": "https://www.inaturalist.org/observations/57662663",
+      "sha256": "94352e77a6db349b7edb5df9357e2f940071a10db8e3605fca9e41f941ea4df2",
+      "reportedStage": "pupa",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Multiple stages or remains in one frame. Confirm the intended subject and possible link to 91908485."
+    },
+    {
+      "photo": 91908485,
+      "observation": 57609597,
+      "name": "Aedes albopictus",
+      "source": "https://www.inaturalist.org/observations/57609597",
+      "sha256": "156f119bc8ed2bf21fde76ce6d11411f17a1c4fcdf5de5ff8e70ca364c4cdd1a",
+      "reportedStage": "larva",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Check association with 91998123 from the same observer. Do not infer individual continuity."
+    },
+    {
+      "photo": 9413492,
+      "observation": 7279827,
+      "name": "Aedes albopictus",
+      "source": "https://www.inaturalist.org/observations/7279827",
+      "sha256": "a421ad6e61a51e54a4696cc512e68b5c2098ee918781f3965510d261b232857c",
+      "reportedStage": "larva",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Microscopic larva. Verify distinguishing structures and the source determination."
+    },
+    {
+      "photo": 679239986,
+      "observation": 371751949,
+      "name": "Ctenolepisma longicaudatum",
+      "source": "https://www.inaturalist.org/observations/371751949",
+      "sha256": "122bf1f390aff3d38822e505401c438f7e555c808dc5efbc41eaeb0d0b1a3d2c",
+      "reportedStage": "juvenile",
+      "photoLicense": "cc0",
+      "status": "hold",
+      "reason": "A general habitus view cannot validate the juvenile annotation. Check developmental evidence."
+    },
+    {
+      "photo": 320508277,
+      "observation": 183687004,
+      "name": "Noctua pronuba",
+      "source": "https://www.inaturalist.org/observations/183687004",
+      "sha256": "eeb4232e1addb2f1ac69e5439faa2a0c66324a755d86b661534166032c38e059",
+      "reportedStage": "egg",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Egg mass. Check possible resighting of 319938118 on similar foliage by the same observer."
+    },
+    {
+      "photo": 319938118,
+      "observation": 183390131,
+      "name": "Noctua pronuba",
+      "source": "https://www.inaturalist.org/observations/183390131",
+      "sha256": "15b2208cdf53930c492381dbc4f234ba97d0b005819e911ca5918fbae4713526",
+      "reportedStage": "egg",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Egg mass. Check possible resighting of 320508277. Do not count either as an independent series."
+    },
+    {
+      "photo": 312565806,
+      "observation": 179526577,
+      "name": "Noctua pronuba",
+      "source": "https://www.inaturalist.org/observations/179526577",
+      "sha256": "002c8aded462aff627e0612048c62d9a6b16d9aea59bcf0098f9b1f0a848f050",
+      "reportedStage": "egg",
+      "photoLicense": "cc0",
+      "status": "hold",
+      "reason": "Egg mass. Verify identification with rearing or other diagnostic evidence."
+    },
+    {
+      "photo": 39305113,
+      "observation": 25383202,
+      "name": "Stagmatoptera hyaloptera",
+      "source": "https://www.inaturalist.org/observations/25383202",
+      "sha256": "799f4d9fb96da04513715fb6e08efebf8c8935ae40636386b380fc7bdcf8024a",
+      "reportedStage": "nymph",
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Nymph. Check species-level determination against related taxa."
+    },
+    {
+      "photo": 451482366,
+      "observation": 252233345,
+      "name": "Abrosoma apterum",
+      "source": "https://www.inaturalist.org/observations/252233345",
+      "sha256": "11b481e9d4a73a5a1bf13d3e69d479c1ad3aa73815849fd641c75fe3789170b6",
+      "reportedStage": null,
+      "photoLicense": "cc-by",
+      "status": "hold",
+      "reason": "Overlapping body outlines. Confirm the individual and relevant structures."
+    }
+  ],
+  "admissions": 0
+}

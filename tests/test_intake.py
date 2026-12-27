@@ -107,6 +107,7 @@ class IntakeTests(unittest.TestCase):
     def test_photo_urls_match_exact_host_rendition_and_verified_suffix(self):
         jpeg = {pid for pid,p in self.proof.items() if p.get("file_ext") == "jpeg"}
         received = json.loads((intake.ROOT / "biodiversity-v0.7.json").read_bytes())
+        received.extend(json.loads((intake.ROOT / "naturalis.json").read_bytes()))
         self.assertEqual(jpeg, {r["photo"] for r in received if r["extension"]=="jpeg"} | {
             48830289, 225116654, 334507867, 26271164, 39195854, 192148767, 192150857,
             252508412, 295582148, 295582807, 318658862, 318658965, 341242085, 370745441,

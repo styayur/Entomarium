@@ -1,6 +1,24 @@
-# Phylogeny 开放数据说明
+# 开放数据说明
 
-[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.9.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
+## Naturalis 0.15.0
+
+从内部快照 0.10.0 开始，api/v1/index.json 增列 occurrences.jsonld。校验 resources 中的字节数与 SHA-256 后，读取 @graph。使用 [Darwin Core 术语](https://dwc.tdwg.org/terms/)和 [JSON-LD 1.1](https://www.w3.org/TR/json-ld/) 本地上下文，无远程依赖。每个通过筛查的观察只输出一次。兼容层未声明为完整 DwC-A。
+
+|字段|含义和边界|
+|---|---|
+|@id、occurrenceID|同一 iNaturalist 观察链接，多张照片共用|
+|basisOfRecord、scientificName、taxonID|人类观察，来源学名和来源分类单元 URL。COL 对照见 taxonomy.json|
+|recordedBy、license|记录者与观察许可。照片许可和署名另查 licenses.json|
+|month、continent|可公开时提供。月份为 1 至 12，洲名来自已审核地理表。无精确坐标|
+|lifeStage、sex|观察注释，缺项即未知。图中可能有多个个体|
+
+在浏览器中使用 #/ontogeny?observations=inat%3A292160 打开单种档案。按 taxon_id 与 source_record_id 分组。页面只使用具有合法来源注释、种级分类与研究级鉴定的记录。阶段顺序沿用文献组，不从观察日期拼接。
+
+## 数据包与校验
+
+解包后在根目录运行 `python -I -S -B scripts/verify-open.py`。此命令使用标准库核对包内清单、分类映射、受限虫态、署名和交换文件。使用 `python -B examples/study.py` 浏览关联。外层 SHA256SUMS.txt 覆盖发行附件，内层同名文件覆盖数据包内其余资源。数据包内的 morphology/character-matrix.json 记录字符和适用范围，review/ 下的文件将视角及不确定性绑定到派生图。卵鞘和虫瘿等迹证不能证明活体虫态。独立的 countryAggregates 仅按物种和国家或地区汇总，不能关联到单条记录。
+
+[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.15.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
 
 ## 发育与系统发育增量
 

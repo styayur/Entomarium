@@ -1,0 +1,18 @@
+.......................................................................................F...................................
+======================================================================
+FAIL: test_photo_urls_match_exact_host_rendition_and_verified_suffix (test_intake.IntakeTests.test_photo_urls_match_exact_host_rendition_and_verified_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\GitHub\Entomarium\tests\test_intake.py", line 110, in test_photo_urls_match_exact_host_rendition_and_verified_suffix
+    self.assertEqual(jpeg, {r["photo"] for r in received if r["extension"]=="jpeg"} | {
+AssertionError: Items in the first set but not the second:
+31118856
+156861993
+483574122
+253476501
+97059742
+
+----------------------------------------------------------------------
+Ran 123 tests in 37.154s
+
+FAILED (failures=1)

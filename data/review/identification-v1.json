@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "baseline": "a33d82c2ab8f29244a3f14abf4e633b42c5a7664",
+  "frozen": "2026-12-27T15:11:28+00:00",
+  "selection": "All eight third-batch full-review referrals, plus twelve new subjects selected for representation, ambiguity and convergence before implementing the new key. No random population inference.",
+  "unit": "Independent observation. Labels from iNaturalist research grade and active lineage, exact COL match. Not expert redeterminations. Mixed image retained only to test refusal.",
+  "split": "Exclude these observations, their photos and derived content from collection, training, example selection, practice and tuning. Never pass metadata or labels into inference. Any drift invalidates the run.",
+  "protocol": "One feature per step in listed order. Omitted characters unknown. Top-k over positively supported forms only, count tied sets crossing k as misses. Refuse conclusions below supported rank. Report conditional and all-case rank accuracy, false exclusions among in-scope cases, abstention on ambiguous, outside and control cases, steps, evidence and wall time. No species inference from order. Compare the frozen yes answers of the twelve-form key. Independent review of feature judgements and explanations required.",
+  "cases": [
+    {
+      "case": 1,
+      "group": "partial",
+      "observation": 9232190,
+      "photo": 12494678,
+      "source": "https://www.inaturalist.org/observations/9232190",
+      "sha256": "71d7eec1cc0263cb88aa6459c5da7fcdb6ac27005a779512f62eef19c6d5c15a",
+      "full": "3c9acc9eec912cb4958a7e287a2d7fad2a6dcd4b747b20215966dde16f62ada6",
+      "license": "cc-by",
+      "credit": "Kostas Zontanos",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T14:27:49+00:00",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Lygaeidae",
+        "genus": "Lygaeus",
+        "species": "Lygaeus simulans"
+      },
+      "features": [
+        "wing:half"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 2,
+      "group": "partial",
+      "observation": 85526376,
+      "photo": 140729661,
+      "source": "https://www.inaturalist.org/observations/85526376",
+      "sha256": "750f6fd242b642f59a415dfb3cf4306d1a28b271dde240db0003e6a3691edbfe",
+      "full": "b37b557f37174f4aa719dcbfb0881606275bf421e7d13113a8197f649ab746dd",
+      "license": "cc-by",
+      "credit": "desertnaturalist",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T14:28:29+00:00",
+      "expected": {
+        "order": "Odonata",
+        "family": "Aeshnidae",
+        "genus": "Andaeschna",
+        "species": "Andaeschna rufipes"
+      },
+      "features": [
+        "wing:net",
+        "eyes:large"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 3,
+      "group": "complete",
+      "observation": 87263666,
+      "photo": 143841973,
+      "source": "https://www.inaturalist.org/observations/87263666",
+      "sha256": "8151e40e4f182b0bdb47870c9e671b49d269fe062b1cbeec4360a895a2c1f403",
+      "full": "3d5f7bc9363f7519698c47e87a3a5015f459e11c6fc8e69002d55a08f1ce8633",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @hhulsberg",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T14:29:40+00:00",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Meloidae",
+        "genus": "Epicauta",
+        "species": "Epicauta leopardina"
+      },
+      "features": [
+        "wing:covers"
+      ],
+      "baselineYes": [
+        "elytra"
+      ]
+    },
+    {
+      "case": 4,
+      "group": "outside",
+      "observation": 118496430,
+      "photo": 200216039,
+      "source": "https://www.inaturalist.org/observations/118496430",
+      "sha256": "bfd403d939c50c9bb728082541159b4af5f6a55140720c47515ae6d31753640b",
+      "full": "5ff9c413b8e6eebaa263d5c553e7bf85ec5f2c2a7bb2fc707b80500c6f129e41",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @simon_oliver",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T14:07:38+00:00",
+      "expected": {
+        "order": "Raphidioptera",
+        "family": "Raphidiidae",
+        "genus": "Harraphidia",
+        "species": "Harraphidia laufferi"
+      },
+      "features": [
+        "wing:net",
+        "antenna:long",
+        "neck:long"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 5,
+      "group": "outside",
+      "observation": 149651326,
+      "photo": 257905965,
+      "source": "https://www.inaturalist.org/observations/149651326",
+      "sha256": "12554906fc0a857d163889a8fb71699e6a7e13a9c7794895821d091e8cc002b9",
+      "full": "be67b987fa03bb651357a0d0fcaa18df44961a13f657e3ab141bb06ffceaf5a3",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @simon_oliver",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T14:26:24+00:00",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Prionoglarididae",
+        "genus": "Prionoglaris",
+        "species": "Prionoglaris stygia"
+      },
+      "features": [
+        "antenna:long",
+        "wing:clear"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 6,
+      "group": "complete",
+      "observation": 193540666,
+      "photo": 339997254,
+      "source": "https://www.inaturalist.org/observations/193540666",
+      "sha256": "70ae3dda1674a5a45cb6cb32596c2f509b539743ded59ab943200b18cf7a3da2",
+      "full": "a26629f6b78e4f719b352286c6efee597433d2ddb85b65c79092f10743e651be",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @stephankleinfelder",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T14:27:35+00:00",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Forficulidae",
+        "genus": "Opisthocosmia",
+        "species": "Opisthocosmia centurio"
+      },
+      "features": [
+        "tail:pincers"
+      ],
+      "baselineYes": [
+        "forceps"
+      ]
+    },
+    {
+      "case": 7,
+      "group": "partial",
+      "observation": 223222511,
+      "photo": 395484661,
+      "source": "https://www.inaturalist.org/observations/223222511",
+      "sha256": "69264f727e849bdcf902b3263efed8f0776fe4a2345d1616c2da1abd403fe96a",
+      "full": "b74cc3d91917d5014411ee0ccac955f730214e7de72d754008a42310ad1e32ba",
+      "license": "cc-by",
+      "credit": "Bernie Paquette",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T14:29:25+00:00",
+      "expected": {
+        "order": "Diptera",
+        "family": "Syrphidae",
+        "genus": "Chalcosyrphus",
+        "species": "Chalcosyrphus chalybeus"
+      },
+      "features": [
+        "eyes:large"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 8,
+      "group": "convergence",
+      "observation": 52847630,
+      "photo": 84028911,
+      "source": "https://www.inaturalist.org/observations/52847630",
+      "sha256": "dd1b6328f854aa39bada478892789e5547ca3b353f38dd428e867531fa71124d",
+      "full": "f5eef06d4a79e4b9de59fb7f91131092b011772a66a7f7de03be58326308e5d6",
+      "license": "cc-by",
+      "credit": "Kristof Zyskowski",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T14:28:57+00:00",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Mantispidae",
+        "genus": "Zeugomantispa",
+        "species": "Zeugomantispa minuta"
+      },
+      "features": [
+        "foreleg:grasp",
+        "wing:net",
+        "neck:long"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 9,
+      "group": "complete",
+      "observation": 11369172,
+      "photo": 16198635,
+      "source": "https://www.inaturalist.org/observations/11369172",
+      "sha256": "baad6ab25566aed32fce6149383dbb017526cb12fca7ee8d68a753cff0a212f0",
+      "full": "f610a27b6d92d84fd778fef18daf0529c133201fefab64e0ef4ba8682b7596ce",
+      "license": "cc-by",
+      "credit": "Licheng Shih",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Forficulidae",
+        "genus": "Paratimomenus",
+        "species": "Paratimomenus flavocapitatus"
+      },
+      "features": [
+        "tail:pincers"
+      ],
+      "baselineYes": [
+        "forceps"
+      ]
+    },
+    {
+      "case": 10,
+      "group": "partial",
+      "observation": 1642237,
+      "photo": 2014562,
+      "source": "https://www.inaturalist.org/observations/1642237",
+      "sha256": "daa1b7329319f5456055506db75c0e1bb2e0a25c988829d0bd034861c69f74d6",
+      "full": "9b572db15fd7fd5173fbddf5ca97c406a84a1a6ef99d4757cd550ec831cd655a",
+      "license": "cc-by",
+      "credit": "Bill Keim",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Cicadellidae",
+        "genus": "Scaphoideus",
+        "species": "Scaphoideus soleus"
+      },
+      "features": [
+        "wing:roof"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 11,
+      "group": "uncertain_stage",
+      "observation": 9410055,
+      "photo": 12782841,
+      "source": "https://www.inaturalist.org/observations/9410055",
+      "sha256": "974921d1d2680dbcf71b4bd26aea3a6c34a8b2b305f0ec12277e3e5ea54c4925",
+      "full": "828e437e3cc7490a54dc1fc8812d049992f1f2fb769e9ec2e9538aefe0a27e4f",
+      "license": "cc-by",
+      "credit": "James",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Empusidae",
+        "genus": "Idolomantis",
+        "species": "Idolomantis diabolica"
+      },
+      "features": [
+        "stage:unknown",
+        "foreleg:grasp"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 12,
+      "group": "mixed",
+      "observation": 2671437,
+      "photo": 3002144,
+      "source": "https://www.inaturalist.org/observations/2671437",
+      "sha256": "276ee0a5531afc15ef63a2d8bc4e21c6a20a27f7c4790bbe9f7286cc627e07ba",
+      "full": "f4689ae47fc245f7a12c3cf0a2acb25912e95b0063fbcb019bcd3362927e4845",
+      "license": "cc-by",
+      "credit": "Laura Gaudette",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Odonata",
+        "family": "Libellulidae",
+        "genus": "Perithemis",
+        "species": "Perithemis domitia"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 13,
+      "group": "partial",
+      "observation": 12253430,
+      "photo": 17615352,
+      "source": "https://www.inaturalist.org/observations/12253430",
+      "sha256": "70acf8815df54f47ed2b3ea76a7003df607b816da9809de51ccf3aae30e03fa7",
+      "full": "f2ad2edcf2ee9d0088a01eb5bef81791ef05bfd5329abd4d5565743f6a62fa11",
+      "license": "cc-by",
+      "credit": "Erin McKittrick",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Pseudophasmatidae",
+        "genus": "Pseudophasma",
+        "species": "Pseudophasma inca"
+      },
+      "features": [
+        "body:twig",
+        "antenna:long"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 14,
+      "group": "convergence",
+      "observation": 774287,
+      "photo": 972499,
+      "source": "https://www.inaturalist.org/observations/774287",
+      "sha256": "0d9ef3d8f111f2c26064a82195e25e1f8ddb919719e974c8cb7c06ed75af2258",
+      "full": "fd5baedcaad700ec6b2a57a613532e69a8ab94c77170c3254709b4c15c458774",
+      "license": "cc-by",
+      "credit": "Katja Schulz",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Dilaridae",
+        "genus": "Nallachius",
+        "species": "Nallachius americanus"
+      },
+      "features": [
+        "wing:hairy"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 15,
+      "group": "uncertain_stage",
+      "observation": 4034617,
+      "photo": 4770978,
+      "source": "https://www.inaturalist.org/observations/4034617",
+      "sha256": "e5547562ad4bca9e6c38c04699597b50df7ae80df58dba39c607c7316a284584",
+      "full": "d4798148b816cf8c205664978db08204afbe00cbe7e2d8ab32f4a818696c65af",
+      "license": "cc-by",
+      "credit": "Annika Lindqvist",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blattellidae",
+        "genus": "Parcoblatta",
+        "species": "Parcoblatta pennsylvanica"
+      },
+      "features": [
+        "stage:unknown",
+        "body:shield"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 16,
+      "group": "partial",
+      "observation": 98082,
+      "photo": 142070,
+      "source": "https://www.inaturalist.org/observations/98082",
+      "sha256": "e4200949d668856415bafc09cf12996bf9d65d9841b313a56bebd94ae6d9a67a",
+      "full": "f29dbf88eb3103f788869e37fee75e76ee11084b35784e863eee4907fec203fb",
+      "license": "cc-by",
+      "credit": "Katja Schulz",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Diptera",
+        "family": "Ulidiidae",
+        "genus": "Callopistromyia",
+        "species": "Callopistromyia annulipes"
+      },
+      "features": [
+        "eyes:large"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 17,
+      "group": "partial",
+      "observation": 95635,
+      "photo": 139251,
+      "source": "https://www.inaturalist.org/observations/95635",
+      "sha256": "d96edc930350a1c187a76eecc5a0285d45171a585f20f0379809afb43cf05883",
+      "full": "9a12a359f999880218ba91701bf6d817bd9588852b2605aa403789eb55c6bdd3",
+      "license": "cc-by",
+      "credit": "Katja Schulz",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Lepidoptera",
+        "family": "Erebidae",
+        "genus": "Ascalapha",
+        "species": "Ascalapha odorata"
+      },
+      "features": [
+        "wing:pattern"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 18,
+      "group": "convergence",
+      "observation": 384357,
+      "photo": 480283,
+      "source": "https://www.inaturalist.org/observations/384357",
+      "sha256": "799353a7b68af3f8bef91e378da3a57f8063cc5acd02794f616b72900f9ad1b1",
+      "full": "fc67f4ecd4ea655bbcbe9847f676140cdd0ca8ff4020ed8439d55a58e913ba04",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @sdroege",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Rhaphidophoridae",
+        "genus": "Tachycines",
+        "species": "Tachycines asynamorus"
+      },
+      "features": [
+        "hindleg:jump",
+        "antenna:long"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 19,
+      "group": "outside",
+      "observation": 3680553,
+      "photo": 4265753,
+      "source": "https://www.inaturalist.org/observations/3680553",
+      "sha256": "d89ed1d136e6a8447a8d71f755cc6f589d4a6223f93dcd13715a12d713fa58ab",
+      "full": "822bfcf44593e59a715e691eb9cacc1992b0484ffac0c5185e7ea4c9998b9200",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @loarie",
+      "recordLicense": "cc0",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Chauliodes",
+        "species": "Chauliodes pectinicornis"
+      },
+      "features": [
+        "wing:net",
+        "antenna:long"
+      ],
+      "baselineYes": []
+    },
+    {
+      "case": 20,
+      "group": "outside",
+      "observation": 2343029,
+      "photo": 2600962,
+      "source": "https://www.inaturalist.org/observations/2343029",
+      "sha256": "63edf7bb2131957510d5f8def12bfb7bc96e0dec7785a63121539b52753e4668",
+      "full": "9985701bbd889033e7f38f4fc4473768fda22ecba5463f0a47b6059630f83867",
+      "license": "cc-by",
+      "credit": "Bill Keim",
+      "recordLicense": "cc-by",
+      "checked": "2026-12-27T15:09:47+00:00",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Heptageniidae",
+        "genus": "Maccaffertium",
+        "species": "Maccaffertium modestum"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "baselineYes": []
+    }
+  ],
+  "controls": [
+    {
+      "case": "contradiction",
+      "features": [
+        "wing:covers",
+        "wing:half"
+      ]
+    },
+    {
+      "case": "invalid",
+      "features": [
+        "wing:invalid"
+      ]
+    },
+    {
+      "case": "missing",
+      "features": []
+    },
+    {
+      "case": "unknown",
+      "features": [
+        "stage:unknown"
+      ]
+    }
+  ]
+}

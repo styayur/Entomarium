@@ -254,6 +254,9 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     quarantine = json.loads((ROOT / "quarantine.json").read_bytes())
     denied = {q["photo"] for q in quarantine["excluded"]}
     withdrawn = {r["photo"] for r in quarantine["withdrawn"]}
+    stage_holds = index(json.loads((config.DATA/"review/stage-holds.json").read_bytes()), "media")
+    traces = {r["photo"] for r in json.loads((config.DATA/"review/observations.json").read_bytes())
+              if r["view"] == "trace"}
     require(withdrawn <= evidence.keys(), "missing withdrawal history")
     disputes = set(quarantine["order_only"])
     require(not denied.intersection(evidence), "quarantined media")
@@ -327,11 +330,24 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
                    observation_license=p["observation_license"],
                    annotation_source=f"{config.INAT_BASE}/observations/{oid}"
                    if p["stage"] or p["sex"] else None)
+        if m["media_id"] in stage_holds:
+            hold = stage_holds.pop(m["media_id"])
+            require(row["life_stage"] == hold.get("reported","adult") and hold["source"] == m["source_page_url"]
+                    and hold["full"] == m["files"]["full_sha256"] and excluded.get(m["media_id"])
+                    and hold["reference"].startswith("https://"), "stale stage review")
+            row["life_stage"] = None
+        if pid in traces:
+            require(m["media_id"] in excluded, "trace in adult key")
+            row.update(life_stage=None, sex=None)
+        elif row["life_stage"] == "egg":
+            # Sex annotations may refer to the accompanying adult.
+            row["sex"] = None
         if pid in disputes:
             row.update(taxon_id=f"inat:{p['order']}", species="", identification_confidence="order_only")
         elif p["rank"] == "complex":
             row.update(species="", identification_confidence="species_unconfirmed")
         output.append(row)
+    require(not stage_holds, "unknown image in stage review")
     def verify(item):
         path, sha = item
         require(quality.sha256_bytes(path.read_bytes()) == sha, f"altered file {path.name}")

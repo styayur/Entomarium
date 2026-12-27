@@ -1,0 +1,677 @@
+{
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "trials": [
+    {
+      "run": 1,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": [
+            {
+              "id": "link-in-text-block",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/link-in-text-block?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    "a[href=\"#/tree?taxon=inat%3A207583\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "aside > a:nth-child(5)"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a[href=\"#/study?media=med%3A775886622\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a:nth-child(8)"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ]
+              ]
+            },
+            {
+              "id": "target-size",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/target-size?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    ".eco-fact:nth-child(2) > details > summary"
+                  ],
+                  "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 569.1px by 16.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 22,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": [
+            {
+              "id": "link-in-text-block",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/link-in-text-block?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    ".learn-reason > a:nth-child(3)"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a[href=\"#/study?media=med%3A777978589\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a[href=\"#/tree?taxon=inat%3A387556\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": [
+            {
+              "id": "link-in-text-block",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/link-in-text-block?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    "section:nth-child(1) > div > a:nth-child(3)"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a[href=\"#/study?media=med%3A777961851\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "section:nth-child(2) > div > a:nth-child(3)"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ],
+                [
+                  [
+                    "a[href=\"#/study?media=med%3A186528377\"]"
+                  ],
+                  "Fix any of the following:\n  The link has insufficient color contrast of 1.66:1 with the surrounding text. (Minimum contrast is 3:1, link text: #315b50, surrounding text: #243632)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": [
+            {
+              "id": "target-size",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/target-size?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    ".eco-fact:nth-child(2) > details > summary"
+                  ],
+                  "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 569.1px by 16.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 23,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": [
+            {
+              "id": "target-size",
+              "impact": "serious",
+              "url": "https://dequeuniversity.com/rules/axe/4.10/target-size?application=axeAPI",
+              "targets": [
+                [
+                  [
+                    ".eco-fact:nth-child(2) > details > summary"
+                  ],
+                  "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 569.1px by 16.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 23,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 23,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 23,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "browser": "161.0.8219.4",
+      "results": [
+        {
+          "page": "01-key.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "02-evidence.png",
+          "version": "4.10.3",
+          "passes": 27,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "03-cycle.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "04-distribution.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "05-phylogeny.png",
+          "version": "4.10.3",
+          "passes": 24,
+          "incomplete": [
+            "color-contrast",
+            "link-in-text-block"
+          ],
+          "violations": []
+        },
+        {
+          "page": "06-practice.png",
+          "version": "4.10.3",
+          "passes": 20,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "07-feedback.png",
+          "version": "4.10.3",
+          "passes": 23,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "08-restored.png",
+          "version": "4.10.3",
+          "passes": 25,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        },
+        {
+          "page": "09-mobile.png",
+          "version": "4.10.3",
+          "passes": 26,
+          "incomplete": [
+            "color-contrast"
+          ],
+          "violations": []
+        }
+      ]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ def _taxonomy(g, tree, taxa):
                 g.link(tid, "cites", key)
         g.add(tid, "Taxon", t["name"], "taxonomy", t["status"], [t, base],
               zh=t.get("zh"), url=t["reference"])
-        if t["rank"] in {"order", "family"}:
+        if t["rank"] in {"class", "order", "family"}:
             pair = t["rank"], t["name"]
             _require(pair not in names, f"ambiguous taxon {pair}")
             names[pair] = tid
@@ -212,6 +212,11 @@ def _atlas(g, atlas, morphology, families, names, media):
     for code, source in atlas["sources"].items():
         ref = "evidence:atlas:" + code
         g.reference("atlas", ref, source, "source_checked")
+        if code.startswith("obo."):
+            # The ontology scope describes the reference, never a scored taxon.
+            scope = ("class", "Insecta") if code.startswith("obo.aism.") else ("order", "Coleoptera")
+            g.link(ref, "about", names[scope])
+            g.link(ref, "licensed_under", "license:cc-by")
         # Index a bibliography entry by an explicitly named rank and taxon.
         # This does not assert the trait occurs in every member of that group.
         heading = re.fullmatch(r".+ · (Family|Order) ([A-Z][a-z]+)", source["title"])

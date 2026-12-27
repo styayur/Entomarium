@@ -1,0 +1,253 @@
+{
+  "pollinators_sha256": "2a6360bc3b3d43917c3e255b9a7b71ff065683705bc87ad50a82e408ef4271eb",
+  "sources": {
+    "tblTrait.csv": {
+      "doi": "10.5281/zenodo.23084371",
+      "license": "cc-zero",
+      "md5": "c09e72c9b61813b486436cce2752c6be",
+      "sha256": "22f65d48b6443e40116de0f612b6dfdeabdd4087fa0f425ef39311eb225e2274",
+      "row_count": 5841,
+      "species_count": 693
+    },
+    "bee_trait_20240922.csv": {
+      "doi": "10.5281/zenodo.8300431",
+      "license": "cc-by-4.0",
+      "md5": "ebff50f16f841882cca330fbb4aa4588",
+      "sha256": "4f63d96ca1ca351124846fe546badbb9af2bcea013bef5d1d1721c53f69470c4",
+      "row_count": 2139,
+      "species_count": 2139
+    },
+    "ListOfTraits.csv": {
+      "doi": "10.5281/zenodo.8300431",
+      "license": "cc-by-4.0",
+      "md5": "518828f9bcee537a8d14d692df25901b",
+      "sha256": "344ffdc82359ff532c4506eebf0b278d4adff65f9e395c11450775d20c0fe52c"
+    },
+    "metadata_syrphid_trait_data.html": {
+      "doi": "10.5281/zenodo.8300431",
+      "license": "cc-by-4.0",
+      "md5": "dad303c289cc876fbaddf54eae0f8ecc",
+      "sha256": "c71b9d9ca9ad782b4d172e04b0971a131a76c2aeb8000b17d0c7f6a70082af31"
+    },
+    "syrphid_traits_20240326.txt": {
+      "doi": "10.5281/zenodo.8300431",
+      "license": "cc-by-4.0",
+      "md5": "4e540d9f2821835066f8e2deaa8574f6",
+      "sha256": "4b08a1a2b55257a9c3b3c342bff28a9b1e3ab90224c1cb10145baf9aae705eb2",
+      "row_count": 913,
+      "species_count": 913
+    }
+  },
+  "counts": {
+    "butterflies": 28,
+    "buzz_pollination": 1,
+    "larval_microhabitats": 23,
+    "zoophagous": 3,
+    "saprophagous": 6
+  },
+  "excluded": {
+    "Apis mellifera": "taxonomy-review",
+    "Xylocopa virginica": "buzz-pollinator-missing",
+    "Volucella pellucens": "taxonomy-review"
+  },
+  "checked": [
+    {
+      "taxon": "inat:57516",
+      "name": "Bombus terrestris",
+      "file": "bee_trait_20240922.csv",
+      "line_numbers": [
+        753
+      ],
+      "values_checked": 1
+    },
+    {
+      "taxon": "inat:334985",
+      "name": "Brenthis ino",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        57,
+        529,
+        1616,
+        2172
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:217396",
+      "name": "Colias palaeno",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        102,
+        569,
+        1661,
+        2094
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:52482",
+      "name": "Episyrphus balteatus",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        248
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:320786",
+      "name": "Eristalis arbustorum",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        257
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:52490",
+      "name": "Eristalis pertinax",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        268
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:61851",
+      "name": "Eristalis similis",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        272
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:55719",
+      "name": "Eristalis tenax",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        274
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:52486",
+      "name": "Helophilus pendulus",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        387
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:121993",
+      "name": "Lampides boeticus",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        250,
+        713,
+        1812,
+        2319
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:55655",
+      "name": "Lycaena phlaeas",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        274,
+        736,
+        1836,
+        2343
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:55653",
+      "name": "Maniola jurtina",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        287,
+        748,
+        1851,
+        2357
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:342901",
+      "name": "Meliscaeva cinctella",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        444
+      ],
+      "values_checked": 2
+    },
+    {
+      "taxon": "inat:70211",
+      "name": "Myathropa florea",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        575
+      ],
+      "values_checked": 3,
+      "omitted": {
+        "larval_food_type": "saproxylic"
+      }
+    },
+    {
+      "taxon": "inat:355014",
+      "name": "Rhingia campestris",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        793
+      ],
+      "values_checked": 3
+    },
+    {
+      "taxon": "inat:52488",
+      "name": "Syrphus ribesii",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        875
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:49133",
+      "name": "Vanessa atalanta",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        466,
+        922,
+        2040,
+        2548
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:48548",
+      "name": "Vanessa cardui",
+      "file": "tblTrait.csv",
+      "line_numbers": [
+        467,
+        923,
+        2041,
+        2549
+      ],
+      "values_checked": 4
+    },
+    {
+      "taxon": "inat:363754",
+      "name": "Volucella inanis",
+      "file": "syrphid_traits_20240326.txt",
+      "line_numbers": [
+        896
+      ],
+      "values_checked": 1,
+      "omitted": {
+        "larval_food_type": "saprophagous"
+      }
+    }
+  ]
+}

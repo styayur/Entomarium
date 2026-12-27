@@ -824,6 +824,12 @@
       "reason": "Image no longer listed by the source observation. Current crop replaces the former photo in this record.",
       "since": "0.4.0",
       "replacement": 778073048
+    },
+    {
+      "photo": 687993264,
+      "since": "0.15.0",
+      "reason": "species_dispute_varia_blanda",
+      "screened": 376294318
     }
   ],
   "withheld_names": [

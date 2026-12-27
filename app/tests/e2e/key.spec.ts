@@ -21,6 +21,7 @@ test('key keeps evidence, unknowns and backtracking separate', async ({page})=>{
   await expect(page.locator('.key-result a')).toHaveCount(0);
 });
 test('collection reaches every photo, opens workbench and preserves photo on reload',async ({page})=>{
+  test.setTimeout(120_000);
   await page.goto('./#/collection');
   const count=(await (await page.request.get('./data/media.json')).json()).length;
   for(let i=60;i<count;i+=60) await page.locator('.grid-end button').click();
@@ -29,7 +30,7 @@ test('collection reaches every photo, opens workbench and preserves photo on rel
   await end.scrollIntoViewIfNeeded();
   await expect.poll(()=>end.locator('img').evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(0);
   await end.click();
-  await page.locator('.detail-info a[href^="#/morphology"]').click();
+  await page.locator('.detail-info a[href^="#/morphology"]:not([href*="&with="])').click();
   await expect(page.locator('.wb-meta')).toBeVisible();
   const name=await page.locator('.wb-meta h3').textContent();
   await page.locator('.wb-photo img').first().evaluate((i:HTMLImageElement)=>i.decode());

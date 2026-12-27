@@ -1,3 +1,4 @@
+import { records as stageRecords, stageLink } from './stageRecords';
 import { getDataset, getMedia } from '../core/store';
 import { t } from '../core/i18n';
 import type { LocalizedText } from '../core/types';
@@ -24,7 +25,8 @@ export interface Ecology {
   evidence: Record<string,{anchor:string|string[];status:string}>;
 }
 interface Observation {taxon_id:string;continent:number|null;month:number|null;source:string;license:string;observation:number;observer:string}
-interface Geography {
+export interface Geography {
+  countryAggregates?:{taxon_id:string;place:number;name:string}[];
   schema_version:1; observations:Observation[]; continents:Record<string,{name:string}>;
   licenses:Record<string,{url:string;name:string}>;
 }
@@ -74,7 +76,38 @@ function distribution(root:HTMLElement,geo:Geography,rows:Observation[]){
     el('p',tr('仅展示允许公开的记录。采样不均，不能推断完整分布或活动高峰。','Only cleared records are shown. Uneven sampling cannot establish range or peak activity.'),'muted'));
   if(!rows.length)return;
   const unknown=rows.filter(x=>x.continent===null).length;
-  root.append(bars);
+  const atlas=el('div','','region-atlas');
+  const selection=el('div','','region-detail');
+  selection.setAttribute('aria-live','polite');
+  for(const [id,place] of Object.entries(geo.continents)){
+    const local=rows.filter(x=>x.continent===Number(id));
+    const button=el('button',label(place.name)+' · '+(local.length||'—'),'region');
+    button.dataset.region=id;
+    button.disabled=!local.length;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      for(const b of atlas.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      const taxa=new Map(getDataset().taxonomy.nodes.map(n=>[n.id,n.name]));
+      const species=new Map<string,Observation[]>();
+      for(const r of local){
+        const group=species.get(r.taxon_id)??[];
+        group.push(r);species.set(r.taxon_id,group);
+      }
+      const list=el('ul');
+      for(const [key,observations] of species){
+        const item=el('li');
+        const dates=Array.from(new Set(observations.flatMap(r=>r.month?[r.month]:[]))).sort((a,b)=>a-b);
+        item.append(link(taxa.get(key)!,path(key),'sci'),' · '+observations.length,
+          dates.length?tr(' · 月份 ',' · Months ')+dates.join(', '):'');
+        list.append(item);
+      }
+      selection.replaceChildren(el('h4',label(place.name)+' · '+tr('公开采样','Published samples')),list);
+    };
+    atlas.append(button);
+  }
+  root.append(el('p',tr('大洲方位示意。选择有记录的大洲查看物种。破折号表示没有公开样本，不能推断物种缺失。',
+    'Schematic by continent. Select a sampled region for species. A dash means no public sample. Absence cannot be inferred.'),'muted'),
+    atlas,selection,bars);
   if(unknown)root.append(el('p',tr('大洲未确定','Continent unknown')+' · '+unknown,'muted eco-unknown'));
   root.append(el('h4',tr('按记录月份','By observation month')),months);
   const d=el('details');d.append(el('summary',tr('观察者与记录许可','Observer credits and licences')));
@@ -104,7 +137,7 @@ function evidence(x:Entry,db:Ecology,refs:Record<string,Citation>,title:string){
     if(more?.startsWith('https://'))p.append(' · ',link(tr('核查文本','Reviewed text'),more));
     d.append(p);
   }
-  d.append(el('small',tr('代理交叉核查，未获专家签署','Cross-checked by agents, pending expert review')+' · '+db.evidence[x.id].anchor));
+  d.append(el('small',tr('AI 交叉复核，未经专家认证','AI cross-review, no expert certification')+' · '+db.evidence[x.id].anchor));
   item.append(el('h4',title),el('p',t(x.summary)),el('p',t(x.region),'muted'),d);
   return item;
 }
@@ -126,7 +159,22 @@ function subject(root:HTMLElement,db:Ecology,geo:Geography,id:string){
   }
   left.append(el('p',tr('照片仅用于认识该物种，不能证明文中行为、地点或阶段。','The photo illustrates the species. Behaviour, locality and stage require separate evidence.'),'muted'));
   const records=geo.observations.filter(r=>r.taxon_id===id);
+  if(stageRecords().has(id))left.append(stageLink(id));
   distribution(left,geo,records);
+  const regions=geo.countryAggregates?.filter(r=>r.taxon_id===id);
+  if(regions?.length){
+    const evidence=el('details');
+    evidence.append(el('summary',tr('国家或地区观察汇总','Country or territory records')));
+    const list=el('ul');
+    for(const place of regions){
+      const row=el('li');
+      row.append(link(place.name,'https://www.inaturalist.org/places/'+place.place));
+      list.append(row);
+    }
+    evidence.append(list,el('small',tr('每项至少有两名观察者的可公开记录。采样不均，此表不代表自然分布或完整名录。',
+      'Each area has records by at least two public observers. Sampling is uneven. This list cannot establish native range or completeness.')));
+    left.append(evidence);
+  }
   const lessons=db.supplement.records.filter(x=>x.taxon_id===id);
   for(const x of lessons){
     const rec=x;

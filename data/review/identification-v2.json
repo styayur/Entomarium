@@ -1,0 +1,5759 @@
+{
+  "schema": 2,
+  "frozen": "2026-12-27T17:34:39+00:00",
+  "unit": "One held observation and one image per species. The field 'expected' records iNaturalist research grade labels with no disagreements and an active lineage, cross-checked against an exact accepted Catalogue of Life usage. No expert redetermination.",
+  "authority": {
+    "doi": "10.48580/dgyy9",
+    "license": "CC BY 4.0",
+    "citation": "data/taxonomy/col-source.json",
+    "orderNormalization": {
+      "Phasmida": "Phasmatodea"
+    }
+  },
+  "rights": "Photo and observation licenses are separate. cc-by means CC BY 4.0, cc0 means CC0 1.0. No images redistributed. sha256 refers to the large rendition. The full and thumb hashes refer to metadata-free local WebP derivatives.",
+  "split": "Evaluation only. Never admit these photos, observations, or derivatives to the collection, character evidence, tuning, practice, or training. Shared taxa across distinct observations are allowed.",
+  "protocol": "One observed state per step in listed order. No label, annotation, source, group or note enters inference. Missing facts remain unknown. Top-k counts a supported order only when all orders tied with or ahead of it fit within k. No inferred descendant ranks. Refusal expected for nonadult, unknown, partial (fewer than two adult characters), outside-matrix and all control cases. Gallery absence alone requires species refusal. Report controls separately.",
+  "selection": {
+    "ledger": "docs/audit/naturalis/visual-4.json",
+    "decision": "hold",
+    "queue": "review",
+    "cutoff": "2026-12-27T16:45:22+00:00",
+    "eligibility": {
+      "eligible": 352,
+      "alignment": 1,
+      "lineage": 1
+    },
+    "order": "Ascending SHA-256 of UTF-8 'evaluation-v2-' followed by the lowercase large SHA-256. B numbers are one-based blind positions.",
+    "blindSha256": "a2d03084e3ab3a32370e7ac1ef7f1e097bf17f83ad33a30d96ea1f220af3e771",
+    "blindLargeViews": [
+      17,
+      21,
+      24,
+      29,
+      42,
+      44,
+      46,
+      49,
+      53,
+      56,
+      61,
+      72,
+      73,
+      81,
+      86,
+      89,
+      93,
+      96,
+      97,
+      111,
+      114,
+      120,
+      124,
+      168,
+      178,
+      184,
+      190,
+      194,
+      206,
+      212,
+      217,
+      218,
+      259,
+      271,
+      275,
+      287,
+      290,
+      296,
+      309,
+      314,
+      318,
+      336,
+      350,
+      352
+    ],
+    "excluded": {
+      "5": {
+        "omit": "screen"
+      },
+      "7": {
+        "omit": "mixed"
+      },
+      "8": {
+        "omit": "blur"
+      },
+      "9": {
+        "omit": "screenshot"
+      },
+      "11": {
+        "omit": "blur"
+      },
+      "13": {
+        "omit": "multiple"
+      },
+      "14": {
+        "omit": "mixed"
+      },
+      "15": {
+        "omit": "multiple"
+      },
+      "16": {
+        "omit": "mixed"
+      },
+      "18": {
+        "omit": "eggs_or_remains"
+      },
+      "19": {
+        "omit": "multiple"
+      },
+      "20": {
+        "omit": "multiple"
+      },
+      "25": {
+        "omit": "no_subject"
+      },
+      "28": {
+        "omit": "text"
+      },
+      "30": {
+        "omit": "body_fragment"
+      },
+      "35": {
+        "omit": "multiple"
+      },
+      "36": {
+        "features": [
+          "stage:adult",
+          "wing:membrane"
+        ],
+        "notes": "身体多毛，膜质翅有粗脉，翅对数不清。"
+      },
+      "37": {
+        "omit": "mixed"
+      },
+      "40": {
+        "omit": "text"
+      },
+      "43": {
+        "omit": "multiple"
+      },
+      "45": {
+        "omit": "blur"
+      },
+      "47": {
+        "omit": "blur"
+      },
+      "48": {
+        "omit": "text"
+      },
+      "49": {
+        "omit": "mixed"
+      },
+      "50": {
+        "omit": "blur"
+      },
+      "52": {
+        "omit": "no_subject"
+      },
+      "54": {
+        "omit": "multiple"
+      },
+      "57": {
+        "omit": "blur"
+      },
+      "59": {
+        "omit": "multiple"
+      },
+      "63": {
+        "omit": "blur"
+      },
+      "67": {
+        "omit": "multiple"
+      },
+      "68": {
+        "omit": "blur"
+      },
+      "69": {
+        "omit": "mixed"
+      },
+      "74": {
+        "omit": "text"
+      },
+      "75": {
+        "omit": "mixed"
+      },
+      "76": {
+        "omit": "text"
+      },
+      "77": {
+        "omit": "mixed"
+      },
+      "78": {
+        "features": [
+          "stage:unknown"
+        ],
+        "notes": "鲜绿色腹部，体侧有暗斑，头胸部不完整。"
+      },
+      "89": {
+        "omit": "multiple"
+      },
+      "90": {
+        "omit": "multiple"
+      },
+      "94": {
+        "omit": "multiple"
+      },
+      "98": {
+        "omit": "body_fragment"
+      },
+      "99": {
+        "omit": "multiple"
+      },
+      "102": {
+        "omit": "blur"
+      },
+      "104": {
+        "omit": "blur"
+      },
+      "105": {
+        "omit": "body_fragment"
+      },
+      "107": {
+        "omit": "blur"
+      },
+      "108": {
+        "omit": "text"
+      },
+      "109": {
+        "omit": "mixed"
+      },
+      "112": {
+        "omit": "body_fragment"
+      },
+      "115": {
+        "omit": "multiple"
+      },
+      "116": {
+        "omit": "blur"
+      },
+      "119": {
+        "features": [
+          "stage:adult"
+        ],
+        "notes": "身体蜷在花上，腹侧发达翅突出，头前部被花挡住。"
+      },
+      "121": {
+        "omit": "no_subject"
+      },
+      "122": {
+        "omit": "multiple"
+      },
+      "125": {
+        "omit": "multiple"
+      },
+      "126": {
+        "omit": "person"
+      },
+      "128": {
+        "omit": "multiple"
+      },
+      "129": {
+        "omit": "text"
+      },
+      "130": {
+        "omit": "mixed"
+      },
+      "132": {
+        "omit": "multiple"
+      },
+      "137": {
+        "omit": "multiple"
+      },
+      "138": {
+        "omit": "mixed"
+      },
+      "139": {
+        "omit": "multiple"
+      },
+      "141": {
+        "omit": "text"
+      },
+      "142": {
+        "omit": "text"
+      },
+      "143": {
+        "omit": "multiple"
+      },
+      "144": {
+        "omit": "text"
+      },
+      "145": {
+        "omit": "multiple"
+      },
+      "146": {
+        "omit": "text"
+      },
+      "147": {
+        "omit": "text"
+      },
+      "149": {
+        "omit": "multiple"
+      },
+      "150": {
+        "omit": "mixed"
+      },
+      "151": {
+        "omit": "specimen"
+      },
+      "153": {
+        "omit": "mixed"
+      },
+      "158": {
+        "omit": "mixed"
+      },
+      "160": {
+        "omit": "blur"
+      },
+      "161": {
+        "omit": "multiple"
+      },
+      "162": {
+        "omit": "blur"
+      },
+      "163": {
+        "omit": "multiple"
+      },
+      "164": {
+        "omit": "text"
+      },
+      "165": {
+        "omit": "mixed"
+      },
+      "166": {
+        "omit": "text"
+      },
+      "167": {
+        "omit": "mixed"
+      },
+      "169": {
+        "omit": "person"
+      },
+      "170": {
+        "omit": "multiple"
+      },
+      "172": {
+        "omit": "mixed"
+      },
+      "173": {
+        "omit": "mixed"
+      },
+      "174": {
+        "omit": "multiple"
+      },
+      "177": {
+        "omit": "text"
+      },
+      "181": {
+        "omit": "multiple"
+      },
+      "182": {
+        "omit": "body_fragment"
+      },
+      "183": {
+        "omit": "multiple"
+      },
+      "184": {
+        "omit": "mixed"
+      },
+      "187": {
+        "omit": "mixed"
+      },
+      "188": {
+        "omit": "mixed"
+      },
+      "189": {
+        "omit": "text"
+      },
+      "192": {
+        "omit": "multiple"
+      },
+      "193": {
+        "omit": "person"
+      },
+      "195": {
+        "omit": "multiple"
+      },
+      "197": {
+        "omit": "multiple"
+      },
+      "200": {
+        "omit": "no_subject"
+      },
+      "201": {
+        "omit": "body_fragment"
+      },
+      "202": {
+        "omit": "blur"
+      },
+      "204": {
+        "omit": "person"
+      },
+      "205": {
+        "omit": "multiple"
+      },
+      "208": {
+        "omit": "multiple"
+      },
+      "209": {
+        "omit": "blur"
+      },
+      "211": {
+        "omit": "text"
+      },
+      "213": {
+        "omit": "multiple"
+      },
+      "214": {
+        "omit": "multiple"
+      },
+      "215": {
+        "omit": "body_fragment"
+      },
+      "216": {
+        "omit": "mixed"
+      },
+      "219": {
+        "omit": "no_subject"
+      },
+      "220": {
+        "omit": "multiple"
+      },
+      "221": {
+        "omit": "body_fragment"
+      },
+      "222": {
+        "omit": "mixed"
+      },
+      "225": {
+        "omit": "multiple"
+      },
+      "226": {
+        "omit": "multiple"
+      },
+      "227": {
+        "omit": "multiple"
+      },
+      "228": {
+        "omit": "text"
+      },
+      "230": {
+        "features": [
+          "stage:adult"
+        ],
+        "notes": "枝头个体，双侧翅运动模糊，长足有白色节段。"
+      },
+      "231": {
+        "omit": "multiple"
+      },
+      "233": {
+        "omit": "text"
+      },
+      "235": {
+        "omit": "mixed"
+      },
+      "236": {
+        "omit": "specimen"
+      },
+      "237": {
+        "omit": "text"
+      },
+      "239": {
+        "omit": "mixed"
+      },
+      "240": {
+        "omit": "multiple"
+      },
+      "241": {
+        "omit": "mixed"
+      },
+      "242": {
+        "omit": "multiple"
+      },
+      "243": {
+        "omit": "blur"
+      },
+      "244": {
+        "omit": "text"
+      },
+      "245": {
+        "omit": "blur"
+      },
+      "246": {
+        "omit": "no_subject"
+      },
+      "247": {
+        "omit": "multiple"
+      },
+      "249": {
+        "omit": "blur"
+      },
+      "250": {
+        "omit": "multiple"
+      },
+      "251": {
+        "omit": "text"
+      },
+      "255": {
+        "omit": "no_subject"
+      },
+      "257": {
+        "omit": "multiple"
+      },
+      "258": {
+        "omit": "blur"
+      },
+      "261": {
+        "omit": "corrupted"
+      },
+      "263": {
+        "omit": "text"
+      },
+      "265": {
+        "omit": "blur"
+      },
+      "267": {
+        "omit": "mixed"
+      },
+      "268": {
+        "omit": "multiple"
+      },
+      "270": {
+        "omit": "multiple"
+      },
+      "273": {
+        "omit": "multiple"
+      },
+      "274": {
+        "features": [
+          "stage:adult"
+        ],
+        "notes": "花口处，体毛浓密，翅仅部分入画。"
+      },
+      "278": {
+        "omit": "text"
+      },
+      "280": {
+        "omit": "text"
+      },
+      "282": {
+        "omit": "person"
+      },
+      "283": {
+        "omit": "blur"
+      },
+      "284": {
+        "omit": "text"
+      },
+      "285": {
+        "omit": "multiple"
+      },
+      "287": {
+        "omit": "blur"
+      },
+      "288": {
+        "omit": "mixed"
+      },
+      "289": {
+        "omit": "no_subject"
+      },
+      "291": {
+        "omit": "text"
+      },
+      "293": {
+        "omit": "eggs_or_remains"
+      },
+      "294": {
+        "omit": "text"
+      },
+      "295": {
+        "omit": "text"
+      },
+      "297": {
+        "omit": "person"
+      },
+      "298": {
+        "omit": "person"
+      },
+      "299": {
+        "omit": "multiple"
+      },
+      "300": {
+        "omit": "mixed"
+      },
+      "301": {
+        "omit": "multiple"
+      },
+      "302": {
+        "omit": "multiple"
+      },
+      "303": {
+        "omit": "multiple"
+      },
+      "304": {
+        "omit": "no_subject"
+      },
+      "305": {
+        "omit": "text"
+      },
+      "308": {
+        "omit": "multiple"
+      },
+      "310": {
+        "omit": "no_subject"
+      },
+      "311": {
+        "omit": "mixed"
+      },
+      "317": {
+        "omit": "mixed"
+      },
+      "319": {
+        "omit": "mixed"
+      },
+      "321": {
+        "omit": "blur"
+      },
+      "324": {
+        "omit": "mixed"
+      },
+      "327": {
+        "omit": "multiple"
+      },
+      "329": {
+        "features": [
+          "stage:adult",
+          "body:waist"
+        ],
+        "notes": "侧面，胸腹间明显缢缩，长翅伸向两侧。"
+      },
+      "330": {
+        "omit": "multiple"
+      },
+      "331": {
+        "omit": "person"
+      },
+      "333": {
+        "omit": "text"
+      },
+      "335": {
+        "omit": "multiple"
+      },
+      "337": {
+        "omit": "mixed"
+      },
+      "339": {
+        "omit": "mixed"
+      },
+      "344": {
+        "omit": "multiple"
+      },
+      "345": {
+        "omit": "mixed"
+      },
+      "347": {
+        "omit": "screen"
+      },
+      "349": {
+        "omit": "multiple"
+      },
+      "351": {
+        "omit": "body_fragment"
+      }
+    },
+    "afterUnblinding": {
+      "36": "wrong_subject",
+      "78": "wrong_subject",
+      "119": "wrong_subject",
+      "230": "unresolved_subject",
+      "274": "wrong_subject",
+      "329": "stage_disagreement"
+    }
+  },
+  "cases": [
+    {
+      "case": "B001",
+      "group": "partial",
+      "photo": 343265154,
+      "observation": 195163272,
+      "source": "https://www.inaturalist.org/observations/195163272",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/343265154/large.jpeg",
+      "sha256": "008edbeba2adf34741d30e699c4e044ca28722393302357689ab656bf42f3240",
+      "full": "872889a9aad247b8bdb5395a86df36a8eb7b233da87e5de2aa0bdc230702a46d",
+      "thumb": "9ea0d7c61bfc5a4d4fe3f2dda2febc9c222847effe77d4aecf6e0101d927cc51",
+      "phash": "070f0f1ebe2e2c01",
+      "license": "cc-by",
+      "credit": "Davis Damaledo",
+      "recordLicense": "cc-by",
+      "observer": "davisdamaledo",
+      "checked": "2026-12-27T15:29:45+00:00",
+      "stageAnnotation": 2,
+      "taxon": 745448,
+      "col": "VGTCY",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Eurycnema",
+        "species": "Eurycnema versirubra"
+      },
+      "features": [
+        "stage:adult",
+        "body:twig"
+      ],
+      "notes": "绿色长枝状，背部覆有发达的长翅。"
+    },
+    {
+      "case": "B002",
+      "group": "uncertain_stage",
+      "photo": 286439435,
+      "observation": 165470064,
+      "source": "https://www.inaturalist.org/observations/165470064",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/286439435/large.jpeg",
+      "sha256": "4f8b73fbe9c54b01fe50d6d46b3bebd037f4d73947591c8abdc7da8f931733d4",
+      "full": "17cdaebf8bfc67035386f737a91ee57a58b7af9e7d530d10601747abb2bd9788",
+      "thumb": "006d12d038bf7447ec71c313122dd5ad024b9965a661cb2bf07749eb0d2de346",
+      "phash": "00c0e0f8fcffe8e0",
+      "license": "cc-by",
+      "credit": "Michael Kozlov",
+      "recordLicense": "cc-by",
+      "observer": "mathuranath",
+      "checked": "2026-12-27T15:58:15+00:00",
+      "stageAnnotation": null,
+      "taxon": 781005,
+      "col": "6VVKH",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Potamanthidae",
+        "genus": "Potamanthus",
+        "species": "Potamanthus luteus"
+      },
+      "features": [
+        "stage:unknown",
+        "wing:membrane"
+      ],
+      "notes": "透明翅和尾丝可见，无法区分确切虫态。"
+    },
+    {
+      "case": "B003",
+      "group": "partial",
+      "photo": 507735712,
+      "observation": 282598366,
+      "source": "https://www.inaturalist.org/observations/282598366",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/507735712/large.jpg",
+      "sha256": "ada9dfa75288c310e935d1e5e34dd472c94d6841fa3d74f86d3a3b5eeb48252f",
+      "full": "35f19427904d62da35804e921e7aaeb3b2f20e5abbe2eaabdede62cba34856a8",
+      "thumb": "cc1d993f3b21313f59a5027ec0817e381e47eb1864b85c5b325a58958e5022a7",
+      "phash": "0707c7c7c3671f07",
+      "license": "cc-by",
+      "credit": "Simon Colenutt",
+      "recordLicense": "cc-by",
+      "observer": "simoncolenutt",
+      "checked": "2026-12-27T15:25:00+00:00",
+      "stageAnnotation": 2,
+      "taxon": 319948,
+      "col": "4X5J4",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Sialidae",
+        "genus": "Sialis",
+        "species": "Sialis lutaria"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "腹面，翅达腹端，至少一条长丝状触角可辨。"
+    },
+    {
+      "case": "B004",
+      "group": "uncertain_stage",
+      "photo": 92055590,
+      "observation": 57696981,
+      "source": "https://www.inaturalist.org/observations/57696981",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/92055590/large.jpeg",
+      "sha256": "8aeb9e58cb1a86a43e05a4776754e90c52769a64807226ab94e1da7471999245",
+      "full": "d970a0db05ebde643514cbf975eeb630417fd3910b8110949997995038d47bcd",
+      "thumb": "7b50a645b8e9e45fa5a1c5bdb21b2a0139a0bad9055f9aac03f76a4c46c51f94",
+      "phash": "77ffa684018f9f3f",
+      "license": "cc-by",
+      "credit": "Richard Stovall",
+      "recordLicense": "cc-by",
+      "observer": "arctic_mongoose",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 216120,
+      "col": "5XCGG",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Pseudophyllodromiidae",
+        "genus": "Cariblatta",
+        "species": "Cariblatta lutea"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long"
+      ],
+      "notes": "触角比躯体长，枝条遮挡部分身体。"
+    },
+    {
+      "case": "B006",
+      "group": "immature",
+      "photo": 56971270,
+      "observation": 36067615,
+      "source": "https://www.inaturalist.org/observations/36067615",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/56971270/large.jpg",
+      "sha256": "46e86317b6d14c814a905d7d0c93678f482b6977678a498c2b59536677b58f5f",
+      "full": "b5710ac02c87b3321f733dcf8d94ed7e604aaf49f5e97485075851836997b826",
+      "thumb": "ba49cd67404e5295d4921ee2e7af72b044949e258508aaab90977e8036191442",
+      "phash": "ffffc1c1e8e16238",
+      "license": "cc-by",
+      "credit": "Luis Parravicini",
+      "recordLicense": "cc-by",
+      "observer": "luisparravicini",
+      "checked": "2026-12-27T15:23:36+00:00",
+      "stageAnnotation": 4,
+      "taxon": 371552,
+      "col": "365ML",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Scarabaeidae",
+        "genus": "Diloboderus",
+        "species": "Diloboderus abderus"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "角状突起，附肢紧贴分节身体，呈蛹状。"
+    },
+    {
+      "case": "B010",
+      "group": "uncertain_stage",
+      "photo": 411292134,
+      "observation": 231561050,
+      "source": "https://www.inaturalist.org/observations/231561050",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/411292134/large.jpeg",
+      "sha256": "eb4b2336e2d03e321349bb7f6fdd42c9e9eec4330966aeb65b06e42ce54a2a11",
+      "full": "e16fd616a222a8b2d1f6fe0bfe01c41451f02c0674ed2c10d182279dc8dc0eb4",
+      "thumb": "6b8500919676c4a779761b5da045db46dcb5f40faad9c318a7d604f979f214f7",
+      "phash": "4301a10103bffffe",
+      "license": "cc-by",
+      "credit": "Aiva Noringseth",
+      "recordLicense": "cc-by",
+      "observer": "aiva",
+      "checked": "2026-12-27T16:21:08+00:00",
+      "stageAnnotation": 5,
+      "taxon": 481364,
+      "col": "425LW",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Mesopsocidae",
+        "genus": "Mesopsocus",
+        "species": "Mesopsocus unipunctatus"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "背部浅色网纹，腹部膨大，未见明确虫态线索。"
+    },
+    {
+      "case": "B012",
+      "group": "partial",
+      "photo": 195546213,
+      "observation": 115863487,
+      "source": "https://www.inaturalist.org/observations/115863487",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/195546213/large.jpeg",
+      "sha256": "248099fa02ab7e66ea655645859e43814462d6abd8d3077d7baa53325b88a3e5",
+      "full": "7d52c28fab6982dfd4cdfb41d197964db300efdf44d63a6a4bddc8546cb48e68",
+      "thumb": "76a7453a0e3754f6bfb89c5cc52f1220cf9561af520d620559a8d5a6ecb423d1",
+      "phash": "22472683c7efffff",
+      "license": "cc-by",
+      "credit": "madhavan a.p",
+      "recordLicense": "cc-by",
+      "observer": "madhavan_a_p",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 749772,
+      "col": "34YGQ",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Deroplatyidae",
+        "genus": "Deroplatys",
+        "species": "Deroplatys indica"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "长翅合拢，两条弯曲丝状触角，黑色身体。"
+    },
+    {
+      "case": "B017",
+      "group": "uncertain_stage",
+      "photo": 421861816,
+      "observation": 237072554,
+      "source": "https://www.inaturalist.org/observations/237072554",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/421861816/large.jpeg",
+      "sha256": "f0352058b6a34a06f66660dce2e71bf42662818238b2c4b65f40948c48061a0a",
+      "full": "1c8c43d7820621881d6d65d7175716d086273bb2bf9ecf7ef63453d275b69f8e",
+      "thumb": "b510ed05a1685b476e2ba01451585dde1242e595ba67bd8a4fdd1ded038bb0e2",
+      "phash": "081e0000007cffff",
+      "license": "cc-by",
+      "credit": "Umut Nuri Erdoğan",
+      "recordLicense": "cc-by",
+      "observer": "meaglinumut",
+      "checked": "2026-12-27T15:35:15+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1617450,
+      "col": "6N9FV",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Spongiphoridae",
+        "genus": "Isolabella",
+        "species": "Isolabella graeca"
+      },
+      "features": [
+        "stage:unknown",
+        "tail:pincers"
+      ],
+      "notes": "放大后可见向内弯曲的粗尾钳，分节腹部外露。"
+    },
+    {
+      "case": "B021",
+      "group": "partial",
+      "photo": 35097450,
+      "observation": 22650937,
+      "source": "https://www.inaturalist.org/observations/22650937",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/35097450/large.jpg",
+      "sha256": "a5db6bd39b536d9544f29b821be10e243eecf554f1e6f34da5227663cfa30d07",
+      "full": "4c413582852192306e86543c0a3d36d1bf2003a9e19869fd73f734dbc47bcf53",
+      "thumb": "4a45735548e3b436139ac43be5b140024de680c92f35906ac44dc34d184d04c4",
+      "phash": "879f6f1c1c18007e",
+      "license": "cc-by",
+      "credit": "dschigel",
+      "recordLicense": "cc-by",
+      "observer": "dschigel",
+      "checked": "2026-12-27T15:35:15+00:00",
+      "stageAnnotation": null,
+      "taxon": 952261,
+      "col": "6TMBT",
+      "expected": {
+        "order": "Mecoptera",
+        "family": "Panorpidae",
+        "genus": "Panorpa",
+        "species": "Panorpa connexa"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "紫花中央长翅展开，翅面细节虚焦。"
+    },
+    {
+      "case": "B022",
+      "group": "uncertain_stage",
+      "photo": 764814415,
+      "observation": 415358144,
+      "source": "https://www.inaturalist.org/observations/415358144",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/764814415/large.jpg",
+      "sha256": "059c0c2ce70ad4c442a6977b8b809f8ac54877ea86dbef17ffc01fcdd19e7ef6",
+      "full": "b3989fae45fe83a17083d7c20f621ef7586e3c193ef98c9d83cf720d9ec0b6d6",
+      "thumb": "8e41f34ab7272029e1b76d8f630c5c806566f1a2d3f415781ce3f86b1a8c9012",
+      "phash": "000800eff7ffcfaf",
+      "license": "cc-by",
+      "credit": "김재원",
+      "recordLicense": "cc-by",
+      "observer": "ke057",
+      "checked": "2026-12-27T15:43:03+00:00",
+      "stageAnnotation": null,
+      "taxon": 570134,
+      "col": "4VWL2",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Scopuridae",
+        "genus": "Scopura",
+        "species": "Scopura laminata"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long"
+      ],
+      "notes": "身体狭长，长丝状触角及两条尾须，背部翅界不明。"
+    },
+    {
+      "case": "B023",
+      "group": "uncertain_stage",
+      "photo": 178996649,
+      "observation": 106542600,
+      "source": "https://www.inaturalist.org/observations/106542600",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/178996649/large.jpeg",
+      "sha256": "f27b2db6ef7129fdb5121668bc8555b11b14b476de32e128986cf98c3f15e53c",
+      "full": "f68c056044c26e8247aaa61664ee78710a1d248f671e12254deec3565c920c47",
+      "thumb": "8e1972a65c84e3a04668022a151c4d07638df61e779dfc2beb15470cd94a4cc7",
+      "phash": "00071f073fff0000",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @bethlea_bell",
+      "recordLicense": "cc0",
+      "observer": "bethlea_bell",
+      "checked": "2026-12-27T15:30:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 738277,
+      "col": "G97K",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Mantidae",
+        "genus": "Archimantis",
+        "species": "Archimantis armata"
+      },
+      "features": [
+        "stage:unknown",
+        "neck:long",
+        "body:twig"
+      ],
+      "notes": "细枝状，前胸延长，前足折起，翅不清。"
+    },
+    {
+      "case": "B024",
+      "group": "adult",
+      "photo": 56521383,
+      "observation": 35814742,
+      "source": "https://www.inaturalist.org/observations/35814742",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/56521383/large.jpeg",
+      "sha256": "a0756f716b4c922b8b3c6719779c891a92b969bc4bebdea31188c2a3c56eb237",
+      "full": "a50e6e618daac596ba2afebdbf5f7d81006db11c7c88d3dd9be07736ffbee7b6",
+      "thumb": "c1abf9a38d27f22c69ed8b39dcbdfb108b36579229ce1edb786f3f2713d11a54",
+      "phash": "1f1f1f7f03030000",
+      "license": "cc-by",
+      "credit": "Eduardo Luis Beltrocco",
+      "recordLicense": "cc-by",
+      "observer": "elbeltrocco",
+      "checked": "2026-12-27T15:17:46+00:00",
+      "stageAnnotation": 2,
+      "taxon": 748756,
+      "col": "34DNR",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Acanthopidae",
+        "genus": "Decimiana",
+        "species": "Decimiana rehni"
+      },
+      "features": [
+        "stage:adult",
+        "body:leaf",
+        "neck:long",
+        "veins:net"
+      ],
+      "notes": "枯叶状，侧面呈长前胸，背翅有网脉，足部受遮。"
+    },
+    {
+      "case": "B026",
+      "group": "partial",
+      "photo": 466252932,
+      "observation": 259705483,
+      "source": "https://www.inaturalist.org/observations/259705483",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/466252932/large.jpg",
+      "sha256": "34009a313d603972bd41504880a762e803046ca9878c8b31a2ecc668f63d1b58",
+      "full": "3295aa93a55d8cee98ae4737d240e8ff8513f7fa3b68341d97227acfd02bcf7e",
+      "thumb": "5fa4d94330300a238e54d35d94c76936267970775caddc97d7429537502c012f",
+      "phash": "ddf438189084dcdf",
+      "license": "cc-by",
+      "credit": "Catherine Tamlyn",
+      "recordLicense": "cc-by",
+      "observer": "cat_tam",
+      "checked": "2026-12-27T15:24:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 120347,
+      "col": "6RXXS",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Nigronia",
+        "species": "Nigronia fasciata"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "黑翅横白带，丝状触角向前，翅面有毛与否不清。"
+    },
+    {
+      "case": "B027",
+      "group": "uncertain_stage",
+      "photo": 18579708,
+      "observation": 12811762,
+      "source": "https://www.inaturalist.org/observations/12811762",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/18579708/large.jpeg",
+      "sha256": "52b07dafa339dc1621e17d39f0871dab6c60b5bdfd013c46ccb63658195bbe6d",
+      "full": "18c784215f8a297e18f8dee8e8cf6ce93d84374a179e5f851b410cc94386e1aa",
+      "thumb": "ddaa4f14084d373c334b53a8e2eca87e3ae509cca5c2509ba9bacf9a01763957",
+      "phash": "066f0343c3fffe7c",
+      "license": "cc-by",
+      "credit": "Gabbie Byers",
+      "recordLicense": "cc-by",
+      "observer": "red_wolf",
+      "checked": "2026-12-27T15:18:38+00:00",
+      "stageAnnotation": 2,
+      "taxon": 307402,
+      "col": "357JZ",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Apidae",
+        "genus": "Diadasia",
+        "species": "Diadasia australis"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "花心内主体，腹背部分被花药遮挡。"
+    },
+    {
+      "case": "B029",
+      "group": "adult",
+      "photo": 436056197,
+      "observation": 244457298,
+      "source": "https://www.inaturalist.org/observations/244457298",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/436056197/large.jpeg",
+      "sha256": "abab6ec9d4fab2f99096cf07b841004c01bd2f9ac5e45e5891e551fe85487fe1",
+      "full": "374d56adf0a9fe8bb287dd54c26e83e477ff7853027a4a84d78240e76716f106",
+      "thumb": "ca81ca76ce1b2d66f1a5dd513053b10fa9dee65d1b968778f70b4ad757a83908",
+      "phash": "9f9fbc7a6008080c",
+      "license": "cc-by",
+      "credit": "李宜龍",
+      "recordLicense": "cc-by",
+      "observer": "i-lung",
+      "checked": "2026-12-27T15:39:03+00:00",
+      "stageAnnotation": 2,
+      "taxon": 113523,
+      "col": "9WT4V",
+      "expected": {
+        "order": "Odonata",
+        "family": "Libellulidae",
+        "genus": "Sympetrum",
+        "species": "Sympetrum parvulum"
+      },
+      "features": [
+        "stage:adult",
+        "eyes:large",
+        "wing:membrane"
+      ],
+      "notes": "红色腹部，大复眼和透明膜质翅可见。"
+    },
+    {
+      "case": "B031",
+      "group": "uncertain_stage",
+      "photo": 279733364,
+      "observation": 161821375,
+      "source": "https://www.inaturalist.org/observations/161821375",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/279733364/large.jpg",
+      "sha256": "16edb0987f8b504f81c30ab083b1da553ee06f82c2f808e02a9b72c0b48b2c1d",
+      "full": "30c7cfc6b1e04bd275842f7c2342c7621fd850342084ac86b676fb9b4e7e8c9c",
+      "thumb": "f4beb727a7d3a22f2cb02783af00b275ed61cf0c14800e485ade8a54faadfd81",
+      "phash": "50f8f0f0f8f2bc38",
+      "license": "cc-by",
+      "credit": "Elliott Gordon",
+      "recordLicense": "cc0",
+      "observer": "egordon88",
+      "checked": "2026-12-27T16:07:53+00:00",
+      "stageAnnotation": 2,
+      "taxon": 571652,
+      "col": "3XBRS",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Andrenidae",
+        "genus": "Macrotera",
+        "species": "Macrotera haplura"
+      },
+      "features": [
+        "stage:unknown",
+        "mouth:chew"
+      ],
+      "notes": "正面，弯曲相对的上颚可辨，花药遮挡背部。"
+    },
+    {
+      "case": "B032",
+      "group": "partial",
+      "photo": 9165605,
+      "observation": 7124293,
+      "source": "https://www.inaturalist.org/observations/7124293",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/9165605/large.jpeg",
+      "sha256": "9b844062865343cf66fb4ba1db1f3450cffdc9517be74613ccf7ebbe9a47387c",
+      "full": "832d2604c65b8328ccafd4ed6389e389f18156155e0d2c9ae8f7c128795665a2",
+      "thumb": "bf554263a7f28689ace605386184301f055a9ffe74ba193cf3d32b19a3b00148",
+      "phash": "070f4fc7c3e76727",
+      "license": "cc-by",
+      "credit": "Nick Block",
+      "recordLicense": "cc-by",
+      "observer": "nlblock",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 182601,
+      "col": "38BCK",
+      "expected": {
+        "order": "Odonata",
+        "family": "Libellulidae",
+        "genus": "Dythemis",
+        "species": "Dythemis nigra"
+      },
+      "features": [
+        "stage:adult",
+        "eyes:large"
+      ],
+      "notes": "正面蓝绿色大复眼，后方竖起发达翅，翅端出画。"
+    },
+    {
+      "case": "B033",
+      "group": "partial",
+      "photo": 20855959,
+      "observation": 14086446,
+      "source": "https://www.inaturalist.org/observations/14086446",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/20855959/large.jpeg",
+      "sha256": "5fff1a7f0fcfe5772491245ac0dc8c788ff91c9bcc5eacc021186e7a6abcdd0c",
+      "full": "7aafbe47604ebedb564b1fe0fe6ed51b8019eff02b962f715ce1bef58c712958",
+      "thumb": "60c3c27063f299f4b567677f97d03bc40409129979eff56378c3d39ffc4a8960",
+      "phash": "070f0f0f6fc08300",
+      "license": "cc-by",
+      "credit": "Tyler Bishop",
+      "recordLicense": "cc0",
+      "observer": "zoology123",
+      "checked": "2026-12-27T15:20:11+00:00",
+      "stageAnnotation": 2,
+      "taxon": 155145,
+      "col": "4G2T6",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Phengodidae",
+        "genus": "Phengodes",
+        "species": "Phengodes plumosa"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "栉状分枝的触角，黑翅合在腹上。"
+    },
+    {
+      "case": "B034",
+      "group": "uncertain_stage",
+      "photo": 4498178,
+      "observation": 3842005,
+      "source": "https://www.inaturalist.org/observations/3842005",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/4498178/large.jpg",
+      "sha256": "31d934b3f64c491bd1b86bc5cb22178b10b35dee24dd39c49a2760cfd9885d27",
+      "full": "cbfa001bb407f26a6cf49d06f0349e4aec367152352fd1d95a0c407885a56e23",
+      "thumb": "619e893ff284a00f02749caedbf43fbe4b05a8af8b016b550efaa1bd80ff73a9",
+      "phash": "bff6bdfce080c1fe",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @loarie",
+      "recordLicense": "cc0",
+      "observer": "loarie",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 179413,
+      "col": "6XHHS",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Sanaa",
+        "species": "Sanaa intermedia"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "体宽，有黄褐色侧缘，头被枝条挡住。"
+    },
+    {
+      "case": "B038",
+      "group": "uncertain_stage",
+      "photo": 82240543,
+      "observation": 51766987,
+      "source": "https://www.inaturalist.org/observations/51766987",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/82240543/large.jpg",
+      "sha256": "33d7374530024b9bcebf3cfb4e2a653aada17b55836c1abff33f8e2a9b003bc9",
+      "full": "32a2cee9264d127db42042ace7d6ea984c09c504b29d55198910628cb7c35754",
+      "thumb": "361b03303fc44c73f73cfdbaa4bb2808cf0e118e0caf5c7f8814fe03dbe5f3a6",
+      "phash": "030307061e3c7e7e",
+      "license": "cc-by",
+      "credit": "Daniel Levitis",
+      "recordLicense": "cc-by",
+      "observer": "dlevitis",
+      "checked": "2026-12-27T15:21:57+00:00",
+      "stageAnnotation": 2,
+      "taxon": 749989,
+      "col": "6X6BL",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Mantidae",
+        "genus": "Rhombodera",
+        "species": "Rhombodera morokana"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "腹面，足和胸部被手遮挡，未见完整翅。"
+    },
+    {
+      "case": "B039",
+      "group": "adult",
+      "photo": 47032730,
+      "observation": 30116782,
+      "source": "https://www.inaturalist.org/observations/30116782",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/47032730/large.jpg",
+      "sha256": "7204acab13cf5f143bb4b4d77594d90796b80706251d2f0150254ecb91771fb1",
+      "full": "6e3afceac4f554f5991e0c20e36185f695b2b88d40b82b95a666e0142571ad5c",
+      "thumb": "b291366ade11146c6d5ba3a70a5568bba4413b0478494220db92948b3c5a64dc",
+      "phash": "f86c6400001c3d3e",
+      "license": "cc-by",
+      "credit": "Navin Sasikumar",
+      "recordLicense": "cc-by",
+      "observer": "navin_sasikumar",
+      "checked": "2026-12-27T15:21:26+00:00",
+      "stageAnnotation": 2,
+      "taxon": 49972,
+      "col": "L3KM",
+      "expected": {
+        "order": "Lepidoptera",
+        "family": "Papilionidae",
+        "genus": "Battus",
+        "species": "Battus philenor"
+      },
+      "features": [
+        "stage:adult",
+        "pairs:two",
+        "antenna:club"
+      ],
+      "notes": "两对翅展开，后翅蓝色，触角末端膨大。"
+    },
+    {
+      "case": "B041",
+      "group": "uncertain_stage",
+      "photo": 64237751,
+      "observation": 40533849,
+      "source": "https://www.inaturalist.org/observations/40533849",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/64237751/large.jpg",
+      "sha256": "bef6e791f1dc3159af1c52576dffb2a1f61fc4352521c1d83658e56527133504",
+      "full": "9de66590e698bd81df1b5b6afc00a6db3390d374cf723e8507485b94e12c2cc8",
+      "thumb": "40780dbbf0756ec5b6c492a291ca04fd54badf82bb0e8bc25007495f32096301",
+      "phash": "3cbe4fe52f53076c",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @lucanus95",
+      "recordLicense": "cc0",
+      "observer": "lucanus95",
+      "checked": "2026-12-27T15:30:48+00:00",
+      "stageAnnotation": 5,
+      "taxon": 1043487,
+      "col": "53R9N",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blattellidae",
+        "genus": "Symploce",
+        "species": "Symploce morsei"
+      },
+      "features": [
+        "stage:unknown",
+        "body:shield",
+        "antenna:long"
+      ],
+      "notes": "扁椭圆，前胸盖头，长丝状触角，背板黑亮。"
+    },
+    {
+      "case": "B042",
+      "group": "partial",
+      "photo": 690933814,
+      "observation": 377812876,
+      "source": "https://www.inaturalist.org/observations/377812876",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/690933814/large.jpg",
+      "sha256": "33fbab997e4980876f91344e827fb26897d3efc54c80532337c094400e7d36a6",
+      "full": "48f8bd26d5ef3d4237cbde9727103b3d32ffdb09a711a6e631d8093193c4dff6",
+      "thumb": "be61c5d75fd0874ec7e032b133665ec9928f737e6c795fdf8b8ed41f4bae6a76",
+      "phash": "5e4a6a2b3cb4b490",
+      "license": "cc-by",
+      "credit": "Liem Malarney",
+      "recordLicense": "cc-by",
+      "observer": "liem_malarney",
+      "checked": "2026-12-27T15:37:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1087460,
+      "col": "524BY",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Stenopsychidae",
+        "genus": "Stenopsyche",
+        "species": "Stenopsyche schmidi"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "放大后可见长丝状触角及窄长斑翅。"
+    },
+    {
+      "case": "B044",
+      "group": "uncertain_stage",
+      "photo": 387049647,
+      "observation": 218712308,
+      "source": "https://www.inaturalist.org/observations/218712308",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/387049647/large.jpg",
+      "sha256": "8aafddde8d975c7bee5241cf73309a83bb964f1441e8231ce4f1abb980894f72",
+      "full": "5adca5ff57b658f8425adc43808410358d8bfa525447a1003ba069b10335a9fc",
+      "thumb": "402edca8d10cd067849054e81487933d6b0d26ef8a230e871745b5d008baaffd",
+      "phash": "9103820080c0e0fd",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @niklasw",
+      "recordLicense": "cc0",
+      "observer": "niklasw",
+      "checked": "2026-12-27T15:22:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 571482,
+      "col": "6LCXT",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Phlaeothripidae",
+        "genus": "Haplothrips",
+        "species": "Haplothrips leucanthemi"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "花丝间小型深色个体，腹部狭尖，翅界不清。"
+    },
+    {
+      "case": "B046",
+      "group": "adult",
+      "photo": 12118600,
+      "observation": 8992044,
+      "source": "https://www.inaturalist.org/observations/8992044",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/12118600/large.jpg",
+      "sha256": "71f01ecdb30d1d52e275e6bafbda43c0433ce135c77361869f2a2fcea4880823",
+      "full": "2eb62f5de8e563e4e336570c6ce2e76b1b9521c15324fa0a718c427f5753a92b",
+      "thumb": "59049988f6d4f53390b9e258675e11131e88ad3e8f81764ac365ce7e4f44aac8",
+      "phash": "000e377f7f7f3f0e",
+      "license": "cc-by",
+      "credit": "Carlos Domínguez-Rodríguez",
+      "recordLicense": "cc-by",
+      "observer": "blakesito",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 308667,
+      "col": "5YSMS",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Chrysopidae",
+        "genus": "Chrysopodes",
+        "species": "Chrysopodes collaris"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:costal",
+        "antenna:long"
+      ],
+      "notes": "长丝状触角，透明膜翅，前缘密排横脉。"
+    },
+    {
+      "case": "B051",
+      "group": "uncertain_stage",
+      "photo": 115298874,
+      "observation": 70875915,
+      "source": "https://www.inaturalist.org/observations/70875915",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/115298874/large.jpg",
+      "sha256": "9b2b24a3b5d09687f11a511be65e827ecb048c2a18a01fcb0f28968c1b8024b9",
+      "full": "35ae6e0daf977dee753415be90d26aef1ce053d5553e47d4cc1286d5bf4151bb",
+      "thumb": "35f4549ee767bed3bdc93d1a4467b64aaf90c1b809afaad2b643bd3fb2969a22",
+      "phash": "1f7f7f773f110000",
+      "license": "cc-by",
+      "credit": "Óscar Sampedro",
+      "recordLicense": "cc-by",
+      "observer": "hosquillar",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1040247,
+      "col": "6JH49",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Forficulidae",
+        "genus": "Forficula",
+        "species": "Forficula lucasi"
+      },
+      "features": [
+        "stage:unknown",
+        "tail:pincers"
+      ],
+      "notes": "尾端向两侧张开，钳状分叉，未见发达翅。"
+    },
+    {
+      "case": "B053",
+      "group": "partial",
+      "photo": 444493574,
+      "observation": 248728931,
+      "source": "https://www.inaturalist.org/observations/248728931",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/444493574/large.jpeg",
+      "sha256": "94973c366ffaccbd504041c62ec32b4c9155747b69304cf3dd2edc72e41550f7",
+      "full": "2dd66417320ad63b99adbf52b6431f2b292da56983b8353fd91a4e350b7ad91e",
+      "thumb": "2c3a3c1946582ccff6ab21f99f140e74745e04a3cefd4f549161adc90610d7e7",
+      "phash": "d0fbfee068f8fcf4",
+      "license": "cc-by",
+      "credit": "Paul Hoekman",
+      "recordLicense": "cc0",
+      "observer": "phoekman",
+      "checked": "2026-12-27T15:41:22+00:00",
+      "stageAnnotation": 2,
+      "taxon": 675061,
+      "col": "4232H",
+      "expected": {
+        "order": "Diptera",
+        "family": "Tephritidae",
+        "genus": "Mesoclanis",
+        "species": "Mesoclanis bruneata"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "黄花上斑翅张开，端部褐色，翅对数不易确认。"
+    },
+    {
+      "case": "B055",
+      "group": "adult",
+      "photo": 2556884,
+      "observation": 2283760,
+      "source": "https://www.inaturalist.org/observations/2283760",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/2556884/large.jpg",
+      "sha256": "85e580f1caa0d4593cedab55b3c78158ccb0d169d3d8169636e3939f98ef339a",
+      "full": "2d7aad490484428b770f2ce09f28a8924a70ab45b2cc7d5ea65b2ec6b93b4aee",
+      "thumb": "e5e13dd0bb659062b047fa9748054d6cfebbe9fa9b9ca3a22c19a2af5ae04938",
+      "phash": "e2e3a3c767070717",
+      "license": "cc-by",
+      "credit": "Mattia Menchetti",
+      "recordLicense": "cc-by",
+      "observer": "mattiamenchetti",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 476210,
+      "col": "6TMCB",
+      "expected": {
+        "order": "Mecoptera",
+        "family": "Panorpidae",
+        "genus": "Panorpa",
+        "species": "Panorpa etrusca"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "antenna:long"
+      ],
+      "notes": "黑带斑翅大部透明，触角细长，伸出头部前方。"
+    },
+    {
+      "case": "B056",
+      "group": "adult",
+      "photo": 200988587,
+      "observation": 118927528,
+      "source": "https://www.inaturalist.org/observations/118927528",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/200988587/large.jpg",
+      "sha256": "7197c412268c48ebcd50de8036ea385adc437a006745756cc30d9821f069d88b",
+      "full": "5614f0fbe593b635a78b0f1e13672712dd4ef3cee71162e93aaf7f81b8848050",
+      "thumb": "0895217b83d6bd36626e408d7769ab9a231928b7cfb1450ed536ab47c6b994e8",
+      "phash": "293b1e0e0fdf7e7e",
+      "license": "cc-by",
+      "credit": "Cheryl Stinchcomb",
+      "recordLicense": "cc-by",
+      "observer": "cheryl394",
+      "checked": "2026-12-27T15:33:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 750759,
+      "col": "7CJQS",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Toxoderidae",
+        "genus": "Toxodera",
+        "species": "Toxodera maculata"
+      },
+      "features": [
+        "stage:adult",
+        "body:twig",
+        "veins:net"
+      ],
+      "notes": "身似枝条，放大图背翅网脉可辨。"
+    },
+    {
+      "case": "B058",
+      "group": "adult",
+      "photo": 566515928,
+      "observation": 313696871,
+      "source": "https://www.inaturalist.org/observations/313696871",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/566515928/large.jpg",
+      "sha256": "e3e4cc21e94b43cddd1e1570b1cf85ff2a194780373f5c4a9d46c2d9fae2a6c0",
+      "full": "c05ac926eb7a7ac8f057be792fa6edfe8dd0cbed3a36c1a4dba5b7299ba83c83",
+      "thumb": "47615b3b68867b6cd95324103f16da4c1bbd22be549203e681e87496d2bbc6b6",
+      "phash": "6360f13f170dff40",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @pinch",
+      "recordLicense": "cc0",
+      "observer": "pinch",
+      "checked": "2026-12-27T15:41:53+00:00",
+      "stageAnnotation": 2,
+      "taxon": 84640,
+      "col": "6W4Q4",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Vespidae",
+        "genus": "Polistes",
+        "species": "Polistes dominula"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "body:waist"
+      ],
+      "notes": "黑黄斑，腰部狭窄，两侧褐色透明翅伸展。"
+    },
+    {
+      "case": "B060",
+      "group": "uncertain_stage",
+      "photo": 456056542,
+      "observation": 254593303,
+      "source": "https://www.inaturalist.org/observations/254593303",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/456056542/large.jpg",
+      "sha256": "c55c0fbdaec13bd24f4593d9d43d2b0cc89d3beb38050492aa0a2bd26fa96a78",
+      "full": "b13458af9e0763b43870fad1152dddf5573bdd80159f2c862baa04ae3f25dd28",
+      "thumb": "cd5adcfb55d494ca5ae97672051a0e74925841934c6c3b670c0ef91be81a57fd",
+      "phash": "3eef8580d061e0f1",
+      "license": "cc-by",
+      "credit": "northerly",
+      "recordLicense": "cc-by",
+      "observer": "northerly",
+      "checked": "2026-12-27T15:37:32+00:00",
+      "stageAnnotation": 5,
+      "taxon": 458950,
+      "col": "4DJCD",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blattellidae",
+        "genus": "Parcoblatta",
+        "species": "Parcoblatta virginica"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "仅露出分节的腹末和多刺的足。"
+    },
+    {
+      "case": "B061",
+      "group": "adult",
+      "photo": 346474591,
+      "observation": 196812692,
+      "source": "https://www.inaturalist.org/observations/196812692",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/346474591/large.jpg",
+      "sha256": "b20666b8a7a484eada62ada1e60feeb5e94f28cd19230528f687b4388abe7489",
+      "full": "6b60125c2960abbb8ca743f585306771f614ceb054bc91cafe27e9d91f29d37a",
+      "thumb": "d1b1f387c63bda07a72fa2664aecc70f22f4603897b87fef1d2384c9153a62ca",
+      "phash": "000010747c7edee0",
+      "license": "cc-by",
+      "credit": "Yoatzin Peñaflor",
+      "recordLicense": "cc-by",
+      "observer": "yoatzin",
+      "checked": "2026-12-27T16:03:39+00:00",
+      "stageAnnotation": 2,
+      "taxon": 480085,
+      "col": "4ZGRY",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Mantidae",
+        "genus": "Stagmomantis",
+        "species": "Stagmomantis hebardi"
+      },
+      "features": [
+        "stage:adult",
+        "neck:long",
+        "foreleg:grasp"
+      ],
+      "notes": "前胸长，前足内缘有刺并折起，后方彩色翅张开。"
+    },
+    {
+      "case": "B062",
+      "group": "adult",
+      "photo": 30451586,
+      "observation": 19762148,
+      "source": "https://www.inaturalist.org/observations/19762148",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/30451586/large.jpeg",
+      "sha256": "82f804f3cc0166656840e25b47367a974119a598e5292810b64badbe0fb472e9",
+      "full": "6ae9607ed04fbb3e22a5a7102d7d259d58539ebeec7205196a04c3b19bf23dbd",
+      "thumb": "8db08c4f3faa103586dd2428ccfd6f6f1aebc506c2f5589feaeb0a5fa0e90bea",
+      "phash": "58fff3f2f6fcfcf8",
+      "license": "cc-by",
+      "credit": "Even Dankowicz",
+      "recordLicense": "cc-by",
+      "observer": "edanko",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 367247,
+      "col": "73F26",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Psocidae",
+        "genus": "Metylophorus",
+        "species": "Metylophorus purus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "antenna:long"
+      ],
+      "notes": "浅色身体，丝状触角很细，翅透明，可见深色翅脉。"
+    },
+    {
+      "case": "B064",
+      "group": "partial",
+      "photo": 600474489,
+      "observation": 331057236,
+      "source": "https://www.inaturalist.org/observations/331057236",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/600474489/large.jpg",
+      "sha256": "db3c4d9eb666bcd3f714285d099a2f40231cf3e7a150e05540811ae26e65084f",
+      "full": "c1c880d62916e8589cad4b0b7a254420c53ada5067c50d8ab9b5fafd5fbbffb9",
+      "thumb": "2d0597bdb2baf19b1647d563451f2c9347ffca1c6153a7d27eae047f9193ed59",
+      "phash": "9cffe7e7e6ff0000",
+      "license": "cc-by",
+      "credit": "Sean Clifford",
+      "recordLicense": "cc0",
+      "observer": "agoranomos",
+      "checked": "2026-12-27T15:38:02+00:00",
+      "stageAnnotation": 2,
+      "taxon": 481040,
+      "col": "3XKHK",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Miridae",
+        "genus": "Malacocoris",
+        "species": "Malacocoris chlorizans"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "淡绿色斑翅合拢，长丝状触角向前。"
+    },
+    {
+      "case": "B065",
+      "group": "uncertain_stage",
+      "photo": 65159614,
+      "observation": 41094874,
+      "source": "https://www.inaturalist.org/observations/41094874",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/65159614/large.jpg",
+      "sha256": "36a2af82bbcebc81c6ec15315a8efcc7dff53018aaf5df1ff8aa9768a11f271f",
+      "full": "e766cf0cae49161b090d00d940f948a64da1570d3ae3671cf76f43065bb8615b",
+      "thumb": "b07730eb6c2b24a2104144d9c451ed87b9515b7d32c56f0fa43c43d4a9a90568",
+      "phash": "000ef6c286e7bbfb",
+      "license": "cc-by",
+      "credit": "Sebastian Doak",
+      "recordLicense": "cc-by",
+      "observer": "sebastiandoak",
+      "checked": "2026-12-27T15:18:38+00:00",
+      "stageAnnotation": 2,
+      "taxon": 381094,
+      "col": "4DMTK",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Anisolabididae",
+        "genus": "Parisolabis",
+        "species": "Parisolabis novaezeelandiae"
+      },
+      "features": [
+        "stage:unknown",
+        "tail:pincers"
+      ],
+      "notes": "无发达翅，腹端一对明显弯钳。"
+    },
+    {
+      "case": "B066",
+      "group": "uncertain_stage",
+      "photo": 103998038,
+      "observation": 64668132,
+      "source": "https://www.inaturalist.org/observations/64668132",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/103998038/large.jpeg",
+      "sha256": "5ae435999a77b581fb4aa65ecc481e584766660e9ccb710e545750251cbc8e66",
+      "full": "a1b082112df29925d9371a34bacacb107775375ad3c9ab5dceae0a364a64e704",
+      "thumb": "9dd9cf723689a6f108b2480f302020056c5a01b39ef66004dbd708edf1a77e8d",
+      "phash": "371f1c1e5f1ccbe5",
+      "license": "cc-by",
+      "credit": "Иван Пристрем",
+      "recordLicense": "cc-by",
+      "observer": "ivanprst",
+      "checked": "2026-12-27T15:24:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 749203,
+      "col": "39LPJ",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Empusidae",
+        "genus": "Empusa",
+        "species": "Empusa pennicornis"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "纤细枝条状，体表随枝叶隐蔽，翅不清。"
+    },
+    {
+      "case": "B070",
+      "group": "adult",
+      "photo": 630986815,
+      "observation": 346177054,
+      "source": "https://www.inaturalist.org/observations/346177054",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/630986815/large.jpg",
+      "sha256": "52ea7a779519099bf34c48ddb65a4a6840e1893bc82c80fb5ee0c166b1414c45",
+      "full": "182d8d8878e8b9dac0d4bb557a7cb00e47d3ba826291cf599edc710fa422d85a",
+      "thumb": "061b76d94cbe51861ed883b5419c0223c9aaf93b58b44b9baf9d639cffc78b63",
+      "phash": "1f1f030723834f9f",
+      "license": "cc-by",
+      "credit": "Tomos Hughes",
+      "recordLicense": "cc-by",
+      "observer": "tomhughes97",
+      "checked": "2026-12-27T15:37:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 482065,
+      "col": "4N6DG",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Nemouridae",
+        "genus": "Protonemura",
+        "species": "Protonemura meyeri"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "antenna:long"
+      ],
+      "notes": "石面，长丝状触角向前，褐色膜翅重叠。"
+    },
+    {
+      "case": "B071",
+      "group": "partial",
+      "photo": 601236553,
+      "observation": 331425393,
+      "source": "https://www.inaturalist.org/observations/331425393",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/601236553/large.jpg",
+      "sha256": "1f8e606c5e48ac775339963fcde66c5e23f1c40fc5482de41f4d857f9abb319a",
+      "full": "ccf2ac91fa4dbab486ec3ef1ac420ea3e1c17a6eeb44d938d0a033e1f03e5c6b",
+      "thumb": "006bc5d9a61ef9d02f0cc1953645d7781cef2f31f97a6d987b5b373a631893a6",
+      "phash": "081818383870f0f0",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @macro_biologist",
+      "recordLicense": "cc0",
+      "observer": "macro_biologist",
+      "checked": "2026-12-27T15:39:03+00:00",
+      "stageAnnotation": 2,
+      "taxon": 269837,
+      "col": "56YQB",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Cerambycidae",
+        "genus": "Tilloclytus",
+        "species": "Tilloclytus haematocephalus"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "长丝状触角，翅端有浅色区域，足弯曲。"
+    },
+    {
+      "case": "B072",
+      "group": "partial",
+      "photo": 132573776,
+      "observation": 80862629,
+      "source": "https://www.inaturalist.org/observations/80862629",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/132573776/large.jpeg",
+      "sha256": "578280235e3d16145050d5d29a5c28a6135a9f738208aa19be2d77cdbd6606ad",
+      "full": "4ae27314ac9f6494eb5519e3e8fd1adfbde6decdca36016c2206d2ba93d0f4b8",
+      "thumb": "d8e23946f67e16d5297f7b223d4e5cf47a672a2071eda1442b3889513c84442a",
+      "phash": "29171e190323a1ff",
+      "license": "cc-by",
+      "credit": "Ivo Rosa",
+      "recordLicense": "cc-by",
+      "observer": "ivo17",
+      "checked": "2026-12-27T15:21:26+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1236992,
+      "col": "3D5VY",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Cicadidae",
+        "genus": "Euryphara",
+        "species": "Euryphara contentei"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "放大见单一主体，透明翅有浅色脉，口器被遮。"
+    },
+    {
+      "case": "B073",
+      "group": "adult",
+      "photo": 60191153,
+      "observation": 37922024,
+      "source": "https://www.inaturalist.org/observations/37922024",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/60191153/large.jpeg",
+      "sha256": "43308e87ece7acbdff8510654e027cac50335cbbc1016e1e48122a590f78beb9",
+      "full": "d19f4195c236d880f02d361140158d033d8ea5d23e5c7657c4e2debfd8dfb5e7",
+      "thumb": "ddf70456eb4db18fb6751a2b358df13bc22e0c6f910168e0b8a89a3fec40475c",
+      "phash": "83838e87122e9ef9",
+      "license": "cc-by",
+      "credit": "Christoph Moning",
+      "recordLicense": "cc-by",
+      "observer": "christoph_moning",
+      "checked": "2026-12-27T15:27:10+00:00",
+      "stageAnnotation": 2,
+      "taxon": 113497,
+      "col": "53P4K",
+      "expected": {
+        "order": "Odonata",
+        "family": "Lestidae",
+        "genus": "Sympecma",
+        "species": "Sympecma fusca"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:net",
+        "eyes:large"
+      ],
+      "notes": "眼突出，膜质翅具细密网脉，腹部长而细。"
+    },
+    {
+      "case": "B079",
+      "group": "uncertain_stage",
+      "photo": 2848111,
+      "observation": 2557865,
+      "source": "https://www.inaturalist.org/observations/2557865",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/2848111/large.jpg",
+      "sha256": "fac2c2ec1584d658ad62a84bc06eefdc536f8c1ca056639aa01ed77a7c5d6e2f",
+      "full": "5ff39144a9e8cd0ea8dee3a0707ff7eab7a608c744716fee5dbd65d95bfa14cc",
+      "thumb": "17bc3a0aaa0fa37b5f82025532ab86e3089113ee69c2d36f2f29d71ca99bd0ee",
+      "phash": "fe3c380000180000",
+      "license": "cc-by",
+      "credit": "John Barkla",
+      "recordLicense": "cc0",
+      "observer": "john_barkla",
+      "checked": "2026-12-27T15:11:18+00:00",
+      "stageAnnotation": 2,
+      "taxon": 85237,
+      "col": "6CGHG",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Anostostomatidae",
+        "genus": "Deinacrida",
+        "species": "Deinacrida mahoenui"
+      },
+      "features": [
+        "stage:unknown",
+        "hindleg:jump",
+        "antenna:long"
+      ],
+      "notes": "后足股节明显粗大，触角细长且越过画面，未见翅。"
+    },
+    {
+      "case": "B080",
+      "group": "partial",
+      "photo": 56949876,
+      "observation": 36058664,
+      "source": "https://www.inaturalist.org/observations/36058664",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/56949876/large.jpeg",
+      "sha256": "c0182b56c3e82eadff5c37edd15fc8428b4ebe8b1c9883cee6d38d9bb37d5779",
+      "full": "cecbfa93f257309f942cbde14de9d59d5cd2385cf607ad550d45a33e156b3836",
+      "thumb": "3152a9dd220f08a61e26116273fe22b26bb7cd140f2ae08eea94ecafcf2d534a",
+      "phash": "d0da565c5818041c",
+      "license": "cc-by",
+      "credit": "datadan",
+      "recordLicense": "cc-by",
+      "observer": "datadan",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1431964,
+      "col": "C3MNF",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Lonchodidae",
+        "genus": "Calvisia",
+        "species": "Calvisia khlongsokana"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "红色头胸，蓝色长翅覆盖腹部。"
+    },
+    {
+      "case": "B081",
+      "group": "adult",
+      "photo": 169863619,
+      "observation": 101700602,
+      "source": "https://www.inaturalist.org/observations/101700602",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/169863619/large.jpg",
+      "sha256": "e9a36da6a6860fb92c4b44c8e08e56b2f545bfc8d3509fad1a98380edcf4b132",
+      "full": "4fd9d9cbbc5e80cc8b308cf18629e3356e122aa40d0ca7ebf00cc2c27f4be30f",
+      "thumb": "b4d53523ec02321125ae3e9af5b163d70b868f0de51e37ebe33a24b4ba80821c",
+      "phash": "1d0de3c2c0e654b5",
+      "license": "cc-by",
+      "credit": "Tom Kennedy",
+      "recordLicense": "cc-by",
+      "observer": "tomkennedy",
+      "checked": "2026-12-27T15:35:15+00:00",
+      "stageAnnotation": 2,
+      "taxon": 606072,
+      "col": "4C934",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Panacanthus",
+        "species": "Panacanthus varius"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long",
+        "wing:leather"
+      ],
+      "notes": "丝状触角很长，斑驳革质前翅可见脉，足有粗刺。"
+    },
+    {
+      "case": "B082",
+      "group": "partial",
+      "photo": 33711592,
+      "observation": 21765821,
+      "source": "https://www.inaturalist.org/observations/21765821",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/33711592/large.jpg",
+      "sha256": "ee64f3c6ad9d6c34c588b0acbd18e0ddd3fa74152b5f9f31f1d57e6f4727e850",
+      "full": "f11843b89847a5d61b415a26532540b636c550b2508c8704483c77f1ad25311e",
+      "thumb": "0343d300b8c22bee8ddc26c38bd4a3c98298b8151a74807bae2cfa5ef5389cb4",
+      "phash": "e0b221dfffe13000",
+      "license": "cc-by",
+      "credit": "Daniel Levitis",
+      "recordLicense": "cc-by",
+      "observer": "dlevitis",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 225821,
+      "col": "476CK",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Odontoceridae",
+        "genus": "Nerophilus",
+        "species": "Nerophilus californicus"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "暗色合翅有黄纹，触角细长。"
+    },
+    {
+      "case": "B083",
+      "group": "uncertain_stage",
+      "photo": 15924317,
+      "observation": 11223716,
+      "source": "https://www.inaturalist.org/observations/11223716",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/15924317/large.jpg",
+      "sha256": "72a2129d2d3b1ae25131983b7d199ebcd9698f2372072418717ed06a368ac580",
+      "full": "2f67054352261249c5cdfd3912185a28f0eca1d2ffab3939536f2dbcc62d966e",
+      "thumb": "00a8a780d36514b91aeac342b8516ac158fd5308e6936627e81cec015d29f8ad",
+      "phash": "e0e0c080c0e0f8fc",
+      "license": "cc-by",
+      "credit": "Robert Taylor",
+      "recordLicense": "cc-by",
+      "observer": "robert_taylor",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": 6,
+      "taxon": 651952,
+      "col": "JF22",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Leptoceridae",
+        "genus": "Athripsodes",
+        "species": "Athripsodes prionii"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "暗褐色细长，后端阴影重，比例尺旁只能分辨部分附肢。"
+    },
+    {
+      "case": "B084",
+      "group": "uncertain_stage",
+      "photo": 352145870,
+      "observation": 199662510,
+      "source": "https://www.inaturalist.org/observations/199662510",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/352145870/large.jpg",
+      "sha256": "b68efc31bcbdaa19965f9c1aead70f31c020e2d5f9e9a420e2ba2c9392ffedec",
+      "full": "66d8e76405b934c3f7e1a8d3b859e13fcf3501d124c9e12946928323829326e5",
+      "thumb": "08747d0635987ea55a1e468c66fb95977dbc9c3088985098a34fbe7e74464d19",
+      "phash": "fefee0e0c0f0fae6",
+      "license": "cc-by",
+      "credit": "Sunčana Bradley",
+      "recordLicense": "cc-by",
+      "observer": "suncana",
+      "checked": "2026-12-27T15:59:37+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1534017,
+      "col": "VPSDB",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Tenebrionidae",
+        "genus": "Cyrtotyche",
+        "species": "Cyrtotyche satanas"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "背面布满棘突，触角有分节，未见完整翅。"
+    },
+    {
+      "case": "B085",
+      "group": "partial",
+      "photo": 286875601,
+      "observation": 165706940,
+      "source": "https://www.inaturalist.org/observations/165706940",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/286875601/large.jpeg",
+      "sha256": "d6dcadaa139517951709c8ae720a505be8a54ea8cfe0f569664f67fd36563620",
+      "full": "b0c89da4dc322a8e2e2321afca4eca15f763ff779c9ed7f8aaa453ddef3fea92",
+      "thumb": "e3241a75e1bacd9e03eecb7bcfe94baadbdee64cfee6d941086c49d07a663ef2",
+      "phash": "1f03016170ffff1f",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @regexj",
+      "recordLicense": "cc0",
+      "observer": "regexj",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 482049,
+      "col": "3GR42",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Goeridae",
+        "genus": "Goera",
+        "species": "Goera pilosa"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "红色背景，褐翅合拢，长丝状触角向前。"
+    },
+    {
+      "case": "B086",
+      "group": "adult",
+      "photo": 70596257,
+      "observation": 44528505,
+      "source": "https://www.inaturalist.org/observations/44528505",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/70596257/large.jpeg",
+      "sha256": "fb1f2d8f53b4cb154928295bd54b71da019f2f7c54f3a017bcfd9b886600f0d9",
+      "full": "f2dc49af7b212f360610a1e6a8c99ddefc7e5328ac45e24cc87dff8cd50e6fdd",
+      "thumb": "1ec34389a8c4141fd036a7349226122809c984e7f89382e04d5bd09eb040b1af",
+      "phash": "fe1f1f7c78000100",
+      "license": "cc-by",
+      "credit": "carnifex",
+      "recordLicense": "cc0",
+      "observer": "carnifex",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": 2,
+      "taxon": 337916,
+      "col": "75787",
+      "expected": {
+        "order": "Raphidioptera",
+        "family": "Raphidiidae",
+        "genus": "Ornatoraphidia",
+        "species": "Ornatoraphidia flavilabris"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:net",
+        "neck:long"
+      ],
+      "notes": "白花上可见细长前胸、透明膜翅和网状脉。"
+    },
+    {
+      "case": "B087",
+      "group": "partial",
+      "photo": 320815939,
+      "observation": 183851339,
+      "source": "https://www.inaturalist.org/observations/183851339",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/320815939/large.jpeg",
+      "sha256": "89b0776182810ff45c39e11fce7586aa1cafda592158f1d4105ca52473826813",
+      "full": "ab15ebfcfa5f31d7b164088904bb4980bffb5c6eeaf7bb451031f1b2b6b59bc9",
+      "thumb": "80ec9c2718fda4314bc2fef4e126644f2a11243ee902cb7eba30a32ce4551e69",
+      "phash": "1ffffffffc000000",
+      "license": "cc-by",
+      "credit": "Emad Tahaei",
+      "recordLicense": "cc-by",
+      "observer": "hyrcanianforests",
+      "checked": "2026-12-27T15:47:11+00:00",
+      "stageAnnotation": 2,
+      "taxon": 633789,
+      "col": "74H4N",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Oecanthidae",
+        "genus": "Oecanthus",
+        "species": "Oecanthus turanicus"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "触角长于身体，狭长前翅覆盖背部。"
+    },
+    {
+      "case": "B088",
+      "group": "adult",
+      "photo": 182254207,
+      "observation": 108266761,
+      "source": "https://www.inaturalist.org/observations/108266761",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/182254207/large.jpg",
+      "sha256": "1933e5b57e017f58c20411abd7b0eabe1d58754f1db7234ab5efc1d2c1e8f769",
+      "full": "1cf21b2df54f52f72f758fa17302472380d52b132a1a4c1c9a6901dfb45bff53",
+      "thumb": "c9bd8c853db496cc83449f59cc14bcb856674468c422aa9dc4d83a607745f77e",
+      "phash": "7cfcfc7d3040c000",
+      "license": "cc-by",
+      "credit": "Jared Shorma",
+      "recordLicense": "cc-by",
+      "observer": "blazeclaw",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 307358,
+      "col": "YPS6",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Corydalus",
+        "species": "Corydalus peruvianus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "pairs:two",
+        "veins:costal"
+      ],
+      "notes": "两对膜翅展开，前缘多横脉，大颚状结构伸出。"
+    },
+    {
+      "case": "B091",
+      "group": "uncertain_stage",
+      "photo": 24906072,
+      "observation": 16541809,
+      "source": "https://www.inaturalist.org/observations/16541809",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/24906072/large.jpg",
+      "sha256": "bb8c457216432b31df4c844efe0af297755bad9d2a180c665daefc1efc3ee3e0",
+      "full": "b73c7de3a10bcc22c2612487d03e68ed1932241bd341f67c42d8b15839446c12",
+      "thumb": "f4061553750ee1c5623ecb09ea8f4a7564286f05edff1ea447fdd937b07cb2a6",
+      "phash": "9abaa687a7a6ffff",
+      "license": "cc-by",
+      "credit": "Arturo Santos",
+      "recordLicense": "cc-by",
+      "observer": "aispinsects",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": 2,
+      "taxon": 416215,
+      "col": "GFLR",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Corydiidae",
+        "genus": "Arenivaga",
+        "species": "Arenivaga floridensis"
+      },
+      "features": [
+        "stage:unknown",
+        "body:shield"
+      ],
+      "notes": "体扁椭圆，背板遮头，腹部横节明显。"
+    },
+    {
+      "case": "B092",
+      "group": "uncertain_stage",
+      "photo": 407857696,
+      "observation": 229750579,
+      "source": "https://www.inaturalist.org/observations/229750579",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/407857696/large.jpeg",
+      "sha256": "b98cc2e22206437376e16cf5515bc6873c4fc44946439c22c91e8b68a60cef71",
+      "full": "8f27960b8525cc565b2759c349c53f8d4649263590a8d2ccc1f204a9f7e55860",
+      "thumb": "57fcdd1df264a2ab72a95302aeb6ee2238ddc95de943d19f9dc9e6b7b7fb1479",
+      "phash": "3f3f070707073739",
+      "license": "cc-by",
+      "credit": "Elliot Greiner",
+      "recordLicense": "cc-by",
+      "observer": "elliotgreiner",
+      "checked": "2026-12-27T15:34:08+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1535847,
+      "col": "33SZQ",
+      "expected": {
+        "order": "Dermaptera",
+        "family": "Pygidicranidae",
+        "genus": "Dacnodes",
+        "species": "Dacnodes separata"
+      },
+      "features": [
+        "stage:unknown",
+        "tail:pincers"
+      ],
+      "notes": "黑色细长，腹末钳状，手柄部分粗大。"
+    },
+    {
+      "case": "B093",
+      "group": "immature",
+      "photo": 729684324,
+      "observation": 397819071,
+      "source": "https://www.inaturalist.org/observations/397819071",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/729684324/large.jpg",
+      "sha256": "2caab31ae742068f9ad1618a2d18d191a450257c0de1d10e2e5297f3945c91af",
+      "full": "8c044ee006e387f1363f2ea5d1972b480cc1aff518ff1c48c3c2144b7e120bea",
+      "thumb": "4136313f8b691453d520f89ddda7e0baa6b4e3ea664a752830f584d48a552518",
+      "phash": "0ffef0c0c0c0c080",
+      "license": "cc-by",
+      "credit": "threepenpals",
+      "recordLicense": "cc-by",
+      "observer": "threepenpals",
+      "checked": "2026-12-27T15:43:39+00:00",
+      "stageAnnotation": null,
+      "taxon": 217051,
+      "col": "VN7K",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Perlidae",
+        "genus": "Claassenia",
+        "species": "Claassenia sabulosa"
+      },
+      "features": [
+        "stage:immature",
+        "antenna:long"
+      ],
+      "notes": "背部翅芽，腹部分节裸露，触角细长，尾须成对。"
+    },
+    {
+      "case": "B095",
+      "group": "uncertain_stage",
+      "photo": 746510640,
+      "observation": 406329286,
+      "source": "https://www.inaturalist.org/observations/406329286",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/746510640/large.jpg",
+      "sha256": "24a69d3d4a835efe0ffdfff89e33c1c638e9bb4d4816c9b10fe1eb1257296097",
+      "full": "8c2948befa4e0c609a11069d4dba158938893f3f58f3c66607195b03cbb8b4bb",
+      "thumb": "aae03b2ffa02dedd724d684c6588701dba2c1e8f4e741f26997172c5983a33a6",
+      "phash": "61e1f3e181e7f3ef",
+      "license": "cc-by",
+      "credit": "りなべる",
+      "recordLicense": "cc-by",
+      "observer": "re_nebel",
+      "checked": "2026-12-27T15:37:32+00:00",
+      "stageAnnotation": null,
+      "taxon": 1102713,
+      "col": "K578",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Thripidae",
+        "genus": "Ayyaria",
+        "species": "Ayyaria chaetophora"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "叶面小型个体，背部黑白斑，翅界不清。"
+    },
+    {
+      "case": "B096",
+      "group": "immature",
+      "photo": 612909172,
+      "observation": 337191628,
+      "source": "https://www.inaturalist.org/observations/337191628",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/612909172/large.jpg",
+      "sha256": "0ea1dadf2c5284125a0f4fe7d29cfe3367960b9dddbe7835f12af8b89500d203",
+      "full": "6aacc6e376f3da3c285fecd30c24550d4b5dc229f6c72e06405918a2dcd89ae9",
+      "thumb": "771be2c50e55e7a55743446b76279bd98fda67248f667f6f68de0493fcd54f10",
+      "phash": "c2c6e4cfdf7f3000",
+      "license": "cc-by",
+      "credit": "Sebastian Doak",
+      "recordLicense": "cc-by",
+      "observer": "sebastiandoak",
+      "checked": "2026-12-27T15:41:22+00:00",
+      "stageAnnotation": 6,
+      "taxon": 396491,
+      "col": "78YPP",
+      "expected": {
+        "order": "Lepidoptera",
+        "family": "Micropterigidae",
+        "genus": "Sabatinca",
+        "species": "Sabatinca calliarcha"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "绿色幼体外观，软体分节，两侧突起具长毛，腹足不清。"
+    },
+    {
+      "case": "B097",
+      "group": "uncertain_stage",
+      "photo": 249886186,
+      "observation": 145475481,
+      "source": "https://www.inaturalist.org/observations/145475481",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/249886186/large.jpg",
+      "sha256": "0be1b17eaddea71f6509c7726e4c7eda1e6feb4a1330b42244447d85fb731c4b",
+      "full": "12d5661b3ff850f457651f298d907f30d5e9b6d7ed946d0011ea12c17f27e77c",
+      "thumb": "ff40f45a371061fc3f56c82e81e4f2f08df3198208d4ef7bcb8038fa298dfc06",
+      "phash": "fc78303122624557",
+      "license": "cc-by",
+      "credit": "Stephen Thorpe",
+      "recordLicense": "cc-by",
+      "observer": "stephen_thorpe",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 409097,
+      "col": "6YJCR",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Thripidae",
+        "genus": "Sericothrips",
+        "species": "Sericothrips staphylinus"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "黑色小个体，腹背分节，胸后有浅斑。"
+    },
+    {
+      "case": "B100",
+      "group": "uncertain_stage",
+      "photo": 450815106,
+      "observation": 251898365,
+      "source": "https://www.inaturalist.org/observations/251898365",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/450815106/large.jpeg",
+      "sha256": "3422c6e634067e9819c7869f42926e24545e01af3cb29be56cb5b4e1ce709cb7",
+      "full": "2e60941355e4b54a2ac1cc9c83dc26eabe25e160bc3bcc759b9880fe3c36cb61",
+      "thumb": "5ddd02f54c2cd670a63a362e68ac094bf863ddb5d88b85d0d3642f5fe785bde7",
+      "phash": "3e7f0e08a1c1fbc3",
+      "license": "cc-by",
+      "credit": "andrea ungaro",
+      "recordLicense": "cc-by",
+      "observer": "andung",
+      "checked": "2026-12-27T16:21:08+00:00",
+      "stageAnnotation": 2,
+      "taxon": 357169,
+      "col": "K8VY",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Bacillidae",
+        "genus": "Bacillus",
+        "species": "Bacillus rossius"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "细枝状绿色躯体，枝叶遮挡，翅端难辨。"
+    },
+    {
+      "case": "B101",
+      "group": "immature",
+      "photo": 45302778,
+      "observation": 29038735,
+      "source": "https://www.inaturalist.org/observations/29038735",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/45302778/large.jpeg",
+      "sha256": "f973d5970f9e02b575cdd38cd369c9ddfd6904129e17877201b76da523ea39bd",
+      "full": "7210672a58e7bbfbe2ef80f32883f2695d42a71c4173f2d9cee0136731233091",
+      "thumb": "143e80d9a1f0b17c11365c772466cef347f6d7e5f94501273db7087b8e41ac18",
+      "phash": "9646faebf3663c0a",
+      "license": "cc-by",
+      "credit": "Terra Occ",
+      "recordLicense": "cc-by",
+      "observer": "cygnusa",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": 5,
+      "taxon": 566613,
+      "col": "3LVMW",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Mantidae",
+        "genus": "Hierodula",
+        "species": "Hierodula majuscula"
+      },
+      "features": [
+        "stage:immature",
+        "neck:long",
+        "foreleg:grasp"
+      ],
+      "notes": "短翅芽，长前胸，折叠前足带有成排尖刺。"
+    },
+    {
+      "case": "B103",
+      "group": "uncertain_stage",
+      "photo": 44192145,
+      "observation": 28352427,
+      "source": "https://www.inaturalist.org/observations/28352427",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/44192145/large.jpeg",
+      "sha256": "612471a84ac75b58dd9269c70aebe162765358353d87489b35ee1c1d557c32ee",
+      "full": "d4050ef04e3f8656e81e2482de4bee629116d5dede89dafaed9eb2c12b67b113",
+      "thumb": "ec69be3318a2f8da632f418adbe2ebec59785c719acced3121ce60aa9bbb9c61",
+      "phash": "f0e0e1ffc1c1830f",
+      "license": "cc-by",
+      "credit": "carnifex",
+      "recordLicense": "cc0",
+      "observer": "carnifex",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 327207,
+      "col": "4HDNQ",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Reduviidae",
+        "genus": "Phymata",
+        "species": "Phymata crassipes"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "体侧有片状突起，前足收起，翅界不明。"
+    },
+    {
+      "case": "B106",
+      "group": "immature",
+      "photo": 155037312,
+      "observation": 93535710,
+      "source": "https://www.inaturalist.org/observations/93535710",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/155037312/large.jpeg",
+      "sha256": "9bcfb9f562a9d025163d99ec18f743e24ab73a709b7e55185536009c49ebf86b",
+      "full": "b718c8769943bc471357ac3b60f74d00b6cbd98d4a25f6cd150cd3fd4b096dfd",
+      "thumb": "09ea6d56199ed8ae57c3f9e6f8da1940162d040e7f588fd1934141174235b200",
+      "phash": "9c3f3c7068606060",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @ellyne",
+      "recordLicense": "cc0",
+      "observer": "ellyne",
+      "checked": "2026-12-27T15:26:06+00:00",
+      "stageAnnotation": 7,
+      "taxon": 1362365,
+      "col": "4X5JQ",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Sialidae",
+        "genus": "Sialis",
+        "species": "Sialis rotunda"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "叶背褐色密排卵块，仅记未成体，无法凭卵定种。"
+    },
+    {
+      "case": "B110",
+      "group": "adult",
+      "photo": 146663852,
+      "observation": 88857021,
+      "source": "https://www.inaturalist.org/observations/88857021",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/146663852/large.jpg",
+      "sha256": "b74a672434978a4f18d768c53a291ed422dc9168263c24194f0ed159dbe4e1ce",
+      "full": "d899b92c8cba91dca903f3a635f7c35b23cedfc36424071ec7d444631bddfb2a",
+      "thumb": "b4e1693d42103c9b74d2899e976ea1972c408ad1cf3220625f57e82cda895448",
+      "phash": "f8f8b88880e0faff",
+      "license": "cc-by",
+      "credit": "James Kindt",
+      "recordLicense": "cc0",
+      "observer": "jtkindt",
+      "checked": "2026-12-27T15:34:42+00:00",
+      "stageAnnotation": 2,
+      "taxon": 574288,
+      "col": "77MJD",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Crabronidae",
+        "genus": "Pisonopsis",
+        "species": "Pisonopsis birkmanni"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "body:waist",
+        "eyes:large"
+      ],
+      "notes": "黑色主体，透明翅，胸腹间明显缢缩，复眼大。"
+    },
+    {
+      "case": "B111",
+      "group": "adult",
+      "photo": 150851879,
+      "observation": 91219589,
+      "source": "https://www.inaturalist.org/observations/91219589",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/150851879/large.jpeg",
+      "sha256": "8ab51d3b03967e42d7465483239d421548ea6a20b711423e98b8069fde62fd99",
+      "full": "8a819520b79968a679c8523229bfacf6a3b7f3e9f74fb401e19c431e143b4b24",
+      "thumb": "2871f4cbeac2b29ac2e25ea8d3fdce6a39175d23e512f9e39bf0add741c0169e",
+      "phash": "c0cd8f07ffffc000",
+      "license": "cc-by",
+      "credit": "Олег Кудров",
+      "recordLicense": "cc-by",
+      "observer": "oleg_kudrov",
+      "checked": "2026-12-27T15:33:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 764088,
+      "col": "9GP9X",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Acrididae",
+        "genus": "Chorthippus",
+        "species": "Chorthippus miramae"
+      },
+      "features": [
+        "stage:adult",
+        "hindleg:jump",
+        "wing:leather"
+      ],
+      "notes": "后足股节显著粗大，前翅革质且放大可辨翅脉。"
+    },
+    {
+      "case": "B113",
+      "group": "partial",
+      "photo": 209049596,
+      "observation": 123406792,
+      "source": "https://www.inaturalist.org/observations/123406792",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/209049596/large.jpeg",
+      "sha256": "c702099056a7a402546615ca550bb9aeed3edd2e6516a994b5d5b04fdbabe896",
+      "full": "9282f86a525c7cafb63ee9f6b90c6f19e0a90576887e8b8f44579002d5fc537b",
+      "thumb": "114828753f5bb84fd74eb2615c190118e9ee19d9386e81056d859471cd5c2a55",
+      "phash": "083efce8180c0020",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @uusijani",
+      "recordLicense": "cc0",
+      "observer": "uusijani",
+      "checked": "2026-12-27T15:27:10+00:00",
+      "stageAnnotation": 2,
+      "taxon": 714238,
+      "col": "4WFKP",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Phryganeidae",
+        "genus": "Semblis",
+        "species": "Semblis phalaenoides"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "黑黄斑翅屋脊状合拢，长丝状触角向前。"
+    },
+    {
+      "case": "B114",
+      "group": "uncertain_stage",
+      "photo": 330445579,
+      "observation": 188748930,
+      "source": "https://www.inaturalist.org/observations/188748930",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/330445579/large.jpg",
+      "sha256": "d231f1dc0e468c70590f4faab0bca5bd7a7b797c17b059ce7e2bab9e45ad1d6b",
+      "full": "27ba3c4a1ec94971e91be871cac8155bed9b581894567272e43375166d483dd1",
+      "thumb": "b4bfaa888cb7d419652a041f43b399d6a8d8048d0c6087df8e7aa910be1215b9",
+      "phash": "01010101031f0f8f",
+      "license": "cc-by",
+      "credit": "Eric Schmidt",
+      "recordLicense": "cc-by",
+      "observer": "eric-schmitty",
+      "checked": "2026-12-27T15:54:56+00:00",
+      "stageAnnotation": null,
+      "taxon": 207546,
+      "col": "5233X",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Heptageniidae",
+        "genus": "Stenonema",
+        "species": "Stenonema femoratum"
+      },
+      "features": [
+        "stage:unknown",
+        "wing:membrane",
+        "veins:net"
+      ],
+      "notes": "放大后见尾丝、透明网脉翅，翅期细分不清。"
+    },
+    {
+      "case": "B117",
+      "group": "uncertain_stage",
+      "photo": 109404988,
+      "observation": 67677397,
+      "source": "https://www.inaturalist.org/observations/67677397",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/109404988/large.jpeg",
+      "sha256": "bc0f0930e76a39d57fe9cfa3dacc1654faeed02472db29d7a1975c4fa1d176f3",
+      "full": "9834327837844e0414539dd808e1ae3fb15ee20fe0e11aa029005c7993deccb3",
+      "thumb": "8327fdbfda502d0b5d605883bdc324da3601f10eba38e232655127a533cfeac5",
+      "phash": "00815fc7c1573e33",
+      "license": "cc-by",
+      "credit": "Yves Bas",
+      "recordLicense": "cc-by",
+      "observer": "yvesbas",
+      "checked": "2026-12-27T15:25:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 750676,
+      "col": "3X6S3",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Thespidae",
+        "genus": "Macromusonia",
+        "species": "Macromusonia major"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "棕色似枝，足细长，翅不清。"
+    },
+    {
+      "case": "B118",
+      "group": "partial",
+      "photo": 487404290,
+      "observation": 270985959,
+      "source": "https://www.inaturalist.org/observations/270985959",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/487404290/large.jpeg",
+      "sha256": "4450272e2739e7df30979d21279bdc6577793689cedecb8b002e4cb963a3b775",
+      "full": "b19700d03f889084111342de194829adae8519d61593d99e085b1ca2c05c632b",
+      "thumb": "6d156f977f5b7d4cd8615155dc7fa1712e3a814098013530efa9b53cdd569557",
+      "phash": "cfcfdf93c1c3f8f0",
+      "license": "cc-by",
+      "credit": "Daniel Onneweer",
+      "recordLicense": "cc-by",
+      "observer": "daniel_onneweer",
+      "checked": "2026-12-27T15:22:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1713969,
+      "col": "3KXWJ",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Thripidae",
+        "genus": "Hercinothrips",
+        "species": "Hercinothrips aethiopiae"
+      },
+      "features": [
+        "stage:adult",
+        "surface:hairy"
+      ],
+      "notes": "细窄翅有长缘毛，腹端外伸。"
+    },
+    {
+      "case": "B120",
+      "group": "adult",
+      "photo": 415581503,
+      "observation": 233823328,
+      "source": "https://www.inaturalist.org/observations/233823328",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/415581503/large.jpeg",
+      "sha256": "8d955b50f7bf4250a2c7842b02003607c2648efa23afaa42dcca1ec8eb1efd0f",
+      "full": "45d9b9db978865623a0be3430f9a1cb4413af795e00da51974156d7b3b9a5932",
+      "thumb": "d2267a8a3da299f43bf9df6f92defbae92ebc6fe752ec43daf5ae71e2595417f",
+      "phash": "1e1f3e3e3c7c3800",
+      "license": "cc-by",
+      "credit": "Matteo Bellucci",
+      "recordLicense": "cc-by",
+      "observer": "matteobellu239",
+      "checked": "2026-12-27T15:26:06+00:00",
+      "stageAnnotation": 2,
+      "taxon": 921253,
+      "col": "3XWMV",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Mantispidae",
+        "genus": "Mantispa",
+        "species": "Mantispa aphavexelte"
+      },
+      "features": [
+        "stage:adult",
+        "neck:long",
+        "wing:membrane",
+        "veins:net"
+      ],
+      "notes": "长前胸，透明网状脉翅，前足合拢，刺不清。"
+    },
+    {
+      "case": "B123",
+      "group": "uncertain_stage",
+      "photo": 28928580,
+      "observation": 18878945,
+      "source": "https://www.inaturalist.org/observations/18878945",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/28928580/large.jpeg",
+      "sha256": "c756c369e28326fb3cfa8e4a271dd64a6d0c0f4fcbc196025ac5e9db416b2d33",
+      "full": "3f1d5072535f8eced7181856ba0a3155018ae49ee731e79f19538fc4174fcc9b",
+      "thumb": "181acf078bf4c4d795e06aff94f6c3ab5a85bc291e8504d958ca0490ccd53b34",
+      "phash": "fdc707071d1c070e",
+      "license": "cc-by",
+      "credit": "胡正恆(Jackson Hu)",
+      "recordLicense": "cc-by",
+      "observer": "deerjacksonhu",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 811806,
+      "col": "6V56P",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Termitidae",
+        "genus": "Pericapritermes",
+        "species": "Pericapritermes nitobei"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:beaded"
+      ],
+      "notes": "头宽，前端有黑色突起，触角短节如珠。"
+    },
+    {
+      "case": "B124",
+      "group": "uncertain_stage",
+      "photo": 520101291,
+      "observation": 289178919,
+      "source": "https://www.inaturalist.org/observations/289178919",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/520101291/large.jpg",
+      "sha256": "d111496e7a8e0d581711be69ce5f5bd50e320514bd605ab3c150cd75b4531ee6",
+      "full": "01c8eca0a14237f449161092130baf1a0a8c18cb66e193cdb829e3140bac36b3",
+      "thumb": "8e4f19df56d9d8c3c198e777d65d5b98a887c540eaebe2cc4b153390976e0223",
+      "phash": "109484054547dd9b",
+      "license": "cc-by",
+      "credit": "Greghig Jirheg",
+      "recordLicense": "cc-by",
+      "observer": "g_the_amab",
+      "checked": "2026-12-27T15:52:11+00:00",
+      "stageAnnotation": null,
+      "taxon": 224279,
+      "col": "3WXPC",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Heptageniidae",
+        "genus": "Maccaffertium",
+        "species": "Maccaffertium terminatum"
+      },
+      "features": [
+        "stage:unknown",
+        "wing:membrane"
+      ],
+      "notes": "腹面可见长尾丝及斑纹膜翅，无足够依据确认精确虫态。"
+    },
+    {
+      "case": "B127",
+      "group": "partial",
+      "photo": 31723674,
+      "observation": 20549394,
+      "source": "https://www.inaturalist.org/observations/20549394",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/31723674/large.jpeg",
+      "sha256": "b03d98e3c841d4fb43a1985942ea635c43ccf586b023507d341736827c5a3379",
+      "full": "4ca3db154ef02c2efc1e8f6445f2f178065205d287e702b9694dd7e643d0d7c3",
+      "thumb": "3ab8508869f4dd38c8912534dff16d03075e2395113f71e690b7597267f45e75",
+      "phash": "3e3e7eeeff0c1c1c",
+      "license": "cc-by",
+      "credit": "Peter Crowcroft",
+      "recordLicense": "cc0",
+      "observer": "possumpete",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": 2,
+      "taxon": 337434,
+      "col": "RV4X2",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Podacanthus",
+        "species": "Podacanthus typhon"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "腹面，粉色翅分向两侧，头胸被手遮挡。"
+    },
+    {
+      "case": "B131",
+      "group": "adult",
+      "photo": 57575102,
+      "observation": 36423513,
+      "source": "https://www.inaturalist.org/observations/36423513",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/57575102/large.jpeg",
+      "sha256": "43612631c4eab632c4973f8988e8d37abd47f30d30b443662b78fe1f0ae70834",
+      "full": "c458bc9d86703d1a0f71d5cafaa8ae753b2aaadb618bca51a2c5de26eee9d1a8",
+      "thumb": "56ce53d5b76d67f4a387a369a3ddbbfeac69c9323a68aa0030ff60d94a70ae6d",
+      "phash": "22241c183f3f3f1f",
+      "license": "cc-by",
+      "credit": "Michelle W. （鍾偉瑋）",
+      "recordLicense": "cc-by",
+      "observer": "pufferchung",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 460290,
+      "col": "GFLJ",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Corydiidae",
+        "genus": "Arenivaga",
+        "species": "Arenivaga bolliana"
+      },
+      "features": [
+        "stage:adult",
+        "body:shield",
+        "antenna:long"
+      ],
+      "notes": "前胸背板盖头，长丝状触角，褐色长翅合拢，体扁椭圆。"
+    },
+    {
+      "case": "B133",
+      "group": "partial",
+      "photo": 342773238,
+      "observation": 194924455,
+      "source": "https://www.inaturalist.org/observations/194924455",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/342773238/large.jpg",
+      "sha256": "020be803b586cc309943876baad2e8c04d78854c5560c051be3abee783023353",
+      "full": "884e88c6f954e341d698d223f8638bc45df0d18f1159c9dc257b94c57b8fd89f",
+      "thumb": "1aa84e0d2dfd03b8b5fd6f956c9c8e40e83448fb3af6454b939624374dad17c5",
+      "phash": "3c3c1e1e47474f4f",
+      "license": "cc-by",
+      "credit": "Eduardo Luis Beltrocco",
+      "recordLicense": "cc-by",
+      "observer": "elbeltrocco",
+      "checked": "2026-12-27T15:35:15+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1124228,
+      "col": "462YZ",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Leptoceridae",
+        "genus": "Nectopsyche",
+        "species": "Nectopsyche splendida"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "黑色长翅，白带红斑，丝状触角长于身体。"
+    },
+    {
+      "case": "B134",
+      "group": "adult",
+      "photo": 4938013,
+      "observation": 4147598,
+      "source": "https://www.inaturalist.org/observations/4147598",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/4938013/large.jpeg",
+      "sha256": "ed7509f5c75ec0dfb2c4ef93cd9e174127c30508690d5cc8962b0567b8329816",
+      "full": "5c55eaa94af84ffd2983104ef1d86730c55296e3aa57ef9071781b84685b20ef",
+      "thumb": "e749568c956ae64de621db51c41649acfe1bf56b79e67e5d222c06426b4f7658",
+      "phash": "0070797181fade1f",
+      "license": "cc-by",
+      "credit": "Nick Block",
+      "recordLicense": "cc-by",
+      "observer": "nlblock",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 113514,
+      "col": "53P7X",
+      "expected": {
+        "order": "Odonata",
+        "family": "Libellulidae",
+        "genus": "Sympetrum",
+        "species": "Sympetrum internum"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:net",
+        "eyes:large"
+      ],
+      "notes": "大复眼，透明翅有密集网脉，翅端被遮。"
+    },
+    {
+      "case": "B135",
+      "group": "partial",
+      "photo": 38062860,
+      "observation": 24617110,
+      "source": "https://www.inaturalist.org/observations/24617110",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/38062860/large.jpeg",
+      "sha256": "59f095982fc259ceda66945f2ce46c676654280156cbd7abdb4d2d155dfa5c67",
+      "full": "84b11287bbfebf8f940270d4a07d45d484522eed77f9b2f3ec2e8e96f48f632c",
+      "thumb": "502e178131ec12f01434338bc9d74ade021f69a74a50233813ad53d1588cf6fb",
+      "phash": "bdb8b8b7e8c0c0c0",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @lotteryd",
+      "recordLicense": "cc0",
+      "observer": "lotteryd",
+      "checked": "2026-12-27T15:20:42+00:00",
+      "stageAnnotation": 2,
+      "taxon": 81582,
+      "col": "3MWXV",
+      "expected": {
+        "order": "Lepidoptera",
+        "family": "Saturniidae",
+        "genus": "Hyalophora",
+        "species": "Hyalophora cecropia"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "橙色体毛、羽状触角、发达花翅，鳞片不能逐一分辨。"
+    },
+    {
+      "case": "B136",
+      "group": "partial",
+      "photo": 104123343,
+      "observation": 64734757,
+      "source": "https://www.inaturalist.org/observations/64734757",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/104123343/large.jpeg",
+      "sha256": "8e41b5d194cc37571e169d7ce07b7595d1311c20800f7fe143cc997fe6c03cc5",
+      "full": "810e5b306664687df762240bb0254edea0add174ad8720c2a327e6f09013a802",
+      "thumb": "e58059b81381930fbe3e0b6d302af8477aa6ea55fd0676b08019def709271788",
+      "phash": "3e3e1c1e3c0d88bc",
+      "license": "cc-by",
+      "credit": "Piotr Lukasik",
+      "recordLicense": "cc-by",
+      "observer": "sympiotr",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 702502,
+      "col": "34YQ4",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Cicadidae",
+        "genus": "Derotettix",
+        "species": "Derotettix mendosensis"
+      },
+      "features": [
+        "stage:adult",
+        "veins:net"
+      ],
+      "notes": "翅端密集网脉，头上方有叶状隆起。"
+    },
+    {
+      "case": "B140",
+      "group": "uncertain_stage",
+      "photo": 634962712,
+      "observation": 348181087,
+      "source": "https://www.inaturalist.org/observations/348181087",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/634962712/large.jpg",
+      "sha256": "0856d43829a7b160ad67fa09fd32ef4ed51f5dc51dbde14cdf8947fe2bdac2b9",
+      "full": "86a19124e92418529bd75629f0ea27b2dfc80fd908bb1c0eabc06f3d6797ccce",
+      "thumb": "3f4c7a9e0cf78a7abdbafeb9da7816d8bee342831f534632fd66183ea4e56f42",
+      "phash": "1ce040c3d8e77f7f",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @moater",
+      "recordLicense": "cc0",
+      "observer": "moater",
+      "checked": "2026-12-27T15:41:22+00:00",
+      "stageAnnotation": null,
+      "taxon": 917201,
+      "col": "4SB8S",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Aeolothripidae",
+        "genus": "Rhipidothrips",
+        "species": "Rhipidothrips brunneus"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "叶面黑色细长个体，背上有白斑，翅界模糊。"
+    },
+    {
+      "case": "B148",
+      "group": "partial",
+      "photo": 536630994,
+      "observation": 297947638,
+      "source": "https://www.inaturalist.org/observations/297947638",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/536630994/large.jpg",
+      "sha256": "cfbb0d08b3930a0ebae63bf2797878c16fc00a187c47769c714fca58019bce62",
+      "full": "0b3a2e6b9d17bb25f596c5d95886cfea944226266a8a9d3f04804dfd2a8bb01b",
+      "thumb": "b12ec4319161d86aeaf975f8e9f7013cad9fe11b8394a66128fcd81094220d5d",
+      "phash": "5e07c3828fbff4e5",
+      "license": "cc-by",
+      "credit": "Ezekiel (Zeke) Blankenship",
+      "recordLicense": "cc-by",
+      "observer": "zekerom7",
+      "checked": "2026-12-27T15:41:53+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1402715,
+      "col": "JM8C",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Psocidae",
+        "genus": "Atropsocus",
+        "species": "Atropsocus atratus"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "侧背面，触角长丝状，黑翅有一条宽白纹。"
+    },
+    {
+      "case": "B152",
+      "group": "adult",
+      "photo": 219197150,
+      "observation": 129015999,
+      "source": "https://www.inaturalist.org/observations/129015999",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/219197150/large.jpg",
+      "sha256": "ed19ace32e38c63637ca2f55e22f389aee1ac6b364b750580ca78abf00680a12",
+      "full": "424f922a26a0ae31718ab7ea5313f551bc085d11e778cd7b5bef8b9ae72b663d",
+      "thumb": "7dbb2b848a7dcf0b7a6c34315d5d36ac2b468996db91492512aefb24dd426510",
+      "phash": "f7fb030000ff7eda",
+      "license": "cc-by",
+      "credit": "pearcefamily",
+      "recordLicense": "cc0",
+      "observer": "pearcefamily",
+      "checked": "2026-12-27T15:46:37+00:00",
+      "stageAnnotation": 2,
+      "taxon": 52519,
+      "col": "65BN5",
+      "expected": {
+        "order": "Odonata",
+        "family": "Aeshnidae",
+        "genus": "Aeshna",
+        "species": "Aeshna cyanea"
+      },
+      "features": [
+        "stage:adult",
+        "eyes:large",
+        "wing:membrane",
+        "pairs:two"
+      ],
+      "notes": "绿色大复眼，两对透明膜翅伸出，背景深色难辨微脉。"
+    },
+    {
+      "case": "B154",
+      "group": "adult",
+      "photo": 553555715,
+      "observation": 306929123,
+      "source": "https://www.inaturalist.org/observations/306929123",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/553555715/large.jpg",
+      "sha256": "df2fe64fe71516f9ebb098162803eee92575c1997374447ccb9e01b188624977",
+      "full": "38dc0b46aedd70f6580d0b308432386cbbaa1781a1f5a40df624fcb8020f2c48",
+      "thumb": "d9e4ae50c585011464bdad34a7159fce99eaf05134f2399949c9c4177c976a4f",
+      "phash": "f9fdeefcfefe8434",
+      "license": "cc-by",
+      "credit": "Hector Montero",
+      "recordLicense": "cc-by",
+      "observer": "hector_montero",
+      "checked": "2026-12-27T15:34:08+00:00",
+      "stageAnnotation": 2,
+      "taxon": 916744,
+      "col": "4CGGV",
+      "expected": {
+        "order": "Mecoptera",
+        "family": "Panorpidae",
+        "genus": "Panorpa",
+        "species": "Panorpa leucoptera"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:net"
+      ],
+      "notes": "叶面，透明的网脉翅有散布的深色斑。"
+    },
+    {
+      "case": "B155",
+      "group": "partial",
+      "photo": 266783047,
+      "observation": 154400321,
+      "source": "https://www.inaturalist.org/observations/154400321",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/266783047/large.jpeg",
+      "sha256": "f79130f5ad0199f7e41920a1155709c655f90cc1e17a5ae440545180cfd3dc04",
+      "full": "b79dfe226b203a956d0d5c4c96d21ce8b1f757713186b2c954fcc4f34114eba6",
+      "thumb": "d25a1daeb17ca941814293e8cbbfb493793556b3cd20fb96e525dee1766c25e1",
+      "phash": "ff797f1f0e00006c",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @cowirrie",
+      "recordLicense": "cc0",
+      "observer": "cowirrie",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1257122,
+      "col": "3DB46",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Eustheniidae",
+        "genus": "Eusthenia",
+        "species": "Eusthenia lacustris"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "枝端，触角长而细，折翅呈烟褐色。"
+    },
+    {
+      "case": "B156",
+      "group": "adult",
+      "photo": 481769201,
+      "observation": 268045191,
+      "source": "https://www.inaturalist.org/observations/268045191",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/481769201/large.jpeg",
+      "sha256": "8f40ed9cbed75b0b0ae956cf78c64b3cf74985fcb94a84b9c88e12cc3d4e022e",
+      "full": "4cf54614102fca3f0ee072960a8d2224fad4fdd7e4e21e2b01ce8a6a694cfd3f",
+      "thumb": "145d471029d906819cb19d236665350fe5d1769d89ddda41fb620d40f943508a",
+      "phash": "3b326664c0c8f1f1",
+      "license": "cc-by",
+      "credit": "NoahM",
+      "recordLicense": "cc-by",
+      "observer": "noahm7",
+      "checked": "2026-12-27T15:20:11+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1149230,
+      "col": "7DGYQ",
+      "expected": {
+        "order": "Raphidioptera",
+        "family": "Raphidiidae",
+        "genus": "Ulrike",
+        "species": "Ulrike syriaca"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "neck:long"
+      ],
+      "notes": "容器反光下可见细长前胸，透明翅，腹末有针状突起。"
+    },
+    {
+      "case": "B157",
+      "group": "partial",
+      "photo": 631034645,
+      "observation": 346138351,
+      "source": "https://www.inaturalist.org/observations/346138351",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/631034645/large.jpg",
+      "sha256": "aac3ff1bb1af46912e38dafed4991bd7a1c4d24f047e963c2062bc56cb5a3388",
+      "full": "4b42d216e6d6a6352828f8844a51aaf73c5bb7f4b311a318ae627c34ffd07466",
+      "thumb": "e3fd3ebc265b1ecc711bd3c8c3f697b84bbb5dfbeaaf7d7d4a820577647d3616",
+      "phash": "cfdffcf0e0000000",
+      "license": "cc-by",
+      "credit": "Jakub Šidlík",
+      "recordLicense": "cc-by",
+      "observer": "antsczech",
+      "checked": "2026-12-27T15:44:10+00:00",
+      "stageAnnotation": null,
+      "taxon": 636611,
+      "col": "68RJK",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Taeniopterygidae",
+        "genus": "Brachyptera",
+        "species": "Brachyptera braueri"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "手指上，黑色头胸，丝状触角细长，翅有斑纹。"
+    },
+    {
+      "case": "B159",
+      "group": "immature",
+      "photo": 406091553,
+      "observation": 228815077,
+      "source": "https://www.inaturalist.org/observations/228815077",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/406091553/large.jpeg",
+      "sha256": "823a8b8ecf3a7a78409e3652b40266934403125bb8b2b82e2d753898e8b623ec",
+      "full": "bbf84f7e60a468201c3389217495540011120a929983cfcbf1ee1f58a8e35645",
+      "thumb": "123b64f4b964a782f59c874cf26f1b3973c691a976a502bf4a7e81f54a87fbbc",
+      "phash": "1f1f1f38343e3302",
+      "license": "cc-by",
+      "credit": "frankcarrots",
+      "recordLicense": "cc-by",
+      "observer": "frankcarrots",
+      "checked": "2026-12-27T15:40:45+00:00",
+      "stageAnnotation": 5,
+      "taxon": 213399,
+      "col": "CRXW",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Ametropodidae",
+        "genus": "Ametropus",
+        "species": "Ametropus ammophilus"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "体侧排列叶片状附属物，背面见翅芽，尾端有长须。"
+    },
+    {
+      "case": "B168",
+      "group": "partial",
+      "photo": 113241828,
+      "observation": 69740749,
+      "source": "https://www.inaturalist.org/observations/69740749",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/113241828/large.jpeg",
+      "sha256": "f88a0aeae119f95bbb78525bf7b19f29e4e2b64a4189b40957c2aecd61802bbc",
+      "full": "57f2ae6cf68d7a18fc17560664264e8571eeb689df903623ca78735b5e8aed08",
+      "thumb": "843353c9051f5e58231a7acfaac5755bd3a540f0076467fd536339dab2a31937",
+      "phash": "c0e0f8ece4fcfcfc",
+      "license": "cc-by",
+      "credit": "Stephen Thorpe",
+      "recordLicense": "cc-by",
+      "observer": "stephen_thorpe",
+      "checked": "2026-12-27T15:33:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 394278,
+      "col": "4CC9F",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blaberidae",
+        "genus": "Panesthia",
+        "species": "Panesthia cribrata"
+      },
+      "features": [
+        "stage:adult",
+        "body:shield"
+      ],
+      "notes": "黑色翅，带刺足，体扁椭圆，头被背板遮住。"
+    },
+    {
+      "case": "B171",
+      "group": "uncertain_stage",
+      "photo": 184997780,
+      "observation": 109732753,
+      "source": "https://www.inaturalist.org/observations/109732753",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/184997780/large.jpeg",
+      "sha256": "98967089de3f2ee3b7db5b707f14a9472cc5b4961fc9236cb105c1f6645a1e09",
+      "full": "0c21de04873c254058c27eede528e276126c759de8bda91981f32d9e9537d862",
+      "thumb": "c7dce5fcf829dae0bf0a74d9fc0b034a9d1d2fe430b162f37b8572bebe549fd5",
+      "phash": "7e7eefe7e7fe7e10",
+      "license": "cc-by",
+      "credit": "Kim P.-Schmidt",
+      "recordLicense": "cc-by",
+      "observer": "kimps",
+      "checked": "2026-12-27T15:25:33+00:00",
+      "stageAnnotation": 6,
+      "taxon": 546190,
+      "col": "6NB7L",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Hydroptilidae",
+        "genus": "Ithytrichia",
+        "species": "Ithytrichia lamellaris"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "外形似棕色小叶，眼与足不清，未确认翅。"
+    },
+    {
+      "case": "B175",
+      "group": "partial",
+      "photo": 20584203,
+      "observation": 13930707,
+      "source": "https://www.inaturalist.org/observations/13930707",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/20584203/large.jpg",
+      "sha256": "9eadac120bfe2f38cd89308e114cdfb27a342da762882d924a8d1406b6a3dc8c",
+      "full": "7fb63559a23c7abc801205aebeefc198466c51c50de53c3704190804f87e96eb",
+      "thumb": "dc844c82f5e52f080bb422c1d42df4b77777a48a721429087ac54857b2e02fa7",
+      "phash": "00400101414367ff",
+      "license": "cc-by",
+      "credit": "Gordon C. Snelling",
+      "recordLicense": "cc-by",
+      "observer": "gcsnelling",
+      "checked": "2026-12-27T15:30:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 307232,
+      "col": "SJZ3",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Psocidae",
+        "genus": "Cerastipsocus",
+        "species": "Cerastipsocus trifasciatus"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "褐色头部，细长触角，黑色合翅上有黄色细线。"
+    },
+    {
+      "case": "B176",
+      "group": "adult",
+      "photo": 30782721,
+      "observation": 19950821,
+      "source": "https://www.inaturalist.org/observations/19950821",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/30782721/large.jpg",
+      "sha256": "4ee691178cdabe8fa9bb99a099b705872dd339fafcc9919d0f612c1e1b08cb84",
+      "full": "4c4c8292b3bd958539678c6f889b557824cbfa93ccd278b2923f57231049b967",
+      "thumb": "2162b05c35de7695e44c70d23f02f4fc965c54e460b41ff98d3a815058c391fa",
+      "phash": "e0e0e0c3e1e1fff8",
+      "license": "cc-by",
+      "credit": "Barry Walter",
+      "recordLicense": "cc0",
+      "observer": "bazwal",
+      "checked": "2026-12-27T15:24:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 130392,
+      "col": "5Z3MZ",
+      "expected": {
+        "order": "Diptera",
+        "family": "Tabanidae",
+        "genus": "Chrysops",
+        "species": "Chrysops relictus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "eyes:large"
+      ],
+      "notes": "绿色大复眼，膜翅具深斑，平衡棒不清。"
+    },
+    {
+      "case": "B178",
+      "group": "uncertain_stage",
+      "photo": 308937898,
+      "observation": 177613716,
+      "source": "https://www.inaturalist.org/observations/177613716",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/308937898/large.jpg",
+      "sha256": "961b1536e5084d2d014003e462e386864c244c3bbe23e4836a343125a024b4d4",
+      "full": "fe3a6829ea767290f1b3b0ef43704b4ec820339cc67b39f6d95cad7d3f4fc1de",
+      "thumb": "23491d61cff5db7fc73e244bfbd6fd30ecadfd733b6c3aa0f1da656b77f55584",
+      "phash": "0060c2fbb33f3178",
+      "license": "cc-by",
+      "credit": "Licheng Shih",
+      "recordLicense": "cc-by",
+      "observer": "papilioshih",
+      "checked": "2026-12-27T16:05:46+00:00",
+      "stageAnnotation": null,
+      "taxon": 737741,
+      "col": "3YSV3",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Megacrania",
+        "species": "Megacrania tsudai"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "长枝状，沿叶伸直的前足，短翅状结构，虫态不明。"
+    },
+    {
+      "case": "B179",
+      "group": "partial",
+      "photo": 139137621,
+      "observation": 84643237,
+      "source": "https://www.inaturalist.org/observations/84643237",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/139137621/large.jpeg",
+      "sha256": "da6c9773f07a5c376d9f961c9a81813df56c9853a6da079e764d30b1f2888f8b",
+      "full": "c0d1a3dced01a5d40a19e8eab6af3038da7ab806f2609bb5bf7a9425844be748",
+      "thumb": "cef5450e9298fff5e3a57e53252dba4b6db749aa55a43c56840a353c33dfc35b",
+      "phash": "fd7e0739c1ef7f7f",
+      "license": "cc-by",
+      "credit": "Bernie Paquette",
+      "recordLicense": "cc-by",
+      "observer": "bugeyedbernie",
+      "checked": "2026-12-27T15:33:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 452986,
+      "col": "69QNG",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Megachilidae",
+        "genus": "Chelostoma",
+        "species": "Chelostoma philadelphi"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "白花上主体，淡褐色长翅合拢，反光强。"
+    },
+    {
+      "case": "B180",
+      "group": "uncertain_stage",
+      "photo": 57374098,
+      "observation": 36305441,
+      "source": "https://www.inaturalist.org/observations/36305441",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/57374098/large.jpeg",
+      "sha256": "4e7bd141804a78778c5c60fc8de8792553242f2679d52bb4727c6a5c0f2b4c84",
+      "full": "9ac6a791f91babdd2b21a23022771dde51936625c8d1e57f47f53d04535c0646",
+      "thumb": "8b5926bc048cdfb912f8bf1722722d750c2e8dc463a48e636dfd7f5ba2b5241f",
+      "phash": "ffe7e3c1c3b5fbf4",
+      "license": "cc-by",
+      "credit": "Justin Quintanilla",
+      "recordLicense": "cc-by",
+      "observer": "justinquintanilla",
+      "checked": "2026-12-27T15:14:55+00:00",
+      "stageAnnotation": null,
+      "taxon": 307110,
+      "col": "5V3PG",
+      "expected": {
+        "order": "Embioptera",
+        "family": "Anisembiidae",
+        "genus": "Anisembia",
+        "species": "Anisembia texana"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "红褐色，长而分节的腹部，附肢虚焦。"
+    },
+    {
+      "case": "B185",
+      "group": "uncertain_stage",
+      "photo": 77152750,
+      "observation": 48617970,
+      "source": "https://www.inaturalist.org/observations/48617970",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/77152750/large.jpg",
+      "sha256": "2443a4c316b307e7fad01949a518130fa63cdf2a87e9b662f2c803008bae4f79",
+      "full": "508588d382109066fa529cc749f3052f50a1430c52ba1f0a622acdc86d2551de",
+      "thumb": "8a84a8b2b0bba858b1ba7a7e7219f955888aa05e7135a82b85cec66428673194",
+      "phash": "1c180b40cfff7e40",
+      "license": "cc-by",
+      "credit": "Reynante Martinez",
+      "recordLicense": "cc-by",
+      "observer": "reynantemartinez",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": null,
+      "taxon": 494378,
+      "col": "497R5",
+      "expected": {
+        "order": "Embioptera",
+        "family": "Oligotomidae",
+        "genus": "Oligotoma",
+        "species": "Oligotoma humbertiana"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "丝网中露出橙色头部及深褐色分节躯干。"
+    },
+    {
+      "case": "B186",
+      "group": "adult",
+      "photo": 4872131,
+      "observation": 4101440,
+      "source": "https://www.inaturalist.org/observations/4101440",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/4872131/large.jpeg",
+      "sha256": "76abda5bd41b8a80fc6b0fa1c55e9e8ecdbc5961520746a3a9522be6e15fc4f4",
+      "full": "d766010f9be689b49b8088f783b187ab93b20cb772e18a86b51648cd3232b82e",
+      "thumb": "5885119958b37e61b5e5c87240a070f4f7137bb0abf12b79c43541a5325b64fd",
+      "phash": "1f1f0f87e379407e",
+      "license": "cc-by",
+      "credit": "Cleveland Powell",
+      "recordLicense": "cc-by",
+      "observer": "prairie_rambler",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "stageAnnotation": 2,
+      "taxon": 217623,
+      "col": "6B5BS",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Corydalus",
+        "species": "Corydalus luteus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:costal",
+        "antenna:long"
+      ],
+      "notes": "膜状长翅有密集前缘横脉，长丝状触角和弯曲颚状结构。"
+    },
+    {
+      "case": "B190",
+      "group": "adult",
+      "photo": 157016886,
+      "observation": 94642197,
+      "source": "https://www.inaturalist.org/observations/94642197",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/157016886/large.jpeg",
+      "sha256": "ce8ca7393032aee0edd2ae85587c1c232f82fcf0be28cc3fcd57e6b0d692cefe",
+      "full": "8f203c22af00f34a12b7f83300bc3e23760d41fa6b6887655785451f51fd54a4",
+      "thumb": "b5c8c661afbaac7e8b0cccafdd01903a3f76f759109dc83020a9f2cb166349e0",
+      "phash": "1a7eff7e04000303",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @paularomano",
+      "recordLicense": "cc0",
+      "observer": "paularomano",
+      "checked": "2026-12-27T15:27:10+00:00",
+      "stageAnnotation": 2,
+      "taxon": 749031,
+      "col": "3LKFJ",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Photinaidae",
+        "genus": "Hicetia",
+        "species": "Hicetia breviceps"
+      },
+      "features": [
+        "stage:adult",
+        "neck:long",
+        "foreleg:grasp",
+        "antenna:long"
+      ],
+      "notes": "叶面，长前胸、细长触角，前足折起，内缘有刺，前翅翅脉清楚。"
+    },
+    {
+      "case": "B191",
+      "group": "partial",
+      "photo": 296957048,
+      "observation": 171126007,
+      "source": "https://www.inaturalist.org/observations/171126007",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/296957048/large.jpg",
+      "sha256": "9d7939c1158139041ed9c23fa07a714f96f9cb81bd346f15fbbf2521f0d8bd87",
+      "full": "94b0cc05af10516f99a5613811312b7dc345b2a34ce8c4673f4fab7e2e63ebf5",
+      "thumb": "383ba4e45b76defd5bfc35d7838cedac5b591fe73488a835d703401ba7fb6585",
+      "phash": "f9ffcf0f074f2f0d",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @noam_chimpsky",
+      "recordLicense": "cc-by",
+      "observer": "noam_chimpsky",
+      "checked": "2026-12-27T15:25:00+00:00",
+      "stageAnnotation": 2,
+      "taxon": 469238,
+      "col": "46V9P",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Cicadidae",
+        "genus": "Neotibicen",
+        "species": "Neotibicen canicularis"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "手套上，透明长翅屋脊状，翅脉分叉。"
+    },
+    {
+      "case": "B194",
+      "group": "adult",
+      "photo": 106978976,
+      "observation": 66370178,
+      "source": "https://www.inaturalist.org/observations/66370178",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/106978976/large.jpeg",
+      "sha256": "81da4d6ad6b8a4f3dc3c7b5025c8edb094495c5cfb9a51cdf4883611afd46bd7",
+      "full": "818fba0928e239b2401be2894825face2bb1824dd2d76c9cfc639fe42e50ba87",
+      "thumb": "215dcf0557a04131beb37072e36ab05d21bfe96b9eddbf837780c2ca5581c088",
+      "phash": "cb018c891e7cfde1",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @vijaykarthick",
+      "recordLicense": "cc0",
+      "observer": "vijaykarthick",
+      "checked": "2026-12-27T15:27:10+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1125153,
+      "col": "3C8GM",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Gryllacrididae",
+        "genus": "Eugryllacris",
+        "species": "Eugryllacris panteli"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long",
+        "wing:leather"
+      ],
+      "notes": "长丝状触角，前翅革质，深色斑与浅脉相间。"
+    },
+    {
+      "case": "B196",
+      "group": "uncertain_stage",
+      "photo": 626289532,
+      "observation": 343775589,
+      "source": "https://www.inaturalist.org/observations/343775589",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/626289532/large.jpg",
+      "sha256": "95c437b814be1a27a814040a2580d8069c6f71290000a979b11ae3cfd895ab63",
+      "full": "37d0e2abc5e30de862b84d465f492a1555ac8bdee16b2b58cc28cc078a55f523",
+      "thumb": "8ba9d493707b4df21cf30e917581b0e7b8365398e38d3c50e31e41bf28aa1f46",
+      "phash": "f0f0e2e287020c1c",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @zhangwit",
+      "recordLicense": "cc0",
+      "observer": "zhangwit",
+      "checked": "2026-12-27T15:40:06+00:00",
+      "stageAnnotation": 5,
+      "taxon": 1199067,
+      "col": "8QR9W",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phylliidae",
+        "genus": "Cryptophyllium",
+        "species": "Cryptophyllium parum"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "叶面狭长个体，背部红色突起，翅缘不清。"
+    },
+    {
+      "case": "B198",
+      "group": "uncertain_stage",
+      "photo": 129312669,
+      "observation": 78978198,
+      "source": "https://www.inaturalist.org/observations/78978198",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/129312669/large.jpg",
+      "sha256": "50444565898825efea4b821ccd97933ff5362bfad415b7a427ec3a87b5c7a0e4",
+      "full": "50c482b17a6878275e7d4ffe818c3b0039a047d39e81e274d8c8d29f8b779637",
+      "thumb": "5468abfe3df2c56650867598687b522a0f4f5a47f390c7ac78031fc522b3a424",
+      "phash": "ffff0f0f1f0f1f1f",
+      "license": "cc-by",
+      "credit": "Peter Eriksen",
+      "recordLicense": "cc-by",
+      "observer": "petereriksen",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 16,
+      "taxon": 482035,
+      "col": "6M42N",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Heptageniidae",
+        "genus": "Heptagenia",
+        "species": "Heptagenia sulphurea"
+      },
+      "features": [
+        "stage:unknown",
+        "wing:membrane"
+      ],
+      "notes": "黄透明翅立起，有长尾丝，不能判断翅期细分。"
+    },
+    {
+      "case": "B199",
+      "group": "uncertain_stage",
+      "photo": 488310382,
+      "observation": 271466130,
+      "source": "https://www.inaturalist.org/observations/271466130",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/488310382/large.jpeg",
+      "sha256": "9320bfbe30adf779e8bd43cd3ca8ac3583a4a1e290c553927c8b89914867a229",
+      "full": "a1a82ba19202ee1745ba874775e7b15c5c4dae14a63d155fa9db8d82c0feab83",
+      "thumb": "9f3ca18f838632b05b170c1aaa177d1e56d4aa9356f991a3a81548c70d2c059f",
+      "phash": "fff001030363fffe",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @f_biguzzi",
+      "recordLicense": "cc0",
+      "observer": "f_biguzzi",
+      "checked": "2026-12-27T15:34:42+00:00",
+      "stageAnnotation": 2,
+      "taxon": 914994,
+      "col": "NDJHV",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Dermestidae",
+        "genus": "Dermestes",
+        "species": "Dermestes mustelinus"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "腹面，足有刺，腹部有灰白毛，未见翅面。"
+    },
+    {
+      "case": "B203",
+      "group": "uncertain_stage",
+      "photo": 568069921,
+      "observation": 314516415,
+      "source": "https://www.inaturalist.org/observations/314516415",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/568069921/large.jpg",
+      "sha256": "b99d01a6b934dae6674c9b6668f63c9d8cd106f881adc06e89cc772df8939def",
+      "full": "9b8c58895a793ccc264e053157de967f2c831f0c69fffdeba7b0aef0445dbdbb",
+      "thumb": "ca681c0f7e918378e526bf21710a1b93c0d64432719b096e4ca700c196097ab3",
+      "phash": "014dfbffffff7c00",
+      "license": "cc-by",
+      "credit": "Borja Fierro-Leva",
+      "recordLicense": "cc-by",
+      "observer": "borjitaaa",
+      "checked": "2026-12-27T15:53:11+00:00",
+      "stageAnnotation": null,
+      "taxon": 995877,
+      "col": "8PFKF",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Lonchodidae",
+        "genus": "Necroscia",
+        "species": "Necroscia ingenua"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "沿叶中脉的枝状体，长而纤细，翅不明。"
+    },
+    {
+      "case": "B206",
+      "group": "adult",
+      "photo": 396610094,
+      "observation": 223812777,
+      "source": "https://www.inaturalist.org/observations/223812777",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/396610094/large.jpeg",
+      "sha256": "bec1cd856afa42ef000413dc419020802911eea313c9ff89e54b38704fb932c7",
+      "full": "c67180b6f28641cc59c0a20fb8ac755abbb6648d78368a354fe975fcdb285d36",
+      "thumb": "2d1ba3c7531a4fbb93db48061029296b08e92f39fa0b5e39f71c686026d0ca00",
+      "phash": "f878fae53e0132d8",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @chymichor",
+      "recordLicense": "cc0",
+      "observer": "chymichor",
+      "checked": "2026-12-27T15:41:53+00:00",
+      "stageAnnotation": 3,
+      "taxon": 1578632,
+      "col": "CL3HN",
+      "expected": {
+        "order": "Odonata",
+        "family": "Cordulegastridae",
+        "genus": "Thecagaster",
+        "species": "Thecagaster bidentata"
+      },
+      "features": [
+        "stage:adult",
+        "eyes:large",
+        "wing:membrane"
+      ],
+      "notes": "黑黄环纹腹，头部大眼可辨，膜翅重叠反光。"
+    },
+    {
+      "case": "B207",
+      "group": "partial",
+      "photo": 20922310,
+      "observation": 14123492,
+      "source": "https://www.inaturalist.org/observations/14123492",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/20922310/large.jpeg",
+      "sha256": "1105225a8bb3cfdf659144312a6c2cf3c24f0a87283fb5e8b9677cebaad0d830",
+      "full": "6028bff26613f8831ae690282b2de4974478b33f331fb85c2662f0647ca9c1a2",
+      "thumb": "82bd890c50bf93ac351dedc0289b72fb721e2c622ebd254aef996e9e5a5c2c7a",
+      "phash": "9f0f1b1f591e1800",
+      "license": "cc-by",
+      "credit": "Nick Block",
+      "recordLicense": "cc-by",
+      "observer": "nlblock",
+      "checked": "2026-12-27T15:21:26+00:00",
+      "stageAnnotation": 2,
+      "taxon": 99919,
+      "col": "39M69",
+      "expected": {
+        "order": "Odonata",
+        "family": "Coenagrionidae",
+        "genus": "Enallagma",
+        "species": "Enallagma pictum"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "细长腹部，褐红色胸部，膜翅合在背上。"
+    },
+    {
+      "case": "B210",
+      "group": "uncertain_stage",
+      "photo": 573469533,
+      "observation": 317368012,
+      "source": "https://www.inaturalist.org/observations/317368012",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/573469533/large.jpg",
+      "sha256": "ce0ddf932e4b28b9a9fcde646b01fdfa3ebdc0588fda4a238afcb24536e9219a",
+      "full": "09b942ac0a5c21c3886ba2878201f7049095b8924f88317fbd0a97781934b6c6",
+      "thumb": "dc6f29f74df60d14eee6b6dd306aafdd2aeed2c99506e2e4d09238d7b48e2469",
+      "phash": "773f3f13777f9ff3",
+      "license": "cc-by",
+      "credit": "Phil Price",
+      "recordLicense": "cc-by",
+      "observer": "priceofspiders",
+      "checked": "2026-12-27T15:59:37+00:00",
+      "stageAnnotation": null,
+      "taxon": 531739,
+      "col": "4LQ4F",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blattidae",
+        "genus": "Polyzosteria",
+        "species": "Polyzosteria limbata"
+      },
+      "features": [
+        "stage:unknown",
+        "body:shield"
+      ],
+      "notes": "泥地个体，体扁椭圆，背板遮头，分节明显。"
+    },
+    {
+      "case": "B212",
+      "group": "adult",
+      "photo": 157109501,
+      "observation": 94691045,
+      "source": "https://www.inaturalist.org/observations/94691045",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/157109501/large.jpeg",
+      "sha256": "92b80c2dfe1ca243e3cf28d61a14d55728ee3aa8115895294a868bc8d4c84c70",
+      "full": "093361b8db96b04b7f8e300a60ad63b080e51f4f329b2646e382c5c99b3a2dc1",
+      "thumb": "498d0a2fb9c56f8ac328534f0c0e12013c3c9e6527d126cd5d053d7864871e16",
+      "phash": "1e1c197fe38f1c38",
+      "license": "cc-by",
+      "credit": "Benjamin Carbuccia",
+      "recordLicense": "cc-by",
+      "observer": "bcarbuccia",
+      "checked": "2026-12-27T15:20:42+00:00",
+      "stageAnnotation": 2,
+      "taxon": 358384,
+      "col": "4C6PT",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Myrmeleontidae",
+        "genus": "Palpares",
+        "species": "Palpares libelluloides"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:costal",
+        "antenna:club"
+      ],
+      "notes": "黑斑膜翅，前缘有一排横脉，触角末端膨大。"
+    },
+    {
+      "case": "B217",
+      "group": "partial",
+      "photo": 434070245,
+      "observation": 243432189,
+      "source": "https://www.inaturalist.org/observations/243432189",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/434070245/large.jpeg",
+      "sha256": "04f98c4cf6b76e36735a3d2d425a78a5fc71caa83cac8e39865d1487b42d0982",
+      "full": "a65bda3b792f2d3db429e4dcd48ea5a95b12a6053be2e6020ded98ebcd0284a3",
+      "thumb": "9e027bb52ec4ae62eafb9e55da28d0ae0d8fd363307a2e80d0c219b0b34d8885",
+      "phash": "0f0f87c7c0f0f6c4",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @tiagolubiana",
+      "recordLicense": "cc0",
+      "observer": "tiagolubiana",
+      "checked": "2026-12-27T15:28:39+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1577610,
+      "col": "BY5Q",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Coreidae",
+        "genus": "Allopeza",
+        "species": "Allopeza granulipes"
+      },
+      "features": [
+        "stage:adult",
+        "hindleg:jump"
+      ],
+      "notes": "带刺的后足股节膨大，狭长褐翅相交，未见跳跃行为。"
+    },
+    {
+      "case": "B218",
+      "group": "partial",
+      "photo": 386104591,
+      "observation": 218207622,
+      "source": "https://www.inaturalist.org/observations/218207622",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/386104591/large.jpeg",
+      "sha256": "1b61182f943761360b0dd190a0a375ad04da21d43bc927756feeae1009e99538",
+      "full": "f18623506f8f8cce221193e25d0995045df50925cc4a70f41357a38018c79244",
+      "thumb": "d3d9f67052ea8229a76c0aa6c7099bb8d97532e409642a09d419ebd027e499b6",
+      "phash": "f0c63f0713e7de58",
+      "license": "cc-by",
+      "credit": "ikelman",
+      "recordLicense": "cc0",
+      "observer": "ikelman",
+      "checked": "2026-12-27T15:32:48+00:00",
+      "stageAnnotation": 2,
+      "taxon": 451407,
+      "col": "4XQ2P",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Chloroperlidae",
+        "genus": "Siphonoperla",
+        "species": "Siphonoperla torrentium"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "叶面上淡黄色长翅，细长触角，头侧眩光。"
+    },
+    {
+      "case": "B223",
+      "group": "immature",
+      "photo": 365601804,
+      "observation": 206733557,
+      "source": "https://www.inaturalist.org/observations/206733557",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/365601804/large.jpg",
+      "sha256": "25b61024c682a17407e75e316493e1186e30540078ce83efea8ad81925e05301",
+      "full": "ad9fe78416ad5811d63a6ccabb515e1d9074576e5d095058c8e60530517650a2",
+      "thumb": "e496909d3df8f7fa00d6c8f23252ddf2fc5804b6aec4ca78ba6aa5ac0e9ebb7c",
+      "phash": "bf3d74013cb7bbb7",
+      "license": "cc-by",
+      "credit": "Askar Akhmedov",
+      "recordLicense": "cc-by",
+      "observer": "askarakhmedov",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": null,
+      "taxon": 1041537,
+      "col": "7DNMG",
+      "expected": {
+        "order": "Embioptera",
+        "family": "Paedembiidae",
+        "genus": "Uranembia",
+        "species": "Uranembia rivkusi"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "幼体外观，身体细长分节，胸部有足，未见翅。"
+    },
+    {
+      "case": "B224",
+      "group": "uncertain_stage",
+      "photo": 243494428,
+      "observation": 142060416,
+      "source": "https://www.inaturalist.org/observations/142060416",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/243494428/large.jpeg",
+      "sha256": "d732c8380277c07fc8e239d2583e921158e2c026566551aef0de720d8878f684",
+      "full": "40c9c42b2e302896ba7e257c227e2ca561e5f93e796e6e611ef996e7a07d9a36",
+      "thumb": "6e75dce862a919089dce2485de6a6e356268ac654b7359e1093d4872b82470d4",
+      "phash": "00b0f8fc7e3c1c0c",
+      "license": "cc-by",
+      "credit": "Matt B",
+      "recordLicense": "cc-by",
+      "observer": "holocene_matt",
+      "checked": "2026-12-27T15:26:06+00:00",
+      "stageAnnotation": 2,
+      "taxon": 141860,
+      "col": "NP3QC",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Extatosoma",
+        "species": "Extatosoma tiaratum"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "浅色枝状身体，边缘如叶片，闪光遮蔽部分细节。"
+    },
+    {
+      "case": "B229",
+      "group": "uncertain_stage",
+      "photo": 170830074,
+      "observation": 102223094,
+      "source": "https://www.inaturalist.org/observations/102223094",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/170830074/large.jpg",
+      "sha256": "6632ab9e282c5a5f50df7514ffa65e1a5504e9c82a056dabd2fb7c5e382c20ef",
+      "full": "f8734eb1ce3038d7d0bca4a528b8608a8f91fa4fc53c73eb82719cc36738ae75",
+      "thumb": "0426640558531fe163de50cc0981a842ff076d3543107b7e5591ea2879684c2e",
+      "phash": "101078eb87e4dfff",
+      "license": "cc-by",
+      "credit": "Jared Shorma",
+      "recordLicense": "cc-by",
+      "observer": "blazeclaw",
+      "checked": "2026-12-27T16:07:18+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1407432,
+      "col": "4PS9Q",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Psyllipsocidae",
+        "genus": "Psyllipsocus",
+        "species": "Psyllipsocus decoratus"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long"
+      ],
+      "notes": "墙面深色小个体，触角长丝状，翅与背界限不清。"
+    },
+    {
+      "case": "B232",
+      "group": "uncertain_stage",
+      "photo": 257553447,
+      "observation": 149462309,
+      "source": "https://www.inaturalist.org/observations/149462309",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/257553447/large.jpg",
+      "sha256": "31bd981176881d813fc4bb7467e1861cbac647ea7f63750aeb952db8ae7d5c58",
+      "full": "9f3f5f7a7da3846c88fce3a37ec810f8a8ec302457f4d7367256ea7ff2ad73b0",
+      "thumb": "0b361b8098024b1fda4ca864ef3903f6839903dc76bd21d2d70a1e7d85bcd805",
+      "phash": "03033ffffef8e080",
+      "license": "cc-by",
+      "credit": "Sockrosma",
+      "recordLicense": "cc-by",
+      "observer": "sockrosma",
+      "checked": "2026-12-27T15:28:39+00:00",
+      "stageAnnotation": 2,
+      "taxon": 337443,
+      "col": "35ZNZ",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Didymuria",
+        "species": "Didymuria violescens"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "绿色细枝状躯体，腹末有短突起，翅界不明。"
+    },
+    {
+      "case": "B234",
+      "group": "partial",
+      "photo": 82318629,
+      "observation": 51798698,
+      "source": "https://www.inaturalist.org/observations/51798698",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/82318629/large.jpeg",
+      "sha256": "2beade57fc9dc10c901244502fb10db3e3049ecbc71f8a46ef0785a7b5632c21",
+      "full": "3672e0c857c627c74b6b267bcb036654ce020b2ed85b5b0c6b9ede00ae53011b",
+      "thumb": "fc4b7bc74c1f39777137e80b00f67b5f549db54f3d85b102d03091b9ca07089c",
+      "phash": "43d3d74747676fcf",
+      "license": "cc-by",
+      "credit": "carnifex",
+      "recordLicense": "cc0",
+      "observer": "carnifex",
+      "checked": "2026-12-27T15:21:26+00:00",
+      "stageAnnotation": 2,
+      "taxon": 362485,
+      "col": "775K4",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Perlidae",
+        "genus": "Perla",
+        "species": "Perla grandis"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "木板上褐色长翅，丝状触角，橙色头部。"
+    },
+    {
+      "case": "B238",
+      "group": "uncertain_stage",
+      "photo": 13887814,
+      "observation": 10082651,
+      "source": "https://www.inaturalist.org/observations/10082651",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/13887814/large.jpeg",
+      "sha256": "89dc58a0500fba2964e96bd3d8cb7f620d16f8053f0f6f10b98b5f8a30abb3b3",
+      "full": "f34081265680fa037b88ccd4d41cac5fbf26bf8eca53cbc5f356101e46db4488",
+      "thumb": "311fac750b76498331ec37341fe734aff5ad0f10a674ca4d5552fde21e77f51b",
+      "phash": "384d888c001cbc93",
+      "license": "cc-by",
+      "credit": "carnifex",
+      "recordLicense": "cc0",
+      "observer": "carnifex",
+      "checked": "2026-12-27T15:17:46+00:00",
+      "stageAnnotation": 2,
+      "taxon": 64206,
+      "col": "4TXV5",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Saga",
+        "species": "Saga pedo"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long",
+        "hindleg:jump"
+      ],
+      "notes": "侧面，长丝状触角，后足股节粗大，腹部被遮。"
+    },
+    {
+      "case": "B248",
+      "group": "partial",
+      "photo": 439634862,
+      "observation": 246280669,
+      "source": "https://www.inaturalist.org/observations/246280669",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/439634862/large.jpeg",
+      "sha256": "ead6c743bf34898914ba56aafb4270125d56c8225ccdcc02a17073b2042035bf",
+      "full": "59b42c2642fe3fb0d8c65e479113f5a351472f40cfa9871cbadd3cbdb218e70c",
+      "thumb": "25a3302234ff4c84f11367c2c9c47e9d03fcd13d0c1f2e08665b2fcf4e9ed6ce",
+      "phash": "00000420bfbfbfbf",
+      "license": "cc-by",
+      "credit": "emma reader-lee",
+      "recordLicense": "cc0",
+      "observer": "nature_em",
+      "checked": "2026-12-27T15:45:30+00:00",
+      "stageAnnotation": 2,
+      "taxon": 220866,
+      "col": "3JBFN",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Limnephilidae",
+        "genus": "Halesochila",
+        "species": "Halesochila taylori"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "木纹上长丝状触角和深浅纵纹翅。"
+    },
+    {
+      "case": "B252",
+      "group": "adult",
+      "photo": 14683515,
+      "observation": 10544427,
+      "source": "https://www.inaturalist.org/observations/10544427",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/14683515/large.jpeg",
+      "sha256": "629f93c5b049c39e53fb043895f3d60da4b543bb75cdd79b237e3d0e24a8ec95",
+      "full": "3d13df5c2e3b087893c17ed5d6e4e76a67db3c2171a74652253d8ba886bf21ae",
+      "thumb": "cf59c9c20131ed212bb1be059d45d999f8cfce0541367b1d35513e146a9151e6",
+      "phash": "3e7e7e7c0ca4dcf8",
+      "license": "cc-by",
+      "credit": "Robert Taylor",
+      "recordLicense": "cc-by",
+      "observer": "robert_taylor",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 110839,
+      "col": "78CWF",
+      "expected": {
+        "order": "Odonata",
+        "family": "Coenagrionidae",
+        "genus": "Pseudagrion",
+        "species": "Pseudagrion nubicum"
+      },
+      "features": [
+        "stage:adult",
+        "eyes:large",
+        "antenna:short"
+      ],
+      "notes": "头胸特写，短刚毛状触角、大复眼和长翅基部清楚，翅端出画。"
+    },
+    {
+      "case": "B253",
+      "group": "partial",
+      "photo": 78085911,
+      "observation": 49193974,
+      "source": "https://www.inaturalist.org/observations/49193974",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/78085911/large.jpeg",
+      "sha256": "5115ec541b12877ec084d607b0f5de740df98057c7e64f63f7f73839ebcf7908",
+      "full": "fa8aec72a6e121ef2e4760f4f22d4adcf8ca1985ce8deeb780bee59ceadf8046",
+      "thumb": "d4d671ae3fd18b84ea69628246be037c0ebf38743cdeefe06a81b7f904a8583e",
+      "phash": "7eeeacccc0ffe6e6",
+      "license": "cc-by",
+      "credit": "Syd Cannings",
+      "recordLicense": "cc-by",
+      "observer": "sydcannings",
+      "checked": "2026-12-27T16:07:18+00:00",
+      "stageAnnotation": 2,
+      "taxon": 232624,
+      "col": "7CCNT",
+      "expected": {
+        "order": "Diptera",
+        "family": "Tipulidae",
+        "genus": "Tipula",
+        "species": "Tipula kamchatkensis"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "细长腹部和长足，透明膜翅，翅基细节模糊。"
+    },
+    {
+      "case": "B254",
+      "group": "partial",
+      "photo": 100839131,
+      "observation": 62887463,
+      "source": "https://www.inaturalist.org/observations/62887463",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/100839131/large.jpeg",
+      "sha256": "56c1c5410e469be421997c4d87ceb5d31affe204335c68c73b1123b1a3204763",
+      "full": "f73ce6494c823ce5e670faec65ed164364d92c68e61c7f34319ea47d4bc2ac84",
+      "thumb": "c81d1199f41cbf76ea1a0763430db2d2bf46634a4d91586f77a0259229b4995e",
+      "phash": "e2e5e7e363270707",
+      "license": "cc-by",
+      "credit": "T R Shankar Raman",
+      "recordLicense": "cc0",
+      "observer": "trsraman",
+      "checked": "2026-12-27T15:23:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 748829,
+      "col": "3PNCH",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Deroplatyidae",
+        "genus": "Indomenella",
+        "species": "Indomenella indica"
+      },
+      "features": [
+        "stage:adult",
+        "body:twig"
+      ],
+      "notes": "细长枝条状，前部细长，背上发达黄褐色翅。"
+    },
+    {
+      "case": "B256",
+      "group": "uncertain_stage",
+      "photo": 70350907,
+      "observation": 44372341,
+      "source": "https://www.inaturalist.org/observations/44372341",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/70350907/large.jpg",
+      "sha256": "377d8c51115d6b0faa098b3a22aa238d6709cce3c118cba477e07515cacb67db",
+      "full": "5d0867d7ff7ff433b82bc0aa33f5578cad61500bdfa07fc9720928bd7fdd23ab",
+      "thumb": "1bdd5513d128c4ab35e2f5fb44ac16bc454a8fd15798830714f3bac91924c910",
+      "phash": "01000585e52fffdf",
+      "license": "cc-by",
+      "credit": "Alan Manson",
+      "recordLicense": "cc-by",
+      "observer": "alandmanson",
+      "checked": "2026-12-27T15:34:08+00:00",
+      "stageAnnotation": null,
+      "taxon": 1441960,
+      "col": "6JMKQ",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Aeolothripidae",
+        "genus": "Franklinothrips",
+        "species": "Franklinothrips megalops"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "触角分节，腹末深色，翅面和虫态不清。"
+    },
+    {
+      "case": "B259",
+      "group": "immature",
+      "photo": 116854207,
+      "observation": 71744661,
+      "source": "https://www.inaturalist.org/observations/71744661",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/116854207/large.jpg",
+      "sha256": "0a49743e1d0636ab545ec95e3c38b4ac5de3edab65d907e4c3fb3c5ef77d4c47",
+      "full": "d50a4965f328c78c08b0c18bc1c6d514b25fd177ebb02933fcb8f591c82258ac",
+      "thumb": "734dd41db304d25b8f0c501578d8bd9e9d1317b1ac8b3d40f5b5994b37c2e1c9",
+      "phash": "0fff74e1630f1fd7",
+      "license": "cc-by",
+      "credit": "William Harmon",
+      "recordLicense": "cc-by",
+      "observer": "stellarlimpkin",
+      "checked": "2026-12-27T15:32:13+00:00",
+      "stageAnnotation": 5,
+      "taxon": 213363,
+      "col": "CQSN",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Ameletidae",
+        "genus": "Ameletus",
+        "species": "Ameletus lineatus"
+      },
+      "features": [
+        "stage:immature",
+        "immatureHabit:aquatic"
+      ],
+      "notes": "水下砂石间，背部短翅芽，分节腹部和尾丝可见。"
+    },
+    {
+      "case": "B260",
+      "group": "immature",
+      "photo": 508185506,
+      "observation": 282838523,
+      "source": "https://www.inaturalist.org/observations/282838523",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/508185506/large.jpg",
+      "sha256": "75ed04d7ff2d3174df987108c6ac59532fb0c4bdb09022e2525f7c69c1208c10",
+      "full": "f0603029807c0c37b3102fa245b07a0dc303cac302d377197d5960e31c178b6b",
+      "thumb": "d6b9cef3bae04754806e248e6b84c550ac8c40bef51c223444a0ef99df67eeda",
+      "phash": "f8fffec341c9fff7",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @andrewdeacon",
+      "recordLicense": "cc0",
+      "observer": "andrewdeacon",
+      "checked": "2026-12-27T15:39:03+00:00",
+      "stageAnnotation": 5,
+      "taxon": 651013,
+      "col": "FWXS",
+      "expected": {
+        "order": "Ephemeroptera",
+        "family": "Leptophlebiidae",
+        "genus": "Aprionyx",
+        "species": "Aprionyx peterseni"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "幼体外观，三条尾丝，腹部两侧有细长突起。"
+    },
+    {
+      "case": "B262",
+      "group": "uncertain_stage",
+      "photo": 502472461,
+      "observation": 279799139,
+      "source": "https://www.inaturalist.org/observations/279799139",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/502472461/large.jpg",
+      "sha256": "67892908b9bea3a13e5939cc5f744667f0f35a61faace3cf22510be95fb526c6",
+      "full": "25bc3d02142ed29a037f968b5d4a82654aeceeeab71c8e4a4a0b5ab22e4605ca",
+      "thumb": "cf2aa72a51a44cdbe89699d20fcd11fd276a53029572431f6b68a62fb7055a86",
+      "phash": "c1c1e1e1e1616161",
+      "license": "cc-by",
+      "credit": "Josie Graydon",
+      "recordLicense": "cc-by",
+      "observer": "josiegraydon",
+      "checked": "2026-12-27T15:39:34+00:00",
+      "stageAnnotation": 5,
+      "taxon": 324726,
+      "col": "3WNDJ",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Fulgoridae",
+        "genus": "Lycorma",
+        "species": "Lycorma delicatula"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "红色织物上，有白斑的黑色个体，背部不清。"
+    },
+    {
+      "case": "B264",
+      "group": "partial",
+      "photo": 340056539,
+      "observation": 193571734,
+      "source": "https://www.inaturalist.org/observations/193571734",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/340056539/large.jpg",
+      "sha256": "fbfde8886cd2360a561a3b9c1edabe3a7d35a5c05d100a97bdbb13a120be6681",
+      "full": "e1b83ee2f27af1702e3344970c32e107e196c62e1235a3df3691d4c75efd2e1c",
+      "thumb": "447474f7427ad2b8ed6f4ddbf01be6e28922370e4e7e65a96325d65e0ef28b79",
+      "phash": "80c0400000f8ffff",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @rianafourie",
+      "recordLicense": "cc0",
+      "observer": "rianafourie",
+      "checked": "2026-12-27T15:43:03+00:00",
+      "stageAnnotation": 2,
+      "taxon": 682405,
+      "col": "8D7X7",
+      "expected": {
+        "order": "Diptera",
+        "family": "Asilidae",
+        "genus": "Pegesimallus",
+        "species": "Pegesimallus albidipennis"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "灰白翅，后方足末端状似羽扇，翅基受反光影响。"
+    },
+    {
+      "case": "B266",
+      "group": "uncertain_stage",
+      "photo": 169420939,
+      "observation": 101443617,
+      "source": "https://www.inaturalist.org/observations/101443617",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/169420939/large.jpg",
+      "sha256": "ba13bec35e6269309884849a80b02cf4025219ce51cab36f2696919cd550fbac",
+      "full": "0036abe77cde0307f12a71b5c149138a2ab6819e4bbb807bd26b1cf7cd1bfb0d",
+      "thumb": "d9c94d567ed9a88d9bdc9e814c3d0f1482c654d67bdc7e6f532f204448c3be7b",
+      "phash": "7e7efedeece4fc7c",
+      "license": "cc-by",
+      "credit": "Jared Shorma",
+      "recordLicense": "cc-by",
+      "observer": "blazeclaw",
+      "checked": "2026-12-27T15:18:38+00:00",
+      "stageAnnotation": null,
+      "taxon": 483226,
+      "col": "QYHD2",
+      "expected": {
+        "order": "Zygentoma",
+        "family": "Lepismatidae",
+        "genus": "Mirolepisma",
+        "species": "Mirolepisma deserticola"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "浅色渐尖身体，腹部多节，末端虚焦。"
+    },
+    {
+      "case": "B269",
+      "group": "uncertain_stage",
+      "photo": 329216305,
+      "observation": 188150203,
+      "source": "https://www.inaturalist.org/observations/188150203",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/329216305/large.jpeg",
+      "sha256": "929127662c13dfa757fba046452bae424075458c18989c3fe3e8a971f703ab65",
+      "full": "cb548c0abf19069c69eaef7fe9955191c736cfdeaef9df63a270e6c9e7f39b6f",
+      "thumb": "b822c89b2ea9fd117835254cb822be18e6e55043f7aaad8748090922093e33fd",
+      "phash": "fef0e06868ac1a1d",
+      "license": "cc-by",
+      "credit": "Yannick Brenz",
+      "recordLicense": "cc-by",
+      "observer": "pirminfly",
+      "checked": "2026-12-27T15:45:30+00:00",
+      "stageAnnotation": 2,
+      "taxon": 433667,
+      "col": "3CML2",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Eupholidoptera",
+        "species": "Eupholidoptera pallipes"
+      },
+      "features": [
+        "stage:unknown",
+        "hindleg:jump"
+      ],
+      "notes": "岩缝中，腹部横带粗，后足股节显著长粗。"
+    },
+    {
+      "case": "B271",
+      "group": "partial",
+      "photo": 702873950,
+      "observation": 384000338,
+      "source": "https://www.inaturalist.org/observations/384000338",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/702873950/large.jpg",
+      "sha256": "1da28706e4f2bc8b07540893cccb95a60f6b30bf9b1561dfb8b6e950e51afae9",
+      "full": "81dbe9803039ec9a0b71ba29e5adaf8354b27ed7075d4c8ca1fbc0e132bf5f22",
+      "thumb": "26e6f39a1b5715076cf24abf9cf9e0ce7ee5d273bc8e70c0a5a231e593f6a9cd",
+      "phash": "0783e3e1feff0700",
+      "license": "cc-by",
+      "credit": "Chris Stahl",
+      "recordLicense": "cc-by",
+      "observer": "bathroomstahl",
+      "checked": "2026-12-27T15:37:00+00:00",
+      "stageAnnotation": 2,
+      "taxon": 323084,
+      "col": "PCM5Z",
+      "expected": {
+        "order": "Hemiptera",
+        "family": "Scutelleridae",
+        "genus": "Homaemus",
+        "species": "Homaemus parvulus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:covers"
+      ],
+      "notes": "网面卵形主体，棕色硬翅盖沿直缝闭合。"
+    },
+    {
+      "case": "B272",
+      "group": "partial",
+      "photo": 35089444,
+      "observation": 22646218,
+      "source": "https://www.inaturalist.org/observations/22646218",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/35089444/large.jpg",
+      "sha256": "7b0142e9db4dd3717c519a73adc33748a236dd75c936c5abbd0953828f8ef90f",
+      "full": "68cb134f9045cab885fa2f2f80ca5eb229c0ee162a62eb3a7c10b6d88b74213a",
+      "thumb": "33805acc2f245fef5a93a55c33bde40cdcf072091b52ac351265e6d2290ef75f",
+      "phash": "4347c7a7c7c7cfcf",
+      "license": "cc-by",
+      "credit": "Eduardo Luis Beltrocco",
+      "recordLicense": "cc-by",
+      "observer": "elbeltrocco",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 978860,
+      "col": "66BTF",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Myrmeleontidae",
+        "genus": "Ameromyia",
+        "species": "Ameromyia dimidiata"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "墙面主体，有发达细长翅，触角短且尖端不清。"
+    },
+    {
+      "case": "B275",
+      "group": "partial",
+      "photo": 219340616,
+      "observation": 129093758,
+      "source": "https://www.inaturalist.org/observations/129093758",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/219340616/large.jpeg",
+      "sha256": "cae062ab0aaa375a40cb9e74b5392b7e81021cd167264b804294305e54436bb5",
+      "full": "8d328857a1d8ad85fb9ffda3b5a6470dc2538138149b50bfb6c65ad1b96bb3d9",
+      "thumb": "0c6f7b196e3ad409ecbd364f61bb3193db47f8b9d5be497917ec5f9deb60af1c",
+      "phash": "420081e1e4f0bfff",
+      "license": "cc-by",
+      "credit": "mammuthuss",
+      "recordLicense": "cc-by",
+      "observer": "mammuthuss",
+      "checked": "2026-12-27T15:17:46+00:00",
+      "stageAnnotation": 2,
+      "taxon": 468788,
+      "col": "389SX",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Dysmicohermes",
+        "species": "Dysmicohermes disjunctus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "浅色长翅合拢，褐斑与翅下结构可透见。"
+    },
+    {
+      "case": "B276",
+      "group": "uncertain_stage",
+      "photo": 427877489,
+      "observation": 240185942,
+      "source": "https://www.inaturalist.org/observations/240185942",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/427877489/large.jpeg",
+      "sha256": "31f2b8c9a0a8f363f594c2051390fa32db2717cedf8701754d02d1cb4b8a20fb",
+      "full": "f2666ceb075a3f3bb3323fc5dd1c8da282c38ab41126e9c19f489ec88184c3bb",
+      "thumb": "7b0528c61e3e4274e30d1171eaa2d68250f420057ca806c0853278616d122bf4",
+      "phash": "8c1e3c3f1e87c590",
+      "license": "cc-by",
+      "credit": "Andreas Schneider",
+      "recordLicense": "cc-by",
+      "observer": "andreass1",
+      "checked": "2026-12-27T15:43:03+00:00",
+      "stageAnnotation": 2,
+      "taxon": 433311,
+      "col": "NBBR",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Brinckiella",
+        "species": "Brinckiella serricauda"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long",
+        "hindleg:jump"
+      ],
+      "notes": "绿色主体，弯曲腹末突起，后足股节粗，长丝状触角。"
+    },
+    {
+      "case": "B277",
+      "group": "uncertain_stage",
+      "photo": 268426461,
+      "observation": 155296957,
+      "source": "https://www.inaturalist.org/observations/155296957",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/268426461/large.jpeg",
+      "sha256": "8071eadf1c839ac03a660c871eb50ab5049be6aab66f59beb71c5aeff610242b",
+      "full": "c969e94a9da285f2c3485c917dab76e9a515256ead66fe24b31d43679bcaf2db",
+      "thumb": "6fde57445fd06009c7a4b88211f42afa476d01af98fac893cea889435a351bc2",
+      "phash": "0612036951db95c1",
+      "license": "cc-by",
+      "credit": "Beah Vega",
+      "recordLicense": "cc-by",
+      "observer": "beyager_11",
+      "checked": "2026-12-27T15:20:11+00:00",
+      "stageAnnotation": null,
+      "taxon": 296176,
+      "col": "L4ZF2",
+      "expected": {
+        "order": "Zygentoma",
+        "family": "Lepismatidae",
+        "genus": "Acrotelsa",
+        "species": "Acrotelsa collaris"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long"
+      ],
+      "notes": "背部斑驳且有横节，触角细长，尾端浅色。"
+    },
+    {
+      "case": "B279",
+      "group": "partial",
+      "photo": 727978708,
+      "observation": 396943505,
+      "source": "https://www.inaturalist.org/observations/396943505",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/727978708/large.jpg",
+      "sha256": "df5cf55b8948f0d3d117671cf032e1b3f02f7fbdb639ce90a9823b2572cf5090",
+      "full": "59e64b353205df122d63fe8275601ae02249bc2d31fac7b6f1f0beca817a25d3",
+      "thumb": "6eb2049de0c842dc804a55817de6d1f48e0e160cddd6639b4f33061210e38715",
+      "phash": "303e3f3f7f7f7e00",
+      "license": "cc-by",
+      "credit": "Cameron Findlay",
+      "recordLicense": "cc-by",
+      "observer": "cameronfindlay",
+      "checked": "2026-12-27T15:35:54+00:00",
+      "stageAnnotation": 2,
+      "taxon": 482069,
+      "col": "6PVS3",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Leuctridae",
+        "genus": "Leuctra",
+        "species": "Leuctra geniculata"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "指背上，长丝状触角，翅狭长，前后翅轮廓重叠。"
+    },
+    {
+      "case": "B281",
+      "group": "partial",
+      "photo": 138216969,
+      "observation": 84119078,
+      "source": "https://www.inaturalist.org/observations/84119078",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/138216969/large.jpeg",
+      "sha256": "73194026ce6619978502fcc388fdd004293c0d1e0e63725b353496ea48abe880",
+      "full": "a13cd858eabfcacb20b5b2d76d9dbf4e5f7583157b1f06a6284dbd033b222223",
+      "thumb": "080ed7c2c1281130f86ae27ebe8dbc3900c70c803ba4610c3f803d66d5e61274",
+      "phash": "7c74a682c6e587c6",
+      "license": "cc-by",
+      "credit": "Claire Moxon-Waltz",
+      "recordLicense": "cc-by",
+      "observer": "scotiaspinner",
+      "checked": "2026-12-27T15:21:57+00:00",
+      "stageAnnotation": 2,
+      "taxon": 227910,
+      "col": "4GVFV",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Phryganeidae",
+        "genus": "Phryganea",
+        "species": "Phryganea cinerea"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "纱网上灰色合翅，浅色斑点，翅面覆盖物不清。"
+    },
+    {
+      "case": "B286",
+      "group": "uncertain_stage",
+      "photo": 177788722,
+      "observation": 105897460,
+      "source": "https://www.inaturalist.org/observations/105897460",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/177788722/large.jpeg",
+      "sha256": "6b7de7ef75dd17354bf0561adb308b23e4e0480f11aff775d04817e37e9717d9",
+      "full": "372addba406e7612db41ad5bd555770329daf4d8812a690f4ff766ebbbe7d98e",
+      "thumb": "7d3d3381f5e29dabcfa87e4f01e059385390dcc20f6e3f97150ce2972184fb72",
+      "phash": "f3f6e1c181e3ffff",
+      "license": "cc-by",
+      "credit": "John Lyden",
+      "recordLicense": "cc-by",
+      "observer": "johnlyden",
+      "checked": "2026-12-27T15:10:24+00:00",
+      "stageAnnotation": null,
+      "taxon": 424331,
+      "col": "6YZK5",
+      "expected": {
+        "order": "Siphonaptera",
+        "family": "Pulicidae",
+        "genus": "Spilopsyllus",
+        "species": "Spilopsyllus cuniculi"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "侧扁，未见翅，分节的足上有粗刺。"
+    },
+    {
+      "case": "B290",
+      "group": "adult",
+      "photo": 681248563,
+      "observation": 372795035,
+      "source": "https://www.inaturalist.org/observations/372795035",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/681248563/large.jpg",
+      "sha256": "976fa8593c9c88b6284b409c20c5811b7eadc29389c3f54ae145ffdad75943e3",
+      "full": "49d7bbc979901bfb263fdf9eebacc7315d490c860d6f7938f79d5bed3bd080e3",
+      "thumb": "a70eba05ca6eaaa7f2115063d157abe8ab9a32549ef29e624895744c4b8340ad",
+      "phash": "00072f7ffff80000",
+      "license": "cc-by",
+      "credit": "Sebastian Serna Muñoz",
+      "recordLicense": "cc-by",
+      "observer": "sesernam",
+      "checked": "2026-12-27T15:32:13+00:00",
+      "stageAnnotation": 2,
+      "taxon": 308209,
+      "col": "4JT73",
+      "expected": {
+        "order": "Megaloptera",
+        "family": "Corydalidae",
+        "genus": "Platyneuromus",
+        "species": "Platyneuromus soror"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long",
+        "veins:costal",
+        "mouth:chew"
+      ],
+      "notes": "褐色翅前缘横脉明显，长丝状触角，成对有齿的上颚。"
+    },
+    {
+      "case": "B292",
+      "group": "uncertain_stage",
+      "photo": 133830995,
+      "observation": 81587455,
+      "source": "https://www.inaturalist.org/observations/81587455",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/133830995/large.jpeg",
+      "sha256": "56ff2d7671bb3cd751e97327873478bd49b6d0a7ca3ab74bfc77c4df58e01a7e",
+      "full": "34254d5d9b7a06f95e40ade5a2c5ade1be1a070e70d585d340ffbc8a6fb1ff37",
+      "thumb": "cbc4cd05dc565c7a3c385b90837da17bab43c2ce8d38ed1f7008b4fece591798",
+      "phash": "60f0e0f0f008eee7",
+      "license": "cc-by",
+      "credit": "Henrry Villegas",
+      "recordLicense": "cc-by",
+      "observer": "sirhenrry",
+      "checked": "2026-12-27T15:26:06+00:00",
+      "stageAnnotation": 2,
+      "taxon": 750368,
+      "col": "7GGKX",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Mantidae",
+        "genus": "Zoolea",
+        "species": "Zoolea lobipes"
+      },
+      "features": [
+        "stage:unknown",
+        "neck:long",
+        "foreleg:grasp"
+      ],
+      "notes": "前胸细长，呈叶状的折叠前足有刺，身体后端不清。"
+    },
+    {
+      "case": "B296",
+      "group": "adult",
+      "photo": 677756278,
+      "observation": 370967889,
+      "source": "https://www.inaturalist.org/observations/370967889",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/677756278/large.jpg",
+      "sha256": "b7565c643a93ec94ef849fb7fb72bbfc35180f1344fe2a2542e7577de4f23145",
+      "full": "dbe8da50565437e9ba34857ca2562e69f79342f2735bc21a25a729d74642933c",
+      "thumb": "271f66a31e9ee084cbb7010ebce30485353e50eb244397c018a931724d30e3e3",
+      "phash": "e0e0c0c09008301f",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @kaitaaho",
+      "recordLicense": "cc0",
+      "observer": "kaitaaho",
+      "checked": "2026-12-27T15:36:26+00:00",
+      "stageAnnotation": null,
+      "taxon": 546161,
+      "col": "4RK6R",
+      "expected": {
+        "order": "Raphidioptera",
+        "family": "Raphidiidae",
+        "genus": "Raphidia",
+        "species": "Raphidia ophiopsis"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "veins:net"
+      ],
+      "notes": "透明的网脉翅，腹部可见斑纹，头前有细长结构。"
+    },
+    {
+      "case": "B306",
+      "group": "uncertain_stage",
+      "photo": 197859983,
+      "observation": 117175881,
+      "source": "https://www.inaturalist.org/observations/117175881",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/197859983/large.jpg",
+      "sha256": "bddea3d95098c0f836c7e7f9b7579a397970fb8b73027b4f974e4b1228874902",
+      "full": "795528de9bdf1027cd3afd59b0388275e5b206afa270b8f197e8805fabfff4fa",
+      "thumb": "15d9ccc7fdf02c61d795972a146d76560af058b112cea6a70f2d8c8fcaa72fe6",
+      "phash": "181f1073fff8e4fc",
+      "license": "cc-by",
+      "credit": "Bobby McCabe",
+      "recordLicense": "cc-by",
+      "observer": "bobby23",
+      "checked": "2026-12-27T15:23:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 49062,
+      "col": "4CLZQ",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Heteronemiidae",
+        "genus": "Parabacillus",
+        "species": "Parabacillus hesperus"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "细长似淡色枯枝，腹端细叉，未见发达翅。"
+    },
+    {
+      "case": "B307",
+      "group": "uncertain_stage",
+      "photo": 384544819,
+      "observation": 217375562,
+      "source": "https://www.inaturalist.org/observations/217375562",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/384544819/large.jpeg",
+      "sha256": "ac6e7272ce86dfff68690229848ebd77f5c7454ef3efd5ec3692f7124a3f60c7",
+      "full": "ec36dd213872726592dcfe80d89b26813cc757a2370bc0014bb3e585838b387b",
+      "thumb": "d54aff9155d749fc30fe6f122cec12fbe65ce363272069648d72c7a5bb071963",
+      "phash": "0c00c4e1e0e0f4f2",
+      "license": "cc-by",
+      "credit": "John Thomlinson",
+      "recordLicense": "cc-by",
+      "observer": "jthomlinson",
+      "checked": "2026-12-27T15:32:13+00:00",
+      "stageAnnotation": 2,
+      "taxon": 199617,
+      "col": "5VYHZ",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Diapheromeridae",
+        "genus": "Bacteria",
+        "species": "Bacteria yersiniana"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "叶面褐色枝状个体，足过长，翅不明显。"
+    },
+    {
+      "case": "B309",
+      "group": "partial",
+      "photo": 430379799,
+      "observation": 241479784,
+      "source": "https://www.inaturalist.org/observations/241479784",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/430379799/large.jpg",
+      "sha256": "0f4d6667f0c2f3d6777f9b57773117ab9f958ea6ad337268186d1f0fa7325613",
+      "full": "3ca2c99e4ea1ba982837e54b84bd9c225082f588d42b4638078bfe09fc6578eb",
+      "thumb": "fb736a64e48d2e6185b22ee398230446db1a941a8dda4bdd71e9418c75e3ebd2",
+      "phash": "101c1c3e3e3ce6ec",
+      "license": "cc-by",
+      "credit": "Claus Giloi",
+      "recordLicense": "cc-by",
+      "observer": "clausgiloi",
+      "checked": "2026-12-27T15:43:03+00:00",
+      "stageAnnotation": 2,
+      "taxon": 226220,
+      "col": "74H4Y",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Oecanthidae",
+        "genus": "Oecanthus",
+        "species": "Oecanthus californicus"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "乳白主体，透明圆翅有明显折纹，翅对数未确认。"
+    },
+    {
+      "case": "B312",
+      "group": "uncertain_stage",
+      "photo": 29813355,
+      "observation": 19385168,
+      "source": "https://www.inaturalist.org/observations/19385168",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/29813355/large.jpeg",
+      "sha256": "5c4c5b87d3c3a4a0a89e22bb55376efda492edd28d27fbbfc0d22ca7105317aa",
+      "full": "86a53ed0ef1ed47f866e12e77a72a7da0a7641e44c10f7bb0d6700711161821f",
+      "thumb": "7018472ee1f21bc2d50f9ca367a50b4ba30a2f051265d41f428698829423cae8",
+      "phash": "f8fc3f018183f3ff",
+      "license": "cc-by",
+      "credit": "Even Dankowicz",
+      "recordLicense": "cc-by",
+      "observer": "edanko",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 84752,
+      "col": "6RFMP",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Microcentrum",
+        "species": "Microcentrum rhombifolium"
+      },
+      "features": [
+        "stage:unknown",
+        "body:leaf",
+        "antenna:long"
+      ],
+      "notes": "身体像绿色叶片，细长触角，前视角不能分辨翼态。"
+    },
+    {
+      "case": "B313",
+      "group": "uncertain_stage",
+      "photo": 292792573,
+      "observation": 168913749,
+      "source": "https://www.inaturalist.org/observations/168913749",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/292792573/large.jpg",
+      "sha256": "ee846dbfa7ad132d7637c9bcf28c86172e99d34e2e2ffb5e37b0a14c91d767ba",
+      "full": "194c7ccdae9c87fb6e5378be5963e5c550597cc64b8243dc3444f10d0030f97e",
+      "thumb": "91fa842cd7bb67f858bc97b1854343dab792809459f2fef5b9c61bbe760d751d",
+      "phash": "f3f3f3f3f1f1f100",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @jstarspots",
+      "recordLicense": "cc0",
+      "observer": "jstarspots",
+      "checked": "2026-12-27T16:07:53+00:00",
+      "stageAnnotation": null,
+      "taxon": 566264,
+      "col": "M99HC",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Phasmatidae",
+        "genus": "Acrophylla",
+        "species": "Acrophylla enceladus"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "背景近似色的枝条状体，身体末端部分遮挡。"
+    },
+    {
+      "case": "B314",
+      "group": "adult",
+      "photo": 377632746,
+      "observation": 213672902,
+      "source": "https://www.inaturalist.org/observations/213672902",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/377632746/large.jpeg",
+      "sha256": "4498fe032b0507ef0c61f96c07a542e6611d2f5da91fbdb6efe8da5cc455f20d",
+      "full": "9fc3f5b59714c025d0cea59635ad3fe53fbe1ee98c38fb46e4ea8ebc643c9c5b",
+      "thumb": "147f0bb12d3e2039285da55590ef4634b15f737bd1391068a9ee5a8f8b65a4c7",
+      "phash": "f8fcfe3f1f070300",
+      "license": "cc-by",
+      "credit": "Bianca",
+      "recordLicense": "cc-by",
+      "observer": "bianca53165",
+      "checked": "2026-12-27T15:18:38+00:00",
+      "stageAnnotation": 2,
+      "taxon": 491254,
+      "col": "6CRTG",
+      "expected": {
+        "order": "Raphidioptera",
+        "family": "Raphidiidae",
+        "genus": "Dichrostigma",
+        "species": "Dichrostigma flavipes"
+      },
+      "features": [
+        "stage:adult",
+        "neck:long",
+        "wing:membrane",
+        "veins:net"
+      ],
+      "notes": "长前胸，放大后见膜翅及网脉，末端圆。"
+    },
+    {
+      "case": "B315",
+      "group": "adult",
+      "photo": 25980178,
+      "observation": 17149165,
+      "source": "https://www.inaturalist.org/observations/17149165",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/25980178/large.jpeg",
+      "sha256": "23ea91ec816189f446ce3d3ef9f654ff6a5fdd5636696fc48c2ef0ac1441762d",
+      "full": "3dd0214ec8f75161035634e04efdd92b84ef254444e56f82dae8610d7daf00f7",
+      "thumb": "e8347dd401e298819578c92ba2d7e82c6407b696fc890f46ad74d5b174d89829",
+      "phash": "0e0301191f1f1f0f",
+      "license": "cc-by",
+      "credit": "Eamon Corbett",
+      "recordLicense": "cc-by",
+      "observer": "eamonccorbett",
+      "checked": "2026-12-27T15:15:36+00:00",
+      "stageAnnotation": 2,
+      "taxon": 782659,
+      "col": "442MZ",
+      "expected": {
+        "order": "Blattodea",
+        "family": "Blaberidae",
+        "genus": "Monastria",
+        "species": "Monastria similis"
+      },
+      "features": [
+        "stage:adult",
+        "body:shield",
+        "wing:leather"
+      ],
+      "notes": "体扁椭圆，背板遮头，黑色前翅呈革质，有浅脉。"
+    },
+    {
+      "case": "B316",
+      "group": "partial",
+      "photo": 170237755,
+      "observation": 101901615,
+      "source": "https://www.inaturalist.org/observations/101901615",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/170237755/large.jpeg",
+      "sha256": "a9cb38d8684185b4af71e051f98dbbbbf78e3cfe9ecc297e21f0395907ee0ad3",
+      "full": "40361420ef3d2910a11cff5fcf689c073ef1ba7417cbb55138b392b9acee9f9d",
+      "thumb": "a5768746dd0b5deb5b2991446921458f7e3b0a091b902686a48c49967ae3180a",
+      "phash": "1c19133f0b1a1f1c",
+      "license": "cc-by",
+      "credit": "Igor Viana Gusmao",
+      "recordLicense": "cc-by",
+      "observer": "igorvianag",
+      "checked": "2026-12-27T15:21:57+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1296765,
+      "col": "8QQJS",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Pseudophasmatidae",
+        "genus": "Paraphasma",
+        "species": "Paraphasma laterale"
+      },
+      "features": [
+        "stage:adult",
+        "body:twig"
+      ],
+      "notes": "细枝状长体，覆有合拢的细长翅。"
+    },
+    {
+      "case": "B318",
+      "group": "uncertain_stage",
+      "photo": 358637740,
+      "observation": 203019507,
+      "source": "https://www.inaturalist.org/observations/203019507",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/358637740/large.jpeg",
+      "sha256": "88f6e2143bd677f19600bf9f69c7aecb2f65308039ee15f1d0b2bbebcb52a11a",
+      "full": "f6d4a9179e4bab352b422a728012142167111a18f5a8f5ec092db4fd9ae0efa7",
+      "thumb": "f8c550af0e3147c6ae620e13132621b4e98b37fc7e8fc502f751065f96bf603f",
+      "phash": "c0800c38787e7d71",
+      "license": "cc-by",
+      "credit": "NoahM",
+      "recordLicense": "cc-by",
+      "observer": "noahm7",
+      "checked": "2026-12-27T15:49:35+00:00",
+      "stageAnnotation": 6,
+      "taxon": 1150225,
+      "col": "35ZXW",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Nemopteridae",
+        "genus": "Dielocroce",
+        "species": "Dielocroce hebraea"
+      },
+      "features": [
+        "stage:unknown",
+        "neck:long"
+      ],
+      "notes": "细颈延长，前端钳状，长足分散，翅界不清。"
+    },
+    {
+      "case": "B320",
+      "group": "uncertain_stage",
+      "photo": 89193168,
+      "observation": 55996189,
+      "source": "https://www.inaturalist.org/observations/55996189",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/89193168/large.jpeg",
+      "sha256": "aa0c18c89d64cb6bef707fc08482c6de2cfcee1e3d24623257e02e6a6ac19a7a",
+      "full": "bb4ead91c538f0098377853f3cfa8224e5850f3adec39843f658cc520d3d1755",
+      "thumb": "626ee71285e5eab4aea10ca2c0276abc5699e24f0b7903cde760176be87efc86",
+      "phash": "0000ffeefcf1f307",
+      "license": "cc-by",
+      "credit": "Kristen Diesburg",
+      "recordLicense": "cc0",
+      "observer": "kristendiesburg",
+      "checked": "2026-12-27T15:24:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 154298,
+      "col": "3JD9C",
+      "expected": {
+        "order": "Hymenoptera",
+        "family": "Halictidae",
+        "genus": "Halictus",
+        "species": "Halictus ligatus"
+      },
+      "features": [
+        "stage:unknown",
+        "eyes:large"
+      ],
+      "notes": "正面一对明显大复眼，头后部被遮，翅和虫态不明。"
+    },
+    {
+      "case": "B322",
+      "group": "partial",
+      "photo": 106750482,
+      "observation": 66247318,
+      "source": "https://www.inaturalist.org/observations/66247318",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/106750482/large.jpeg",
+      "sha256": "6fd6279ca686c36a4d89d532ecd5f11bda120be5dbf37b7d7c6f89d00be3114b",
+      "full": "8b48a55c66c3693e82dda171ec35f91594fa84ce5a50005dcc577811b6490496",
+      "thumb": "73bed8d17b2e59bc4965cd22cfb2ee8cbed6ac330ffcac19b69cd481c6c5783e",
+      "phash": "001074e767f595d7",
+      "license": "cc-by",
+      "credit": "Esteban Stefano Pavan",
+      "recordLicense": "cc-by",
+      "observer": "eepavan",
+      "checked": "2026-12-27T15:19:33+00:00",
+      "stageAnnotation": 2,
+      "taxon": 363385,
+      "col": "6TMBS",
+      "expected": {
+        "order": "Mecoptera",
+        "family": "Panorpidae",
+        "genus": "Panorpa",
+        "species": "Panorpa cognata"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "丝状长触角和黑斑长翅，头前有细长突起。"
+    },
+    {
+      "case": "B323",
+      "group": "immature",
+      "photo": 476777552,
+      "observation": 265436531,
+      "source": "https://www.inaturalist.org/observations/265436531",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/476777552/large.jpeg",
+      "sha256": "c3f33ae97844fdb24bf6af9c49c93ca05788d4f964dc3abbc7d1e4ff42d7bf26",
+      "full": "21d458a1ea37b182da936b38876f22e2734ddcf17b18a7d59d3e73e66e3361a2",
+      "thumb": "75ed8b1fc4228db923c568c63af66c0f141081dfa2f02fd2e6884485ec9d7ce0",
+      "phash": "f0ffff800007ffff",
+      "license": "cc-by",
+      "credit": "Tammy",
+      "recordLicense": "cc-by",
+      "observer": "tammy_winter",
+      "checked": "2026-12-27T16:19:50+00:00",
+      "stageAnnotation": 5,
+      "taxon": 482058,
+      "col": "CFX5C",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Perlodidae",
+        "genus": "Isoperla",
+        "species": "Isoperla grammatica"
+      },
+      "features": [
+        "stage:immature"
+      ],
+      "notes": "背部翅芽，腹部浅褐色分节，未见长翅。"
+    },
+    {
+      "case": "B325",
+      "group": "partial",
+      "photo": 513026262,
+      "observation": 285421044,
+      "source": "https://www.inaturalist.org/observations/285421044",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/513026262/large.jpg",
+      "sha256": "659d033a719e77a7bdb3d2ea4c491109d7ea8822ce97a50cd3839089440e8a88",
+      "full": "2e03341da07476b99017442f0dd9fe908d8b5e3e005984125a7c8933d68f4327",
+      "thumb": "91d86de35ae2cf0a4f2e5a09b68b71c96056b149d67147e0375633e61e7cfb3f",
+      "phash": "8707000c0c0f9fff",
+      "license": "cc-by",
+      "credit": "c_pryor",
+      "recordLicense": "cc-by",
+      "observer": "c_pryor",
+      "checked": "2026-12-27T16:21:08+00:00",
+      "stageAnnotation": null,
+      "taxon": 225421,
+      "col": "45FJX",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Leptoceridae",
+        "genus": "Mystacides",
+        "species": "Mystacides sepulchralis"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "暗色长翅盖在背上，细长触角与叶脉相邻。"
+    },
+    {
+      "case": "B326",
+      "group": "uncertain_stage",
+      "photo": 462712550,
+      "observation": 257927146,
+      "source": "https://www.inaturalist.org/observations/257927146",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/462712550/large.jpeg",
+      "sha256": "3d189eaa3c88cfbeefc877340f0a3a6d7409514c05151b48a3064b4883b1f034",
+      "full": "362b3c0cea8be3f20d1d483bccd2fda0ba908a56161490d328ef7f7da4cde259",
+      "thumb": "c4e66f4cf90ec59bd151b2154eb1aeebf91c830f0dcaab3b76c2861cacf28aab",
+      "phash": "1000000001c6f7fe",
+      "license": "cc-by",
+      "credit": "Alan Estumano",
+      "recordLicense": "cc-by",
+      "observer": "alanestumano",
+      "checked": "2026-12-27T15:34:08+00:00",
+      "stageAnnotation": 2,
+      "taxon": 557635,
+      "col": "4D7XT",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Pseudophasmatidae",
+        "genus": "Paraphasma",
+        "species": "Paraphasma marginale"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig",
+        "antenna:long"
+      ],
+      "notes": "枝条间，细枝状体和丝状长触角，身体与树枝重叠。"
+    },
+    {
+      "case": "B328",
+      "group": "adult",
+      "photo": 116504374,
+      "observation": 71547602,
+      "source": "https://www.inaturalist.org/observations/71547602",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/116504374/large.jpg",
+      "sha256": "b300e49b072f6ff35ccb10b3bb9151fa6ecfa8723a160b2629acc1ebfa60a01c",
+      "full": "f4c3a699d36ab90fe8d798e76a9547c59d71051cb5c7b9509a44ab2f3109d0a4",
+      "thumb": "29510fd4536bd160a25132d64bcb6af5b78a919d986763e587e92e08c2387265",
+      "phash": "072f4f2107060e17",
+      "license": "cc-by",
+      "credit": "Mary Krieger",
+      "recordLicense": "cc-by",
+      "observer": "marykrieger",
+      "checked": "2026-12-27T15:22:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 232266,
+      "col": "54HQT",
+      "expected": {
+        "order": "Plecoptera",
+        "family": "Taeniopterygidae",
+        "genus": "Taeniopteryx",
+        "species": "Taeniopteryx nivalis"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "antenna:long"
+      ],
+      "notes": "丝状长触角，烟色膜翅有粗脉，伏于树皮上。"
+    },
+    {
+      "case": "B332",
+      "group": "partial",
+      "photo": 667992162,
+      "observation": 365856502,
+      "source": "https://www.inaturalist.org/observations/365856502",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/667992162/large.jpg",
+      "sha256": "804ded733ce3c2e50b5701e7548dcad6ec571c299972ddaad80ce160ceb32e80",
+      "full": "7976ebc8ee7d3f2ada13b8bef1bbba2ca525dad75bab470bbd29c9c55e329bc0",
+      "thumb": "b3e72f5db7f09cc3198303eae812dccd57562df798a053907c65f0643a6d74d0",
+      "phash": "f0d890bef2723a1f",
+      "license": "cc-by",
+      "credit": "Matthew Vosper",
+      "recordLicense": "cc-by",
+      "observer": "matthewvosper",
+      "checked": "2026-12-27T15:35:54+00:00",
+      "stageAnnotation": 2,
+      "taxon": 486711,
+      "col": "6Y4DX",
+      "expected": {
+        "order": "Diptera",
+        "family": "Syrphidae",
+        "genus": "Scaeva",
+        "species": "Scaeva albomaculata"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "翅透明，腹部黄斑成对，翅基虚焦。"
+    },
+    {
+      "case": "B334",
+      "group": "partial",
+      "photo": 363534807,
+      "observation": 205587292,
+      "source": "https://www.inaturalist.org/observations/205587292",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/363534807/large.jpg",
+      "sha256": "4c14342357405c2895514388a8762ba6b6a37089bd7078339959d3ca42f279ea",
+      "full": "54dd2f9c043ea82e11000ca31706784d0382945a8739c3416b3efa0daa18ce40",
+      "thumb": "49a6a125dcc50a5655915df196b16061545f79cccdbfe1c41c33c44f7f85895d",
+      "phash": "00c0e0c0c0e7f7fe",
+      "license": "cc-by",
+      "credit": "northerly",
+      "recordLicense": "cc-by",
+      "observer": "northerly",
+      "checked": "2026-12-27T15:56:38+00:00",
+      "stageAnnotation": 2,
+      "taxon": 271099,
+      "col": "4F3M2",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Peripsocidae",
+        "genus": "Peripsocus",
+        "species": "Peripsocus madidus"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "网格上浅色狭翅个体，翅脉与口器不清。"
+    },
+    {
+      "case": "B336",
+      "group": "partial",
+      "photo": 565557740,
+      "observation": 313197385,
+      "source": "https://www.inaturalist.org/observations/313197385",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/565557740/large.jpg",
+      "sha256": "2f97e7cc8a01616e88bbf638fee4ad08b7ef68c3205af7cd504fc0e9e7b93a0b",
+      "full": "153c8fedc48fe935b0ae489df70df1ec432676fbe2ccf5cdbd6e1c1390ba6a6e",
+      "thumb": "212755232b693c5562d012927ccbb4a2b72edc76f53bf63bb1c37495720a9c12",
+      "phash": "39fffbe0ee0e0c0c",
+      "license": "cc-by",
+      "credit": "Abby Hyde",
+      "recordLicense": "cc-by",
+      "observer": "abbyhyde",
+      "checked": "2026-12-27T15:37:32+00:00",
+      "stageAnnotation": 2,
+      "taxon": 457227,
+      "col": "S7C7Q",
+      "expected": {
+        "order": "Coleoptera",
+        "family": "Ripiphoridae",
+        "genus": "Ripiphorus",
+        "species": "Ripiphorus mutchleri"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane"
+      ],
+      "notes": "花上黑橙色个体，膜翅翅脉可辨，翅重叠。"
+    },
+    {
+      "case": "B338",
+      "group": "uncertain_stage",
+      "photo": 55818051,
+      "observation": 35401031,
+      "source": "https://www.inaturalist.org/observations/35401031",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/55818051/large.jpg",
+      "sha256": "13012fb79d1528252782a75ac826d59b7e493b1052865154aadbe8bc17162a28",
+      "full": "2d82d5c91716466d32c13dc339b9e9edf738ab7f61bcd47ccddc103b040e802d",
+      "thumb": "92b507a78f6dce7bb4a6da3b91a425420dca2748d53dde7e92ab7bcd6303bc7d",
+      "phash": "f8f87c7c361f1f0f",
+      "license": "cc-by",
+      "credit": "Andrew Allen",
+      "recordLicense": "cc-by",
+      "observer": "andrew_allen",
+      "checked": "2026-12-27T15:51:04+00:00",
+      "stageAnnotation": null,
+      "taxon": 385111,
+      "col": "64XMX",
+      "expected": {
+        "order": "Thysanoptera",
+        "family": "Aeolothripidae",
+        "genus": "Aeolothrips",
+        "species": "Aeolothrips fasciatus"
+      },
+      "features": [
+        "stage:unknown"
+      ],
+      "notes": "叶面细长黑白斑个体，身体后端尖细，虫态未确定。"
+    },
+    {
+      "case": "B340",
+      "group": "uncertain_stage",
+      "photo": 29197219,
+      "observation": 19035953,
+      "source": "https://www.inaturalist.org/observations/19035953",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/29197219/large.jpeg",
+      "sha256": "30e3331632b8fa0d6a4ca36b10835517b2ff85a3eb4ded974f27fcd2d3ab3677",
+      "full": "73f6a3f42305e7e402db6f38c8f637ff69dcb069ad20297d9384ca1ae9acdec1",
+      "thumb": "3ad870a6cb2890cc83040d5d4acc016c55297f442ed8b9a2b0484f9e334ab99a",
+      "phash": "70c0c3e6ec783001",
+      "license": "cc-by",
+      "credit": "Kostas Zontanos",
+      "recordLicense": "cc-by",
+      "observer": "kostaszontanos",
+      "checked": "2026-12-27T15:18:38+00:00",
+      "stageAnnotation": 5,
+      "taxon": 780476,
+      "col": "4WQMZ",
+      "expected": {
+        "order": "Orthoptera",
+        "family": "Tettigoniidae",
+        "genus": "Sepiana",
+        "species": "Sepiana sepium"
+      },
+      "features": [
+        "stage:unknown",
+        "antenna:long",
+        "hindleg:jump"
+      ],
+      "notes": "绿色主体，触角长，后足股节粗大，翅界受强光影响。"
+    },
+    {
+      "case": "B341",
+      "group": "partial",
+      "photo": 182693170,
+      "observation": 108502096,
+      "source": "https://www.inaturalist.org/observations/108502096",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/182693170/large.jpg",
+      "sha256": "eb48a4ab90e354181646d96027e2a780710a64a7bce3f48fc4d4913b1aa6fab2",
+      "full": "a9f13369120e7f7878e640eae0023924ebf2db3bb2a32f0b1b9670dede12e8fa",
+      "thumb": "f418d19eabbed75b239807c6560d113725ca2e3e1cf12c5270507d806924225b",
+      "phash": "80c0e0e071793b3f",
+      "license": "cc-by",
+      "credit": "sergej71",
+      "recordLicense": "cc0",
+      "observer": "sergej71",
+      "checked": "2026-12-27T16:04:16+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1131725,
+      "col": "6DL4T",
+      "expected": {
+        "order": "Neuroptera",
+        "family": "Hemerobiidae",
+        "genus": "Drepanepteryx",
+        "species": "Drepanepteryx algida"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "蓝色面上，褐色长翅合拢，微小结构不清。"
+    },
+    {
+      "case": "B342",
+      "group": "uncertain_stage",
+      "photo": 100645976,
+      "observation": 62778484,
+      "source": "https://www.inaturalist.org/observations/62778484",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/100645976/large.jpg",
+      "sha256": "ab384931e1d89765ba78e1873ecc9e3eebd7ba4739dcf2c8a459d207ec1ebc13",
+      "full": "d03b88a75dd68d1f2dd247edc05ef77a3d401447c2c08ccbce5fe26e23acb030",
+      "thumb": "67b98ab569f68c4251563e30c94231a285010ae7b8cdff840bba9ba808d1f4c5",
+      "phash": "0404383f3d3d333f",
+      "license": "cc-by",
+      "credit": "Sunčana Bradley",
+      "recordLicense": "cc-by",
+      "observer": "suncana",
+      "checked": "2026-12-27T15:20:11+00:00",
+      "stageAnnotation": 2,
+      "taxon": 652409,
+      "col": "K9ZG",
+      "expected": {
+        "order": "Phasmatodea",
+        "family": "Diapheromeridae",
+        "genus": "Bactricia",
+        "species": "Bactricia bituberculata"
+      },
+      "features": [
+        "stage:unknown",
+        "body:twig"
+      ],
+      "notes": "夜间枝条上，腹部下弯，体如枝条，未见翅。"
+    },
+    {
+      "case": "B343",
+      "group": "partial",
+      "photo": 301176087,
+      "observation": 173427514,
+      "source": "https://www.inaturalist.org/observations/173427514",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/301176087/large.jpg",
+      "sha256": "58d9c5d63144a019a064b77d3c9f9bd635a94c573bc626a037df82867729dfc2",
+      "full": "f129ac0850642f71a837a9cf83365dd96af21b07010941156e827833ed86d1fb",
+      "thumb": "17850018b8fb96fc72e55b164b224d939aa48eea3fb4273062b86ccbb6cf0dec",
+      "phash": "efdffbc0c034cfff",
+      "license": "cc-by",
+      "credit": "Patrick Hanly",
+      "recordLicense": "cc-by",
+      "observer": "hanly",
+      "checked": "2026-12-27T15:34:07+00:00",
+      "stageAnnotation": 2,
+      "taxon": 223431,
+      "col": "3TKZ9",
+      "expected": {
+        "order": "Trichoptera",
+        "family": "Leptoceridae",
+        "genus": "Leptocerus",
+        "species": "Leptocerus americanus"
+      },
+      "features": [
+        "stage:adult"
+      ],
+      "notes": "布面暗色狭长个体，前翅合拢，头部结构不清。"
+    },
+    {
+      "case": "B346",
+      "group": "adult",
+      "photo": 56636233,
+      "observation": 35880405,
+      "source": "https://www.inaturalist.org/observations/35880405",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/56636233/large.jpeg",
+      "sha256": "0e382e47029950b3537197bf08faa2599ed11fc5030f039d55b80e166a14a235",
+      "full": "ca42c3e0ee7d349d23bc1e0ff40b713111a61fcd8d4fe1acc87f982359680355",
+      "thumb": "0aaa82823bced45ea1b09227491ba507790afd3b4b53ec3f309b6af35e928a8e",
+      "phash": "708080e717fff7ff",
+      "license": "cc-by",
+      "credit": "carnifex",
+      "recordLicense": "cc0",
+      "observer": "carnifex",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 321933,
+      "col": "6DY5G",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Ectopsocidae",
+        "genus": "Ectopsocus",
+        "species": "Ectopsocus petersi"
+      },
+      "features": [
+        "stage:adult",
+        "wing:membrane",
+        "antenna:long"
+      ],
+      "notes": "墙面，膜翅有暗点，两条长丝状触角弯曲。"
+    },
+    {
+      "case": "B348",
+      "group": "partial",
+      "photo": 187183903,
+      "observation": 110918383,
+      "source": "https://www.inaturalist.org/observations/110918383",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/187183903/large.jpg",
+      "sha256": "fc71a9bc5746bbc43534d48a3f11ff88931ed8a98640745581ad646748ee9aea",
+      "full": "765637e8b8be809a85f8532ba5c3c7648220d80bd312fde606430862ac66ea78",
+      "thumb": "39eba28ac195390bbe24a88018f85940938620d748aa4f226d097fd89813d6f9",
+      "phash": "b1f0b88dc3e0e9e9",
+      "license": "cc-by",
+      "credit": "evangrimes",
+      "recordLicense": "cc-by",
+      "observer": "evangrimes",
+      "checked": "2026-12-27T16:05:46+00:00",
+      "stageAnnotation": 2,
+      "taxon": 516750,
+      "col": "6Q9NZ",
+      "expected": {
+        "order": "Psocodea",
+        "family": "Myopsocidae",
+        "genus": "Lichenomima",
+        "species": "Lichenomima lugens"
+      },
+      "features": [
+        "stage:adult",
+        "antenna:long"
+      ],
+      "notes": "树皮背景，深褐斑驳长翅及一条长丝状触角。"
+    },
+    {
+      "case": "B350",
+      "group": "uncertain_stage",
+      "photo": 174009719,
+      "observation": 103891908,
+      "source": "https://www.inaturalist.org/observations/103891908",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/174009719/large.jpeg",
+      "sha256": "44250db50ebc9632ea39e349341a93f80fca90b5dce8cb0a374247b8b4cf5d3b",
+      "full": "b7fdc61c6ea71c2ec63fb4b3406b8292d45bada7b45cddc9369839d64685fd81",
+      "thumb": "d6bb49679f1efa7bcd14303cd2028d308c43d87de2ba13e23c341252698ec0a9",
+      "phash": "ffa6dfd8c0500200",
+      "license": "cc-by",
+      "credit": "Noa",
+      "recordLicense": "cc-by",
+      "observer": "aminoa",
+      "checked": "2026-12-27T15:28:39+00:00",
+      "stageAnnotation": 2,
+      "taxon": 55122,
+      "col": "39LPH",
+      "expected": {
+        "order": "Mantodea",
+        "family": "Empusidae",
+        "genus": "Empusa",
+        "species": "Empusa pennata"
+      },
+      "features": [
+        "stage:unknown",
+        "neck:long",
+        "foreleg:grasp"
+      ],
+      "notes": "长前胸，前足折叠且有刺，腹部翘起，虫态不明。"
+    },
+    {
+      "case": "B352",
+      "group": "partial",
+      "photo": 8975522,
+      "observation": 7005027,
+      "source": "https://www.inaturalist.org/observations/7005027",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/8975522/large.jpeg",
+      "sha256": "2a06262811cd2e09f7a7be3f7a6bf2730bf2ec62684a3d9670909d47b696e29e",
+      "full": "d40fe353834710c59dd61b8adf02533da548093ec8de42bce0cf708238f13500",
+      "thumb": "6bd4f1ea0f226e841f52882ee54e673b0ffca912ff6fe56cc8196296e9a4d667",
+      "phash": "bdfde9e161c1e264",
+      "license": "cc0",
+      "credit": "iNaturalist observation by @vijaybarve",
+      "recordLicense": "cc0",
+      "observer": "vijaybarve",
+      "checked": "2026-12-27T15:16:29+00:00",
+      "stageAnnotation": 2,
+      "taxon": 1102675,
+      "col": "6YS5M",
+      "expected": {
+        "order": "Lepidoptera",
+        "family": "Nymphalidae",
+        "genus": "Smerina",
+        "species": "Smerina manoro"
+      },
+      "features": [
+        "stage:adult",
+        "pairs:two"
+      ],
+      "notes": "远景可辨两对宽大橙色黑缘翅，无法直接确认鳞片。"
+    }
+  ],
+  "controls": [
+    {
+      "case": "empty_observation",
+      "features": [],
+      "expectInvalid": false
+    },
+    {
+      "case": "unknown_stage",
+      "features": [
+        "stage:unknown",
+        "eyes:large",
+        "antenna:short"
+      ],
+      "expectInvalid": false
+    },
+    {
+      "case": "missing_stage",
+      "features": [
+        "foreleg:grasp",
+        "neck:long"
+      ],
+      "expectInvalid": false
+    },
+    {
+      "case": "unknown_species_no_features",
+      "features": [
+        "stage:adult"
+      ],
+      "expectInvalid": false
+    },
+    {
+      "case": "unrecognized_character",
+      "features": [
+        "stage:adult",
+        "texture:wrong"
+      ],
+      "expectInvalid": true
+    },
+    {
+      "case": "unrecognized_state",
+      "features": [
+        "stage:adult",
+        "wing:impossible"
+      ],
+      "expectInvalid": true
+    },
+    {
+      "case": "contradictory_wing",
+      "features": [
+        "stage:adult",
+        "wing:covers",
+        "wing:membrane"
+      ],
+      "expectInvalid": true
+    },
+    {
+      "case": "incompatible_stages",
+      "features": [
+        "stage:immature",
+        "stage:adult"
+      ],
+      "expectInvalid": true
+    },
+    {
+      "case": "adult_with_larval_character",
+      "features": [
+        "stage:adult",
+        "prolegs:present"
+      ],
+      "expectInvalid": true
+    },
+    {
+      "case": "repeated_character",
+      "features": [
+        "stage:adult",
+        "eyes:large",
+        "eyes:large"
+      ],
+      "expectInvalid": false
+    },
+    {
+      "case": "background_only",
+      "features": [
+        "stage:adult",
+        "habit:plant"
+      ],
+      "expectInvalid": false
+    },
+    {
+      "case": "larval_reading_only",
+      "features": [
+        "stage:immature",
+        "prolegs:present"
+      ],
+      "expectInvalid": false
+    }
+  ]
+}

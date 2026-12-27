@@ -19,6 +19,42 @@
       "title": "UF/IFAS · Popillia japonica",
       "url": "https://ask.ifas.ufl.edu/publication/IN630",
       "section": "Life cycle, larval instars and pupation"
+    },
+    "harmoniaSeason": {
+      "title": "Seasonal variation in elytral colour polymorphism in Harmonia axyridis (the ladybird beetle): the role of non-random mating",
+      "url": "https://www.nature.com/articles/hdy1992129",
+      "section": "Abstract · local population, mark–recapture results"
+    },
+    "harmoniaPlasticity": {
+      "title": "Melanic through nature or nurture: genetic polymorphism and phenotypic plasticity in Harmonia axyridis",
+      "url": "https://doi.org/10.1111/j.1420-9101.2010.02043.x",
+      "section": "Results and discussion · f. succinea, elytral pattern"
+    },
+    "harmoniaPupa": {
+      "title": "Aspartate-β-alanine-NBAD pathway regulates pupal melanin pigmentation plasticity of ladybird Harmonia axyridis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33063466/",
+      "section": "Abstract · temperature and pupal pigmentation"
+    },
+    "pronuba": {
+      "title": "Oregon State University Extension · Winter cutworm, EM 9139",
+      "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EM9139.pdf",
+      "section": "Life cycle and identification, figures 1–3",
+      "checked_at": "2026-12-27T16:06:16+00:00",
+      "verification": "text-reviewed"
+    },
+    "acuta": {
+      "title": "University of Florida IFAS · Rice bug, EENY614",
+      "url": "https://ask.ifas.ufl.edu/publication/IN1067",
+      "section": "Introduction, Eggs, Nymphs and Adults",
+      "checked_at": "2026-12-27T16:06:16+00:00",
+      "verification": "text-reviewed"
+    },
+    "albopictus": {
+      "title": "CDC · Life cycle of Aedes mosquitoes",
+      "url": "https://www.cdc.gov/mosquitoes/about/life-cycle-of-Aedes-mosquitoes.html",
+      "section": "Life cycle of Ae. aegypti and Ae. albopictus, Eggs through Adult",
+      "checked_at": "2026-12-27T16:06:16+00:00",
+      "verification": "text-reviewed"
     }
   },
   "silverfish": {
@@ -131,6 +167,36 @@
           "zh-CN": "依次经历四个幼虫龄期，第四龄结束后化蛹。",
           "en": "Four larval instars precede pupation."
         }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "harmoniaSeason"
+        ],
+        "summary": {
+          "zh-CN": "一项野外标记重捕研究中，非黑化型在当地种群中的比例从春季到夏季升高。群体比例的变化不能说明同一个体随季节变色。",
+          "en": "In one marked population the share of non-melanic adults rose from spring to summer. This population trend does not demonstrate that an individual changes colour with the seasons."
+        }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "harmoniaPlasticity"
+        ],
+        "summary": {
+          "zh-CN": "在 succinea 型中，发育期较冷可使成虫鞘翅的黑色区域增大。不能仅凭斑纹确定季节或产地。",
+          "en": "In the succinea form, cooler development can increase the dark area of adult wing covers. Markings alone cannot establish season or origin."
+        }
+      },
+      {
+        "stage": "pupa",
+        "sources": [
+          "harmoniaPupa"
+        ],
+        "summary": {
+          "zh-CN": "蛹的斑纹也存在个体差异。研究发现发育温度能影响蛹的黑色斑块面积。这里的照片没有对应的温度记录。",
+          "en": "Pupal markings also vary. A study linked developmental temperature to the extent of dark patches on pupae. These collection photos have no matching temperature series."
+        }
       }
     ],
     "inat:81923": [
@@ -155,6 +221,112 @@
           "zh-CN": "三个幼虫龄期，幼虫生活在水中。",
           "en": "The aquatic larval stage contains three instars."
         }
+      }
+    ],
+    "inat:81687": [
+      {
+        "stage": "egg",
+        "summary": {
+          "zh-CN": "卵常排成平铺的一片。",
+          "en": "The eggs form a flat cluster."
+        },
+        "sources": [
+          "pronuba"
+        ]
+      },
+      {
+        "stage": "larva",
+        "summary": {
+          "zh-CN": "幼虫体表较光滑。观察晚龄幼虫时可比较头部、背面和体侧的纹路。",
+          "en": "Older larvae have a smooth body. Compare markings on the head, back and sides."
+        },
+        "sources": [
+          "pronuba"
+        ]
+      },
+      {
+        "stage": "pupa",
+        "summary": {
+          "zh-CN": "仅据蛹的外观很难与近缘种区分。",
+          "en": "Related species can be hard to distinguish at the pupal stage."
+        },
+        "sources": [
+          "pronuba"
+        ]
+      },
+      {
+        "stage": "adult",
+        "summary": {
+          "zh-CN": "前翅颜色多变。飞行时可见黄至橙色的后翅和近外缘的深带。",
+          "en": "In flight, look for a dark band near the edge of the yellow or orange hindwing. Forewing colour varies."
+        },
+        "sources": [
+          "pronuba"
+        ]
+      }
+    ],
+    "inat:145554": [
+      {
+        "stage": "egg",
+        "summary": {
+          "zh-CN": "雌虫分泌黏性物质将卵固定在叶片上。",
+          "en": "A secretion from the female attaches the eggs to a leaf."
+        },
+        "sources": [
+          "acuta"
+        ]
+      },
+      {
+        "stage": "nymph",
+        "summary": {
+          "zh-CN": "若虫的翅芽随蜕皮逐渐增大，尚无发达的飞行翅。",
+          "en": "Wing pads enlarge across moults. The nymph lacks developed flight wings."
+        },
+        "sources": [
+          "acuta"
+        ]
+      },
+      {
+        "stage": "adult",
+        "summary": {
+          "zh-CN": "成虫和若虫都可用刺吸式口器取食发育中的稻粒。",
+          "en": "Both stages can feed on developing rice grains with piercing mouthparts."
+        },
+        "sources": [
+          "acuta"
+        ]
+      }
+    ],
+    "inat:62984": [
+      {
+        "stage": "larva",
+        "summary": {
+          "zh-CN": "幼虫在水中活动，身体可明显扭动。",
+          "en": "The aquatic larva moves with a wriggling motion."
+        },
+        "sources": [
+          "albopictus"
+        ]
+      },
+      {
+        "stage": "pupa",
+        "summary": {
+          "zh-CN": "蛹仍生活在水中，此期停止摄食。",
+          "en": "The pupa remains aquatic and does not feed."
+        },
+        "sources": [
+          "albopictus"
+        ]
+      },
+      {
+        "stage": "adult",
+        "summary": {
+          "zh-CN": "成虫由蛹羽化，离开水面飞行。",
+          "en": "The emerging adult leaves the water by flight."
+        },
+        "sources": [
+          "albopictus"
+        ]
       }
     ]
   },
@@ -244,12 +416,6 @@
       "sha256": "7d937fe2cfa0b9d379fc1faaff0a3de0b9a66aa866a066805bae7f761670de9e"
     },
     {
-      "taxon_id": "inat:67760",
-      "media_id": "med:146417702",
-      "stage": "egg",
-      "sha256": "ea3e036c720e29e44d6d0f3c3f67f2afced90fe166826cff18c738586950a925"
-    },
-    {
       "taxon_id": "inat:81923",
       "media_id": "med:219745011",
       "stage": "egg",
@@ -290,6 +456,76 @@
       "media_id": "med:465310060",
       "stage": "adult",
       "sha256": "a76b0ca8de5056f78dcef593c38c1e6f95c185e171ac8b1a4f77888f05635598"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "life.pronuba",
+      "taxon_id": "inat:81687",
+      "scientific_name": "Noctua pronuba",
+      "sources": [
+        "pronuba"
+      ],
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "metamorphosis": "complete",
+      "summary": {
+        "zh-CN": "幼虫随龄期增长而变色，化蛹后羽化为前翅斑纹多变的蛾。",
+        "en": "Larval colour changes during growth. The pupa gives rise to a moth with variable forewing markings."
+      },
+      "limit": {
+        "zh-CN": "资料来自北美太平洋西北部。不同地点的越冬时间仍有不确定性。",
+        "en": "This account concerns the Pacific Northwest of North America. Local overwintering schedules remain uncertain."
+      }
+    },
+    {
+      "id": "life.acuta",
+      "taxon_id": "inat:145554",
+      "scientific_name": "Leptocorisa acuta",
+      "sources": [
+        "acuta"
+      ],
+      "stages": [
+        "egg",
+        "nymph",
+        "adult"
+      ],
+      "metamorphosis": "incomplete",
+      "summary": {
+        "zh-CN": "卵孵出若虫。若虫经五个龄期发育为成虫，没有蛹期。",
+        "en": "The egg hatches into a nymph. Five nymphal instars precede the adult, with no pupal stage."
+      },
+      "limit": {
+        "zh-CN": "各龄外形相似。照片中的体长缺少共同尺度，不能据此判断具体龄期。",
+        "en": "Instars look similar. Body length in photographs without a shared scale cannot establish the instar."
+      }
+    },
+    {
+      "id": "life.albopictus",
+      "taxon_id": "inat:62984",
+      "scientific_name": "Aedes albopictus",
+      "sources": [
+        "albopictus"
+      ],
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "metamorphosis": "complete",
+      "summary": {
+        "zh-CN": "幼虫和蛹在水中生活。成虫羽化后能够飞行。",
+        "en": "The larva and pupa are aquatic. The adult emerges with functional wings."
+      },
+      "limit": {
+        "zh-CN": "该资料同时讨论白纹伊蚊和埃及伊蚊。共同的发育顺序无法区分两种蚊。",
+        "en": "The source describes both Aedes albopictus and Aedes aegypti. Their shared sequence cannot distinguish the species."
+      }
     }
   ]
 }

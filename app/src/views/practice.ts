@@ -1,3 +1,4 @@
+import frozen from '../../../data/review/transfer-v1.json';
 import { customPractice } from './custom';
 import { t, orderLabel } from '../core/i18n';
 import { getDataset, getMedia } from '../core/store';
@@ -59,7 +60,12 @@ export function renderPractice(root: HTMLElement){
   root.append(head,tabs,frame);
   verifiedData<Bank>('practice').then(data=>{
     if(!frame.isConnected)return;
-    const items=data.items.filter(q=>(!mode||q.mode===mode) && (!fixed||(q.split==='train' && q.mediaIds.includes(fixed))) && q.mediaIds.every(id=>!!getMedia(id)));
+    const reserved=new Set(frozen.map(row=>row.item.id));
+    if(kind==='transfer'){
+      root.insertBefore(el('p',tr('本组冻结了五条不同观察，每个知识点只出现一次。已见记录会跳过，小样本不能证明掌握程度。',
+        'Five frozen observations, one per concept. Seen records are skipped. This small set cannot establish mastery.'),'muted'),frame);
+    }
+    const items=data.items.filter(q=>(kind!=='transfer'||reserved.has(q.id)) && (!mode||q.mode===mode) && (!fixed||(q.split==='train' && q.mediaIds.includes(fixed))) && q.mediaIds.every(id=>!!getMedia(id)));
     const linked = shuffle(items.filter(i=>i.mode==='discovery'));
     let index=0;
     function next(previous?:string){

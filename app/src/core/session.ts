@@ -1,3 +1,4 @@
+import { evidenceTasks } from './evidence';
 import { topology, evolutionaryTasks } from './phylogeny';
 import { cycleTasks, selectCycles, type Development } from './cycles';
 import type { Dataset, Media, TaxonomyNode } from './types';
@@ -49,7 +50,15 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
   const wants=(mode:string)=>c.topic==='mixed'||mode===c.topic;
   const last=getProgress().quizAnswers, scores=learningSummary().byTrait;
   const heldOut=new Set(bank.items.filter(q=>q.split==='test').flatMap(q=>q.observationIds));
+  for(const item of ds.quizzes.filter(q=>q.split==='test')){
+    for(const id of item.media_ids){
+      const m=photos.get(id);
+      if(m)heldOut.add(m.source_record_id);
+    }
+  }
   function add(q:Task) {
+    // "Unseen" filters the training pool. It never unlocks the transfer bank.
+    if(q.split!=='train'||q.observationIds.some(id=>heldOut.has(id)))return;
     if(!wants(q.mode)||!q.taxa.length||!q.taxa.every(id=>chosen.has(id)))return;
     if(c.format==='sequence'&&!q.sequence)return;
     if(c.stage&&q.mode!=='cycle'&&(!q.mediaIds.length||q.mediaIds.some(id=>photos.get(id)?.life_stage!==c.stage)))return;
@@ -57,7 +66,6 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
     const score=scores[q.trait];
     if(c.review==='weak'&&(!score||score.correct/score.answered>=0.75))return;
     if(c.unseen&&(!q.mediaIds.length||!isUnseen(q)))return;
-    if(!c.unseen&&!last[q.id]&&q.observationIds.some(id=>heldOut.has(id)))return;
     if(c.format==='typed'&&!q.typed)return;
     if(c.format==='choice'&&q.typed)return;
     if(!q.typed&&q.options.length<2)return;
@@ -67,6 +75,7 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
     const subjects=new Map([...chosen].map(id=>[paths.get(id)!.get('order')!.name,id]));
     evolutionaryTasks(ds.taxonomy,c,subjects,add);
   }
+  if(wants('evidence'))evidenceTasks(ds,bank,c.level==='advanced',add);
   if(wants('cycle')||wants('stage'))cycleTasks(development,c,add);
   const names=new Map<string,TaxonomyNode>();
   for(const id of chosen){

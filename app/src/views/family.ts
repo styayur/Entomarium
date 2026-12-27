@@ -70,7 +70,7 @@ export function renderFamily(root:HTMLElement) {
       const taxon=taxonomy.nodes.find(n=>n.rank==='family' && n.name===answer.family)!;
       const link=el('a',answer.family+' →');
       link.href='#/tree?taxon='+encodeURIComponent(taxon.id);
-      outcome.append(el('p',tr('两种代表型中的科级候选，中等置信。请复查其他结构。','Tentative match within this pair. Moderate confidence. Check other structures.')),link,el('p',t(answer.features)));
+      outcome.append(el('p',tr('仅在这两个代表型内暂列为候选。其他科仍有可能，请复查其余结构。','Tentative match within this pair. Other families remain possible. Check additional structures.')),link,el('p',t(answer.features)));
     } else {
       outcome.append(el('strong',key.order),el('p',tr('信息不足，停在目级。两种形态都不能排除，也可能属于其他科。','Retain the order. Both forms and other families remain possible.')));
     }

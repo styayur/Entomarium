@@ -230,3 +230,6 @@ summary { cursor: pointer; color: var(--accent); }
   .brand b { font-size: 1.1rem; }
   .seg button { padding-inline: 9px; }
 }
+
+.key-entry {display:block;color:var(--ink-soft);margin-bottom:1rem}
+.key-picker {font:inherit;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:.65rem;max-width:100%;border-radius:4px}

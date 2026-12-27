@@ -61,11 +61,16 @@ def occurrences(session, name, smithsonian=False):
             yield row
 
 
-def align(session, taxon):
+def catalogue(session):
     source = json.loads((config.RELEASE_TAXA / "col-source.json").read_bytes())
     registry = session.get("https://api.gbif.org/v1/dataset/" + source["dataset"]).json()
     intake.require(registry["doi"] == source["doi"] and registry["key"] == source["dataset"]
                    and canonical(registry["license"]) == source["license"], "catalogue version or licence changed")
+    return source
+
+
+def align(session, taxon, source=None):
+    source = source or catalogue(session)
     params = {"scientificName": taxon["name"], "checklistKey": source["dataset"], "rank": "SPECIES",
               "class": "Insecta", "verbose": "true"}
     url = source["source"] + "?" + urlencode(params)

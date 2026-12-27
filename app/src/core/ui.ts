@@ -33,7 +33,18 @@ export function openModal(content: HTMLElement, opts: { title?: string; wide?: b
   close.focus();
 }
 
-function onKey(e: KeyboardEvent) { if (e.key === 'Escape') closeModal(); }
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeModal();
+  if (e.key !== 'Tab' || !scrim) return;
+  const stops = Array.from(scrim.querySelectorAll<HTMLElement>(
+    'a[href],button,input,select,textarea,summary,[tabindex]'))
+    .filter(el=>el.tabIndex>=0 && !el.matches(':disabled') && el.getClientRects().length);
+  const end = e.shiftKey ? stops[0] : stops.at(-1);
+  if (end && (document.activeElement===end || !scrim.contains(document.activeElement))) {
+    e.preventDefault();
+    (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+  }
+}
 
 export function closeModal() {
   if (scrim) {

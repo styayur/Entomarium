@@ -1,0 +1,388 @@
+{
+  "review": "Independent AI reading of cached source extracts. SHA-256 and retrieval dates identify the original HTTP responses as recorded in the local source log. Character-to-reference checks only, not a lookup table for inference or a redetermination of specimens.",
+  "sources": {
+    "lep": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/",
+      "sha256": "fd6b42ba06fc35059b3abe7dd05035482125862050623136323b840970487f33",
+      "checked": "2026-12-27"
+    },
+    "leg": {
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/legs/",
+      "sha256": "62a295c95e1bc11b9280da33698d863dd48e0914c7372a74dce6d8f3a102df94",
+      "checked": "2026-12-27"
+    },
+    "hym": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/",
+      "sha256": "b999a09bbdb1017dbb42bb4834f44919af2f49c5252445c9382f7043408f4ea9",
+      "checked": "2026-12-27"
+    },
+    "col06": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/",
+      "sha256": "990033dd77ad6d293e9926810292ff839de01d952213f5dc511b61e83b13924b",
+      "checked": "2026-12-27"
+    },
+    "dip": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/",
+      "sha256": "e2899e652f959e241b02d023111486e55523f104cc968d462d95d2036e2e5b75",
+      "checked": "2026-12-27"
+    },
+    "odo": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/",
+      "sha256": "176cc70a493120450e19f73dd3414b2a600ee6e2f0bfd7b90515c14defe29528",
+      "checked": "2026-12-27"
+    },
+    "drag": {
+      "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-dragonflies-and-damselflies-look-like/",
+      "sha256": "ec270452df50130aae519c41825fc8e5daf7c548ffbef5ab332a0f5c1bb29665",
+      "checked": "2026-12-27"
+    },
+    "ort": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/",
+      "sha256": "851a15e67755745cf68bda80f00a1770b1ba4f363248a3367e77300ba116fb70",
+      "checked": "2026-12-27"
+    },
+    "hem": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/",
+      "sha256": "196225559c97741eafc63307f2fd289024326fee23b20980e72b4af359c9afac",
+      "checked": "2026-12-27"
+    },
+    "mant06": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-mantodea/",
+      "sha256": "dcffe65df139471768abd6807d6a05b134ac20b36689022440fd294ebbd871c5",
+      "checked": "2026-12-27"
+    },
+    "blad06": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-blattodea/",
+      "sha256": "093ba841be5aaeb8e00cac7a97813bb388769a4c75248a262ab1e30de35bc0b7",
+      "checked": "2026-12-27"
+    },
+    "ter06": {
+      "url": "https://ask.ifas.ufl.edu/publication/IN278",
+      "sha256": "9d5d02928141eefe4773a8748ff0aacd80506648674d47b07ff531a69c38a868",
+      "checked": "2026-12-27"
+    },
+    "phas06": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-phasmatodea/",
+      "sha256": "495bb140b798284ac9b4ccaee50ac2effe0ad480af87505a4668eba08fe64c2a",
+      "checked": "2026-12-27"
+    },
+    "stick06": {
+      "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-stick-insects-look-like/",
+      "sha256": "622f093ed1b646f6126c167beb9ca99e25200a17ed60e09003d37e1671899790",
+      "checked": "2026-12-27"
+    },
+    "neu": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/",
+      "sha256": "0201c948bc3c05532e02bb4eb12d1db3a678b3a999a0122287997393956f0c0f",
+      "checked": "2026-12-27"
+    },
+    "lions06": {
+      "url": "https://ento.csiro.au/education/insects/neuroptera.html",
+      "sha256": "0ee6bfed684ba6eeab8767d8431733d36cad213319d7749a0a4178df73eef1ae",
+      "checked": "2026-12-27"
+    },
+    "ear06": {
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-dermaptera/",
+      "sha256": "f1d6f82855466a58906cc6cfd11e97c1d0f71883ea4b57a83d5d9f5277485f64",
+      "checked": "2026-12-27"
+    }
+  },
+  "claims": {
+    "claim.order.lepidoptera.scales": {
+      "sources": [
+        "lep"
+      ],
+      "states": [
+        "surface:scales",
+        "pairs:two"
+      ],
+      "note": "典型成虫前后翅多有鳞片。不能片面从花纹推导鳞片。"
+    },
+    "claim.order.lepidoptera.proboscis": {
+      "sources": [
+        "lep"
+      ],
+      "states": [
+        "mouth:coil"
+      ],
+      "note": "限具发达喙的静息成虫。"
+    },
+    "claim.order.lepidoptera.prolegs": {
+      "sources": [
+        "lep",
+        "leg"
+      ],
+      "states": [
+        "prolegs:present"
+      ],
+      "note": "幼虫腹足只给出阅读线索。"
+    },
+    "claim.order.hymenoptera.hamuli": {
+      "sources": [
+        "hym"
+      ],
+      "states": [
+        "wing:membrane",
+        "coupling:hooks",
+        "pairs:two",
+        "stigma:triangular"
+      ],
+      "note": "有翅型前后翅膜质，后翅前缘可具翅钩。三角形翅痣只见于部分类型。"
+    },
+    "claim.order.hymenoptera.mouthparts": {
+      "sources": [
+        "hym"
+      ],
+      "states": [
+        "mouth:chew"
+      ],
+      "note": "成虫口器存在变化，尤其蜜蜂。"
+    },
+    "claim.order.hymenoptera.waist": {
+      "sources": [
+        "hym"
+      ],
+      "states": [
+        "body:waist"
+      ],
+      "note": "仅适用细腰型，不可反推所有膜翅目。"
+    },
+    "claim.order.coleoptera.elytra": {
+      "sources": [
+        "col06"
+      ],
+      "states": [
+        "wing:covers"
+      ],
+      "note": "前翅作保护盖，在典型型背部沿中线相接。"
+    },
+    "claim.order.coleoptera.mouthparts": {
+      "sources": [
+        "col06"
+      ],
+      "states": [
+        "mouth:chew"
+      ],
+      "note": "成虫有咀嚼口器，观察需能见上颚。"
+    },
+    "claim.order.diptera.halteres": {
+      "sources": [
+        "dip"
+      ],
+      "states": [
+        "wing:membrane",
+        "pairs:one"
+      ],
+      "note": "有翅成虫前翅膜质，后翅为平衡棒，仅见一对翅仍不够。"
+    },
+    "claim.order.diptera.mouthparts": {
+      "sources": [
+        "dip"
+      ],
+      "states": [
+        "mouth:sponge"
+      ],
+      "note": "舐吸仅限部分类型。"
+    },
+    "claim.order.diptera.development": {
+      "sources": [
+        "dip"
+      ],
+      "states": [
+        "thoracicLegs:absent"
+      ],
+      "note": "无分节胸足仅适用于幼虫。"
+    },
+    "claim.order.odonata.eyes": {
+      "sources": [
+        "odo"
+      ],
+      "states": [
+        "wing:membrane",
+        "veins:net",
+        "eyes:large",
+        "antenna:short",
+        "pairs:two",
+        "stigma:rectangular"
+      ],
+      "note": "成虫有大复眼、短刚毛状触角、两对膜翅及许多横脉。翅痣需可见。"
+    },
+    "claim.order.odonata.feeding": {
+      "sources": [
+        "drag"
+      ],
+      "states": [
+        "mouth:chew",
+        "habit:predator"
+      ],
+      "note": "口器和捕食行为分别观察。"
+    },
+    "claim.order.odonata.development": {
+      "sources": [
+        "odo"
+      ],
+      "states": [
+        "immatureHabit:aquatic"
+      ],
+      "note": "水生未成虫，只作阅读参考，水生并不专属。"
+    },
+    "claim.order.orthoptera.hindleg": {
+      "sources": [
+        "ort"
+      ],
+      "states": [
+        "hindleg:jump",
+        "wing:leather",
+        "covers:parallel"
+      ],
+      "note": "可支持后足股节膨大、典型前翅革质狭长且两侧平行。不保证能看到翅脉。"
+    },
+    "claim.order.hemiptera.beak": {
+      "sources": [
+        "hem"
+      ],
+      "states": [
+        "mouth:pierce"
+      ],
+      "note": "异翅类成虫头前有分节喙，需实际看清分节。"
+    },
+    "claim.order.hemiptera.hemelytra": {
+      "sources": [
+        "hem"
+      ],
+      "states": [
+        "wing:half",
+        "covers:cross",
+        "scutellum:triangle"
+      ],
+      "note": "限典型有翅异翅类，基部前翅革质、端部膜质，静息翅交叉。"
+    },
+    "claim.order.mantodea.forelegs": {
+      "sources": [
+        "mant06"
+      ],
+      "states": [
+        "foreleg:grasp",
+        "eyes:triangle"
+      ],
+      "note": "带刺捕捉足和三角头，静图不能证实头部活动性。"
+    },
+    "claim.order.mantodea.prothorax": {
+      "sources": [
+        "mant06"
+      ],
+      "states": [
+        "neck:long"
+      ],
+      "note": "延长的是前胸，比例随类群而异。"
+    },
+    "claim.order.mantodea.feeding": {
+      "sources": [
+        "mant06"
+      ],
+      "states": [
+        "habit:predator"
+      ],
+      "note": "捕食需行为证据。"
+    },
+    "claim.order.blattodea.shield": {
+      "sources": [
+        "blad06"
+      ],
+      "states": [
+        "body:shield",
+        "cerci:short",
+        "pronotum:oval"
+      ],
+      "note": "盾状前胸背板遮头和短分节尾须限典型蜚蠊型。"
+    },
+    "claim.order.blattodea.antennae": {
+      "sources": [
+        "blad06"
+      ],
+      "states": [
+        "antenna:long"
+      ],
+      "note": "细长丝状触角限典型蜚蠊型。"
+    },
+    "claim.order.blattodea.termites": {
+      "sources": [
+        "ter06"
+      ],
+      "states": [
+        "antenna:beaded"
+      ],
+      "note": "念珠状触角限白蚁型。"
+    },
+    "claim.order.phasmatodea.form": {
+      "sources": [
+        "phas06",
+        "stick06"
+      ],
+      "states": [
+        "body:twig",
+        "body:leaf"
+      ],
+      "note": "枝条或叶片状只说明外形相似。"
+    },
+    "claim.order.phasmatodea.feeding": {
+      "sources": [
+        "stick06"
+      ],
+      "states": [
+        "habit:plant"
+      ],
+      "note": "记录取食叶片，停在植物上不够。"
+    },
+    "claim.order.neuroptera.venation": {
+      "sources": [
+        "neu"
+      ],
+      "states": [
+        "wing:membrane",
+        "veins:costal",
+        "pairs:two",
+        "veins:net"
+      ],
+      "note": "典型翅有两对，膜质，前缘横脉较密。"
+    },
+    "claim.order.neuroptera.antennae": {
+      "sources": [
+        "lions06"
+      ],
+      "states": [
+        "antenna:long",
+        "antenna:club",
+        "eyes:large"
+      ],
+      "note": "长丝状触角可以呈棒状，大眼也可见。"
+    },
+    "claim.order.neuroptera.feeding": {
+      "sources": [
+        "neu"
+      ],
+      "states": [
+        "immatureHabit:predator"
+      ],
+      "note": "限有捕食行为的幼虫。"
+    },
+    "claim.order.dermaptera.forceps": {
+      "sources": [
+        "ear06"
+      ],
+      "states": [
+        "tail:pincers"
+      ],
+      "note": "腹端一对尾钳，次生退化情形另论。"
+    },
+    "claim.order.dermaptera.forewings": {
+      "sources": [
+        "ear06"
+      ],
+      "states": [
+        "covers:short"
+      ],
+      "note": "有翅代表型具短、增厚的革质前翅。"
+    }
+  }
+}

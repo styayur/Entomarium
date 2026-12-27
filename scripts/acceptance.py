@@ -88,6 +88,22 @@ def main() -> int:
     phylogeny = load(api, 'phylogeny.json')
     check("api.phylogeny", phylogeny == dict(load(D, 'taxonomy.json')['phylogeny'], version=manifest['version']))
     resources = {'graph.json', 'edges.csv', 'nodes.jsonl', 'licenses.json', 'phylogeny.json'}
+    if tuple(map(int, manifest['version'].split('.')[:2])) >= (0, 10):
+        resources.add('occurrences.jsonld')
+        geo = load(D, 'geography.json')
+        records = {r['source']: r for r in geo['observations']}
+        projected = load(api, 'occurrences.jsonld')['@graph']
+        allowed = {'@id', '@type', 'occurrenceID', 'taxonID', 'scientificName', 'recordedBy',
+                   'basisOfRecord', 'license', 'continent', 'month', 'lifeStage', 'sex','identificationRemarks'}
+        check('api.occurrences', len(projected) == len(records) == len(geo['observations'])
+              and {p['@id'] for p in projected} == records.keys()
+              and all(set(p) <= allowed and p['@id'] == p['occurrenceID']
+                      and p['recordedBy'] == r['observer']
+                      and p['taxonID'] == 'https://www.inaturalist.org/taxa/' + r['taxon_id'][5:]
+                      and p['license'] == geo['licenses'][r['license']]['url']
+                      and p.get('month') == r['month']
+                      and p.get('continent') == geo['continents'].get(str(r['continent']), {}).get('name')
+                      for p in projected for r in [records[p['@id']]]))
     hashes = manifest['api']['checksums']
     check("api.inventory", set(hashes) == resources | {'index.json'} == {p.name for p in api.iterdir()}
           and all(sha256_file(api/name)==sha for name,sha in hashes.items())

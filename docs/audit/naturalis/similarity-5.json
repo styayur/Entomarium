@@ -1,0 +1,88 @@
+{
+  "media": 3086,
+  "pairs": 4760155,
+  "derivativeHashesVerified": 6172,
+  "control": "Same photo full vs thumbnail horizontal dHash distance",
+  "controlDistribution": {
+    "0": 2270,
+    "1": 610,
+    "2": 146,
+    "3": 42,
+    "4": 11,
+    "5": 6,
+    "8": 1
+  },
+  "controlAtSix": 3085,
+  "screening": "64 bit source average hash distance <= 8 or webp horizontal dHash distance <= 6 including reflected candidates. Requires visual review.",
+  "flags": [
+    {
+      "a": "med:460039432",
+      "b": "med:765273040",
+      "averageHashDistance": 48,
+      "differenceHashMin": 1,
+      "sameObservation": false
+    },
+    {
+      "a": "med:777767410",
+      "b": "med:300780838",
+      "averageHashDistance": 17,
+      "differenceHashMin": 5,
+      "sameObservation": false
+    },
+    {
+      "a": "med:777767410",
+      "b": "med:730660329",
+      "averageHashDistance": 25,
+      "differenceHashMin": 5,
+      "sameObservation": false
+    },
+    {
+      "a": "med:765033560",
+      "b": "med:765037518",
+      "averageHashDistance": 12,
+      "differenceHashMin": 6,
+      "sameObservation": false
+    },
+    {
+      "a": "med:777540188",
+      "b": "med:683094517",
+      "averageHashDistance": 18,
+      "differenceHashMin": 6,
+      "sameObservation": false
+    },
+    {
+      "a": "med:313279846",
+      "b": "med:332762925",
+      "averageHashDistance": 24,
+      "differenceHashMin": 6,
+      "sameObservation": false
+    },
+    {
+      "a": "med:460039432",
+      "b": "med:679807060",
+      "averageHashDistance": 44,
+      "differenceHashMin": 6,
+      "sameObservation": false
+    },
+    {
+      "a": "med:171543538",
+      "b": "med:289193991",
+      "averageHashDistance": 15,
+      "differenceHashMin": 6,
+      "sameObservation": false
+    }
+  ],
+  "review": {
+    "method": "AI visual comparison of all flagged pairs from full renditions; source records revisited for the only same-species pair.",
+    "resolved": 8,
+    "duplicates": 0,
+    "findings": [
+      "Different body plans, wing state and backgrounds in seven pairs.",
+      "Echinosoma wahlbergi, 415468260 vs 415469082: two different MRAC specimens. Different collectors, dates, mounting labels and antenna positions. Not two independent field populations."
+    ],
+    "records": [
+      "https://www.inaturalist.org/observations/415468260",
+      "https://www.inaturalist.org/observations/415469082"
+    ]
+  }
+}

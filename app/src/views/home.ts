@@ -14,7 +14,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const m = getMode();
   const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
   hero.innerHTML = `
-    <p class="kicker">Entomarium · v${ds.manifest.version} — Phylogeny</p>
+    <p class="kicker">Entomarium · v${ds.manifest.version} — Naturalis</p>
     <h1>${m === 'en' ? 'Identify a real insect specimen' : m === 'zh-CN' ? '观察一件昆虫标本' : '昆虫观察室 · Specimen study'}</h1>
     <p class="sub">${m === 'en' ? 'Inspect the wings, antennae and legs. Which order fits the evidence?' : '放大照片，观察翅、触角和足，再试着判断它属于哪个目。'}</p>`;
   const evolution=document.createElement('a');

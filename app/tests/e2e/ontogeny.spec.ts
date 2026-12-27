@@ -1,4 +1,16 @@
 import {test,expect} from '@playwright/test';
+test('published stages and duplicate observation warning stay separate',async({page})=>{
+  await page.goto('./#/ontogeny?observations=inat%3A48484');
+  await page.locator('[data-lang=en]').click();
+  await expect(page.locator('.cycle-evidence li')).toHaveCount(4);
+  const panes=page.locator('.cycle-view select');
+  await panes.nth(1).selectOption({index:0});
+  await expect(page.locator('.cycles > p[role=status]')).toContainText('Count it once');
+  await panes.nth(1).selectOption({index:1});
+  await expect(page.locator('.cycles > p[role=status]')).toBeEmpty();
+  await page.locator('.cycle-evidence a').filter({hasText:'Larva'}).click();
+  await expect(page.locator('[data-stage=larva]')).toHaveAttribute('aria-pressed','true');
+});
 test('independent life-stage views, cited notes and a scoped ordering exercise',async({page})=>{
   await page.goto('./#/ontogeny?taxon=inat:48484');
   await page.locator('[data-lang=en]').click();

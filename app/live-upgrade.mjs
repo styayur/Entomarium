@@ -1,5 +1,6 @@
 // Use a disposable anonymous Chromium profile across two actual deployments.
 import assert from 'node:assert/strict';
+import { populatePrevious, verifyPreserved } from './upgrade-state.mjs';
 import { chromium } from '@playwright/test';
 import { existsSync } from 'node:fs';
 const [url,profile,oldVersion,newVersion,signal]=process.argv.slice(2);
@@ -17,6 +18,9 @@ try {
   await page.locator('.quizcard .opt').first().click();
   await page.locator('.feedback').waitFor();
   assert.equal(await progress(),1);
+  const stored=oldVersion==='0.9.0'?await populatePrevious(page,url):null;
+  const answered=stored?2:1;
+  assert.equal(await progress(),answered);
   const before=await keys();
   console.log(JSON.stringify({stage:'ready',url,oldVersion,before}));
   while (!existsSync(signal)) await new Promise(done=>setTimeout(done,3000));
@@ -27,10 +31,13 @@ try {
   if (oldVersion === '0.1.0') await page.reload({waitUntil:'networkidle'});
   await page.waitForFunction(v=>document.querySelector('.kicker')?.textContent.includes(v),newVersion);
   await page.waitForLoadState('networkidle');
-  assert.equal(await progress(),1);
+  if(stored)await verifyPreserved(page,stored);
+  assert.equal(await progress(),answered);
   await context.setOffline(true);
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('.quizcard img')?.naturalWidth>0);
-  assert.equal(await progress(),1);
-  console.log(JSON.stringify({url,oldVersion,newVersion,before,after:await keys(),answered:1,offline:true,checked:new Date()}));
+  assert.equal(await progress(),answered);
+  if(stored)await verifyPreserved(page,stored);
+  console.log(JSON.stringify({url,oldVersion,newVersion,before,after:await keys(),answered,offline:true,checked:new Date(),
+    compared:stored?Object.keys(stored):['progress']}));
 } finally {await context.close()}
