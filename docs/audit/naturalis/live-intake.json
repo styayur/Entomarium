@@ -1,0 +1,72 @@
+{
+  "branchSHA": "14505c1314a15bfcc9d10b74ca9d2e1e25ef508a",
+  "start": "2026-12-27T14:23:24.434906+00:00",
+  "taxa": 390,
+  "observations": 684,
+  "photos": 857,
+  "recordDifferences": [
+    {
+      "kind": "photo",
+      "id": 777595664,
+      "fields": [
+        "sex"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777597793,
+      "fields": [
+        "sex",
+        "stage"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777753615,
+      "fields": [
+        "sex",
+        "stage"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777903091,
+      "fields": [
+        "sex"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777951842,
+      "fields": [
+        "stage"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777985210,
+      "fields": [
+        "sex",
+        "stage"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777984524,
+      "fields": [
+        "stage"
+      ]
+    },
+    {
+      "kind": "photo",
+      "id": 777984641,
+      "fields": [
+        "stage"
+      ]
+    }
+  ],
+  "rejected": [],
+  "bytesRechecked": false,
+  "updated": "2026-12-27T14:24:52.314921+00:00",
+  "complete": true
+}

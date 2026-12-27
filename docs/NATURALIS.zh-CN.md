@@ -50,3 +50,13 @@
 [桌面](audit/naturalis/desktop-2.json)及[移动视口](audit/naturalis/mobile-2.json)各测三次，Chromium 本地无节流，LCP 分别为 252–464 ms、268–332 ms，CLS 均为 0。最大交互事件时长 16 ms，仅为实验代理指标。未做真实设备或屏幕阅读器人工认证。[学习路径](audit/naturalis/walk-3.json)含九张本地截图摘要，保留原图许可，未将截图作为开放媒体重新发布。
 
 按 CI 工作流运行构建与单测，另在 app 目录运行 node naturalis-check.mjs 新目录名，生成浏览器路径及实际截图。复核变化后才能更新 data/review/corpus.lock.json。当前依赖安全告警见 [Pillow 公告](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)和 [Python 审计](audit/naturalis/python-audit.json)。未检出项目调用 ImageMath，审计没有列出修复版本。保留告警，不豁免。npm 审计未检出漏洞。
+
+### 补充复核 · 2026-12-27
+
+[第三批续采](audit/naturalis/collection-3.json)首轮有 19 个目连接中断，续采后 25 个目均有查询凭据。代理查看新增 23 张缩略图，15 张因遮挡、个体混杂或细节不足等原因暂缓，8 张排入大图复核。未计入本次冻结数据。累计三批 70 张候选，29 张入馆。
+
+[全库在线复查](audit/naturalis/live-intake.json)核对 390 条分类记录、684 条观察、857 个照片号。[受影响的引用](audit/naturalis/annotation-impact.json)仍限于先前 8 张图的性别或阶段标注，没有将新增注释追认为逐图确认。另用 774 份本地历史文件和 [83 份重新下载的 large 图](audit/naturalis/refetch.json)核验[全部来源文件](audit/naturalis/originals.json)的 SHA-256、尺寸和均值散列。未对所有文件做实时重下载。
+
+从根目录运行 python scripts/naturalis-similarity.py 可复现[补充实验](audit/naturalis/similarity.json)。1714 个 WebP 的散列与凭据一致。以同一照片的缩略版作正对照，857 对的水平差分散列汉明距离均不超过 5。全库 366796 对不同图号按原均值散列距离 ≤8 或补充差分散列距离 ≤6 筛查，差分法另测水平、垂直反射，均未命中。该对照仅测缩放压缩，无法给出不同裁切、连拍或同一次观察的独立性保证。
+
+[无障碍复验](audit/naturalis/accessibility.json)使用隔离安装的 axe-core 4.10.3，在 app 下执行 node naturalis-check.mjs 新目录名 本地axe.min.js路径。9 个 Chromium 场景首次发现 11 个行内链接只依赖颜色、1 个生态资料折叠控件受吸顶导航遮挡。第一轮样式修正后仍有 1 个目标受遮挡，增加滚动留白与控件间距后连续三轮未再报告违规。颜色对比和部分链接仍有工具无法判定的节点，需人工检查。第七轮三浏览器 [174 项复验](audit/naturalis/browsers.json)全部通过。[新截图摘要](audit/naturalis/walk-4.json)对应修复后页面，保留前次记录。

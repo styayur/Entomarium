@@ -1,0 +1,413 @@
+{
+  "queries": [
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47157&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:30:33+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47198&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:28:43+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47201&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:30:18+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47208&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:29:40+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47504&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:07:25+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47651&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:27:20+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47744&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:27:49+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47792&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:28:29+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47793&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:27:35+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47794&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:07:38+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47822&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:29:25+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=47864&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:07:53+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48011&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:08:06+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48112&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:28:04+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48301&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:25:24+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=48763&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:28:57+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=49369&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:25:39+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=56834&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:25:55+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=62164&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:26:10+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=81769&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:29:11+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83187&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:26:24+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83200&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:07:08+00:00",
+      "results": 0,
+      "staged": 0
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83201&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:26:40+00:00",
+      "results": 100,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83202&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:26:54+00:00",
+      "results": 74,
+      "staged": 1
+    },
+    {
+      "url": "https://api.inaturalist.org/v1/observations?taxon_id=83204&photos=true&license=cc0%2Ccc-by&photo_license=cc0%2Ccc-by&quality_grade=research&per_page=100&order_by=votes&page=3",
+      "checked": "2026-12-27T14:07:10+00:00",
+      "results": 0,
+      "staged": 0
+    }
+  ],
+  "queue": [
+    {
+      "photo": 105552761,
+      "observation": 65557911,
+      "taxon": 1153340,
+      "species": "Elenchus maorianus",
+      "decision": "hold",
+      "note": "host and possible parasite not separately resolved",
+      "checked": "2026-12-27T14:26:54+00:00",
+      "sha256": "1f56b78e0e8ad8568d8da56b2cb0986baad75109dbf8379b46bbcdb0aaba4254",
+      "query": "query-83202-3-1.json"
+    },
+    {
+      "photo": 12494678,
+      "observation": 9232190,
+      "taxon": 486504,
+      "species": "Lygaeus simulans",
+      "decision": "full_resolution_review",
+      "note": "dorsal colour pattern visible",
+      "checked": "2026-12-27T14:27:49+00:00",
+      "sha256": "71d7eec1cc0263cb88aa6459c5da7fcdb6ac27005a779512f62eef19c6d5c15a",
+      "query": "query-47744-3-1.json"
+    },
+    {
+      "photo": 140729661,
+      "observation": 85526376,
+      "taxon": 94095,
+      "species": "Andaeschna rufipes",
+      "decision": "full_resolution_review",
+      "note": "dorsal abdomen visible, check wing contrast",
+      "checked": "2026-12-27T14:28:29+00:00",
+      "sha256": "750f6fd242b642f59a415dfb3cf4306d1a28b271dde240db0003e6a3691edbfe",
+      "query": "query-47792-3-1.json"
+    },
+    {
+      "photo": 141058797,
+      "observation": 85708431,
+      "taxon": 223569,
+      "species": "Leucrocuta aphrodite",
+      "decision": "hold",
+      "note": "pale wings very small",
+      "checked": "2026-12-27T14:08:06+00:00",
+      "sha256": "97b2505435214678f03a500f40e0bcd57fea16034370eb163fcbf376dd539f88",
+      "query": "query-48011-3-1.json"
+    },
+    {
+      "photo": 143841973,
+      "observation": 87263666,
+      "taxon": 543183,
+      "species": "Epicauta leopardina",
+      "decision": "full_resolution_review",
+      "note": "clear dorsal view",
+      "checked": "2026-12-27T14:29:40+00:00",
+      "sha256": "8151e40e4f182b0bdb47870c9e671b49d269fe062b1cbeec4360a895a2c1f403",
+      "query": "query-47208-3-1.json"
+    },
+    {
+      "photo": 189476614,
+      "observation": 112186168,
+      "taxon": 60066,
+      "species": "Bittacus chlorostigma",
+      "decision": "hold",
+      "note": "foliage partly hides long legs",
+      "checked": "2026-12-27T14:25:39+00:00",
+      "sha256": "ddfd4e53e487fca5fb1eda28739a2483a6aebcb555a0ae411183985f9d89e2e3",
+      "query": "query-49369-3-1.json"
+    },
+    {
+      "photo": 200216039,
+      "observation": 118496430,
+      "taxon": 1098204,
+      "species": "Harraphidia laufferi",
+      "decision": "full_resolution_review",
+      "note": "long prothorax and wing visible",
+      "checked": "2026-12-27T14:07:38+00:00",
+      "sha256": "bfd403d939c50c9bb728082541159b4af5f6a55140720c47515ae6d31753640b",
+      "query": "query-47794-3-1.json"
+    },
+    {
+      "photo": 22546550,
+      "observation": 15095352,
+      "taxon": 244906,
+      "species": "Panchlora nivea",
+      "decision": "hold",
+      "note": "subject small with concentrated glare",
+      "checked": "2026-12-27T14:29:11+00:00",
+      "sha256": "c4d871c40f9a2a2e57b8c738939b81942bf405a16c1f470abcce3416a8244666",
+      "query": "query-81769-3-1.json"
+    },
+    {
+      "photo": 252170936,
+      "observation": 146647726,
+      "taxon": 261301,
+      "species": "Thermobia domestica",
+      "decision": "hold",
+      "note": "truncated abdomen and appendages",
+      "checked": "2026-12-27T14:25:24+00:00",
+      "sha256": "43235c3bae22c765bab1b6612eb6b786eca9b23ca34288ec37aec2e584a4f9ad",
+      "query": "query-48301-3-1.json"
+    },
+    {
+      "photo": 257905965,
+      "observation": 149651326,
+      "taxon": 1021899,
+      "species": "Prionoglaris stygia",
+      "decision": "full_resolution_review",
+      "note": "wing venation visible",
+      "checked": "2026-12-27T14:26:24+00:00",
+      "sha256": "12554906fc0a857d163889a8fb71699e6a7e13a9c7794895821d091e8cc002b9",
+      "query": "query-83187-3-1.json"
+    },
+    {
+      "photo": 269572289,
+      "observation": 155924277,
+      "taxon": 211134,
+      "species": "Bacteria ferula",
+      "decision": "hold",
+      "note": "outline merges with several stems",
+      "checked": "2026-12-27T14:28:43+00:00",
+      "sha256": "6c29c5f3bf6e6e9cfc9b86600ff75d3fdddf07661e6095ab40aa303f9b420fb9",
+      "query": "query-47198-3-1.json"
+    },
+    {
+      "photo": 274751934,
+      "observation": 159025325,
+      "taxon": 544069,
+      "species": "Liothrips ilex",
+      "decision": "hold",
+      "note": "leaf damage, no clear standalone thrips",
+      "checked": "2026-12-27T14:26:40+00:00",
+      "sha256": "889924617422f916fd1319c890c2bd285b0bc1a3252445206c02fb1fa9c4bf34",
+      "query": "query-83201-3-1.json"
+    },
+    {
+      "photo": 281235539,
+      "observation": 162639787,
+      "taxon": 342541,
+      "species": "Empusa fasciata",
+      "decision": "hold",
+      "note": "partial body and occlusion",
+      "checked": "2026-12-27T14:28:04+00:00",
+      "sha256": "8fb07d5922b09a304500642f280c6326f1cc775db69ff5ece266dccb4e41521a",
+      "query": "query-48112-3-1.json"
+    },
+    {
+      "photo": 316643529,
+      "observation": 181693184,
+      "taxon": 300439,
+      "species": "Neivamyrmex melanocephalus",
+      "decision": "hold",
+      "note": "multiple ants, no single isolated subject",
+      "checked": "2026-12-27T14:30:18+00:00",
+      "sha256": "1ebc49a0aabdf722247a349bbd1a0f038fef48533b0a7e1334099eb224a7c248",
+      "query": "query-47201-3-1.json"
+    },
+    {
+      "photo": 32759480,
+      "observation": 21193834,
+      "taxon": 59975,
+      "species": "Pteronarcys dorsata",
+      "decision": "hold",
+      "note": "mixed silhouettes in sample",
+      "checked": "2026-12-27T14:07:25+00:00",
+      "sha256": "72001f03d01b3cc62e5d2f41c7cc01d76b082f464d94b028d1c41a318210ca39",
+      "query": "query-47504-3-1.json"
+    },
+    {
+      "photo": 339997254,
+      "observation": 193540666,
+      "taxon": 1501504,
+      "species": "Opisthocosmia centurio",
+      "decision": "full_resolution_review",
+      "note": "dorsal view with paired forceps",
+      "checked": "2026-12-27T14:27:35+00:00",
+      "sha256": "70ae3dda1674a5a45cb6cb32596c2f509b539743ded59ab943200b18cf7a3da2",
+      "query": "query-47793-3-1.json"
+    },
+    {
+      "photo": 37735237,
+      "observation": 24403497,
+      "taxon": 388455,
+      "species": "Declana floccosa",
+      "decision": "hold",
+      "note": "tight crop and embedded credit, inspect full resolution",
+      "checked": "2026-12-27T14:30:33+00:00",
+      "sha256": "135beb346535826525dedbf3b5f4cc4bf716be5cf698a13675ada8ef041047d6",
+      "query": "query-47157-3-1.json"
+    },
+    {
+      "photo": 395484661,
+      "observation": 223222511,
+      "taxon": 491845,
+      "species": "Chalcosyrphus chalybeus",
+      "decision": "full_resolution_review",
+      "note": "wing and body silhouette separated from leaf",
+      "checked": "2026-12-27T14:29:25+00:00",
+      "sha256": "69264f727e849bdcf902b3263efed8f0776fe4a2345d1616c2da1abd403fe96a",
+      "query": "query-47822-3-1.json"
+    },
+    {
+      "photo": 531768913,
+      "observation": 295390589,
+      "taxon": 757924,
+      "species": "Chorthippus tianshanicus",
+      "decision": "hold",
+      "note": "plant occludes head and thorax",
+      "checked": "2026-12-27T14:27:20+00:00",
+      "sha256": "ab5fea0542239de9db540e4d971a317068c0b943da5b4382e17bb065370087d4",
+      "query": "query-47651-3-1.json"
+    },
+    {
+      "photo": 538807015,
+      "observation": 299084952,
+      "taxon": 225508,
+      "species": "Nectopsyche candida",
+      "decision": "hold",
+      "note": "little contrast against pale fabric",
+      "checked": "2026-12-27T14:26:10+00:00",
+      "sha256": "43fb9e5f74c09706a4f17f4605627421b7e62f41f2af506daf2c6de423c02d31",
+      "query": "query-62164-3-1.json"
+    },
+    {
+      "photo": 575596392,
+      "observation": 318478102,
+      "taxon": 481356,
+      "species": "Oligotoma saundersii",
+      "decision": "hold",
+      "note": "small, dark silhouette",
+      "checked": "2026-12-27T14:25:55+00:00",
+      "sha256": "55cde3449815ec6d58e08de4c28c9473e8578ff89482cc6bc4814c5644f2fb0d",
+      "query": "query-56834-3-1.json"
+    },
+    {
+      "photo": 60827311,
+      "observation": 38287715,
+      "taxon": 47854,
+      "species": "Archichauliodes diversus",
+      "decision": "hold",
+      "note": "multiple subjects, unclear focal individual",
+      "checked": "2026-12-27T14:07:53+00:00",
+      "sha256": "ffbd678d5ceef315ea4f1caafc8638778cbfb07c21e8c9d91c48d8b2efd346fa",
+      "query": "query-47864-3-1.json"
+    },
+    {
+      "photo": 84028911,
+      "observation": 52847630,
+      "taxon": 194656,
+      "species": "Zeugomantispa minuta",
+      "decision": "full_resolution_review",
+      "note": "lateral wing and foreleg view",
+      "checked": "2026-12-27T14:28:57+00:00",
+      "sha256": "dd1b6328f854aa39bada478892789e5547ca3b353f38dd428e867531fa71124d",
+      "query": "query-48763-3-1.json"
+    }
+  ],
+  "initialInterrupted": 19,
+  "resumed": 19,
+  "admitted": 0,
+  "review": "Agent thumbnail triage only. No taxonomic redetermination or publication approval."
+}

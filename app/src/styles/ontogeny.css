@@ -4,6 +4,7 @@
 .cycle-plate{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-block:1rem}
 .cycle-view{min-width:0;line-height:1.65;overflow-wrap:anywhere;border-top:1px solid var(--line)}
 .cycle-view h2{font:italic 1.45rem var(--font-serif)}
+.cycle-view a{text-decoration:underline;text-underline-offset:3px}
 .cycle-view .viewer-stage{height:clamp(230px,41vh,490px)}
 .cycle-view:only-child{display:flow-root}
 .cycle-view:only-child>div:first-of-type{float:left;width:54%;margin:0 2rem 1rem 0}

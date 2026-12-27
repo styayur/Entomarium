@@ -87,8 +87,8 @@
     "overall": "PASS"
   },
   "e2e": {
-    "startTime": "2026-12-27T13:59:54.960Z",
-    "duration": 92912.97,
+    "startTime": "2026-12-27T14:30:07.389Z",
+    "duration": 78286.37,
     "expected": 174,
     "skipped": 0,
     "unexpected": 0,
@@ -119,5 +119,37 @@
     "species": 642,
     "media": 2143,
     "traits": 191
+  },
+  "accessibility": {
+    "tool": "axe-core 4.10.3",
+    "scenarios": 9,
+    "initialTargets": 12,
+    "finalViolations": 0,
+    "manualReview": [
+      "color-contrast",
+      "link-in-text-block"
+    ]
+  },
+  "liveReview": {
+    "taxa": 390,
+    "photos": 857,
+    "observations": 684,
+    "differences": 8,
+    "fields": [
+      "sex",
+      "stage"
+    ]
+  },
+  "frozenBytes": {
+    "cached": 774,
+    "refetched": 83,
+    "matched": 857
+  },
+  "discovery3": {
+    "queries": 25,
+    "staged": 23,
+    "held": 15,
+    "awaitingFullImage": 8,
+    "admitted": 0
   }
 }

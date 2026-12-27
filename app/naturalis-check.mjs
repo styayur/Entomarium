@@ -1,10 +1,12 @@
 // Capture local QA only. Photographs retain the licences in ATTRIBUTIONS.json.
 import {chromium,expect} from '@playwright/test';
 import {preview} from 'vite';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const dir=process.argv[2];
+// Optional local axe-core distribution. Never fetch or inject code into the deployed site.
+const axe=process.argv[3] && readFileSync(process.argv[3],'utf8');
 if(!dir)throw Error('Supply an empty evidence directory');
 mkdirSync(dir,{recursive:false});
 const server=await preview({preview:{host:'127.0.0.1',port:5317,strictPort:true}});
@@ -24,6 +26,17 @@ try{
     results.push({path,hash:new URL(page.url()).hash,sha256:createHash('sha256').update(bytes).digest('hex'),
       photos:await page.evaluate(()=>[...document.images].map(i=>i.currentSrc.split('/').at(-1)).filter(Boolean)),
       overflow:await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth))});
+    if(axe){
+      await page.evaluate(axe);
+      results.at(-1).axe=await page.evaluate(async()=>{
+        const res=await window.axe.run(document,{runOnly:{type:'tag',
+          values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+        return {version:res.testEngine.version,passes:res.passes.length,
+          incomplete:res.incomplete.map(r=>r.id),
+          violations:res.violations.map(r=>({id:r.id,impact:r.impact,url:r.helpUrl,
+            targets:r.nodes.map(n=>[n.target,n.failureSummary])}))};
+      });
+    }
     console.log(name,results.at(-1).hash);
   };
   await go('study?media=med%3A777984524');
@@ -89,6 +102,7 @@ try{
   await snap('09-mobile');
   expect(errors).toEqual([]);
   expect(results.every(r=>r.overflow<=1)).toBeTruthy();
+  if(axe)expect(results.flatMap(r=>r.axe.violations)).toEqual([]);
 }catch(e){errors.push(String(e));throw e;}
 finally{
   writeFileSync(dir+'/walk.json',JSON.stringify({browser:browser.version(),results,errors},null,2));

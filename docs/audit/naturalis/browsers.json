@@ -9380,6 +9380,1586 @@
           ""
         ]
       ]
+    },
+    {
+      "run": 7,
+      "port": 5407,
+      "stats": {
+        "startTime": "2026-12-27T14:30:07.389Z",
+        "duration": 78286.37,
+        "expected": 174,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        [
+          "chromium",
+          "biodiversity.spec.ts",
+          3,
+          "genus comparison stops at family and links to the inspected photograph",
+          "passed",
+          479,
+          ""
+        ],
+        [
+          "firefox",
+          "biodiversity.spec.ts",
+          3,
+          "genus comparison stops at family and links to the inspected photograph",
+          "passed",
+          2442,
+          ""
+        ],
+        [
+          "webkit",
+          "biodiversity.spec.ts",
+          3,
+          "genus comparison stops at family and links to the inspected photograph",
+          "passed",
+          981,
+          ""
+        ],
+        [
+          "chromium",
+          "custom.spec.ts",
+          3,
+          "a single species scope survives saving, shortage and missed-item review",
+          "passed",
+          1333,
+          ""
+        ],
+        [
+          "firefox",
+          "custom.spec.ts",
+          3,
+          "a single species scope survives saving, shortage and missed-item review",
+          "passed",
+          6299,
+          ""
+        ],
+        [
+          "webkit",
+          "custom.spec.ts",
+          3,
+          "a single species scope survives saving, shortage and missed-item review",
+          "passed",
+          2351,
+          ""
+        ],
+        [
+          "chromium",
+          "ecology.spec.ts",
+          3,
+          "ecology separates sampling from distribution and keeps filters on refresh",
+          "passed",
+          691,
+          ""
+        ],
+        [
+          "firefox",
+          "ecology.spec.ts",
+          3,
+          "ecology separates sampling from distribution and keeps filters on refresh",
+          "passed",
+          4717,
+          ""
+        ],
+        [
+          "webkit",
+          "ecology.spec.ts",
+          3,
+          "ecology separates sampling from distribution and keeps filters on refresh",
+          "passed",
+          1261,
+          ""
+        ],
+        [
+          "chromium",
+          "ecology.spec.ts",
+          36,
+          "cross-checked species views follow their prey, reference and image",
+          "passed",
+          558,
+          ""
+        ],
+        [
+          "firefox",
+          "ecology.spec.ts",
+          36,
+          "cross-checked species views follow their prey, reference and image",
+          "passed",
+          2666,
+          ""
+        ],
+        [
+          "webkit",
+          "ecology.spec.ts",
+          36,
+          "cross-checked species views follow their prey, reference and image",
+          "passed",
+          878,
+          ""
+        ],
+        [
+          "chromium",
+          "ecology.spec.ts",
+          52,
+          "published range and stage sequences survive offline without inventing coordinates",
+          "passed",
+          408,
+          ""
+        ],
+        [
+          "firefox",
+          "ecology.spec.ts",
+          52,
+          "published range and stage sequences survive offline without inventing coordinates",
+          "passed",
+          1705,
+          ""
+        ],
+        [
+          "webkit",
+          "ecology.spec.ts",
+          52,
+          "published range and stage sequences survive offline without inventing coordinates",
+          "passed",
+          942,
+          ""
+        ],
+        [
+          "chromium",
+          "family.spec.ts",
+          4,
+          "family couplets bind inspected media, preserve unknowns and stop at order",
+          "passed",
+          692,
+          ""
+        ],
+        [
+          "firefox",
+          "family.spec.ts",
+          4,
+          "family couplets bind inspected media, preserve unknowns and stop at order",
+          "passed",
+          1663,
+          ""
+        ],
+        [
+          "webkit",
+          "family.spec.ts",
+          4,
+          "family couplets bind inspected media, preserve unknowns and stop at order",
+          "passed",
+          1469,
+          ""
+        ],
+        [
+          "chromium",
+          "fieldGame.spec.ts",
+          3,
+          "field exercises cite an exact habitat and preserve the choice across language changes",
+          "passed",
+          448,
+          ""
+        ],
+        [
+          "firefox",
+          "fieldGame.spec.ts",
+          3,
+          "field exercises cite an exact habitat and preserve the choice across language changes",
+          "passed",
+          1210,
+          ""
+        ],
+        [
+          "webkit",
+          "fieldGame.spec.ts",
+          3,
+          "field exercises cite an exact habitat and preserve the choice across language changes",
+          "passed",
+          925,
+          ""
+        ],
+        [
+          "chromium",
+          "fieldGame.spec.ts",
+          34,
+          "life-cycle ordering distinguishes complete and incomplete metamorphosis, including undo",
+          "passed",
+          687,
+          ""
+        ],
+        [
+          "firefox",
+          "fieldGame.spec.ts",
+          34,
+          "life-cycle ordering distinguishes complete and incomplete metamorphosis, including undo",
+          "passed",
+          1482,
+          ""
+        ],
+        [
+          "webkit",
+          "fieldGame.spec.ts",
+          34,
+          "life-cycle ordering distinguishes complete and incomplete metamorphosis, including undo",
+          "passed",
+          1396,
+          ""
+        ],
+        [
+          "chromium",
+          "fieldGame.spec.ts",
+          59,
+          "only the curated case photo supplies a local mark and direct attribution",
+          "passed",
+          425,
+          ""
+        ],
+        [
+          "firefox",
+          "fieldGame.spec.ts",
+          59,
+          "only the curated case photo supplies a local mark and direct attribution",
+          "passed",
+          1293,
+          ""
+        ],
+        [
+          "webkit",
+          "fieldGame.spec.ts",
+          59,
+          "only the curated case photo supplies a local mark and direct attribution",
+          "passed",
+          790,
+          ""
+        ],
+        [
+          "chromium",
+          "fieldGame.spec.ts",
+          78,
+          "relationship round links both species and retries only missed questions",
+          "passed",
+          1029,
+          ""
+        ],
+        [
+          "firefox",
+          "fieldGame.spec.ts",
+          78,
+          "relationship round links both species and retries only missed questions",
+          "passed",
+          2346,
+          ""
+        ],
+        [
+          "webkit",
+          "fieldGame.spec.ts",
+          78,
+          "relationship round links both species and retries only missed questions",
+          "passed",
+          2241,
+          ""
+        ],
+        [
+          "chromium",
+          "flow.spec.ts",
+          3,
+          "taxonomy: answering reveals verdict, correct option and explanation",
+          "passed",
+          304,
+          ""
+        ],
+        [
+          "firefox",
+          "flow.spec.ts",
+          3,
+          "taxonomy: answering reveals verdict, correct option and explanation",
+          "passed",
+          1161,
+          ""
+        ],
+        [
+          "webkit",
+          "flow.spec.ts",
+          3,
+          "taxonomy: answering reveals verdict, correct option and explanation",
+          "passed",
+          641,
+          ""
+        ],
+        [
+          "chromium",
+          "flow.spec.ts",
+          23,
+          "taxonomy: favourite toggle persists on the card",
+          "passed",
+          355,
+          ""
+        ],
+        [
+          "firefox",
+          "flow.spec.ts",
+          23,
+          "taxonomy: favourite toggle persists on the card",
+          "passed",
+          1356,
+          ""
+        ],
+        [
+          "webkit",
+          "flow.spec.ts",
+          23,
+          "taxonomy: favourite toggle persists on the card",
+          "passed",
+          760,
+          ""
+        ],
+        [
+          "chromium",
+          "flow.spec.ts",
+          35,
+          "language switch updates the chrome",
+          "passed",
+          363,
+          ""
+        ],
+        [
+          "firefox",
+          "flow.spec.ts",
+          35,
+          "language switch updates the chrome",
+          "passed",
+          1340,
+          ""
+        ],
+        [
+          "webkit",
+          "flow.spec.ts",
+          35,
+          "language switch updates the chrome",
+          "passed",
+          824,
+          ""
+        ],
+        [
+          "chromium",
+          "flow.spec.ts",
+          46,
+          "collection search filters the specimen grid",
+          "passed",
+          274,
+          ""
+        ],
+        [
+          "firefox",
+          "flow.spec.ts",
+          46,
+          "collection search filters the specimen grid",
+          "passed",
+          1137,
+          ""
+        ],
+        [
+          "webkit",
+          "flow.spec.ts",
+          46,
+          "collection search filters the specimen grid",
+          "passed",
+          652,
+          ""
+        ],
+        [
+          "chromium",
+          "hygiene.spec.ts",
+          3,
+          "no console errors, failed requests, or 4xx/5xx same-origin responses across all modes",
+          "passed",
+          4356,
+          ""
+        ],
+        [
+          "firefox",
+          "hygiene.spec.ts",
+          3,
+          "no console errors, failed requests, or 4xx/5xx same-origin responses across all modes",
+          "passed",
+          5392,
+          ""
+        ],
+        [
+          "webkit",
+          "hygiene.spec.ts",
+          3,
+          "no console errors, failed requests, or 4xx/5xx same-origin responses across all modes",
+          "passed",
+          4838,
+          ""
+        ],
+        [
+          "chromium",
+          "hygiene.spec.ts",
+          35,
+          "basic a11y: named controls, alt text, aria-current/pressed, safe external links",
+          "passed",
+          358,
+          ""
+        ],
+        [
+          "firefox",
+          "hygiene.spec.ts",
+          35,
+          "basic a11y: named controls, alt text, aria-current/pressed, safe external links",
+          "passed",
+          1203,
+          ""
+        ],
+        [
+          "webkit",
+          "hygiene.spec.ts",
+          35,
+          "basic a11y: named controls, alt text, aria-current/pressed, safe external links",
+          "passed",
+          783,
+          ""
+        ],
+        [
+          "chromium",
+          "key.spec.ts",
+          3,
+          "key keeps evidence, unknowns and backtracking separate",
+          "passed",
+          918,
+          ""
+        ],
+        [
+          "firefox",
+          "key.spec.ts",
+          3,
+          "key keeps evidence, unknowns and backtracking separate",
+          "passed",
+          1758,
+          ""
+        ],
+        [
+          "webkit",
+          "key.spec.ts",
+          3,
+          "key keeps evidence, unknowns and backtracking separate",
+          "passed",
+          1676,
+          ""
+        ],
+        [
+          "chromium",
+          "key.spec.ts",
+          23,
+          "collection reaches every photo, opens workbench and preserves photo on reload",
+          "passed",
+          1722,
+          ""
+        ],
+        [
+          "firefox",
+          "key.spec.ts",
+          23,
+          "collection reaches every photo, opens workbench and preserves photo on reload",
+          "passed",
+          7702,
+          ""
+        ],
+        [
+          "webkit",
+          "key.spec.ts",
+          23,
+          "collection reaches every photo, opens workbench and preserves photo on reload",
+          "passed",
+          2266,
+          ""
+        ],
+        [
+          "chromium",
+          "key.spec.ts",
+          40,
+          "hard exclusions apply to deep links and community names remain distinct",
+          "passed",
+          337,
+          ""
+        ],
+        [
+          "firefox",
+          "key.spec.ts",
+          40,
+          "hard exclusions apply to deep links and community names remain distinct",
+          "passed",
+          1366,
+          ""
+        ],
+        [
+          "webkit",
+          "key.spec.ts",
+          40,
+          "hard exclusions apply to deep links and community names remain distinct",
+          "passed",
+          657,
+          ""
+        ],
+        [
+          "chromium",
+          "layout.spec.ts",
+          15,
+          "shell + all modes reachable, no horizontal overflow",
+          "passed",
+          239,
+          ""
+        ],
+        [
+          "firefox",
+          "layout.spec.ts",
+          15,
+          "shell + all modes reachable, no horizontal overflow",
+          "passed",
+          1134,
+          ""
+        ],
+        [
+          "webkit",
+          "layout.spec.ts",
+          15,
+          "shell + all modes reachable, no horizontal overflow",
+          "passed",
+          527,
+          ""
+        ],
+        [
+          "chromium",
+          "layout.spec.ts",
+          28,
+          "layout stable, no horizontal overflow",
+          "passed",
+          274,
+          ""
+        ],
+        [
+          "firefox",
+          "layout.spec.ts",
+          28,
+          "layout stable, no horizontal overflow",
+          "passed",
+          1471,
+          ""
+        ],
+        [
+          "webkit",
+          "layout.spec.ts",
+          28,
+          "layout stable, no horizontal overflow",
+          "passed",
+          742,
+          ""
+        ],
+        [
+          "chromium",
+          "naturalis.spec.ts",
+          3,
+          "free character order preserves hidden evidence and supports revision",
+          "passed",
+          413,
+          ""
+        ],
+        [
+          "firefox",
+          "naturalis.spec.ts",
+          3,
+          "free character order preserves hidden evidence and supports revision",
+          "passed",
+          1432,
+          ""
+        ],
+        [
+          "webkit",
+          "naturalis.spec.ts",
+          3,
+          "free character order preserves hidden evidence and supports revision",
+          "passed",
+          889,
+          ""
+        ],
+        [
+          "chromium",
+          "naturalis.spec.ts",
+          18,
+          "independent stage records link to the sampled region without changing the taxon",
+          "passed",
+          359,
+          ""
+        ],
+        [
+          "firefox",
+          "naturalis.spec.ts",
+          18,
+          "independent stage records link to the sampled region without changing the taxon",
+          "passed",
+          3737,
+          ""
+        ],
+        [
+          "webkit",
+          "naturalis.spec.ts",
+          18,
+          "independent stage records link to the sampled region without changing the taxon",
+          "passed",
+          772,
+          ""
+        ],
+        [
+          "chromium",
+          "naturalis.spec.ts",
+          30,
+          "collection resolves a recorded synonym and links the correct specimen",
+          "passed",
+          223,
+          ""
+        ],
+        [
+          "firefox",
+          "naturalis.spec.ts",
+          30,
+          "collection resolves a recorded synonym and links the correct specimen",
+          "passed",
+          1136,
+          ""
+        ],
+        [
+          "webkit",
+          "naturalis.spec.ts",
+          30,
+          "collection resolves a recorded synonym and links the correct specimen",
+          "passed",
+          555,
+          ""
+        ],
+        [
+          "chromium",
+          "naturalis.spec.ts",
+          36,
+          "view selector follows a real wing mark and a partly obscured ventral view",
+          "passed",
+          300,
+          ""
+        ],
+        [
+          "firefox",
+          "naturalis.spec.ts",
+          36,
+          "view selector follows a real wing mark and a partly obscured ventral view",
+          "passed",
+          1192,
+          ""
+        ],
+        [
+          "webkit",
+          "naturalis.spec.ts",
+          36,
+          "view selector follows a real wing mark and a partly obscured ventral view",
+          "passed",
+          770,
+          ""
+        ],
+        [
+          "chromium",
+          "network.spec.ts",
+          6,
+          "follow a real mark to its trait with keyboard and keep the original photo on return",
+          "passed",
+          687,
+          ""
+        ],
+        [
+          "firefox",
+          "network.spec.ts",
+          6,
+          "follow a real mark to its trait with keyboard and keep the original photo on return",
+          "passed",
+          2255,
+          ""
+        ],
+        [
+          "webkit",
+          "network.spec.ts",
+          6,
+          "follow a real mark to its trait with keyboard and keep the original photo on return",
+          "passed",
+          1498,
+          ""
+        ],
+        [
+          "chromium",
+          "network.spec.ts",
+          32,
+          "search and page a licence with hundreds of inbound edges without rendering all of them",
+          "passed",
+          526,
+          ""
+        ],
+        [
+          "firefox",
+          "network.spec.ts",
+          32,
+          "search and page a licence with hundreds of inbound edges without rendering all of them",
+          "passed",
+          1686,
+          ""
+        ],
+        [
+          "webkit",
+          "network.spec.ts",
+          32,
+          "search and page a licence with hundreds of inbound edges without rendering all of them",
+          "passed",
+          1181,
+          ""
+        ],
+        [
+          "chromium",
+          "network.spec.ts",
+          58,
+          "reviewed exercise links respect the observation split and invalid IDs cannot select another node",
+          "passed",
+          502,
+          ""
+        ],
+        [
+          "firefox",
+          "network.spec.ts",
+          58,
+          "reviewed exercise links respect the observation split and invalid IDs cannot select another node",
+          "passed",
+          1767,
+          ""
+        ],
+        [
+          "webkit",
+          "network.spec.ts",
+          58,
+          "reviewed exercise links respect the observation split and invalid IDs cannot select another node",
+          "passed",
+          1089,
+          ""
+        ],
+        [
+          "chromium",
+          "ontogeny.spec.ts",
+          2,
+          "independent life-stage views, cited notes and a scoped ordering exercise",
+          "passed",
+          754,
+          ""
+        ],
+        [
+          "firefox",
+          "ontogeny.spec.ts",
+          2,
+          "independent life-stage views, cited notes and a scoped ordering exercise",
+          "passed",
+          3395,
+          ""
+        ],
+        [
+          "webkit",
+          "ontogeny.spec.ts",
+          2,
+          "independent life-stage views, cited notes and a scoped ordering exercise",
+          "passed",
+          1861,
+          ""
+        ],
+        [
+          "chromium",
+          "phylogeny.spec.ts",
+          3,
+          "early wing alternatives change ancestry, keep the chosen orders and expose citations",
+          "passed",
+          570,
+          ""
+        ],
+        [
+          "firefox",
+          "phylogeny.spec.ts",
+          3,
+          "early wing alternatives change ancestry, keep the chosen orders and expose citations",
+          "passed",
+          1775,
+          ""
+        ],
+        [
+          "webkit",
+          "phylogeny.spec.ts",
+          3,
+          "early wing alternatives change ancestry, keep the chosen orders and expose citations",
+          "passed",
+          1282,
+          ""
+        ],
+        [
+          "chromium",
+          "phylogeny.spec.ts",
+          23,
+          "the release API and network expose separate evidence for evolutionary branches",
+          "passed",
+          463,
+          ""
+        ],
+        [
+          "firefox",
+          "phylogeny.spec.ts",
+          23,
+          "the release API and network expose separate evidence for evolutionary branches",
+          "passed",
+          1247,
+          ""
+        ],
+        [
+          "webkit",
+          "phylogeny.spec.ts",
+          23,
+          "the release API and network expose separate evidence for evolutionary branches",
+          "passed",
+          946,
+          ""
+        ],
+        [
+          "chromium",
+          "practice.spec.ts",
+          4,
+          "an incorrect order is reviewed and a new observation cannot reuse the photo",
+          "passed",
+          582,
+          ""
+        ],
+        [
+          "firefox",
+          "practice.spec.ts",
+          4,
+          "an incorrect order is reviewed and a new observation cannot reuse the photo",
+          "passed",
+          2704,
+          ""
+        ],
+        [
+          "webkit",
+          "practice.spec.ts",
+          4,
+          "an incorrect order is reviewed and a new observation cannot reuse the photo",
+          "passed",
+          1009,
+          ""
+        ],
+        [
+          "chromium",
+          "practice.spec.ts",
+          33,
+          "blind key conceals identity, lets the learner revise and reports an unresolved path",
+          "passed",
+          576,
+          ""
+        ],
+        [
+          "firefox",
+          "practice.spec.ts",
+          33,
+          "blind key conceals identity, lets the learner revise and reports an unresolved path",
+          "passed",
+          1243,
+          ""
+        ],
+        [
+          "webkit",
+          "practice.spec.ts",
+          33,
+          "blind key conceals identity, lets the learner revise and reports an unresolved path",
+          "passed",
+          1274,
+          ""
+        ],
+        [
+          "chromium",
+          "practice.spec.ts",
+          48,
+          "reasoning, discovery and two-photo comparison reveal evidence after one selection",
+          "passed",
+          595,
+          ""
+        ],
+        [
+          "firefox",
+          "practice.spec.ts",
+          48,
+          "reasoning, discovery and two-photo comparison reveal evidence after one selection",
+          "passed",
+          1246,
+          ""
+        ],
+        [
+          "webkit",
+          "practice.spec.ts",
+          48,
+          "reasoning, discovery and two-photo comparison reveal evidence after one selection",
+          "passed",
+          1326,
+          ""
+        ],
+        [
+          "chromium",
+          "progress.spec.ts",
+          20,
+          "restores legacy progress and favorites to the active store and across reloads",
+          "passed",
+          755,
+          ""
+        ],
+        [
+          "firefox",
+          "progress.spec.ts",
+          20,
+          "restores legacy progress and favorites to the active store and across reloads",
+          "passed",
+          1651,
+          ""
+        ],
+        [
+          "webkit",
+          "progress.spec.ts",
+          20,
+          "restores legacy progress and favorites to the active store and across reloads",
+          "passed",
+          1385,
+          ""
+        ],
+        [
+          "chromium",
+          "progress.spec.ts",
+          55,
+          "rejects an unsafe file without touching legacy keys and fits a narrow screen",
+          "passed",
+          492,
+          ""
+        ],
+        [
+          "firefox",
+          "progress.spec.ts",
+          55,
+          "rejects an unsafe file without touching legacy keys and fits a narrow screen",
+          "passed",
+          1271,
+          ""
+        ],
+        [
+          "webkit",
+          "progress.spec.ts",
+          55,
+          "rejects an unsafe file without touching legacy keys and fits a narrow screen",
+          "passed",
+          1041,
+          ""
+        ],
+        [
+          "chromium",
+          "progress.spec.ts",
+          77,
+          "a visible unanswered image is excluded from future transfer checks",
+          "passed",
+          321,
+          ""
+        ],
+        [
+          "firefox",
+          "progress.spec.ts",
+          77,
+          "a visible unanswered image is excluded from future transfer checks",
+          "passed",
+          1069,
+          ""
+        ],
+        [
+          "webkit",
+          "progress.spec.ts",
+          77,
+          "a visible unanswered image is excluded from future transfer checks",
+          "passed",
+          647,
+          ""
+        ],
+        [
+          "chromium",
+          "progress.spec.ts",
+          90,
+          "blocked browser storage still permits answering and exporting a session",
+          "passed",
+          520,
+          ""
+        ],
+        [
+          "firefox",
+          "progress.spec.ts",
+          90,
+          "blocked browser storage still permits answering and exporting a session",
+          "passed",
+          1341,
+          ""
+        ],
+        [
+          "webkit",
+          "progress.spec.ts",
+          90,
+          "blocked browser storage still permits answering and exporting a session",
+          "passed",
+          998,
+          ""
+        ],
+        [
+          "chromium",
+          "progress.spec.ts",
+          113,
+          "restored scores and favorites agree across taxonomy, detail and device",
+          "passed",
+          409,
+          ""
+        ],
+        [
+          "firefox",
+          "progress.spec.ts",
+          113,
+          "restored scores and favorites agree across taxonomy, detail and device",
+          "passed",
+          1209,
+          ""
+        ],
+        [
+          "webkit",
+          "progress.spec.ts",
+          113,
+          "restored scores and favorites agree across taxonomy, detail and device",
+          "passed",
+          1025,
+          ""
+        ],
+        [
+          "chromium",
+          "pwa.spec.ts",
+          5,
+          "PWA manifest + service worker are served and the SW activates",
+          "passed",
+          407,
+          ""
+        ],
+        [
+          "firefox",
+          "pwa.spec.ts",
+          5,
+          "PWA manifest + service worker are served and the SW activates",
+          "passed",
+          1108,
+          ""
+        ],
+        [
+          "webkit",
+          "pwa.spec.ts",
+          5,
+          "PWA manifest + service worker are served and the SW activates",
+          "passed",
+          829,
+          ""
+        ],
+        [
+          "chromium",
+          "pwa.spec.ts",
+          21,
+          "offline reload still renders the app (cached shell + data)",
+          "passed",
+          2591,
+          ""
+        ],
+        [
+          "firefox",
+          "pwa.spec.ts",
+          21,
+          "offline reload still renders the app (cached shell + data)",
+          "passed",
+          3647,
+          ""
+        ],
+        [
+          "webkit",
+          "pwa.spec.ts",
+          21,
+          "offline reload still renders the app (cached shell + data)",
+          "passed",
+          3267,
+          ""
+        ],
+        [
+          "chromium",
+          "pwa.spec.ts",
+          50,
+          "online upgrade cleans legacy app data but preserves other projects and progress",
+          "passed",
+          631,
+          ""
+        ],
+        [
+          "firefox",
+          "pwa.spec.ts",
+          50,
+          "online upgrade cleans legacy app data but preserves other projects and progress",
+          "passed",
+          1225,
+          ""
+        ],
+        [
+          "webkit",
+          "pwa.spec.ts",
+          50,
+          "online upgrade cleans legacy app data but preserves other projects and progress",
+          "passed",
+          987,
+          ""
+        ],
+        [
+          "chromium",
+          "smoke.spec.ts",
+          7,
+          "boots, loads data and shows the shell",
+          "passed",
+          406,
+          ""
+        ],
+        [
+          "firefox",
+          "smoke.spec.ts",
+          7,
+          "boots, loads data and shows the shell",
+          "passed",
+          844,
+          ""
+        ],
+        [
+          "webkit",
+          "smoke.spec.ts",
+          7,
+          "boots, loads data and shows the shell",
+          "passed",
+          628,
+          ""
+        ],
+        [
+          "chromium",
+          "smoke.spec.ts",
+          21,
+          "every route renders a heading",
+          "passed",
+          514,
+          ""
+        ],
+        [
+          "firefox",
+          "smoke.spec.ts",
+          21,
+          "every route renders a heading",
+          "passed",
+          927,
+          ""
+        ],
+        [
+          "webkit",
+          "smoke.spec.ts",
+          21,
+          "every route renders a heading",
+          "passed",
+          694,
+          ""
+        ],
+        [
+          "chromium",
+          "study.spec.ts",
+          4,
+          "the species account and its field exercise follow the selected album",
+          "passed",
+          583,
+          ""
+        ],
+        [
+          "firefox",
+          "study.spec.ts",
+          4,
+          "the species account and its field exercise follow the selected album",
+          "passed",
+          1010,
+          ""
+        ],
+        [
+          "webkit",
+          "study.spec.ts",
+          4,
+          "the species account and its field exercise follow the selected album",
+          "passed",
+          817,
+          ""
+        ],
+        [
+          "chromium",
+          "study.spec.ts",
+          19,
+          "the workbench respects identification, stage, withdrawal and training limits",
+          "passed",
+          543,
+          ""
+        ],
+        [
+          "firefox",
+          "study.spec.ts",
+          19,
+          "the workbench respects identification, stage, withdrawal and training limits",
+          "passed",
+          1125,
+          ""
+        ],
+        [
+          "webkit",
+          "study.spec.ts",
+          19,
+          "the workbench respects identification, stage, withdrawal and training limits",
+          "passed",
+          838,
+          ""
+        ],
+        [
+          "chromium",
+          "study.spec.ts",
+          39,
+          "linked evidence remains available offline and fits a narrow layout",
+          "passed",
+          673,
+          ""
+        ],
+        [
+          "firefox",
+          "study.spec.ts",
+          39,
+          "linked evidence remains available offline and fits a narrow layout",
+          "passed",
+          1946,
+          ""
+        ],
+        [
+          "webkit",
+          "study.spec.ts",
+          39,
+          "linked evidence remains available offline and fits a narrow layout",
+          "passed",
+          1111,
+          ""
+        ],
+        [
+          "chromium",
+          "study.spec.ts",
+          54,
+          "paired study compares two different reviewed exemplars and keeps its primary identity",
+          "passed",
+          430,
+          ""
+        ],
+        [
+          "firefox",
+          "study.spec.ts",
+          54,
+          "paired study compares two different reviewed exemplars and keeps its primary identity",
+          "passed",
+          1179,
+          ""
+        ],
+        [
+          "webkit",
+          "study.spec.ts",
+          54,
+          "paired study compares two different reviewed exemplars and keeps its primary identity",
+          "passed",
+          666,
+          ""
+        ],
+        [
+          "chromium",
+          "tree.spec.ts",
+          13,
+          "keyboard opens, traverses and folds branches with a single tab stop",
+          "passed",
+          555,
+          ""
+        ],
+        [
+          "firefox",
+          "tree.spec.ts",
+          13,
+          "keyboard opens, traverses and folds branches with a single tab stop",
+          "passed",
+          1291,
+          ""
+        ],
+        [
+          "webkit",
+          "tree.spec.ts",
+          13,
+          "keyboard opens, traverses and folds branches with a single tab stop",
+          "passed",
+          1144,
+          ""
+        ],
+        [
+          "chromium",
+          "tree.spec.ts",
+          51,
+          "multilingual lookup, ranks, recorded synonyms and named sources survive language changes",
+          "passed",
+          746,
+          ""
+        ],
+        [
+          "firefox",
+          "tree.spec.ts",
+          51,
+          "multilingual lookup, ranks, recorded synonyms and named sources survive language changes",
+          "passed",
+          1689,
+          ""
+        ],
+        [
+          "webkit",
+          "tree.spec.ts",
+          51,
+          "multilingual lookup, ranks, recorded synonyms and named sources survive language changes",
+          "passed",
+          1646,
+          ""
+        ],
+        [
+          "chromium",
+          "tree.spec.ts",
+          87,
+          "species and a same-named complex retain independent galleries and paths",
+          "passed",
+          593,
+          ""
+        ],
+        [
+          "firefox",
+          "tree.spec.ts",
+          87,
+          "species and a same-named complex retain independent galleries and paths",
+          "passed",
+          1421,
+          ""
+        ],
+        [
+          "webkit",
+          "tree.spec.ts",
+          87,
+          "species and a same-named complex retain independent galleries and paths",
+          "passed",
+          1096,
+          ""
+        ],
+        [
+          "chromium",
+          "tree.spec.ts",
+          109,
+          "a specimen returns to its indexed source taxon, retaining an order-level family link",
+          "passed",
+          710,
+          ""
+        ],
+        [
+          "firefox",
+          "tree.spec.ts",
+          109,
+          "a specimen returns to its indexed source taxon, retaining an order-level family link",
+          "passed",
+          1634,
+          ""
+        ],
+        [
+          "webkit",
+          "tree.spec.ts",
+          109,
+          "a specimen returns to its indexed source taxon, retaining an order-level family link",
+          "passed",
+          1285,
+          ""
+        ],
+        [
+          "chromium",
+          "tree.spec.ts",
+          132,
+          "narrow screens expose disputes without borrowing another species photo",
+          "passed",
+          527,
+          ""
+        ],
+        [
+          "firefox",
+          "tree.spec.ts",
+          132,
+          "narrow screens expose disputes without borrowing another species photo",
+          "passed",
+          1690,
+          ""
+        ],
+        [
+          "webkit",
+          "tree.spec.ts",
+          132,
+          "narrow screens expose disputes without borrowing another species photo",
+          "passed",
+          880,
+          ""
+        ],
+        [
+          "chromium",
+          "workbench.spec.ts",
+          12,
+          "a checked mark stays registered to the photo and opens its evidence",
+          "passed",
+          610,
+          ""
+        ],
+        [
+          "firefox",
+          "workbench.spec.ts",
+          12,
+          "a checked mark stays registered to the photo and opens its evidence",
+          "passed",
+          2040,
+          ""
+        ],
+        [
+          "webkit",
+          "workbench.spec.ts",
+          12,
+          "a checked mark stays registered to the photo and opens its evidence",
+          "passed",
+          1208,
+          ""
+        ],
+        [
+          "chromium",
+          "workbench.spec.ts",
+          55,
+          "album switches credit and marks together, comparison preserves separate photos and zoom",
+          "passed",
+          757,
+          ""
+        ],
+        [
+          "firefox",
+          "workbench.spec.ts",
+          55,
+          "album switches credit and marks together, comparison preserves separate photos and zoom",
+          "passed",
+          1596,
+          ""
+        ],
+        [
+          "webkit",
+          "workbench.spec.ts",
+          55,
+          "album switches credit and marks together, comparison preserves separate photos and zoom",
+          "passed",
+          1567,
+          ""
+        ],
+        [
+          "chromium",
+          "workbench.spec.ts",
+          86,
+          "bilingual glossary handles misses and navigates only to a linked photo",
+          "passed",
+          706,
+          ""
+        ],
+        [
+          "firefox",
+          "workbench.spec.ts",
+          86,
+          "bilingual glossary handles misses and navigates only to a linked photo",
+          "passed",
+          1425,
+          ""
+        ],
+        [
+          "webkit",
+          "workbench.spec.ts",
+          86,
+          "bilingual glossary handles misses and navigates only to a linked photo",
+          "passed",
+          1117,
+          ""
+        ],
+        [
+          "chromium",
+          "workbench.spec.ts",
+          115,
+          "an unmatched trait never creates an annotation, even on narrow screens",
+          "passed",
+          403,
+          ""
+        ],
+        [
+          "firefox",
+          "workbench.spec.ts",
+          115,
+          "an unmatched trait never creates an annotation, even on narrow screens",
+          "passed",
+          2491,
+          ""
+        ],
+        [
+          "webkit",
+          "workbench.spec.ts",
+          115,
+          "an unmatched trait never creates an annotation, even on narrow screens",
+          "passed",
+          687,
+          ""
+        ],
+        [
+          "chromium",
+          "workbench.spec.ts",
+          128,
+          "immature records stay outside the adult key and unresolved records do not form species albums",
+          "passed",
+          321,
+          ""
+        ],
+        [
+          "firefox",
+          "workbench.spec.ts",
+          128,
+          "immature records stay outside the adult key and unresolved records do not form species albums",
+          "passed",
+          1017,
+          ""
+        ],
+        [
+          "webkit",
+          "workbench.spec.ts",
+          128,
+          "immature records stay outside the adult key and unresolved records do not form species albums",
+          "passed",
+          699,
+          ""
+        ]
+      ]
     }
   ]
 }

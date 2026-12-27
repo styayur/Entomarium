@@ -1,0 +1,166 @@
+[
+  {
+    "kind": "photo",
+    "id": 777595664,
+    "fields": [
+      "sex"
+    ],
+    "media": "med:777595664",
+    "observation": "421694701",
+    "species": "Creoxylus spinosus",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [],
+    "practice": [
+      "learn:recognition:spot.777595664.abdomen",
+      "learn:discovery:spot.777595664.abdomen"
+    ],
+    "hotspots": [
+      "spot.777595664.abdomen"
+    ]
+  },
+  {
+    "kind": "photo",
+    "id": 777597793,
+    "fields": [
+      "sex",
+      "stage"
+    ],
+    "media": "med:777597793",
+    "observation": "421695864",
+    "species": "Creoxylus spinosus",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777597793"
+    ],
+    "practice": [],
+    "hotspots": []
+  },
+  {
+    "kind": "photo",
+    "id": 777753615,
+    "fields": [
+      "sex",
+      "stage"
+    ],
+    "media": "med:777753615",
+    "observation": "421771721",
+    "species": "Phyllopalpus pulchellus",
+    "publicGeo": false,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777753615"
+    ],
+    "practice": [
+      "learn:recognition:spot.777753615.trig",
+      "learn:discovery:spot.777753615.trig",
+      "learn:discovery:spot.777753615.palp"
+    ],
+    "hotspots": [
+      "spot.777753615.trig",
+      "spot.777753615.palp"
+    ]
+  },
+  {
+    "kind": "photo",
+    "id": 777903091,
+    "fields": [
+      "sex"
+    ],
+    "media": "med:777903091",
+    "observation": "421843432",
+    "species": "Inopus rubriceps",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777903091"
+    ],
+    "practice": [],
+    "hotspots": []
+  },
+  {
+    "kind": "photo",
+    "id": 777951842,
+    "fields": [
+      "stage"
+    ],
+    "media": "med:777951842",
+    "observation": "421867353",
+    "species": "Tuxentius melaena",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777951842"
+    ],
+    "practice": [],
+    "hotspots": []
+  },
+  {
+    "kind": "photo",
+    "id": 777985210,
+    "fields": [
+      "sex",
+      "stage"
+    ],
+    "media": "med:777985210",
+    "observation": "421884140",
+    "species": "Myrmecia analis",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777985210"
+    ],
+    "practice": [],
+    "hotspots": []
+  },
+  {
+    "kind": "photo",
+    "id": 777984524,
+    "fields": [
+      "stage"
+    ],
+    "media": "med:777984524",
+    "observation": "421884300",
+    "species": "Cephrenes augiades",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:o777984524"
+    ],
+    "practice": [
+      "learn:recognition:spot.777984524.club",
+      "learn:discovery:spot.777984524.club",
+      "learn:discovery:spot.777984524.compound",
+      "learn:discovery:spot.777984524.forewing"
+    ],
+    "hotspots": [
+      "spot.777984524.club",
+      "spot.777984524.compound",
+      "spot.777984524.forewing"
+    ]
+  },
+  {
+    "kind": "photo",
+    "id": 777984641,
+    "fields": [
+      "stage"
+    ],
+    "media": "med:777984641",
+    "observation": "421884320",
+    "species": "Hypocysta metirius",
+    "publicGeo": true,
+    "adultKey": true,
+    "quizzes": [
+      "q:c777984641"
+    ],
+    "practice": [
+      "learn:recognition:spot.777984641.eyespot",
+      "learn:discovery:spot.777984641.eyespot",
+      "learn:differential:butterfly_vs_moth"
+    ],
+    "hotspots": [
+      "spot.777984641.eyespot"
+    ]
+  }
+]
