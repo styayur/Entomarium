@@ -1,34 +1,34 @@
 {
   "counts": {
-    "species": 1011,
-    "media": 1510,
+    "species": 1116,
+    "media": 1615,
     "traits": 374
   },
   "licenses": {
-    "cc0": 277,
-    "cc-by": 1233
+    "cc0": 297,
+    "cc-by": 1318
   },
-  "observations": 1337,
+  "observations": 1442,
   "identification": {
-    "research_grade": 1502,
+    "research_grade": 1607,
     "order_only": 7,
     "species_unconfirmed": 1
   },
-  "alignedSpecies": 956,
+  "alignedSpecies": 1061,
   "alignment": {
-    "aligned": 956,
+    "aligned": 1061,
     "review": 55
   },
   "stageRecords": {
-    "observations": 864,
-    "species": 787,
+    "observations": 935,
+    "species": 858,
     "multipleStages": 17,
     "stages": {
       "pupa": 4,
       "larva": 17,
-      "adult": 778,
+      "adult": 843,
       "egg": 9,
-      "nymph": 51,
+      "nymph": 57,
       "subimago": 3,
       "teneral": 2
     }
@@ -36,20 +36,20 @@
   "observationDepth": {
     "3": 42,
     "2": 199,
-    "1": 762,
+    "1": 867,
     "4": 2,
     "7": 2,
     "5": 2,
     "6": 2
   },
   "speciesWithSynonyms": 199,
-  "sexAnnotated": 546,
-  "stageAnnotated": 941,
+  "sexAnnotated": 560,
+  "stageAnnotated": 1012,
   "reviewedViews": 6,
   "diagnosticApprovals": 512,
   "hotspotMedia": 188,
   "publishedLocations": 333,
-  "verifiedFileDigests": 3020,
+  "verifiedFileDigests": 3230,
   "holdouts": 20,
   "errors": [],
   "targets": {
@@ -58,15 +58,15 @@
     "traits": 350
   },
   "eligibleCounts": {
-    "species": 956,
-    "media": 1510,
+    "species": 1061,
+    "media": 1615,
     "traits": 374
   },
   "shortfall": {
-    "species": 44,
-    "media": 1490,
+    "species": 0,
+    "media": 1385,
     "traits": 0
   },
   "releaseScaleMet": false,
-  "manifestSHA256": "bc8386ac699def6ed781dd86dbd19d09adcab5c264c5b3590ae1d81b902abd4f"
+  "manifestSHA256": "b123f5a8ca897c73a33deac3efc6239beb7b021da4d740d341571f891fbe9564"
 }
