@@ -1,0 +1,14 @@
+{
+  "url": "https://styayur.github.io/Entomarium/",
+  "oldVersion": "0.3.0",
+  "newVersion": "0.4.0",
+  "before": [
+    "entomarium-v0.3.0-fa096e9a94079402"
+  ],
+  "after": [
+    "entomarium-v0.4.0-33bc1b8ece83a688"
+  ],
+  "answered": 1,
+  "offline": true,
+  "checked": "2026-12-27T02:55:37.029Z"
+}

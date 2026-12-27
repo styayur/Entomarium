@@ -1,0 +1,1397 @@
+{
+  "schema_version": 1,
+  "independent_ai_review": true,
+  "expert_signoff": false,
+  "frozen_sha256": "449a578f89bb59ba20de33a83ca590891fc7d33998beb88b43945e7faa9fbf59",
+  "species_file_sha256": "b426e04b4a9cc95946cb742e250c6a3e5e1f03ae55b10e99636e42d3bd24ffb7",
+  "records": [
+    {
+      "id": "life.harmonia",
+      "original_sha256": "607eb1f1f05778d4731450a75c2737f9b92dcf24054d7cbbae15732da6997999",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "607eb1f1f05778d4731450a75c2737f9b92dcf24054d7cbbae15732da6997999",
+      "sources": [
+        "umharmonia"
+      ],
+      "anchor": "BioKIDS · Development, four larval instars and diet/temperature",
+      "taxon_id": "inat:48484"
+    },
+    {
+      "id": "life.coccinella",
+      "original_sha256": "2a8ddc0748537483ed5298fa72125f911806c97d7dc9788705a4201222c56818",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "2a8ddc0748537483ed5298fa72125f911806c97d7dc9788705a4201222c56818",
+      "sources": [
+        "umseven"
+      ],
+      "anchor": "BioKIDS · Physical description, Development, fourth instar and pupation",
+      "taxon_id": "inat:51702"
+    },
+    {
+      "id": "life.vanessa",
+      "original_sha256": "8039f09e3f3125278011d96ed37d2051bfcae7832b9f1b84783392191863a520",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "8039f09e3f3125278011d96ed37d2051bfcae7832b9f1b84783392191863a520",
+      "sources": [
+        "umvanessa"
+      ],
+      "anchor": "BioKIDS · Development, feeding, silk tents, moulting and emergence",
+      "taxon_id": "inat:48548"
+    },
+    {
+      "id": "life.popillia",
+      "original_sha256": "797525ec15360bdd4d075be41e73a756716ac139741b600ba418293a309ee8a0",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "797525ec15360bdd4d075be41e73a756716ac139741b600ba418293a309ee8a0",
+      "sources": [
+        "iljpn"
+      ],
+      "anchor": "Illinois DNR · Behavior, life stages, root feeding and overwintering",
+      "taxon_id": "inat:67760"
+    },
+    {
+      "id": "life.eristalis",
+      "original_sha256": "73d875d0e76eaa18ddb54c50d1cb0785a93d7041b2c937bdee0c91f2782b0154",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "73d875d0e76eaa18ddb54c50d1cb0785a93d7041b2c937bdee0c91f2782b0154",
+      "sources": [
+        "ufdrone2"
+      ],
+      "anchor": "UF IN809 pp. 3–4 · Pupa, Life Cycle, three instars",
+      "taxon_id": "inat:55719"
+    },
+    {
+      "id": "life.blattella",
+      "original_sha256": "cdab3b9dc2ab1b4300e50385a8c63ad42a4a6208ad2df7dc571ceb30731851de",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "cdab3b9dc2ab1b4300e50385a8c63ad42a4a6208ad2df7dc571ceb30731851de",
+      "sources": [
+        "ufblatt"
+      ],
+      "anchor": "UF IN128 pp. 1–3 · Fig. 2, Nymphs, Life Cycle",
+      "taxon_id": "inat:121237"
+    },
+    {
+      "id": "life.periplaneta",
+      "original_sha256": "913251c2ad72ccf59045f6381495922f1e7d4bd152f20b920430db52574fd6cf",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "913251c2ad72ccf59045f6381495922f1e7d4bd152f20b920430db52574fd6cf",
+      "sources": [
+        "ufamerican",
+        "ctroach"
+      ],
+      "anchor": "UF IN298 p. 2 · Life Cycle. Connecticut Agricultural Experiment Station p. 1 · cockroach development",
+      "taxon_id": "inat:82231"
+    },
+    {
+      "id": "life.halyomorpha",
+      "original_sha256": "1bb01f5ee3211390f6e853a998dcaccad64ec5e80e93440062be42978997f1f4",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "1bb01f5ee3211390f6e853a998dcaccad64ec5e80e93440062be42978997f1f4",
+      "sources": [
+        "ufhaly"
+      ],
+      "anchor": "UF IN623 pp. 2–3 · Nymphs, Life Cycle and hemimetaboly",
+      "taxon_id": "inat:81923"
+    },
+    {
+      "id": "function.case",
+      "original_sha256": "b7715483445dafe65639683501a2c8e197a054fe2cf8ea6b80af4e0fc27596cc",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "b7715483445dafe65639683501a2c8e197a054fe2cf8ea6b80af4e0fc27596cc",
+      "sources": [
+        "ncteno"
+      ],
+      "anchor": "NC State · Chinese mantid ootheca, hardening and winter protection. Visible exterior in spot.777260432.ootheca",
+      "taxon_id": "inat:71034"
+    },
+    {
+      "id": "function.gears",
+      "original_sha256": "8a1cd5c46ed8289b1cdbf0611d28e28c346a003eb146b81ee6f3c045260ba343",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "8a1cd5c46ed8289b1cdbf0611d28e28c346a003eb146b81ee6f3c045260ba343",
+      "sources": [
+        "sciencegear"
+      ],
+      "anchor": "Burrows and Sutton, Science 341, p. 1254 · Abstract, Fig. 1, nymphal trochanters and loss at final moult",
+      "taxon_id": "inat:141761"
+    },
+    {
+      "id": "function.caterpillar",
+      "original_sha256": "985bdead0f4a0f5ee474309f9f2be29fdf8e250952507dab05601bf9671e15ab",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "985bdead0f4a0f5ee474309f9f2be29fdf8e250952507dab05601bf9671e15ab",
+      "sources": [
+        "nzoec"
+      ],
+      "anchor": "Schellenberg’s soldier bug · Feeding, stylets, ducts and first instar",
+      "taxon_id": "inat:407832"
+    },
+    {
+      "id": "function.bark",
+      "original_sha256": "eedf73af348ed15120a71eb4d147eab448d5f6967fc3d49155203207f62c1f1c",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "eedf73af348ed15120a71eb4d147eab448d5f6967fc3d49155203207f62c1f1c",
+      "sources": [
+        "nslep"
+      ],
+      "anchor": "Speckled bush-cricket · Description and Life History, ovipositor and bark",
+      "taxon_id": "inat:131035"
+    },
+    {
+      "id": "function.grasp",
+      "original_sha256": "8957b10e31755e343558fada0b706a24438a60b452c6aafe774fe17164fcb7c9",
+      "original_status": "hold",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "原中文含“迅速”，资料明确功能，未测捕食速度。",
+      "sha256": "4ad7f7b587c4d83f3fbf3dc8fcb53c579872288bbd72b4a3fc196849c86299da",
+      "sources": [
+        "ncteno"
+      ],
+      "anchor": "NC State · Chinese mantid, foreleg use and waiting behaviour in caption",
+      "taxon_id": "inat:71034"
+    },
+    {
+      "id": "function.wings",
+      "original_sha256": "857ca891ed8582898a638fcf54024761c54bdfcf67088de46f31a8d08ab77eb6",
+      "original_status": "hold",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "翅长和形状明确适用于两性。善飞是种级描述，未提供分性别测量。",
+      "sha256": "5686b74c0142208b36903bd5acecdb96e9d86f4ed45a44d1605673d970aa14c5",
+      "sources": [
+        "brpha"
+      ],
+      "anchor": "British recording scheme · Wings, both sexes and species-level flight",
+      "taxon_id": "inat:141737"
+    },
+    {
+      "id": "habitat.tree",
+      "original_sha256": "786a9f4feb15b4bef4df0accc76f26d4af97c8a00e3d850300fa9bc66dd70d2d",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "786a9f4feb15b4bef4df0accc76f26d4af97c8a00e3d850300fa9bc66dd70d2d",
+      "sources": [
+        "wtbat"
+      ],
+      "anchor": "Batman hoverfly · About, aquatic larvae and tree cavities",
+      "taxon_id": "inat:70211"
+    },
+    {
+      "id": "habitat.rock",
+      "original_sha256": "5dc41c754bf68bb422727d90c70fa0a0345af1a120280c3318301655dcc2db25",
+      "original_status": "hold",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "原中文写成夏季迁至高地。资料明确区分春季迁飞与夏季休眠。",
+      "sha256": "310edb95d5f50968460fd88c87aaaceff8ca2572b004636243f0867520b08d39",
+      "sources": [
+        "ambogong"
+      ],
+      "anchor": "Australian Museum · Bogong moth, Seasonality, Feeding and diet",
+      "taxon_id": "inat:200008"
+    },
+    {
+      "id": "habitat.roach",
+      "original_sha256": "66d5a6fe471bbe050aabb0d0e8cd4cd2b632d09354ad599cf47868c46903d78e",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "66d5a6fe471bbe050aabb0d0e8cd4cd2b632d09354ad599cf47868c46903d78e",
+      "sources": [
+        "ufwoods"
+      ],
+      "anchor": "UF · Florida woods cockroach, outdoor shelters",
+      "taxon_id": "inat:372251"
+    },
+    {
+      "id": "habitat.water",
+      "original_sha256": "467c21671694408f5e208f5b0218b1e04373a206e6a4f492c72c9a930512a9a4",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "467c21671694408f5e208f5b0218b1e04373a206e6a4f492c72c9a930512a9a4",
+      "sources": [
+        "ufdrone2"
+      ],
+      "anchor": "UF IN809 p. 4 · Larvae and Pupae, aquatic larvae and drier pupation sites",
+      "taxon_id": "inat:55719"
+    },
+    {
+      "id": "habitat.forest",
+      "original_sha256": "77d272f3e0acb554bdb1a72f49e892c87c8bf34dfbfbf1977763706b32ae265f",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "77d272f3e0acb554bdb1a72f49e892c87c8bf34dfbfbf1977763706b32ae265f",
+      "sources": [
+        "jpinfusc"
+      ],
+      "anchor": "pp. 177–178 (PDF 1–2), Abstract and introduction · paddy emergence, movement to forest gaps and oviposition",
+      "taxon_id": "inat:113513"
+    },
+    {
+      "id": "habitat.trees",
+      "original_sha256": "86245165371968616c51b9fb94b72a35daa05f23582203f97ded6177bcb4a85b",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "86245165371968616c51b9fb94b72a35daa05f23582203f97ded6177bcb4a85b",
+      "sources": [
+        "nzdr"
+      ],
+      "anchor": "Australian variable lacewing · Biostatus and distribution, woody plants and prey",
+      "taxon_id": "inat:388754"
+    },
+    {
+      "id": "rel.parasitoid",
+      "original_sha256": "56a4841f04af139bfb6c96ba0a62867b41e3cf222e84c1b81a90e1098e6fb12f",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "56a4841f04af139bfb6c96ba0a62867b41e3cf222e84c1b81a90e1098e6fb12f",
+      "sources": [
+        "nzmicro"
+      ],
+      "anchor": "Tasmanian lacewing · Natural enemies, Anacharis zealandica and oviposition caption",
+      "taxon_id": "inat:211192"
+    },
+    {
+      "id": "rel.micromus-eriosoma",
+      "original_sha256": "4b619348bc05c4c72c2ac3eaecf59ce4fe5aa4a58119debd79504ef2408c527f",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "4b619348bc05c4c72c2ac3eaecf59ce4fe5aa4a58119debd79504ef2408c527f",
+      "sources": [
+        "nzmicro"
+      ],
+      "anchor": "Plant-SyNZ prey table, 28 July 2017 · Eriosoma lanigerum, 10/10",
+      "taxon_id": "inat:211192"
+    },
+    {
+      "id": "rel.undecimpunctata-micromus",
+      "original_sha256": "e50f65fe1a8512c7d637f10a78153c84adea20af78b6c2361f054b53b416b008",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "e50f65fe1a8512c7d637f10a78153c84adea20af78b6c2361f054b53b416b008",
+      "sources": [
+        "nzele",
+        "nzmicro"
+      ],
+      "anchor": "Plant-SyNZ prey table, 19 May 2015 · Micromus tasmaniae, 7/10, cross-check enemy table",
+      "taxon_id": "inat:205977"
+    },
+    {
+      "id": "rel.harmonia-coccinella",
+      "original_sha256": "54182e84e426e12d4620edfca086a52bf83ed021f57abc321118f627af1d1242",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "正文材料与方法明确亲代采集地，不推断野外捕食地点。",
+      "sha256": "69718024b85afd7de11ec1fe77982f68c473a28ff993f35baa783d8fd082168b",
+      "sources": [
+        "jstlady"
+      ],
+      "anchor": "pp. 216 and 218 (PDF 2 and 4), Materials and Methods, Results just before Discussion · 18 observed events",
+      "taxon_id": "inat:48484"
+    },
+    {
+      "id": "rel.drepanacra-eriosoma",
+      "original_sha256": "3e3d2cbdc108dcc49d0fd1722f892e83629a1e120b389168c9cfaa9f3dd8c9f1",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "3e3d2cbdc108dcc49d0fd1722f892e83629a1e120b389168c9cfaa9f3dd8c9f1",
+      "sources": [
+        "nzdr"
+      ],
+      "anchor": "Plant-SyNZ prey table, 23 June 2017 · Eriosoma lanigerum, 10/10",
+      "taxon_id": "inat:388754"
+    },
+    {
+      "id": "rel.mimic",
+      "original_sha256": "1c5eb9d6ca7be4ee98653b6d5e540e987bef7abc9a9f707f1b367e406e31f736",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "1c5eb9d6ca7be4ee98653b6d5e540e987bef7abc9a9f707f1b367e406e31f736",
+      "sources": [
+        "nhmsesia"
+      ],
+      "anchor": "Natural History Museum · July, final paragraph, hornet clearwing flight",
+      "taxon_id": "inat:354819"
+    },
+    {
+      "id": "rel.eggs",
+      "original_sha256": "7109b3838aa01f567411f5c61476e1db3eb6f93264f1784128afb88351a1002f",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "7109b3838aa01f567411f5c61476e1db3eb6f93264f1784128afb88351a1002f",
+      "sources": [
+        "tjasia"
+      ],
+      "anchor": "California Department of Food and Agriculture · pp. 1–2, Background, egg parasitoid and H. halys hosts",
+      "taxon_id": "inat:81923"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "cycle-four",
+      "original_sha256": "e32926f9e6e0c1ead4b7d6a0123ac683c83730e412b83e92c822e995327594c6",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "e32926f9e6e0c1ead4b7d6a0123ac683c83730e412b83e92c822e995327594c6",
+      "sources": [
+        "umharmonia"
+      ],
+      "record_ids": [
+        "life.harmonia"
+      ],
+      "anchor": [
+        "BioKIDS · Development, four larval instars and diet/temperature"
+      ],
+      "answer_id": "pupa",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-pair",
+      "original_sha256": "98fdc4026ed87b09472d61da31f193b90ad8b053cd95e5ae63f702099bb91501",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "98fdc4026ed87b09472d61da31f193b90ad8b053cd95e5ae63f702099bb91501",
+      "sources": [
+        "umseven",
+        "ufblatt"
+      ],
+      "record_ids": [
+        "life.coccinella",
+        "life.blattella"
+      ],
+      "anchor": [
+        "BioKIDS · Physical description, Development, fourth instar and pupation",
+        "UF IN128 pp. 1–3 · Fig. 2, Nymphs, Life Cycle"
+      ],
+      "answer_id": "beetle",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-butterfly",
+      "original_sha256": "f4ba9bac56a928b1ef75244bec81408d6fa75952526be719a07deec33d5f453b",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "f4ba9bac56a928b1ef75244bec81408d6fa75952526be719a07deec33d5f453b",
+      "sources": [
+        "umvanessa"
+      ],
+      "record_ids": [
+        "life.vanessa"
+      ],
+      "anchor": [
+        "BioKIDS · Development, feeding, silk tents, moulting and emergence"
+      ],
+      "answer_id": "pupa-adult",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-winter",
+      "original_sha256": "b12c4b2ebf487daf7609e8574b7eb9009a31ae1552e249b3ee74227af923bf71",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "b12c4b2ebf487daf7609e8574b7eb9009a31ae1552e249b3ee74227af923bf71",
+      "sources": [
+        "iljpn"
+      ],
+      "record_ids": [
+        "life.popillia"
+      ],
+      "anchor": [
+        "Illinois DNR · Behavior, life stages, root feeding and overwintering"
+      ],
+      "answer_id": "larva",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-water",
+      "original_sha256": "1ce8a8b0012dd8f2de66bc5f74eff3ea43d1e722322232f145c9273468903fa2",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "1ce8a8b0012dd8f2de66bc5f74eff3ea43d1e722322232f145c9273468903fa2",
+      "sources": [
+        "ufdrone2"
+      ],
+      "record_ids": [
+        "life.eristalis",
+        "habitat.water"
+      ],
+      "anchor": [
+        "UF IN809 pp. 3–4 · Pupa, Life Cycle, three instars",
+        "UF IN809 p. 4 · Larvae and Pupae, aquatic larvae and drier pupation sites"
+      ],
+      "answer_id": "dry",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-case",
+      "original_sha256": "6dc0ba948bf7d2dd62dae67689f1e0599ae7ec7187cebef3cba9dee8c948dfe7",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "限定 UF 原文直接描述的包裹功能。康涅狄格州资料另有卵鞘保护作用的说明。",
+      "sha256": "d0e625ca9d99bde1dcb9858ad3e1ae48437da94c8646f40282390a8747ce6704",
+      "sources": [
+        "ufblatt"
+      ],
+      "record_ids": [
+        "life.blattella"
+      ],
+      "anchor": [
+        "UF IN128 pp. 1–3 · Fig. 2, Nymphs, Life Cycle"
+      ],
+      "answer_id": "nymph",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-inst",
+      "original_sha256": "18d75bc2053bde4f975816aca3e4217e4a8b53cc0fda7c66a2cca7d4827cfe4a",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "18d75bc2053bde4f975816aca3e4217e4a8b53cc0fda7c66a2cca7d4827cfe4a",
+      "sources": [
+        "ufamerican",
+        "ctroach"
+      ],
+      "record_ids": [
+        "life.periplaneta"
+      ],
+      "anchor": [
+        "UF IN298 p. 2 · Life Cycle. Connecticut Agricultural Experiment Station p. 1 · cockroach development"
+      ],
+      "answer_id": "three",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "cycle-clutch",
+      "original_sha256": "6f45f7e890111f1fd974e0ee8a0a2ff87899f961017808fbe01b91823d372d84",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "6f45f7e890111f1fd974e0ee8a0a2ff87899f961017808fbe01b91823d372d84",
+      "sources": [
+        "ufhaly"
+      ],
+      "record_ids": [
+        "life.halyomorpha"
+      ],
+      "anchor": [
+        "UF IN623 pp. 2–3 · Nymphs, Life Cycle and hemimetaboly"
+      ],
+      "answer_id": "moult",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "function-case",
+      "original_sha256": "7f915c5f5508200b7f85b7b8e6f95df6cb085a7b48b1975dab99f9471c024ef3",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "7f915c5f5508200b7f85b7b8e6f95df6cb085a7b48b1975dab99f9471c024ef3",
+      "sources": [
+        "ncteno"
+      ],
+      "record_ids": [
+        "function.case"
+      ],
+      "anchor": [
+        "NC State · Chinese mantid ootheca, hardening and winter protection. Visible exterior in spot.777260432.ootheca"
+      ],
+      "answer_id": "eggs",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "function-gears",
+      "original_sha256": "64f25ccea5bb30ab78abeaade3b89fe04c81b28c1480194e4609fd3f75c72111",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "64f25ccea5bb30ab78abeaade3b89fe04c81b28c1480194e4609fd3f75c72111",
+      "sources": [
+        "sciencegear"
+      ],
+      "record_ids": [
+        "function.gears"
+      ],
+      "anchor": [
+        "Burrows and Sutton, Science 341, p. 1254 · Abstract, Fig. 1, nymphal trochanters and loss at final moult"
+      ],
+      "answer_id": "sync",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "function-beak",
+      "original_sha256": "bf29741db9a900fa3858e0137d89dc2d6cf96ec5b6dc20f564713dce94315bd4",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "bf29741db9a900fa3858e0137d89dc2d6cf96ec5b6dc20f564713dce94315bd4",
+      "sources": [
+        "nzoec"
+      ],
+      "record_ids": [
+        "function.caterpillar"
+      ],
+      "anchor": [
+        "Schellenberg’s soldier bug · Feeding, stylets, ducts and first instar"
+      ],
+      "answer_id": "fluids",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "function-bark",
+      "original_sha256": "c21db85b0695c8b9da305fa9991242cfe89a08bbf12ca45ec27b83843a063c05",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "c21db85b0695c8b9da305fa9991242cfe89a08bbf12ca45ec27b83843a063c05",
+      "sources": [
+        "nslep"
+      ],
+      "record_ids": [
+        "function.bark"
+      ],
+      "anchor": [
+        "Speckled bush-cricket · Description and Life History, ovipositor and bark"
+      ],
+      "answer_id": "bark",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "function-grasp",
+      "original_sha256": "8785926bfc8800f3705073824827db6078a9b7d39dc2d17f505c3a53d3d12d1c",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "8785926bfc8800f3705073824827db6078a9b7d39dc2d17f505c3a53d3d12d1c",
+      "sources": [
+        "ncteno"
+      ],
+      "record_ids": [
+        "function.grasp"
+      ],
+      "anchor": [
+        "NC State · Chinese mantid, foreleg use and waiting behaviour in caption"
+      ],
+      "answer_id": "forelegs",
+      "blocked_by_original_records": [
+        "function.grasp"
+      ]
+    },
+    {
+      "id": "function-wing",
+      "original_sha256": "1895a6463e24940b3b162ba3f3c3f56b00873d2dfd122b0feb77e5e2e8e69530",
+      "original_status": "hold",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "正确选项需分开说明两性翅长和该物种的飞行能力。保持答案 ID 不变。",
+      "sha256": "c8c85b223d8e86b570f2610fedded0b57fb2c4d0adf766dbaae4509359daf271",
+      "sources": [
+        "brpha"
+      ],
+      "record_ids": [
+        "function.wings"
+      ],
+      "anchor": [
+        "British recording scheme · Wings, both sexes and species-level flight"
+      ],
+      "answer_id": "both",
+      "blocked_by_original_records": [
+        "function.wings"
+      ]
+    },
+    {
+      "id": "habitat-tree",
+      "original_sha256": "a54c44de143232436708f19374aa8cbec6fbedecca4741e5a544e09d56ba8c28",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "a54c44de143232436708f19374aa8cbec6fbedecca4741e5a544e09d56ba8c28",
+      "sources": [
+        "wtbat"
+      ],
+      "record_ids": [
+        "habitat.tree"
+      ],
+      "anchor": [
+        "Batman hoverfly · About, aquatic larvae and tree cavities"
+      ],
+      "answer_id": "tree",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "habitat-rest",
+      "original_sha256": "586bf0f0aa0fb646886f041bdd10a51765d7de28eb00b5315a8991f918c9a04d",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": true,
+      "note": "去掉英文 migrating，避免将夏季休眠理解为正在迁飞。",
+      "sha256": "e7df013872f77df77361fc1856236ebe4c525ca6419d05f5b9e2415ad2fc38dc",
+      "sources": [
+        "ambogong"
+      ],
+      "record_ids": [
+        "habitat.rock"
+      ],
+      "anchor": [
+        "Australian Museum · Bogong moth, Seasonality, Feeding and diet"
+      ],
+      "answer_id": "rock",
+      "blocked_by_original_records": [
+        "habitat.rock"
+      ]
+    },
+    {
+      "id": "habitat-logs",
+      "original_sha256": "ca0d37c1ebc8345473e810eaf6470c0457cdabc5bbe12cffa5edc086d4f56571",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "ca0d37c1ebc8345473e810eaf6470c0457cdabc5bbe12cffa5edc086d4f56571",
+      "sources": [
+        "ufwoods"
+      ],
+      "record_ids": [
+        "habitat.roach"
+      ],
+      "anchor": [
+        "UF · Florida woods cockroach, outdoor shelters"
+      ],
+      "answer_id": "wood",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "habitat-shift",
+      "original_sha256": "ba771d52b01a092a9e38ab800c4b2096413417c330ad766a4efcaa47b90d69ca",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "ba771d52b01a092a9e38ab800c4b2096413417c330ad766a4efcaa47b90d69ca",
+      "sources": [
+        "ufdrone2"
+      ],
+      "record_ids": [
+        "habitat.water"
+      ],
+      "anchor": [
+        "UF IN809 p. 4 · Larvae and Pupae, aquatic larvae and drier pupation sites"
+      ],
+      "answer_id": "dry",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "habitat-gap",
+      "original_sha256": "c738824c750bc4400f446f41d66b104582bb43d136125d4fc57608542e573a69",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "c738824c750bc4400f446f41d66b104582bb43d136125d4fc57608542e573a69",
+      "sources": [
+        "jpinfusc"
+      ],
+      "record_ids": [
+        "habitat.forest"
+      ],
+      "anchor": [
+        "pp. 177–178 (PDF 1–2), Abstract and introduction · paddy emergence, movement to forest gaps and oviposition"
+      ],
+      "answer_id": "rest",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "habitat-hunt",
+      "original_sha256": "89897ccaf423b963493a4cbabace1334a76272160aa27cb0ba5b4ec0b8554d14",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "89897ccaf423b963493a4cbabace1334a76272160aa27cb0ba5b4ec0b8554d14",
+      "sources": [
+        "nzdr"
+      ],
+      "record_ids": [
+        "habitat.trees"
+      ],
+      "anchor": [
+        "Australian variable lacewing · Biostatus and distribution, woody plants and prey"
+      ],
+      "answer_id": "trees",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-two",
+      "original_sha256": "2f069f7da95421f9bde93bc9649d9d4f3c0f90212a4c9db34b835c350c1c37db",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "2f069f7da95421f9bde93bc9649d9d4f3c0f90212a4c9db34b835c350c1c37db",
+      "sources": [
+        "nzmicro"
+      ],
+      "record_ids": [
+        "rel.micromus-eriosoma"
+      ],
+      "anchor": [
+        "Plant-SyNZ prey table, 28 July 2017 · Eriosoma lanigerum, 10/10"
+      ],
+      "answer_id": "lacewing",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-levels",
+      "original_sha256": "78e447c9a9fdecd0757d355b01e3aeae7b02ac77599aa2e8e572e50c9f58dc60",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "78e447c9a9fdecd0757d355b01e3aeae7b02ac77599aa2e8e572e50c9f58dc60",
+      "sources": [
+        "nzele",
+        "nzmicro"
+      ],
+      "record_ids": [
+        "rel.undecimpunctata-micromus",
+        "rel.micromus-eriosoma"
+      ],
+      "anchor": [
+        "Plant-SyNZ prey table, 19 May 2015 · Micromus tasmaniae, 7/10, cross-check enemy table",
+        "Plant-SyNZ prey table, 28 July 2017 · Eriosoma lanigerum, 10/10"
+      ],
+      "answer_id": "switch",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-ladybirds",
+      "original_sha256": "db49cac911f92f71f78da59beed591c9562a006aa8229ba4423f0e887d56c273",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "db49cac911f92f71f78da59beed591c9562a006aa8229ba4423f0e887d56c273",
+      "sources": [
+        "jstlady"
+      ],
+      "record_ids": [
+        "rel.harmonia-coccinella"
+      ],
+      "anchor": [
+        "pp. 216 and 218 (PDF 2 and 4), Materials and Methods, Results just before Discussion · 18 observed events"
+      ],
+      "answer_id": "harmonia",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-eggs",
+      "original_sha256": "056be345dc2dfa87d888922b3d9185b8f9ef185578765e71e9c911efbb2d0ad6",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "056be345dc2dfa87d888922b3d9185b8f9ef185578765e71e9c911efbb2d0ad6",
+      "sources": [
+        "tjasia",
+        "ufhaly"
+      ],
+      "record_ids": [
+        "rel.eggs",
+        "life.halyomorpha"
+      ],
+      "anchor": [
+        "California Department of Food and Agriculture · pp. 1–2, Background, egg parasitoid and H. halys hosts",
+        "UF IN623 pp. 2–3 · Nymphs, Life Cycle and hemimetaboly"
+      ],
+      "answer_id": "egg",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-mimic",
+      "original_sha256": "3a29105a57c23bdb462b7dda20563692e6069aa1590c9ca16de66fcd4632199b",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "3a29105a57c23bdb462b7dda20563692e6069aa1590c9ca16de66fcd4632199b",
+      "sources": [
+        "nhmsesia"
+      ],
+      "record_ids": [
+        "rel.mimic"
+      ],
+      "anchor": [
+        "Natural History Museum · July, final paragraph, hornet clearwing flight"
+      ],
+      "answer_id": "flight",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-wasp",
+      "original_sha256": "7b7319793ee4b35a867d06694f855453e4b65e79357c0b9d1df24f473c284f08",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "7b7319793ee4b35a867d06694f855453e4b65e79357c0b9d1df24f473c284f08",
+      "sources": [
+        "nzmicro"
+      ],
+      "record_ids": [
+        "rel.parasitoid"
+      ],
+      "anchor": [
+        "Tasmanian lacewing · Natural enemies, Anacharis zealandica and oviposition caption"
+      ],
+      "answer_id": "larva",
+      "blocked_by_original_records": []
+    },
+    {
+      "id": "relation-converge",
+      "original_sha256": "078a223a1d0a5f664687af8a98a2429941963a5692376d7a730bb94ff97a06d7",
+      "original_status": "verified",
+      "status": "verified",
+      "decision": "accept",
+      "changed": false,
+      "note": "",
+      "sha256": "078a223a1d0a5f664687af8a98a2429941963a5692376d7a730bb94ff97a06d7",
+      "sources": [
+        "nzdr",
+        "nzmicro"
+      ],
+      "record_ids": [
+        "rel.drepanacra-eriosoma",
+        "rel.micromus-eriosoma"
+      ],
+      "anchor": [
+        "Plant-SyNZ prey table, 23 June 2017 · Eriosoma lanigerum, 10/10",
+        "Plant-SyNZ prey table, 28 July 2017 · Eriosoma lanigerum, 10/10"
+      ],
+      "answer_id": "aphid",
+      "blocked_by_original_records": []
+    }
+  ],
+  "sources": {
+    "umharmonia": {
+      "title": "University of Michigan · BioKIDS · Harmonia axyridis",
+      "url": "https://www.biokids.umich.edu/critters/Harmonia_axyridis/",
+      "section": "Development and pupal morphology",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.biokids.umich.edu/critters/Harmonia_axyridis/"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:16+00:00",
+      "download_sha256": "566145291c657f9a232e56d0a7c97602608cdde682f0aa3ef09639c6da4cf8f1",
+      "download_utc": "2026-12-26T17:56:16+00:00"
+    },
+    "umseven": {
+      "title": "University of Michigan · BioKIDS · Coccinella septempunctata",
+      "url": "https://www.biokids.umich.edu/critters/Coccinella_septempunctata/index.html",
+      "section": "Development, egg to adult",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.biokids.umich.edu/critters/Coccinella_septempunctata/index.html"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:18+00:00",
+      "download_sha256": "149d18012fc936752e3184129ad663ff5361242f568a754552e6ea3b7b241ad7",
+      "download_utc": "2026-12-26T17:56:18+00:00"
+    },
+    "umvanessa": {
+      "title": "University of Michigan · BioKIDS · Vanessa cardui",
+      "url": "https://www.biokids.umich.edu/critters/Vanessa_cardui/",
+      "section": "Development, egg to adult",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.biokids.umich.edu/critters/Vanessa_cardui/"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:19+00:00",
+      "download_sha256": "955f0f9f4116112e2af9dac20a90679a152fa2ae939802507c8e6afe17d6cfab",
+      "download_utc": "2026-12-26T17:56:19+00:00"
+    },
+    "iljpn": {
+      "title": "Illinois Department of Natural Resources · Japanese beetle",
+      "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutbeetles/waijapanesebeetle.html",
+      "section": "Species account, behaviour and development",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutbeetles/waijapanesebeetle.html"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:20+00:00",
+      "download_sha256": "9ab2416d420cc967d0f56709888efff314daa12b0df629f802f5dc2b78e3d1fa",
+      "download_utc": "2026-12-26T17:56:20+00:00"
+    },
+    "ufdrone2": {
+      "title": "UF/IFAS · Drone Fly, Rat-Tailed Maggot, Eristalis tenax",
+      "url": "https://ask.ifas.ufl.edu/publication/IN809/pdf",
+      "section": "Life Cycle, egg, larvae, pupae and adults",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://ask.ifas.ufl.edu/publication/IN809/pdf"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:21+00:00",
+      "download_sha256": "32e3bc72f9c23ee9c8688964358299f3f049c78e38e85801410ab1657b999149",
+      "download_utc": "2026-12-26T17:56:21+00:00"
+    },
+    "ufblatt": {
+      "title": "UF/IFAS · German Cockroach, Blattella germanica (Linnaeus)",
+      "url": "https://ask.ifas.ufl.edu/publication/IN128/pdf",
+      "section": "p. 3, Life Cycle, p. 1, Fig. 2",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://ask.ifas.ufl.edu/publication/IN128/pdf"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:23+00:00",
+      "download_sha256": "a1df67f36105b424b4c26258d34ff5b7c5c514cfba6c57fd95b55c6c772af1f2",
+      "download_utc": "2026-12-26T17:56:23+00:00"
+    },
+    "ufamerican": {
+      "title": "UF/IFAS · American Cockroach, Periplaneta americana (Linnaeus)",
+      "url": "https://edis.ifas.ufl.edu/publication/IN298/pdf",
+      "section": "Life Cycle, egg, nymphal instars and adult",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://edis.ifas.ufl.edu/publication/IN298/pdf"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:24+00:00",
+      "download_sha256": "36b6e15b0d0b8fc5ec5a5a3e956aa5c94b747e2ddfc2975dba264d8e0a74e608",
+      "download_utc": "2026-12-26T17:56:24+00:00"
+    },
+    "ctroach": {
+      "url": "https://portal.ct.gov/caes/-/media/caes/documents/publications/fact_sheets/entomology/cockroaches_blattodea.pdf#page=1",
+      "scope": "web_indexed_text",
+      "section": "General life cycle, German cockroach and American cockroach accounts"
+    },
+    "ufhaly": {
+      "title": "UF/IFAS · Brown Marmorated Stink Bug, Halyomorpha halys (Stål)",
+      "url": "https://ask.ifas.ufl.edu/publication/IN623/pdf",
+      "section": "p. 3, Life Cycle, and p. 2, Nymphs",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://ask.ifas.ufl.edu/publication/IN623/pdf"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:27+00:00",
+      "download_sha256": "d18b0bef7a9c9a0f325a75c04454d99db83fc2c4caa468e522b4d6464c09f6a9",
+      "download_utc": "2026-12-26T17:56:27+00:00"
+    },
+    "ncteno": {
+      "title": "NC State Extension · Chinese Praying Mantid",
+      "url": "https://content.ces.ncsu.edu/chinese-mantid",
+      "section": "Nymphs, egg cases and prey capture",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://content.ces.ncsu.edu/chinese-mantid"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:44+00:00",
+      "download_sha256": "35f176d21fbe902c9958182d04e87fe36fec9075f60c508a915a1bf4131eddda",
+      "download_utc": "2026-12-26T17:43:44+00:00"
+    },
+    "sciencegear": {
+      "title": "Burrows & Sutton (2013). Interacting Gears Synchronize Propulsive Leg Movements in a Jumping Insect",
+      "url": "https://www.sciencemagazinedigital.org/sciencemagazine/13_september_2013?pg=128",
+      "section": "Abstract and Fig. 1, high-speed video of Issus coleoptratus nymphs",
+      "doi": "10.1126/science.1240284",
+      "access": [
+        "web_indexed_text"
+      ],
+      "evidence_urls": [
+        "https://www.scienceintheclassroom.org/sites/default/files/research-papers/science-2013-burrows-1254-6.pdf#page=2",
+        "https://research-information.bris.ac.uk/ws/files/72272889/Burrows_and_Sutton_Accepted_Mansucript.pdf#page=3",
+        "https://research-information.bris.ac.uk/en/publications/interacting-gears-synchronize-propulsive-leg-movements-in-a-jumpi/"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:31+00:00"
+    },
+    "nzoec": {
+      "title": "Schellenberg's soldier bug - Oechalia schellenbergii - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/3fa69835-c468-4350-a5c1-0cae9f449038",
+      "section": "Feeding, adult stylets and first-instar exception",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://interestinginsects.landcareresearch.co.nz/taxa/3fa69835-c468-4350-a5c1-0cae9f449038"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:08+00:00",
+      "download_sha256": "863e8f679b71420efea2c2a4e96cf501d341ba1406d14bbccdbcbbf54a92686e",
+      "download_utc": "2026-12-26T17:43:08+00:00"
+    },
+    "nslep": {
+      "title": "NatureSpot · Speckled Bush-cricket - Leptophyes punctatissima",
+      "url": "https://www.naturespot.org/species/speckled-bush-cricket",
+      "section": "Description and Life History",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.naturespot.org/species/speckled-bush-cricket"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:29+00:00",
+      "download_sha256": "d1b41a5420988d481de2a621a1adf6d5caa5ec42d3c2d772e7d3a0da661e0086",
+      "download_utc": "2026-12-26T17:43:29+00:00"
+    },
+    "brpha": {
+      "title": "Orthoptera & Allied Insects · Phaneroptera falcata",
+      "url": "https://orthoptera.org.uk/species/phaneroptera-falcata",
+      "section": "Wings, Habitat and Phenology",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://orthoptera.org.uk/species/phaneroptera-falcata"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:41+00:00",
+      "download_sha256": "55146c8a981d2f449f0a03bc20ddb4c90f023e8edcf0a6d03c3969d1439bcb5f",
+      "download_utc": "2026-12-26T17:43:41+00:00"
+    },
+    "wtbat": {
+      "title": "Dorset Wildlife Trust · Batman hoverfly",
+      "url": "https://www.dorsetwildlifetrust.org.uk/wildlife-explorer/invertebrates/flies/batman-hoverfly",
+      "section": "About",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.dorsetwildlifetrust.org.uk/wildlife-explorer/invertebrates/flies/batman-hoverfly"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:42:03+00:00",
+      "download_sha256": "eaa084f8fb3696f719f8d8fa09ce6a7ca2560100d479756d8ac7cf1d2866759c",
+      "download_utc": "2026-12-26T17:42:03+00:00"
+    },
+    "ambogong": {
+      "title": "Australian Museum · Bogong Moth",
+      "url": "https://australian.museum/learn/animals/insects/bogong-moth/",
+      "section": "Identification, Seasonality and Feeding and diet",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://australian.museum/learn/animals/insects/bogong-moth/"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:42:30+00:00",
+      "download_sha256": "7e165455b4ceb94616f240fbc56ede7c47aba7d1303530e3c7561e0852639d38",
+      "download_utc": "2026-12-26T17:42:30+00:00"
+    },
+    "ufwoods": {
+      "title": "UF/IFAS · Florida woods cockroach, Eurycotis floridana",
+      "url": "https://entnemdept.ufl.edu/projex/gallery/dl/cockroaches/text/florida_woods_cockroach.htm",
+      "section": "Defence, development and habitat",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://entnemdept.ufl.edu/projex/gallery/dl/cockroaches/text/florida_woods_cockroach.htm"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:42:49+00:00",
+      "download_sha256": "aa44a6dc49e8c420f5b72f139b9af6635fe696a5b09b0ce3fc00a1ac81ea25d2",
+      "download_utc": "2026-12-26T17:42:49+00:00"
+    },
+    "jpinfusc": {
+      "url": "https://www.jstage.jst.go.jp/article/kontyu/14/3/14_KJ00009548541/_pdf/-char/en",
+      "sha256": "48fcd4eb81b2b1c2ef63a04a49f892829289a1dae8c2d40272a49f65ed71dd79",
+      "utc": "2026-12-26T17:57:36+00:00",
+      "section": "Kato & Watanabe (2011), pp. 177–179, Abstract, introduction, methods and results on daily flight frequency",
+      "record_ids": [
+        "habitat.forest"
+      ],
+      "exercise_ids": [
+        "habitat-gap"
+      ],
+      "scope": "full_text_passages"
+    },
+    "nzdr": {
+      "title": "Australian variable lacewing - Drepanacra binocula - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/ef8e377d-0250-4025-94f5-0093572a4a2b",
+      "section": "Biostatus and distribution and 23 June 2017 prey table, Eriosoma lanigerum",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://interestinginsects.landcareresearch.co.nz/taxa/ef8e377d-0250-4025-94f5-0093572a4a2b"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:03+00:00",
+      "download_sha256": "688cae751aed925359b32f14e5f87af9a799cbc9aab55e771623198655d7faf6",
+      "download_utc": "2026-12-26T17:43:03+00:00"
+    },
+    "nzmicro": {
+      "title": "Manaaki Whenua · Interesting Insects · Tasmanian lacewing, Micromus tasmaniae",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/828fc76c-2ba3-4222-806c-c24b9d566e45",
+      "section": "Natural enemies, Parasitoids, 2015 natural enemies table and 2017 prey table",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://interestinginsects.landcareresearch.co.nz/taxa/828fc76c-2ba3-4222-806c-c24b9d566e45"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:42:45+00:00",
+      "download_sha256": "b6b2fe08f99e36c8c1cb4a0ea707479e1ef92061ff7328df9c53441d6f66a27c",
+      "download_utc": "2026-12-26T17:42:45+00:00"
+    },
+    "nzele": {
+      "title": "Eleven-spotted ladybird - Coccinella undecimpunctata - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/57a19cb5-dd5f-43c6-81d9-ce1af8f0f6c0",
+      "section": "19 May 2015 prey table, Micromus tasmaniae",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://interestinginsects.landcareresearch.co.nz/taxa/57a19cb5-dd5f-43c6-81d9-ce1af8f0f6c0"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:43:00+00:00",
+      "download_sha256": "4313657f8b70a768ad2f9eb1162c3e0993d5f9db3d7ad8398a2be23420cb6e7d",
+      "download_utc": "2026-12-26T17:43:00+00:00"
+    },
+    "jstlady": {
+      "url": "https://www.jstage.jst.go.jp/article/aez/44/2/44_2_215/_pdf/-char/en",
+      "sha256": "c1133ad9b31a79b71193e2de01356bc4f3ccf75c32685c9d5ba48c8f292fb54f",
+      "utc": "2026-12-26T17:57:41+00:00",
+      "section": "Sato et al. (2009), pp. 216 and 218, Materials and Methods, Results, final paragraph before Discussion",
+      "record_ids": [
+        "rel.harmonia-coccinella"
+      ],
+      "exercise_ids": [
+        "relation-ladybirds"
+      ],
+      "scope": "full_text_passages"
+    },
+    "nhmsesia": {
+      "title": "Natural History Museum, London · A year of British garden wildlife",
+      "url": "https://www.nhm.ac.uk/discover/british-garden-wildlife.html",
+      "section": "July, final paragraph, Sesia apiformis",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://www.nhm.ac.uk/discover/british-garden-wildlife.html"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:29+00:00",
+      "download_sha256": "1b6674c2c385a6801321d00a903172ef0aab4cb458b67ff486065e0e5a19ed43",
+      "download_utc": "2026-12-26T17:56:29+00:00"
+    },
+    "tjasia": {
+      "title": "California Department of Food and Agriculture · Trissolcus japonicus",
+      "url": "https://blogs.cdfa.ca.gov/Section3162/wp-content/uploads/2021/11/Trissolcus-japonicus-revised.pdf",
+      "section": "Background, pages 1–2, host eggs and comparisons involving Halyomorpha halys",
+      "access": [
+        "publisher_text"
+      ],
+      "evidence_urls": [
+        "https://blogs.cdfa.ca.gov/Section3162/wp-content/uploads/2021/11/Trissolcus-japonicus-revised.pdf"
+      ],
+      "scope": "relevant_passages",
+      "direct_attempt": 200,
+      "direct_attempt_utc": "2026-12-26T17:56:29+00:00",
+      "download_sha256": "75f24d4bb369d0eb8cff80cbea9beb278fc469547df0057f5797f81469471d5a",
+      "download_utc": "2026-12-26T17:56:29+00:00"
+    }
+  },
+  "supplement_sha256": "11de6ad40467bb28ccf5fb6ecf8cadc4a68d9519f0ffdb728f22bcd7fa27b31a",
+  "summary": {
+    "records": {
+      "accepted": 27,
+      "excluded": 0,
+      "original_holds": 3,
+      "revised": 4
+    },
+    "exercises": {
+      "accepted": 27,
+      "excluded": 0,
+      "original_holds": 1,
+      "revised": 3
+    }
+  },
+  "image_review": {
+    "media_id": "med:777260432",
+    "hotspot_id": "spot.777260432.ootheca",
+    "full_sha256": "7723454eca3fda7259f8c156ab847bd86c4aa2ef7eb7af6ffb1c8b100f5e1592",
+    "observed": "原图中热点覆盖枝条上浅褐色卵鞘的外表。活卵和越冬行为均不可见，须与资料说明分开。"
+  }
+}

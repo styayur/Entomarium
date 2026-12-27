@@ -140,8 +140,14 @@ class IntakeTests(unittest.TestCase):
             for name, zh in ref["names"].items():
                 self.assertEqual(zh, config.TARGET_ORDERS[name]["zh"])
                 labels[name] = zh
-        self.assertEqual(labels.keys(), {p["order_name"] for p in batch["pairs"]})
-        self.assertEqual(len(labels), 12)
+        self.assertEqual(labels.keys(), config.TARGET_ORDERS.keys())
+        self.assertEqual({p["order_name"] for p in batch["pairs"]},
+                         {name for ref in names["references"][:4] for name in ref["names"]})
+        self.assertEqual(len({p["order_name"] for p in batch["pairs"]}), 12)
+        self.assertEqual(len(labels), 24)
+        for name in labels:
+            refs = {ref["url"] for ref in names["references"] if name in ref["names"]}
+            self.assertEqual(len(refs), 2 if name == "Strepsiptera" else 1)
         images = [records[str(pid)] for pair in batch["pairs"] for pid in pair["photos"]]
         self.assertEqual(len({r["media_id"] for r in images}), 24)
         self.assertEqual(len({r["source_record_id"] for r in images}), 17)

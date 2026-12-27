@@ -3,7 +3,7 @@
 ## Primary release source
 - **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo
   license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.
-  Release build: 2026-12-26T17:52:10+00:00 · v0.4.0.
+  Release build: 2026-12-26T17:53:59+00:00 · v0.5.0.
 
 ## Taxonomic names
 
@@ -11,6 +11,13 @@ Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata C
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected names, parent usage keys and references. Crosswalk status assigned by Entomarium.
 Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.
+
+## Ecological evidence
+
+The project supplies original bilingual descriptions (CC BY 4.0). Literature is cited only.
+Source titles, links, scope and sections are in ecology.json. No external publication is relicensed.
+Each observation in geography.json retains its own licence and observer credit.
+The project filtered records and reduced precision to month and continent. No coordinates are included.
 
 ## How compliance is enforced
 1. Server coarse filter `photo_license=cc0,cc-by` (does not replace client check).

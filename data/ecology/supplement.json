@@ -1,0 +1,2217 @@
+{
+  "schema_version": 1,
+  "status": "candidate",
+  "species_file_sha256": "b426e04b4a9cc95946cb742e250c6a3e5e1f03ae55b10e99636e42d3bd24ffb7",
+  "scope": {
+    "zh-CN": "选自已冻结的生态候选物种。练习只使用公开分类快照中状态为 aligned 的馆藏种。未入馆的寄生蜂仅按文献列名。只在有 hotspot_ids 的题目中使用图像证据。",
+    "en": "Collection species come from the frozen ecology candidates and have aligned status in the public taxonomy snapshot. Unrepresented parasitoids are literature references only. Only exercises with hotspot_ids use image evidence."
+  },
+  "review": {
+    "zh-CN": "已由另一代理核对引文、馆藏关联、题目和答案。尚无昆虫学专家签字。",
+    "en": "A second AI agent checked source passages, collection links, questions and answers. Entomologist sign-off is pending."
+  },
+  "sources": {
+    "umharmonia": {
+      "title": "University of Michigan · BioKIDS · Harmonia axyridis",
+      "url": "https://www.biokids.umich.edu/critters/Harmonia_axyridis/",
+      "checked_at": "2026-12-26T17:43:07Z",
+      "section": "Development and pupal morphology",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "umseven": {
+      "title": "University of Michigan · BioKIDS · Coccinella septempunctata",
+      "url": "https://www.biokids.umich.edu/critters/Coccinella_septempunctata/index.html",
+      "checked_at": "2026-12-26T17:44:42Z",
+      "section": "Development, egg to adult",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "umvanessa": {
+      "title": "University of Michigan · BioKIDS · Vanessa cardui",
+      "url": "https://www.biokids.umich.edu/critters/Vanessa_cardui/",
+      "checked_at": "2026-12-26T17:44:42Z",
+      "section": "Development, egg to adult",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "iljpn": {
+      "title": "Illinois Department of Natural Resources · Japanese beetle",
+      "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutbeetles/waijapanesebeetle.html",
+      "checked_at": "2026-12-26T17:43:07Z",
+      "section": "Species account, behaviour and development",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ufdrone2": {
+      "title": "UF/IFAS · Drone Fly, Rat-Tailed Maggot, Eristalis tenax",
+      "url": "https://ask.ifas.ufl.edu/publication/IN809/pdf",
+      "checked_at": "2026-12-26T17:44:42Z",
+      "section": "Life Cycle, egg, larvae, pupae and adults",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ufblatt": {
+      "title": "UF/IFAS · German Cockroach, Blattella germanica (Linnaeus)",
+      "url": "https://ask.ifas.ufl.edu/publication/IN128/pdf",
+      "checked_at": "2026-12-26T17:46:06Z",
+      "section": "p. 3, Life Cycle, p. 1, Fig. 2",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ufamerican": {
+      "title": "UF/IFAS · American Cockroach, Periplaneta americana (Linnaeus)",
+      "url": "https://edis.ifas.ufl.edu/publication/IN298/pdf",
+      "checked_at": "2026-12-26T17:47:03Z",
+      "section": "Life Cycle, egg, nymphal instars and adult",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ctroach": {
+      "title": "Connecticut Agricultural Experiment Station · Cockroaches (Blattodea)",
+      "url": "https://portal.ct.gov/caes/-/media/caes/documents/publications/fact_sheets/entomology/cockroaches_blattodea.pdf",
+      "checked_at": "2026-12-26T17:44:42Z",
+      "section": "General life cycle, German cockroach and American cockroach accounts",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ufhaly": {
+      "title": "UF/IFAS · Brown Marmorated Stink Bug, Halyomorpha halys (Stål)",
+      "url": "https://ask.ifas.ufl.edu/publication/IN623/pdf",
+      "checked_at": "2026-12-26T17:46:06Z",
+      "section": "p. 3, Life Cycle, and p. 2, Nymphs",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ncteno": {
+      "title": "NC State Extension · Chinese Praying Mantid",
+      "url": "https://content.ces.ncsu.edu/chinese-mantid",
+      "checked_at": "2026-12-26T17:35:32Z",
+      "section": "Nymphs, egg cases and prey capture",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "sciencegear": {
+      "title": "Burrows & Sutton (2013). Interacting Gears Synchronize Propulsive Leg Movements in a Jumping Insect",
+      "url": "https://www.sciencemagazinedigital.org/sciencemagazine/13_september_2013?pg=128",
+      "checked_at": "2026-12-26T17:35:16Z",
+      "section": "Abstract and Fig. 1, high-speed video of Issus coleoptratus nymphs",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "nzoec": {
+      "title": "Schellenberg's soldier bug - Oechalia schellenbergii - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/3fa69835-c468-4350-a5c1-0cae9f449038",
+      "checked_at": "2026-12-26T17:28:58Z",
+      "section": "Feeding, adult stylets and first-instar exception",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "nslep": {
+      "title": "NatureSpot · Speckled Bush-cricket - Leptophyes punctatissima",
+      "url": "https://www.naturespot.org/species/speckled-bush-cricket",
+      "checked_at": "2026-12-26T17:32:47Z",
+      "section": "Description and Life History",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "brpha": {
+      "title": "Orthoptera & Allied Insects · Phaneroptera falcata",
+      "url": "https://orthoptera.org.uk/species/phaneroptera-falcata",
+      "checked_at": "2026-12-26T17:35:32Z",
+      "section": "Wings, Habitat and Phenology",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "wtbat": {
+      "title": "Dorset Wildlife Trust · Batman hoverfly",
+      "url": "https://www.dorsetwildlifetrust.org.uk/wildlife-explorer/invertebrates/flies/batman-hoverfly",
+      "checked_at": "2026-12-26T17:15:51Z",
+      "section": "About",
+      "verification": "text-reviewed",
+      "direct_check": "ok",
+      "alternative_url": "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/batman-hoverfly"
+    },
+    "ambogong": {
+      "title": "Australian Museum · Bogong Moth",
+      "url": "https://australian.museum/learn/animals/insects/bogong-moth/",
+      "checked_at": "2026-12-26T17:24:30Z",
+      "section": "Identification, Seasonality and Feeding and diet",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "ufwoods": {
+      "title": "UF/IFAS · Florida woods cockroach, Eurycotis floridana",
+      "url": "https://entnemdept.ufl.edu/projex/gallery/dl/cockroaches/text/florida_woods_cockroach.htm",
+      "checked_at": "2026-12-26T17:28:25Z",
+      "section": "Defence, development and habitat",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "jpinfusc": {
+      "title": "Foraging flights of Sympetrum infuscatum (Selys) adults inhabiting cedar forest gaps of satoyama (Odonata: Libellulidae)",
+      "url": "https://www.jstage.jst.go.jp/article/kontyu/14/3/14_KJ00009548541/_article/-char/en",
+      "checked_at": "2026-12-26T17:39:17Z",
+      "section": "Kato & Watanabe (2011), pp. 177–179, Abstract, introduction, methods and results on daily flight frequency",
+      "verification": "text-reviewed",
+      "direct_check": "ok",
+      "alternative_url": "https://www.jstage.jst.go.jp/article/kontyu/14/3/14_KJ00009548541/_pdf/-char/en",
+      "alternative_check": "ok"
+    },
+    "nzdr": {
+      "title": "Australian variable lacewing - Drepanacra binocula - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/ef8e377d-0250-4025-94f5-0093572a4a2b",
+      "checked_at": "2026-12-26T17:28:58Z",
+      "section": "Biostatus and distribution and 23 June 2017 prey table, Eriosoma lanigerum",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "nzmicro": {
+      "title": "Manaaki Whenua · Interesting Insects · Tasmanian lacewing, Micromus tasmaniae",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/828fc76c-2ba3-4222-806c-c24b9d566e45",
+      "checked_at": "2026-12-26T17:28:25Z",
+      "section": "Natural enemies, Parasitoids, 2015 natural enemies table and 2017 prey table",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "nzele": {
+      "title": "Eleven-spotted ladybird - Coccinella undecimpunctata - Interesting Insects",
+      "url": "https://interestinginsects.landcareresearch.co.nz/taxa/57a19cb5-dd5f-43c6-81d9-ce1af8f0f6c0",
+      "checked_at": "2026-12-26T17:28:58Z",
+      "section": "19 May 2015 prey table, Micromus tasmaniae",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "jstlady": {
+      "title": "Effects of intra and interspecific interactions on the survival of two predatory ladybirds (Coleoptera: Coccinellidae) in relation to prey abundance",
+      "url": "https://www.jstage.jst.go.jp/article/aez/44/2/44_2_215/_article/-char/en",
+      "checked_at": "2026-12-26T17:19:09Z",
+      "section": "Sato et al. (2009), pp. 216 and 218, Materials and Methods, Results, final paragraph before Discussion",
+      "verification": "text-reviewed",
+      "direct_check": "ok",
+      "doi": "10.1303/aez.2009.215",
+      "alternative_url": "https://www.jstage.jst.go.jp/article/aez/44/2/44_2_215/_pdf/-char/en",
+      "alternative_check": "ok"
+    },
+    "nhmsesia": {
+      "title": "Natural History Museum, London · A year of British garden wildlife",
+      "url": "https://www.nhm.ac.uk/discover/british-garden-wildlife.html",
+      "checked_at": "2026-12-26T17:49:54Z",
+      "section": "July, final paragraph, Sesia apiformis",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    },
+    "tjasia": {
+      "title": "California Department of Food and Agriculture · Trissolcus japonicus",
+      "url": "https://blogs.cdfa.ca.gov/Section3162/wp-content/uploads/2021/11/Trissolcus-japonicus-revised.pdf",
+      "checked_at": "2026-12-26T17:47:03Z",
+      "section": "Background, pages 1–2, host eggs and comparisons involving Halyomorpha halys",
+      "verification": "text-reviewed",
+      "direct_check": "ok"
+    }
+  },
+  "records": [
+    {
+      "id": "life.harmonia",
+      "taxon_id": "inat:48484",
+      "scientific_name": "Harmonia axyridis",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "密歇根大学物种资料",
+        "en": "University of Michigan species account"
+      },
+      "summary": {
+        "zh-CN": "完全变态。卵孵成幼虫，经四个幼虫龄期后化蛹，最后羽化为成虫。",
+        "en": "Complete metamorphosis proceeds from egg through four larval instars to a pupa, then an adult."
+      },
+      "limit": {
+        "zh-CN": "四个龄期属于同一个幼虫阶段。食物和温度会影响发育进程。",
+        "en": "All four instars are larval. Food and temperature influence development."
+      },
+      "sources": [
+        "umharmonia"
+      ],
+      "metamorphosis": "complete",
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.coccinella",
+      "taxon_id": "inat:51702",
+      "scientific_name": "Coccinella septempunctata",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "密歇根大学物种资料",
+        "en": "University of Michigan species account"
+      },
+      "summary": {
+        "zh-CN": "完全变态，依次为卵、幼虫、蛹和成虫。最后一个幼虫龄期结束时形成蛹。",
+        "en": "The sequence is egg, larva, pupa and adult. In this complete metamorphosis, the pupa follows the last larval instar."
+      },
+      "limit": {
+        "zh-CN": "资料中的蛹体色可有差异，单看颜色不能确认虫态或种类。",
+        "en": "Pupal colours vary. Colour alone is insufficient to establish stage or species."
+      },
+      "sources": [
+        "umseven"
+      ],
+      "metamorphosis": "complete",
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.vanessa",
+      "taxon_id": "inat:48548",
+      "scientific_name": "Vanessa cardui",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "密歇根大学物种资料",
+        "en": "University of Michigan species account"
+      },
+      "summary": {
+        "zh-CN": "卵孵出毛虫。毛虫取食、蜕皮，随后化蛹。成蝶从蛹中羽化，完成完全变态。",
+        "en": "An egg hatches into a caterpillar. After feeding and moulting, the caterpillar pupates. An adult butterfly emerges, completing the cycle of complete metamorphosis."
+      },
+      "limit": {
+        "zh-CN": "只使用明确列出的虫态和顺序。未将毛虫的丝质隐蔽处当作蛹。",
+        "en": "The sequence uses the stages named in the account. A silken shelter made by a caterpillar is distinct from a pupa."
+      },
+      "sources": [
+        "umvanessa"
+      ],
+      "metamorphosis": "complete",
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.popillia",
+      "taxon_id": "inat:67760",
+      "scientific_name": "Popillia japonica",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "美国伊利诺伊州",
+        "en": "Illinois, USA"
+      },
+      "summary": {
+        "zh-CN": "本种经历卵、幼虫、蛹和成虫四个阶段，属于完全变态。当地幼虫越冬，取食根部，成虫取食地上的叶片、花和果实。",
+        "en": "The sequence of complete metamorphosis runs from egg to larva, pupa and adult. Root-feeding larvae overwinter in Illinois. Adults eat leaves, flowers and fruit."
+      },
+      "limit": {
+        "zh-CN": "越冬描述限于伊利诺伊州。取食部位只是区分虫态的线索之一。",
+        "en": "The overwintering account is local to Illinois. Feeding position is only one clue to the life stage."
+      },
+      "sources": [
+        "iljpn"
+      ],
+      "metamorphosis": "complete",
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.eristalis",
+      "taxon_id": "inat:55719",
+      "scientific_name": "Eristalis tenax",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "佛罗里达大学物种资料",
+        "en": "University of Florida species account"
+      },
+      "summary": {
+        "zh-CN": "完全变态，依次经过卵、水生幼虫、蛹和成虫。幼虫期有三个龄期。",
+        "en": "Complete metamorphosis consists of egg, aquatic larva, pupa and adult. There are three larval instars."
+      },
+      "limit": {
+        "zh-CN": "幼虫与蛹外形有相似之处。资料未确定所有环境中的具体发育时长。",
+        "en": "The larva and pupa can look similar. The account gives no universal duration for development."
+      },
+      "sources": [
+        "ufdrone2"
+      ],
+      "metamorphosis": "complete",
+      "stages": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.blattella",
+      "taxon_id": "inat:121237",
+      "scientific_name": "Blattella germanica",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "佛罗里达大学物种资料",
+        "en": "University of Florida species account"
+      },
+      "summary": {
+        "zh-CN": "不完全变态，依次为卵、若虫和成虫。卵鞘中的卵孵出若虫，若虫多次蜕皮后成为成虫。",
+        "en": "Eggs in a case hatch into nymphs. Successive moults lead to an adult without a pupal stage. This is incomplete metamorphosis."
+      },
+      "limit": {
+        "zh-CN": "卵鞘包裹的是卵，不能把它作为蛹期。不同环境中的发育时长可能不同。",
+        "en": "The case encloses eggs. It is distinct from a pupa. Development time can vary with the environment."
+      },
+      "sources": [
+        "ufblatt"
+      ],
+      "metamorphosis": "incomplete",
+      "stages": [
+        "egg",
+        "nymph",
+        "adult"
+      ],
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "life.periplaneta",
+      "taxon_id": "inat:82231",
+      "scientific_name": "Periplaneta americana",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "佛罗里达大学与康涅狄格州农业试验站资料",
+        "en": "University of Florida and Connecticut Agricultural Experiment Station accounts"
+      },
+      "summary": {
+        "zh-CN": "不完全变态。卵鞘内的卵孵化后进入若虫期，若虫外形像较小的成虫，最后一次蜕皮后成为成虫。",
+        "en": "In incomplete metamorphosis the eggs in a case hatch into nymphs that resemble small adults. The final moult produces the adult."
+      },
+      "limit": {
+        "zh-CN": "佛罗里达大学逐种列出三阶段，若虫龄数可变。康涅狄格州资料在蜚蠊总述中明确称为不完全变态。",
+        "en": "The Florida account lists all three stages and variable instar counts. The Connecticut account supplies the term incomplete metamorphosis for cockroaches."
+      },
+      "sources": [
+        "ufamerican",
+        "ctroach"
+      ],
+      "metamorphosis": "incomplete",
+      "stages": [
+        "egg",
+        "nymph",
+        "adult"
+      ],
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "evidence_type": "species_sequence_and_group_term"
+    },
+    {
+      "id": "life.halyomorpha",
+      "taxon_id": "inat:81923",
+      "scientific_name": "Halyomorpha halys",
+      "topic": "life_cycle",
+      "stage": "all",
+      "region": {
+        "zh-CN": "佛罗里达大学物种资料，物候限北美",
+        "en": "University of Florida account, with seasonal context from North America"
+      },
+      "summary": {
+        "zh-CN": "不完全变态，依次经过卵、若虫和成虫。初孵若虫有时在卵块周围聚集，蜕皮后散开取食。",
+        "en": "The sequence of incomplete metamorphosis runs from egg through nymph to adult. Newly hatched nymphs can gather near the clutch before moulting and dispersing."
+      },
+      "limit": {
+        "zh-CN": "聚集行为只是在部分初孵若虫中观察到。发育速度受温度和光周期等因素影响。",
+        "en": "Some hatchlings gather near the eggs. Temperature and day length affect the rate of development."
+      },
+      "sources": [
+        "ufhaly"
+      ],
+      "metamorphosis": "incomplete",
+      "stages": [
+        "egg",
+        "nymph",
+        "adult"
+      ],
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "evidence_type": "species"
+    },
+    {
+      "id": "function.case",
+      "taxon_id": "inat:71034",
+      "scientific_name": "Tenodera sinensis",
+      "topic": "morphology_function",
+      "stage": "egg",
+      "region": {
+        "zh-CN": "美国北卡罗来纳州",
+        "en": "North Carolina, USA"
+      },
+      "summary": {
+        "zh-CN": "包裹卵的泡沫逐渐硬化，形成保护越冬卵的卵鞘。",
+        "en": "Foam around the eggs hardens into an ootheca that protects them through winter."
+      },
+      "limit": {
+        "zh-CN": "照片只见卵鞘外表，不能确认其内是否仍有活卵。",
+        "en": "The outer case is visible. Its contents and viability cannot be determined from the photograph."
+      },
+      "sources": [
+        "ncteno"
+      ],
+      "trait_ids": [
+        "ootheca"
+      ],
+      "hotspot_ids": [
+        "spot.777260432.ootheca"
+      ]
+    },
+    {
+      "id": "function.gears",
+      "taxon_id": "inat:141761",
+      "scientific_name": "Issus coleoptratus",
+      "topic": "morphology_function",
+      "stage": "nymph",
+      "region": {
+        "zh-CN": "高速摄影和解剖观察",
+        "en": "High-speed video and anatomical observations"
+      },
+      "summary": {
+        "zh-CN": "若虫两侧后足转节的齿列相互啮合，使起跳时两足同步转动，减少身体向一侧偏转。",
+        "en": "Interlocking teeth on the hind trochanters synchronise the nymph’s legs during take-off, limiting sideways rotation."
+      },
+      "limit": {
+        "zh-CN": "最后一次蜕皮时齿列消失。术语转节仅表示足节位置，不表示其他昆虫也有齿列。",
+        "en": "The teeth disappear at the final moult. The name of the segment does not imply that other insects have such teeth."
+      },
+      "sources": [
+        "sciencegear"
+      ],
+      "trait_ids": [
+        "trochanter"
+      ]
+    },
+    {
+      "id": "function.caterpillar",
+      "taxon_id": "inat:407832",
+      "scientific_name": "Oechalia schellenbergii",
+      "topic": "morphology_function",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "成虫用喙内的口针刺入毛虫等猎物，输入唾液，再吸取已部分消化的食物。",
+        "en": "An adult uses stylets in its beak to pierce prey such as caterpillars, deliver saliva and take in partly digested food."
+      },
+      "limit": {
+        "zh-CN": "第一龄若虫不捕食。不能将成虫的猎物清单套用到全部虫态。",
+        "en": "First-instar nymphs do not hunt. Adult prey records therefore have a stage limit."
+      },
+      "sources": [
+        "nzoec"
+      ],
+      "trait_ids": [
+        "beak"
+      ]
+    },
+    {
+      "id": "function.bark",
+      "taxon_id": "inat:131035",
+      "scientific_name": "Leptophyes punctatissima",
+      "topic": "morphology_function",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "英国",
+        "en": "Britain"
+      },
+      "summary": {
+        "zh-CN": "雌成虫腹端上弯的产卵器用来将卵置于乔木或灌木的树皮中。",
+        "en": "An adult female uses the upcurved ovipositor at the tip of her abdomen to place eggs in bark."
+      },
+      "limit": {
+        "zh-CN": "限于雌成虫。这里只说明产卵的位置，不据此确定若虫食物。",
+        "en": "This concerns adult females. An egg-laying site alone gives no nymphal diet."
+      },
+      "sources": [
+        "nslep"
+      ],
+      "trait_ids": [
+        "ovipositor"
+      ]
+    },
+    {
+      "id": "function.grasp",
+      "taxon_id": "inat:71034",
+      "scientific_name": "Tenodera sinensis",
+      "topic": "morphology_function",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "美国北卡罗来纳州",
+        "en": "North Carolina, USA"
+      },
+      "summary": {
+        "zh-CN": "成虫常将前足折在胸前，用这对足夹住靠近的猎物。",
+        "en": "Adults often fold the forelegs against the thorax and use them to grasp approaching prey."
+      },
+      "limit": {
+        "zh-CN": "此处讨论成虫的前足，卵鞘照片无法说明前足结构。",
+        "en": "This concerns adult forelegs. A photograph of an egg case gives no evidence of their structure."
+      },
+      "sources": [
+        "ncteno"
+      ],
+      "trait_ids": [
+        "raptorial"
+      ]
+    },
+    {
+      "id": "function.wings",
+      "taxon_id": "inat:141737",
+      "scientific_name": "Phaneroptera falcata",
+      "topic": "morphology_function",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "英国",
+        "en": "Britain"
+      },
+      "summary": {
+        "zh-CN": "雌雄成虫都有长翅，后翅伸出前翅末端。英国图鉴记载本种善飞。",
+        "en": "Adults of both sexes have long wings, with the hindwings projecting beyond the forewings. The British guide describes the species as a strong flier."
+      },
+      "limit": {
+        "zh-CN": "资料同时描述翅形和飞行能力，没有测量具体飞行距离。",
+        "en": "The guide records wing shape and flight ability. It gives no measured flight distance."
+      },
+      "sources": [
+        "brpha"
+      ],
+      "trait_ids": [
+        "forewing",
+        "hindwing"
+      ]
+    },
+    {
+      "id": "habitat.tree",
+      "taxon_id": "inat:70211",
+      "scientific_name": "Myathropa florea",
+      "topic": "habitat",
+      "stage": "larva",
+      "region": {
+        "zh-CN": "英国",
+        "en": "United Kingdom"
+      },
+      "summary": {
+        "zh-CN": "幼虫可在树洞或树干裂缝内积存的水中发育。",
+        "en": "Water collected in tree holes or trunk crevices can support developing larvae."
+      },
+      "limit": {
+        "zh-CN": "本条描述的树洞积水供幼虫发育。成虫访花涉及另一个生活阶段。",
+        "en": "The water in tree holes supports larval development. Flower visits concern the adult stage."
+      },
+      "sources": [
+        "wtbat"
+      ]
+    },
+    {
+      "id": "habitat.rock",
+      "taxon_id": "inat:200008",
+      "scientific_name": "Agrotis infusa",
+      "topic": "habitat",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "澳大利亚，迁飞记录以东南部为主",
+        "en": "Australia, with migration records from the southeast"
+      },
+      "summary": {
+        "zh-CN": "成虫在春季迁至高地。夏季，它们聚集在岩缝中休眠，依靠储存的脂肪度夏。",
+        "en": "Adults migrate to high ground in spring. In summer they gather in rock crevices and live on stored fat during dormancy."
+      },
+      "limit": {
+        "zh-CN": "岩缝是这批成虫的夏季栖身处。幼虫取食幼苗的地点不同。",
+        "en": "These rock crevices shelter resting adults in summer. Larvae feed on seedlings elsewhere."
+      },
+      "sources": [
+        "ambogong"
+      ]
+    },
+    {
+      "id": "habitat.roach",
+      "taxon_id": "inat:372251",
+      "scientific_name": "Eurycotis floridana",
+      "topic": "habitat",
+      "stage": "unspecified",
+      "region": {
+        "zh-CN": "美国东南部",
+        "en": "Southeastern USA"
+      },
+      "summary": {
+        "zh-CN": "这种蜚蠊常在户外落叶覆盖物、木堆和腐木下栖身。",
+        "en": "Typical outdoor shelters include leaf mulch, piles of wood and the space beneath decaying logs."
+      },
+      "limit": {
+        "zh-CN": "只是常见藏身处。相同环境也能容纳其他昆虫。",
+        "en": "These are common shelters that may also be used by other insects."
+      },
+      "sources": [
+        "ufwoods"
+      ]
+    },
+    {
+      "id": "habitat.water",
+      "taxon_id": "inat:55719",
+      "scientific_name": "Eristalis tenax",
+      "topic": "habitat",
+      "stage": "larva",
+      "region": {
+        "zh-CN": "佛罗里达大学物种资料",
+        "en": "University of Florida species account"
+      },
+      "summary": {
+        "zh-CN": "幼虫能在有机质丰富的水中觅食，化蛹时通常移至较干燥的地方。",
+        "en": "Larvae forage in water rich in organic matter. Pupation usually occurs in a drier place."
+      },
+      "limit": {
+        "zh-CN": "幼虫、蛹和成虫利用的环境不同，不能将幼虫的水生习性推广到所有阶段。",
+        "en": "Aquatic feeding characterises the larva. The pupa and adult use different environments."
+      },
+      "sources": [
+        "ufdrone2"
+      ]
+    },
+    {
+      "id": "habitat.forest",
+      "taxon_id": "inat:113513",
+      "scientific_name": "Sympetrum infuscatum",
+      "topic": "habitat",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "日本里山的稻田和杉林林窗",
+        "en": "Rice paddies and cedar forest gaps in Japanese satoyama"
+      },
+      "summary": {
+        "zh-CN": "在这项日本研究中，蜻蜓羽化后从稻田迁到杉林林窗觅食和休息，产卵时可返回稻田。",
+        "en": "In this Japanese study, adults moved from rice paddies to openings in cedar forest to feed and rest, revisiting paddies to lay eggs."
+      },
+      "limit": {
+        "zh-CN": "这是当地研究记录的不同用途，未声称所有种群都只利用这两个生境。",
+        "en": "The study distinguishes habitat uses locally. Other populations may use additional sites."
+      },
+      "sources": [
+        "jpinfusc"
+      ]
+    },
+    {
+      "id": "habitat.trees",
+      "taxon_id": "inat:388754",
+      "scientific_name": "Drepanacra binocula",
+      "topic": "habitat",
+      "stage": "unspecified",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "在新西兰，它主要栖息于乔木和灌木，捕食蚜虫、木虱和粉虱。",
+        "en": "In New Zealand it mainly uses trees and shrubs to hunt aphids, psyllids and whiteflies."
+      },
+      "limit": {
+        "zh-CN": "木本植物提供捕食环境。该记录描述它取食昆虫。",
+        "en": "Woody plants provide hunting sites. The documented food consists of insects."
+      },
+      "sources": [
+        "nzdr"
+      ]
+    },
+    {
+      "id": "rel.parasitoid",
+      "taxon_id": "inat:211192",
+      "scientific_name": "Micromus tasmaniae",
+      "topic": "relationship",
+      "stage": "larva",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "寄生蜂 Anacharis zealandica 能在老熟褐蛉幼虫体内发育。受寄生的褐蛉仍会结茧，却不能正常化蛹。",
+        "en": "Anacharis zealandica can develop inside a mature lacewing larva. The host still spins a cocoon but fails to pupate normally."
+      },
+      "limit": {
+        "zh-CN": "资料只证明这种寄生关系存在，未给出所有种群的寄生比例。蜂种在本批练习中仅作为资料中的关联名称。",
+        "en": "The account documents the interaction without estimating prevalence in all populations. The wasp is a literature reference only."
+      },
+      "sources": [
+        "nzmicro"
+      ],
+      "interaction": "parasitoid",
+      "external_taxon": {
+        "scientific_name": "Anacharis zealandica",
+        "stage": "larva",
+        "role": "parasitoid"
+      }
+    },
+    {
+      "id": "rel.micromus-eriosoma",
+      "taxon_id": "inat:211192",
+      "scientific_name": "Micromus tasmaniae",
+      "topic": "relationship",
+      "stage": "unspecified",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "新西兰的 Plant-SyNZ 数据库将苹果绵蚜列为 Micromus tasmaniae 的猎物。",
+        "en": "Plant-SyNZ lists the woolly apple aphid as prey of Micromus tasmaniae in New Zealand."
+      },
+      "limit": {
+        "zh-CN": "2017 年的猎物表给这条关系的证据质量评分为 10/10。该分值不代表捕食频率，表中也没有逐条标注虫态。",
+        "en": "The 2017 prey table gives the evidence a 10/10 reliability score. The score measures evidence quality and gives no frequency or stage information."
+      },
+      "sources": [
+        "nzmicro"
+      ],
+      "relationship_id": "micromus-eriosoma",
+      "interaction": "predation",
+      "from": {
+        "scientific_name": "Micromus tasmaniae",
+        "stage": "unspecified",
+        "taxon_id": "inat:211192"
+      },
+      "to": {
+        "scientific_name": "Eriosoma lanigerum",
+        "stage": "unspecified",
+        "taxon_id": "inat:360308"
+      },
+      "evidence_type": "curated_association"
+    },
+    {
+      "id": "rel.undecimpunctata-micromus",
+      "taxon_id": "inat:205977",
+      "scientific_name": "Coccinella undecimpunctata",
+      "topic": "relationship",
+      "stage": "unspecified",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "新西兰 Plant-SyNZ 数据库将 Micromus tasmaniae 列为 Coccinella undecimpunctata 的猎物。",
+        "en": "Plant-SyNZ lists Micromus tasmaniae as prey of Coccinella undecimpunctata in New Zealand."
+      },
+      "limit": {
+        "zh-CN": "2015 年的关系表给这项证据的质量评分为 7/10。表中未指定双方虫态，分值也不表示捕食频率。",
+        "en": "The 2015 association table rates the evidence 7/10. This score gives no predation frequency or life-stage information."
+      },
+      "sources": [
+        "nzele",
+        "nzmicro"
+      ],
+      "relationship_id": "undecimpunctata-micromus",
+      "interaction": "predation",
+      "from": {
+        "scientific_name": "Coccinella undecimpunctata",
+        "stage": "unspecified",
+        "taxon_id": "inat:205977"
+      },
+      "to": {
+        "scientific_name": "Micromus tasmaniae",
+        "stage": "unspecified",
+        "taxon_id": "inat:211192"
+      },
+      "evidence_type": "curated_association"
+    },
+    {
+      "id": "rel.harmonia-coccinella",
+      "taxon_id": "inat:48484",
+      "scientific_name": "Harmonia axyridis",
+      "topic": "relationship",
+      "stage": "larva",
+      "region": {
+        "zh-CN": "实验研究，亲代瓢虫采自日本山形大学的田地",
+        "en": "Experimental study using offspring of ladybirds collected at Yamagata University, Japan"
+      },
+      "summary": {
+        "zh-CN": "这两种瓢虫都捕食蚜虫。实验中记录到的 18 次种间捕食，均为异色瓢虫幼虫捕食七星瓢虫的 brucki 亚种幼虫。",
+        "en": "Both ladybirds feed on aphids. In all 18 recorded cases of predation between these species, Harmonia axyridis larvae ate larvae of Coccinella septempunctata brucki."
+      },
+      "limit": {
+        "zh-CN": "猎物仅限研究中的 brucki 亚种。实验记录不能估算野外频率，馆藏照片也未经亚种鉴定。",
+        "en": "The prey belonged to the subspecies brucki. These observations do not estimate field rates or identify the photographed beetle to subspecies."
+      },
+      "sources": [
+        "jstlady"
+      ],
+      "relationship_id": "harmonia-coccinella",
+      "interaction": "intraguild_predation",
+      "from": {
+        "scientific_name": "Harmonia axyridis",
+        "stage": "larva",
+        "taxon_id": "inat:48484"
+      },
+      "to": {
+        "scientific_name": "Coccinella septempunctata",
+        "stage": "larva",
+        "qualifier": "Coccinella septempunctata brucki",
+        "taxon_id": "inat:51702"
+      },
+      "evidence_type": "laboratory_experiment"
+    },
+    {
+      "id": "rel.drepanacra-eriosoma",
+      "taxon_id": "inat:388754",
+      "scientific_name": "Drepanacra binocula",
+      "topic": "relationship",
+      "stage": "unspecified",
+      "region": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand"
+      },
+      "summary": {
+        "zh-CN": "新西兰 Plant-SyNZ 数据库将 Eriosoma lanigerum 列为 Drepanacra binocula 的猎物。",
+        "en": "Plant-SyNZ lists Eriosoma lanigerum as prey of Drepanacra binocula in New Zealand."
+      },
+      "limit": {
+        "zh-CN": "2017 年的关系表给这项证据的质量评分为 10/10。表中未指定双方虫态，分值也不表示捕食频率。",
+        "en": "The 2017 association table rates the evidence 10/10. This score gives no predation frequency or life-stage information."
+      },
+      "sources": [
+        "nzdr"
+      ],
+      "relationship_id": "drepanacra-eriosoma",
+      "interaction": "predation",
+      "from": {
+        "scientific_name": "Drepanacra binocula",
+        "stage": "unspecified",
+        "taxon_id": "inat:388754"
+      },
+      "to": {
+        "scientific_name": "Eriosoma lanigerum",
+        "stage": "unspecified",
+        "taxon_id": "inat:360308"
+      },
+      "evidence_type": "curated_association"
+    },
+    {
+      "id": "rel.mimic",
+      "taxon_id": "inat:354819",
+      "scientific_name": "Sesia apiformis",
+      "topic": "relationship",
+      "stage": "adult",
+      "region": {
+        "zh-CN": "英国自然史博物馆的物种说明",
+        "en": "Natural History Museum account from Britain"
+      },
+      "summary": {
+        "zh-CN": "英国自然史博物馆描述这种蛾飞行时模仿胡蜂的动作。",
+        "en": "The Natural History Museum describes the moth as imitating the flight pattern of a hornet."
+      },
+      "limit": {
+        "zh-CN": "资料未指定作为模型的胡蜂种，也没测量这种相似性是否降低捕食风险。不能因此建立与某种馆藏胡蜂的直接关联。",
+        "en": "No model hornet species or measure of protection is given. The account establishes no link to a particular collection hornet."
+      },
+      "sources": [
+        "nhmsesia"
+      ],
+      "interaction": "behavioural_mimicry",
+      "evidence_type": "institutional_account"
+    },
+    {
+      "id": "rel.eggs",
+      "taxon_id": "inat:81923",
+      "scientific_name": "Halyomorpha halys",
+      "topic": "relationship",
+      "stage": "egg",
+      "region": {
+        "zh-CN": "加利福尼亚州农业部门汇总的寄主记录",
+        "en": "Host records reviewed by the California Department of Food and Agriculture"
+      },
+      "summary": {
+        "zh-CN": "寄生蜂 Trissolcus japonicus 能寄生这种蝽的卵。宿主被利用的阶段是卵期。",
+        "en": "Trissolcus japonicus is an egg parasitoid of this stink bug. The host stage in this record is the egg."
+      },
+      "limit": {
+        "zh-CN": "它还可寄生其他蝽的卵。蜂种仅作为文献关联名称，未建立馆藏图像链接。",
+        "en": "Other stink bug eggs can serve as hosts. The wasp is a literature reference only, without a collection image link."
+      },
+      "sources": [
+        "tjasia"
+      ],
+      "interaction": "egg_parasitoid",
+      "external_taxon": {
+        "scientific_name": "Trissolcus japonicus",
+        "role": "parasitoid"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "cycle-four",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.harmonia"
+      ],
+      "prompt": {
+        "zh-CN": "Harmonia axyridis 的四个幼虫龄期都结束后，进入哪个阶段？",
+        "en": "What follows the four larval instars of Harmonia axyridis?"
+      },
+      "options": [
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "成虫",
+            "en": "Adult"
+          }
+        },
+        {
+          "id": "pupa",
+          "label": {
+            "zh-CN": "蛹",
+            "en": "Pupa"
+          }
+        },
+        {
+          "id": "nymph",
+          "label": {
+            "zh-CN": "若虫",
+            "en": "Nymph"
+          }
+        }
+      ],
+      "answer_id": "pupa",
+      "explanation": {
+        "zh-CN": "四个龄期是幼虫发育中的分段，随后化蛹，再羽化为成虫。",
+        "en": "The four instars divide larval development. Pupation follows, and then the adult emerges."
+      },
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "sources": [
+        "umharmonia"
+      ]
+    },
+    {
+      "id": "cycle-pair",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.coccinella",
+        "life.blattella"
+      ],
+      "prompt": {
+        "zh-CN": "比较 Coccinella septempunctata 与 Blattella germanica，哪一种在成虫之前有蛹期？",
+        "en": "Of Coccinella septempunctata and Blattella germanica, which has a pupal stage before adulthood?"
+      },
+      "options": [
+        {
+          "id": "beetle",
+          "label": {
+            "zh-CN": "仅 Coccinella septempunctata",
+            "en": "Only Coccinella septempunctata"
+          }
+        },
+        {
+          "id": "roach",
+          "label": {
+            "zh-CN": "仅 Blattella germanica",
+            "en": "Only Blattella germanica"
+          }
+        },
+        {
+          "id": "both",
+          "label": {
+            "zh-CN": "两种都有",
+            "en": "Both"
+          }
+        }
+      ],
+      "answer_id": "beetle",
+      "explanation": {
+        "zh-CN": "七星瓢虫从幼虫化蛹，再羽化。德国小蠊的若虫直接蜕皮成为成虫。",
+        "en": "The ladybird pupates after its larval stage. The cockroach moults from its final nymphal instar to the adult."
+      },
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "sources": [
+        "umseven",
+        "ufblatt"
+      ]
+    },
+    {
+      "id": "cycle-butterfly",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.vanessa"
+      ],
+      "prompt": {
+        "zh-CN": "Vanessa cardui 的毛虫已经停止幼虫期的生长。哪种顺序符合接下来的发育？",
+        "en": "Once larval growth is complete in Vanessa cardui, which sequence follows?"
+      },
+      "options": [
+        {
+          "id": "nymph",
+          "label": {
+            "zh-CN": "若虫 → 成虫",
+            "en": "Nymph → adult"
+          }
+        },
+        {
+          "id": "reverse",
+          "label": {
+            "zh-CN": "成虫 → 蛹",
+            "en": "Adult → pupa"
+          }
+        },
+        {
+          "id": "pupa-adult",
+          "label": {
+            "zh-CN": "蛹 → 成虫",
+            "en": "Pupa → adult"
+          }
+        }
+      ],
+      "answer_id": "pupa-adult",
+      "explanation": {
+        "zh-CN": "毛虫是蝴蝶的幼虫。它先化蛹，再由蛹羽化为成蝶。",
+        "en": "A caterpillar is the larva. It pupates before emerging as an adult butterfly."
+      },
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "sources": [
+        "umvanessa"
+      ]
+    },
+    {
+      "id": "cycle-winter",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.popillia"
+      ],
+      "prompt": {
+        "zh-CN": "在伊利诺伊州，Popillia japonica 以哪个阶段越冬，并在该阶段取食植物的根？",
+        "en": "In Illinois, which stage of Popillia japonica overwinters and feeds on roots?"
+      },
+      "options": [
+        {
+          "id": "pupa",
+          "label": {
+            "zh-CN": "蛹",
+            "en": "Pupa"
+          }
+        },
+        {
+          "id": "larva",
+          "label": {
+            "zh-CN": "幼虫",
+            "en": "Larva"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "成虫",
+            "en": "Adult"
+          }
+        }
+      ],
+      "answer_id": "larva",
+      "explanation": {
+        "zh-CN": "资料将幼虫列为越冬阶段。幼虫吃根，成虫可吃叶、花和果实。",
+        "en": "The larva is the overwintering stage and feeds on roots. Adults feed above ground on leaves, flowers and fruit."
+      },
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "sources": [
+        "iljpn"
+      ]
+    },
+    {
+      "id": "cycle-water",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.eristalis",
+        "habitat.water"
+      ],
+      "prompt": {
+        "zh-CN": "Eristalis tenax 的水生幼虫结束生长后，接下来会发生什么？",
+        "en": "What happens after the aquatic larva of Eristalis tenax finishes growing?"
+      },
+      "options": [
+        {
+          "id": "dry",
+          "label": {
+            "zh-CN": "转到较干燥处化蛹",
+            "en": "It moves to a drier place to pupate"
+          }
+        },
+        {
+          "id": "nymph",
+          "label": {
+            "zh-CN": "在水中变成若虫",
+            "en": "It becomes a nymph underwater"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "直接蜕皮成为成虫",
+            "en": "It moults directly into an adult"
+          }
+        }
+      ],
+      "answer_id": "dry",
+      "explanation": {
+        "zh-CN": "这种食蚜蝇经历完全变态。幼虫水生，化蛹通常需要较干燥的环境。",
+        "en": "This hoverfly undergoes complete metamorphosis. The aquatic larva usually moves to a drier place for pupation."
+      },
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "sources": [
+        "ufdrone2"
+      ]
+    },
+    {
+      "id": "cycle-case",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.blattella"
+      ],
+      "prompt": {
+        "zh-CN": "Blattella germanica 的卵鞘内包着卵。孵化时从卵中出现的是什么？",
+        "en": "What hatches from the eggs inside an ootheca of Blattella germanica?"
+      },
+      "options": [
+        {
+          "id": "pupa",
+          "label": {
+            "zh-CN": "蛹",
+            "en": "Pupa"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "有翅成虫",
+            "en": "Winged adult"
+          }
+        },
+        {
+          "id": "nymph",
+          "label": {
+            "zh-CN": "若虫",
+            "en": "Nymph"
+          }
+        }
+      ],
+      "answer_id": "nymph",
+      "explanation": {
+        "zh-CN": "卵鞘包裹着卵。卵孵出若虫，若虫多次蜕皮后才成为成虫。",
+        "en": "An ootheca encloses eggs. Nymphs hatch from the eggs and moult repeatedly before adulthood."
+      },
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "sources": [
+        "ufblatt"
+      ]
+    },
+    {
+      "id": "cycle-inst",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.periplaneta"
+      ],
+      "prompt": {
+        "zh-CN": "即使 Periplaneta americana 的若虫龄数不同，资料中哪组主要阶段的顺序仍然成立？",
+        "en": "Even when the number of instars varies in Periplaneta americana, which overall sequence applies?"
+      },
+      "options": [
+        {
+          "id": "four",
+          "label": {
+            "zh-CN": "卵 → 幼虫 → 蛹 → 成虫",
+            "en": "Egg → larva → pupa → adult"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "zh-CN": "卵 → 若虫 → 成虫",
+            "en": "Egg → nymph → adult"
+          }
+        },
+        {
+          "id": "withpupa",
+          "label": {
+            "zh-CN": "卵 → 若虫 → 蛹 → 成虫",
+            "en": "Egg → nymph → pupa → adult"
+          }
+        }
+      ],
+      "answer_id": "three",
+      "explanation": {
+        "zh-CN": "龄数变化发生在若虫阶段，不会额外出现蛹期。",
+        "en": "A change in instar count occurs within the nymphal stage. It does not introduce a pupal stage."
+      },
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "sources": [
+        "ufamerican",
+        "ctroach"
+      ]
+    },
+    {
+      "id": "cycle-clutch",
+      "mode": "life_cycle",
+      "record_ids": [
+        "life.halyomorpha"
+      ],
+      "prompt": {
+        "zh-CN": "Halyomorpha halys 的初孵个体可聚集在卵块附近。它们怎样发育到成虫？",
+        "en": "Hatchlings of Halyomorpha halys may gather near an egg mass. How do they reach adulthood?"
+      },
+      "options": [
+        {
+          "id": "moult",
+          "label": {
+            "zh-CN": "若虫多次蜕皮后成为成虫",
+            "en": "Nymphs moult repeatedly to reach adulthood"
+          }
+        },
+        {
+          "id": "pupa",
+          "label": {
+            "zh-CN": "幼虫结茧化蛹后羽化",
+            "en": "Larvae spin cocoons and pupate"
+          }
+        },
+        {
+          "id": "direct",
+          "label": {
+            "zh-CN": "卵中直接孵出成虫",
+            "en": "Adults emerge directly from eggs"
+          }
+        }
+      ],
+      "answer_id": "moult",
+      "explanation": {
+        "zh-CN": "初孵个体处于若虫阶段。本种为不完全变态，发育过程中没有蛹期。",
+        "en": "Hatchlings are nymphs. The species undergoes incomplete metamorphosis without a pupal stage."
+      },
+      "trait_ids": [
+        "nymph",
+        "adult"
+      ],
+      "sources": [
+        "ufhaly"
+      ]
+    },
+    {
+      "id": "function-case",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.case"
+      ],
+      "prompt": {
+        "zh-CN": "照片中标出的 Tenodera sinensis 卵鞘，在北卡罗来纳州的冬季起什么作用？",
+        "en": "What does the marked ootheca of Tenodera sinensis do during winter in North Carolina?"
+      },
+      "options": [
+        {
+          "id": "food",
+          "label": {
+            "zh-CN": "为成虫贮藏食物",
+            "en": "Stores food for adults"
+          }
+        },
+        {
+          "id": "pupae",
+          "label": {
+            "zh-CN": "包裹正在羽化的蛹",
+            "en": "Encloses pupae during emergence"
+          }
+        },
+        {
+          "id": "eggs",
+          "label": {
+            "zh-CN": "包裹并保护越冬的卵",
+            "en": "Encloses and protects overwintering eggs"
+          }
+        }
+      ],
+      "answer_id": "eggs",
+      "explanation": {
+        "zh-CN": "产卵时的泡沫硬化成卵鞘，卵在里面越冬。照片本身只显示卵鞘的外表。",
+        "en": "Foam hardens into an egg case that protects eggs through winter. The image shows only the exterior."
+      },
+      "trait_ids": [
+        "ootheca"
+      ],
+      "hotspot_ids": [
+        "spot.777260432.ootheca"
+      ],
+      "sources": [
+        "ncteno"
+      ],
+      "media_id": "med:777260432"
+    },
+    {
+      "id": "function-gears",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.gears"
+      ],
+      "prompt": {
+        "zh-CN": "Issus coleoptratus 若虫起跳时，后足转节上互相啮合的齿列有什么作用？",
+        "en": "What do the interlocking teeth on the hind trochanters of an Issus coleoptratus nymph do at take-off?"
+      },
+      "options": [
+        {
+          "id": "sync",
+          "label": {
+            "zh-CN": "使两条后足同步转动",
+            "en": "Synchronise rotation of the hind legs"
+          }
+        },
+        {
+          "id": "hold",
+          "label": {
+            "zh-CN": "夹持昆虫猎物",
+            "en": "Hold insect prey"
+          }
+        },
+        {
+          "id": "bark",
+          "label": {
+            "zh-CN": "把卵送入树皮缝隙",
+            "en": "Place eggs in bark crevices"
+          }
+        }
+      ],
+      "answer_id": "sync",
+      "explanation": {
+        "zh-CN": "齿列让两足同步发力，减少起跳时的偏转。最后一次蜕皮后，成虫不再具有这套齿列。",
+        "en": "The teeth synchronise the legs and limit turning at take-off. They disappear at the final moult."
+      },
+      "trait_ids": [
+        "trochanter"
+      ],
+      "sources": [
+        "sciencegear"
+      ]
+    },
+    {
+      "id": "function-beak",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.caterpillar"
+      ],
+      "prompt": {
+        "zh-CN": "Oechalia schellenbergii 成虫捕到毛虫后，喙内口针构成的两条通道怎样配合？",
+        "en": "How do the two stylet channels work together when an adult Oechalia schellenbergii feeds on a caterpillar?"
+      },
+      "options": [
+        {
+          "id": "air",
+          "label": {
+            "zh-CN": "一条吸入空气，一条排出空气",
+            "en": "One takes in air and one releases it"
+          }
+        },
+        {
+          "id": "fluids",
+          "label": {
+            "zh-CN": "一条送入唾液，一条吸回食物",
+            "en": "One delivers saliva and one takes food in"
+          }
+        },
+        {
+          "id": "eggs",
+          "label": {
+            "zh-CN": "一条引导卵，一条排出泡沫",
+            "en": "One guides eggs and one delivers foam"
+          }
+        }
+      ],
+      "answer_id": "fluids",
+      "explanation": {
+        "zh-CN": "成虫刺入猎物，再吸取部分消化的食物。第一龄若虫尚不捕食。",
+        "en": "The adult pierces prey and takes up partly digested material. Newly hatched first instars do not hunt."
+      },
+      "trait_ids": [
+        "beak"
+      ],
+      "sources": [
+        "nzoec"
+      ]
+    },
+    {
+      "id": "function-bark",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.bark"
+      ],
+      "prompt": {
+        "zh-CN": "Leptophyes punctatissima 雌成虫腹端上弯的产卵器把卵置于哪里？",
+        "en": "Where does an adult female Leptophyes punctatissima place eggs with her curved ovipositor?"
+      },
+      "options": [
+        {
+          "id": "water",
+          "label": {
+            "zh-CN": "开放水面",
+            "en": "On open water"
+          }
+        },
+        {
+          "id": "gravel",
+          "label": {
+            "zh-CN": "河床砾石之间",
+            "en": "Between stones on a riverbed"
+          }
+        },
+        {
+          "id": "bark",
+          "label": {
+            "zh-CN": "乔木或灌木的树皮中",
+            "en": "In the bark of trees or shrubs"
+          }
+        }
+      ],
+      "answer_id": "bark",
+      "explanation": {
+        "zh-CN": "产卵器引导卵进入树皮。这个位置涉及产卵，不能用来推断若虫只吃树皮。",
+        "en": "The ovipositor guides eggs into bark. This says where eggs are laid, without establishing a diet for nymphs."
+      },
+      "trait_ids": [
+        "ovipositor"
+      ],
+      "sources": [
+        "nslep"
+      ]
+    },
+    {
+      "id": "function-grasp",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.grasp"
+      ],
+      "prompt": {
+        "zh-CN": "Tenodera sinensis 伏击时通常收在胸前、可伸出夹住猎物的是哪对附肢？",
+        "en": "Which appendages does Tenodera sinensis fold against the thorax and extend to seize prey?"
+      },
+      "options": [
+        {
+          "id": "forelegs",
+          "label": {
+            "zh-CN": "前足",
+            "en": "Forelegs"
+          }
+        },
+        {
+          "id": "antennae",
+          "label": {
+            "zh-CN": "触角",
+            "en": "Antennae"
+          }
+        },
+        {
+          "id": "hindlegs",
+          "label": {
+            "zh-CN": "后足",
+            "en": "Hind legs"
+          }
+        }
+      ],
+      "answer_id": "forelegs",
+      "explanation": {
+        "zh-CN": "这对前足适于夹持，图谱中称为捕捉足。",
+        "en": "The grasping forelegs are raptorial legs, specialised for holding prey."
+      },
+      "trait_ids": [
+        "raptorial"
+      ],
+      "sources": [
+        "ncteno"
+      ]
+    },
+    {
+      "id": "function-wing",
+      "mode": "morphology_function",
+      "record_ids": [
+        "function.wings"
+      ],
+      "prompt": {
+        "zh-CN": "关于 Phaneroptera falcata 成虫的翅与飞行能力，哪一项符合英国图鉴？",
+        "en": "Which statement about wings and flight in adult Phaneroptera falcata matches the British account?"
+      },
+      "options": [
+        {
+          "id": "female",
+          "label": {
+            "zh-CN": "只有雌虫有长翅并能飞行",
+            "en": "Only females have long wings and fly"
+          }
+        },
+        {
+          "id": "both",
+          "label": {
+            "zh-CN": "雌雄均有长翅，图鉴记载本种善飞",
+            "en": "Both sexes have long wings. The guide reports that this species flies well."
+          }
+        },
+        {
+          "id": "male",
+          "label": {
+            "zh-CN": "只有雄虫有长翅并能飞行",
+            "en": "Only males have long wings and fly"
+          }
+        }
+      ],
+      "answer_id": "both",
+      "explanation": {
+        "zh-CN": "两性的后翅都超出前翅末端，资料也记载这种螽斯善飞。",
+        "en": "In both sexes the hindwings project beyond the forewings. The account also reports good flight ability."
+      },
+      "trait_ids": [
+        "forewing",
+        "hindwing"
+      ],
+      "sources": [
+        "brpha"
+      ]
+    },
+    {
+      "id": "habitat-tree",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.tree"
+      ],
+      "prompt": {
+        "zh-CN": "要观察英国 Myathropa florea 的幼虫，下面哪种微生境符合资料记录？",
+        "en": "Which microhabitat matches a British record for larvae of Myathropa florea?"
+      },
+      "options": [
+        {
+          "id": "dry",
+          "label": {
+            "zh-CN": "高山干燥岩缝",
+            "en": "Dry alpine rock crevices"
+          }
+        },
+        {
+          "id": "tree",
+          "label": {
+            "zh-CN": "有积水的树洞",
+            "en": "Water-filled tree holes"
+          }
+        },
+        {
+          "id": "sand",
+          "label": {
+            "zh-CN": "裸露而干燥的沙地",
+            "en": "Open dry sand"
+          }
+        }
+      ],
+      "answer_id": "tree",
+      "explanation": {
+        "zh-CN": "树洞和树干裂缝能积水，供幼虫发育。成虫则会离开这些小水体访花。",
+        "en": "Water held in tree cavities and cracks can support larvae. Adults visit flowers."
+      },
+      "sources": [
+        "wtbat"
+      ]
+    },
+    {
+      "id": "habitat-rest",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.rock"
+      ],
+      "prompt": {
+        "zh-CN": "澳大利亚东南部的 Agrotis infusa 成虫在南半球夏季集群休眠时，通常在哪里栖身？",
+        "en": "Where do adult Agrotis infusa shelter together during summer dormancy in southeastern Australia?"
+      },
+      "options": [
+        {
+          "id": "seedlings",
+          "label": {
+            "zh-CN": "低地阔叶幼苗的叶面",
+            "en": "On lowland broad-leaved seedlings"
+          }
+        },
+        {
+          "id": "reeds",
+          "label": {
+            "zh-CN": "河岸芦苇的茎内",
+            "en": "Inside reeds along riverbanks"
+          }
+        },
+        {
+          "id": "rock",
+          "label": {
+            "zh-CN": "高地岩缝中",
+            "en": "In upland rock crevices"
+          }
+        }
+      ],
+      "answer_id": "rock",
+      "explanation": {
+        "zh-CN": "成虫在岩缝聚集，依靠脂肪储备度夏。幼虫取食幼苗是另一阶段的记录。",
+        "en": "Adults gather in rock crevices and draw on stored fat. Feeding on seedlings is a larval record."
+      },
+      "sources": [
+        "ambogong"
+      ]
+    },
+    {
+      "id": "habitat-logs",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.roach"
+      ],
+      "prompt": {
+        "zh-CN": "美国东南部的 Eurycotis floridana 在户外常藏在哪里？",
+        "en": "Where does Eurycotis floridana commonly shelter outdoors in the southeastern USA?"
+      },
+      "options": [
+        {
+          "id": "wood",
+          "label": {
+            "zh-CN": "木堆或腐木下",
+            "en": "In woodpiles or beneath rotting logs"
+          }
+        },
+        {
+          "id": "shoots",
+          "label": {
+            "zh-CN": "活树的高枝和嫩梢间",
+            "en": "Among high branches and young shoots"
+          }
+        },
+        {
+          "id": "aquatic",
+          "label": {
+            "zh-CN": "深水区的水草和沉积物间",
+            "en": "Among deep-water plants and sediments"
+          }
+        }
+      ],
+      "answer_id": "wood",
+      "explanation": {
+        "zh-CN": "佛罗里达大学还列出了落叶覆盖物。这些都是常见藏身处，也可能有其他物种。",
+        "en": "The Florida account also lists leaf mulch. Other insects may share these shelters."
+      },
+      "sources": [
+        "ufwoods"
+      ]
+    },
+    {
+      "id": "habitat-shift",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.water"
+      ],
+      "prompt": {
+        "zh-CN": "比较 Eristalis tenax 幼虫与蛹，哪一种环境变化与化蛹过程一致？",
+        "en": "Which habitat change accompanies pupation in Eristalis tenax?"
+      },
+      "options": [
+        {
+          "id": "wet",
+          "label": {
+            "zh-CN": "从干燥土壤转入水下",
+            "en": "From dry soil into water"
+          }
+        },
+        {
+          "id": "dry",
+          "label": {
+            "zh-CN": "从水中转移到较干燥处",
+            "en": "From water to a drier site"
+          }
+        },
+        {
+          "id": "same",
+          "label": {
+            "zh-CN": "从浅水转入更深水层",
+            "en": "From shallow to deeper water"
+          }
+        }
+      ],
+      "answer_id": "dry",
+      "explanation": {
+        "zh-CN": "幼虫水生，化蛹处通常较干燥，常在浅土层中。",
+        "en": "The larva lives in water. Pupation usually takes place in a drier site just beneath the soil surface."
+      },
+      "sources": [
+        "ufdrone2"
+      ]
+    },
+    {
+      "id": "habitat-gap",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.forest"
+      ],
+      "prompt": {
+        "zh-CN": "日本里山研究观察到 Sympetrum infuscatum 成虫在稻田与杉林之间移动。杉林林窗在记录中有什么用途？",
+        "en": "In a Japanese study, adult Sympetrum infuscatum moved between rice paddies and cedar woods. How did they use the forest openings?"
+      },
+      "options": [
+        {
+          "id": "egg-water",
+          "label": {
+            "zh-CN": "寻找产卵水域",
+            "en": "Searching for water in which to lay eggs"
+          }
+        },
+        {
+          "id": "mate",
+          "label": {
+            "zh-CN": "在林窗内寻找交配对象",
+            "en": "Searching for mates in the forest gap"
+          }
+        },
+        {
+          "id": "rest",
+          "label": {
+            "zh-CN": "觅食和休息",
+            "en": "Foraging and resting"
+          }
+        }
+      ],
+      "answer_id": "rest",
+      "explanation": {
+        "zh-CN": "成虫在杉林林窗捕食小飞虫并休息，产卵时会返回稻田。",
+        "en": "Adults used forest gaps to hunt and rest, returning to rice paddies to lay eggs."
+      },
+      "sources": [
+        "jpinfusc"
+      ]
+    },
+    {
+      "id": "habitat-hunt",
+      "mode": "habitat",
+      "record_ids": [
+        "habitat.trees"
+      ],
+      "prompt": {
+        "zh-CN": "观察新西兰的 Drepanacra binocula 捕食蚜虫和木虱，资料首先指向哪种环境？",
+        "en": "Which setting does the New Zealand account identify for Drepanacra binocula hunting aphids and psyllids?"
+      },
+      "options": [
+        {
+          "id": "trees",
+          "label": {
+            "zh-CN": "乔木和灌木上",
+            "en": "On trees and shrubs"
+          }
+        },
+        {
+          "id": "logs",
+          "label": {
+            "zh-CN": "腐木下的土层中",
+            "en": "In soil beneath decaying logs"
+          }
+        },
+        {
+          "id": "litter",
+          "label": {
+            "zh-CN": "林地下层的厚落叶中",
+            "en": "In deep leaf litter on the forest floor"
+          }
+        }
+      ],
+      "answer_id": "trees",
+      "explanation": {
+        "zh-CN": "这类褐蛉利用木本植物上的猎物。生境线索可帮助观察，无法单独鉴定物种。",
+        "en": "This lacewing hunts prey on woody plants. Habitat can guide observation but is insufficient for identification."
+      },
+      "sources": [
+        "nzdr"
+      ]
+    },
+    {
+      "id": "relation-two",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.micromus-eriosoma"
+      ],
+      "prompt": {
+        "zh-CN": "新西兰 Plant-SyNZ 把 Micromus tasmaniae 和 Eriosoma lanigerum 记作怎样的一对？",
+        "en": "How does New Zealand’s Plant-SyNZ record the relationship between Micromus tasmaniae and Eriosoma lanigerum?"
+      },
+      "options": [
+        {
+          "id": "aphid",
+          "label": {
+            "zh-CN": "蚜虫捕食褐蛉",
+            "en": "The aphid preys on the lacewing"
+          }
+        },
+        {
+          "id": "lacewing",
+          "label": {
+            "zh-CN": "褐蛉捕食蚜虫",
+            "en": "The lacewing preys on the aphid"
+          }
+        },
+        {
+          "id": "cohabit",
+          "label": {
+            "zh-CN": "只记录两者共居一个巢",
+            "en": "The record only documents a shared nest"
+          }
+        }
+      ],
+      "answer_id": "lacewing",
+      "explanation": {
+        "zh-CN": "猎物表将苹果绵蚜列作这类褐蛉的猎物。10/10 是证据质量评分，无法换算成捕食率。",
+        "en": "The prey table lists the woolly apple aphid as food for this lacewing. A score of 10/10 grades the evidence and does not measure predation rate."
+      },
+      "relationship_ids": [
+        "micromus-eriosoma"
+      ],
+      "sources": [
+        "nzmicro"
+      ]
+    },
+    {
+      "id": "relation-levels",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.undecimpunctata-micromus",
+        "rel.micromus-eriosoma"
+      ],
+      "prompt": {
+        "zh-CN": "按两条新西兰记录，Micromus tasmaniae 对 Eriosoma lanigerum 和 Coccinella undecimpunctata 分别扮演什么角色？",
+        "en": "In the two New Zealand records, what roles does Micromus tasmaniae play relative to Eriosoma lanigerum and Coccinella undecimpunctata, respectively?"
+      },
+      "options": [
+        {
+          "id": "twice",
+          "label": {
+            "zh-CN": "两条记录中都是猎物",
+            "en": "Prey in both records"
+          }
+        },
+        {
+          "id": "always",
+          "label": {
+            "zh-CN": "两条记录中都是捕食者",
+            "en": "Predator in both records"
+          }
+        },
+        {
+          "id": "switch",
+          "label": {
+            "zh-CN": "对蚜虫是捕食者，对瓢虫是猎物",
+            "en": "Predator of the aphid and prey of the ladybird"
+          }
+        }
+      ],
+      "answer_id": "switch",
+      "explanation": {
+        "zh-CN": "两张猎物表支持两个不同方向的关系，未记录同一现场发生一连串捕食。",
+        "en": "Two prey tables document different interactions. They do not establish that a sequence of captures occurred in one place."
+      },
+      "relationship_ids": [
+        "undecimpunctata-micromus",
+        "micromus-eriosoma"
+      ],
+      "sources": [
+        "nzele",
+        "nzmicro"
+      ]
+    },
+    {
+      "id": "relation-ladybirds",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.harmonia-coccinella"
+      ],
+      "prompt": {
+        "zh-CN": "在文献记录的 18 次异种瓢虫幼虫间捕食事件中，哪个方向与观察一致？",
+        "en": "Which direction matches the 18 recorded predation events between the two ladybird larvae in the study?"
+      },
+      "options": [
+        {
+          "id": "harmonia",
+          "label": {
+            "zh-CN": "Harmonia axyridis 捕食 Coccinella septempunctata brucki",
+            "en": "Harmonia axyridis ate Coccinella septempunctata brucki"
+          }
+        },
+        {
+          "id": "other",
+          "label": {
+            "zh-CN": "Coccinella septempunctata brucki 捕食 Harmonia axyridis",
+            "en": "Coccinella septempunctata brucki ate Harmonia axyridis"
+          }
+        },
+        {
+          "id": "balanced",
+          "label": {
+            "zh-CN": "两种捕食方向各占一半",
+            "en": "The two directions occurred equally often"
+          }
+        }
+      ],
+      "answer_id": "harmonia",
+      "explanation": {
+        "zh-CN": "实验观察中异色瓢虫始终是捕食者。猎物仅限 brucki 亚种，不能据此给馆藏图片鉴定亚种或估算野外频率。",
+        "en": "Harmonia was the predator in every event in this experiment. The prey was the subspecies brucki. This neither identifies the image to subspecies nor estimates field rates."
+      },
+      "relationship_ids": [
+        "harmonia-coccinella"
+      ],
+      "sources": [
+        "jstlady"
+      ]
+    },
+    {
+      "id": "relation-eggs",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.eggs",
+        "life.halyomorpha"
+      ],
+      "prompt": {
+        "zh-CN": "Trissolcus japonicus 对 Halyomorpha halys 的寄生记录涉及哪一个宿主阶段？",
+        "en": "Which host stage of Halyomorpha halys is attacked by Trissolcus japonicus in this record?"
+      },
+      "options": [
+        {
+          "id": "late",
+          "label": {
+            "zh-CN": "高龄若虫",
+            "en": "Late-instar nymph"
+          }
+        },
+        {
+          "id": "egg",
+          "label": {
+            "zh-CN": "卵",
+            "en": "Egg"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "越冬成虫",
+            "en": "Overwintering adult"
+          }
+        }
+      ],
+      "answer_id": "egg",
+      "explanation": {
+        "zh-CN": "文献记载这是一种卵寄生蜂。这里区分的是寄主的虫态，并未断定它只有这一个寄主。",
+        "en": "The review documents an egg parasitoid. The answer concerns the host stage and makes no claim of exclusive host use."
+      },
+      "sources": [
+        "tjasia",
+        "ufhaly"
+      ]
+    },
+    {
+      "id": "relation-mimic",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.mimic"
+      ],
+      "prompt": {
+        "zh-CN": "自然史博物馆描述 Sesia apiformis 具有哪一种与胡蜂相似的行为？",
+        "en": "Which aspect of Sesia apiformis behaviour does the Natural History Museum compare with that of a hornet?"
+      },
+      "options": [
+        {
+          "id": "nest",
+          "label": {
+            "zh-CN": "用木纤维建纸巢",
+            "en": "Making a paper nest from wood fibres"
+          }
+        },
+        {
+          "id": "hunt",
+          "label": {
+            "zh-CN": "为幼虫捕捉其他昆虫",
+            "en": "Catching insects to feed offspring"
+          }
+        },
+        {
+          "id": "flight",
+          "label": {
+            "zh-CN": "飞行时的运动方式",
+            "en": "Its pattern of flight"
+          }
+        }
+      ],
+      "answer_id": "flight",
+      "explanation": {
+        "zh-CN": "博物馆指出飞行动作也有相似性。该记录没有指定某一种胡蜂，也没有测量拟态的防御效果。",
+        "en": "The account points to similarities in flight. It names no model hornet species and gives no measure of protection."
+      },
+      "sources": [
+        "nhmsesia"
+      ]
+    },
+    {
+      "id": "relation-wasp",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.parasitoid"
+      ],
+      "prompt": {
+        "zh-CN": "文献记录的寄生蜂 Anacharis zealandica 在 Micromus tasmaniae 的哪个发育阶段开始寄生？",
+        "en": "In which stage of Micromus tasmaniae does the parasitoid Anacharis zealandica begin developing in this record?"
+      },
+      "options": [
+        {
+          "id": "larva",
+          "label": {
+            "zh-CN": "老熟幼虫",
+            "en": "Mature larva"
+          }
+        },
+        {
+          "id": "egg",
+          "label": {
+            "zh-CN": "尚未孵化的卵",
+            "en": "Unhatched egg"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh-CN": "已羽化的成虫",
+            "en": "Winged adult"
+          }
+        }
+      ],
+      "answer_id": "larva",
+      "explanation": {
+        "zh-CN": "受寄生的褐蛉幼虫仍会结茧，却不能正常化蛹。看到茧并不足以证明褐蛉已经成为蛹。",
+        "en": "The parasitised lacewing larva can spin a cocoon but fails to pupate normally. A cocoon alone does not establish that the lacewing has pupated."
+      },
+      "sources": [
+        "nzmicro"
+      ]
+    },
+    {
+      "id": "relation-converge",
+      "mode": "relationship",
+      "record_ids": [
+        "rel.drepanacra-eriosoma",
+        "rel.micromus-eriosoma"
+      ],
+      "prompt": {
+        "zh-CN": "新西兰资料中，Drepanacra binocula 与 Micromus tasmaniae 的猎物表都列出了哪一种昆虫？",
+        "en": "Which insect appears on both New Zealand prey lists for Drepanacra binocula and Micromus tasmaniae?"
+      },
+      "options": [
+        {
+          "id": "wasp",
+          "label": {
+            "zh-CN": "寄生蜂 Anacharis zealandica",
+            "en": "The wasp Anacharis zealandica"
+          }
+        },
+        {
+          "id": "aphid",
+          "label": {
+            "zh-CN": "苹果绵蚜 Eriosoma lanigerum",
+            "en": "The aphid Eriosoma lanigerum"
+          }
+        },
+        {
+          "id": "host",
+          "label": {
+            "zh-CN": "蝽 Halyomorpha halys",
+            "en": "The stink bug Halyomorpha halys"
+          }
+        }
+      ],
+      "answer_id": "aphid",
+      "explanation": {
+        "zh-CN": "两张表都列出苹果绵蚜。共享一种猎物不足以证明两种褐蛉发生直接竞争。",
+        "en": "Both lists include the woolly apple aphid. A shared prey record alone cannot establish direct competition between the lacewings."
+      },
+      "relationship_ids": [
+        "drepanacra-eriosoma",
+        "micromus-eriosoma"
+      ],
+      "sources": [
+        "nzdr",
+        "nzmicro"
+      ]
+    }
+  ]
+}

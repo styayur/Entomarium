@@ -60,13 +60,13 @@ def build_taxa(resolved: dict, order_zh: dict) -> list[dict]:
     # order nodes
     for name, zh in order_zh.items():
         tid = config.TARGET_ORDERS[name]["id"]
-        if name in names_by_order and names_by_order[name]["names"][name] != zh:
+        if name not in names_by_order or names_by_order[name]["names"][name] != zh:
             raise ValueError("inconsistent display name "+name)
         taxa.append({
             "taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order",
             "lineage": {"class": {"taxon_id": "inat:47158", "scientific_name": "Insecta", "rank": "class"},
                         "order": {"taxon_id": f"inat:{tid}", "scientific_name": name, "rank": "order"}},
-            "common_names": {"zh-CN": {"value": zh, "verification": "literature", "source": names_by_order.get(name,{}).get("url","standard Chinese ordinal names")},
+            "common_names": {"zh-CN": {"value": zh, "verification": "literature", "source": names_by_order[name]["url"]},
                              "en": {"value": name, "verification": "literature", "source": "scientific name"}},
             "is_accepted": True,
             "provenance": {"source": "inaturalist", "source_record_id": str(tid),
@@ -245,6 +245,12 @@ def main() -> int:
     from .practice import build_practice
     atlas = load_atlas()
     practice = build_practice(media,atlas,quizzes)
+    from .ecology import build_ecology
+    from .geo import build_geography
+    ecology = build_ecology(media,taxonomy,atlas)
+    geography = build_geography(media)
+    for key, data in [("ecology",ecology),("geography",geography)]:
+        jsonschema.validate(data,json.loads((config.DATA/"schemas"/(key+".schema.json")).read_bytes()))
     qstats["by_split"] = {s: sum(q["split"] == s for q in quizzes) for s in ("train","test")}
     gates = validate(taxa, media, quizzes)
     validate_atlas(atlas, media)
@@ -285,7 +291,7 @@ def main() -> int:
         "min_confusable(12)": "pass" if confusable_groups >= 12 else "fail",
     }
 
-    gate_status.update({"practice_evidence":"pass","taxonomy_graph":"pass", "family_evidence":"pass", "atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
+    gate_status.update({"ecology_evidence":"pass","geography_privacy":"pass","practice_evidence":"pass","taxonomy_graph":"pass", "family_evidence":"pass", "atlas_evidence": "pass", "asset_digests": "pass", "unique_answers": "pass"})
     hard_fail = hard_fail or any(v != "pass" for v in gate_status.values())
     if hard_fail:
         print("HARD-GATE: FAIL", gate_status, gates)
@@ -323,11 +329,14 @@ def main() -> int:
     dump(APP_DATA / "atlas.json", atlas)
     dump(APP_DATA / "taxonomy.json",taxonomy)
     dump(APP_DATA / "practice.json",practice)
-    files = ["practice","taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
+    dump(APP_DATA / "ecology.json",ecology)
+    dump(APP_DATA / "geography.json",geography)
+    files = ["ecology","geography","practice","taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
     checksums = {name+".json": sha256_file(APP_DATA / (name+".json")) for name in files}
     manifest = {
-        "version": config.VERSION, "generated_at": max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media),
-        "counts": {"orders": len(orders_covered), "species": species_covered,
+        "version": config.VERSION, "generated_at": max(geography["evidence"]["checked"],max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media)),
+        "counts": {**ecology["counts"], "published_observations":geography["counts"]["published"],
+                   "orders": len(orders_covered), "species": species_covered,
                    "species_taxa": species_taxa,
                    "families": len({t["lineage"]["family"]["taxon_id"] for t in species}),
                    "genera": len({t["lineage"]["genus"]["taxon_id"] for t in species}),
@@ -342,6 +351,8 @@ def main() -> int:
                    "media_in_quizzes": qstats["distinct_media_used"]},
         "orders_covered": orders_covered, "license_summary": license_summary,
         "checksums": checksums, "sources": [
+            {"name":"Ecology","note":"Species accounts and source sections in ecology.json. Literature citations only."},
+            {"name":"Observation records","note":"iNaturalist, continent and month only. Independent observation credits in geography.json."},
             {"name":"Catalogue of Life 2026-08-26 XR","note":"CC BY 4.0 · https://doi.org/10.48580/dgyy9 · selected names and synonyms via GBIF and ChecklistBank"},
             {"name": "iNaturalist", "note": "research-grade observation photos, photo-level CC0/CC-BY"},
         ],

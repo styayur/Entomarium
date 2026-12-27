@@ -63,6 +63,12 @@ def main() -> int:
     external = ["## Taxonomic names", "", catalogue["citation"], "",
                 "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). " + catalogue["changes"],
                 "Retrieved via GBIF and ChecklistBank. Third-party names and links retain their original terms.", ""]
+    geo=json.loads((ROOT/"app/public/data/geography.json").read_bytes())
+    external.extend(["## Ecological evidence","",
+        "The project supplies original bilingual descriptions (CC BY 4.0). Literature is cited only.",
+        "Source titles, links, scope and sections are in ecology.json. No external publication is relicensed.",
+        "Each observation in geography.json retains its own licence and observer credit.",
+        "The project filtered records and reduced precision to month and continent. No coordinates are included.",""])
     tp = [
         "# Third-Party Notices",
         "",
@@ -89,6 +95,11 @@ def main() -> int:
         "(requests/Pillow/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
         "",
     ]
+    tp.extend(["## Observation credits",""])
+    for row in geo["observations"]:
+        license_info=geo["licenses"][row["license"]]
+        tp.append(f"- [iNaturalist {row['observation']}]({row['source']}) · @{row['observer']} · [{license_info['name']}]({license_info['url']})")
+    tp.append("")
     (ROOT / "THIRD-PARTY-NOTICES.md").write_text("\n".join(tp), encoding="utf-8", newline="\n")
 
     ds = [

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · Ecology
+
+- Explore habitats, seasonal and range evidence, life stages and documented interactions for 80 species.
+- Show credited occurrence histograms by continent and month, withhold sensitive and uncertain locations and link four field exercises to reviewed sources.
+- Cite Chinese names for all 24 orders. Keep older photo and progress records available offline.
+
 ## 0.4.0 · Discernment
 
 - Bring 24 orders into the gallery. Keep adult keys within their documented scope.

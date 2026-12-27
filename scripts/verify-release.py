@@ -54,6 +54,15 @@ def main() -> int:
     if build_tree(taxa,media) != load("taxonomy.json"):
         raise ValueError("taxonomy snapshot differs from reviewed evidence")
     GATES["taxonomy_graph"] = "pass"
+    from pipeline.ecology import build_ecology
+    from pipeline.geo import build_geography
+    for key, data, gate in [
+        ("ecology",build_ecology(media,load("taxonomy.json"),load("atlas.json")),"ecology_evidence"),
+        ("geography",build_geography(media),"geography_privacy")]:
+        jsonschema.validate(data,json.loads((SCHEMA_DIR/(key+".schema.json")).read_bytes()))
+        if data != load(key+".json"):
+            raise ValueError(key+" differs from reviewed evidence")
+        GATES[gate]="pass"
     validate_atlas(load("atlas.json"), media)
     validate_release(taxa, media, quizzes, PUB)
     GATES["verified_assets_and_evidence"] = "pass"

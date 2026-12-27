@@ -1,0 +1,135 @@
+.field-game {
+  overflow-wrap: anywhere;
+}
+.field-game .learn-tabs .chip {
+  min-height: 44px;
+}
+.field-game .field-score {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.field-heading {
+  margin: .5rem 0 1.2rem;
+  font-size: 1.15rem;
+}
+.field-heading, .field-feedback {
+  scroll-margin-top: 9rem;
+}
+.field-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 4vw, 64px);
+}
+.field-panel.field-text {
+  display: block;
+  max-width: 45rem;
+}
+.field-panel > * {
+  min-width: 0;
+}
+.field-photo .viewer-stage {
+  height: clamp(220px, 43svh, 460px);
+}
+.field-photo figcaption, .field-photo p {
+  margin-top: .3rem;
+  font-size: var(--fs-sm);
+}
+.field-photo .sci, .field-evidence .sci {
+  font-size: var(--fs-md);
+}
+.field-feedback:not(:empty) {
+  border-top: 2px solid var(--accent);
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+}
+.field-feedback h3 {
+  line-height: 1.5;
+}
+.field-feedback p {
+  margin: .4rem 0;
+  max-width: 86ch;
+}
+.field-evidence {
+  border-top: 1px solid var(--line);
+  padding-top: .9rem;
+  margin-top: .9rem;
+}
+.field-cycle {
+  margin-top: .85rem;
+  padding-left: .9rem;
+  border-left: 3px solid var(--accent);
+}
+.field-stage-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .5rem;
+}
+.field-cycle button, .field-feedback button, .field-stage > button {
+  min-height: 44px;
+}
+.field-stage-options button:disabled {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  text-decoration: line-through;
+  cursor: default;
+}
+.field-sequence[data-status=retry] {
+  color: var(--rust);
+}
+.field-sequence[data-status=correct] {
+  font-weight: 600;
+}
+.field-undo:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.field-references {
+  margin-top: 1rem;
+  font-size: var(--fs-sm);
+}
+.field-references summary {
+  cursor: pointer;
+  color: var(--accent);
+  min-height: 44px;
+  padding: .5rem 0;
+}
+.field-next, .field-retry, .field-restart {
+  margin: .5rem .6rem 0 0;
+}
+@media (max-width: 820px) {
+  .field-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-photo .viewer-stage {
+    height: clamp(178px, 30svh, 300px);
+  }
+}
+@media (max-width: 540px) {
+  .field-game .learn-head .section-title {
+    font-size: var(--fs-lg);
+  }
+  .field-game .learn-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    margin-block: .65rem;
+  }
+  .field-game .learn-tabs .chip {
+    justify-content: center;
+    font-size: .85rem;
+    line-height: 1.35;
+    text-align: center;
+    padding: .35rem;
+  }
+  .field-game .field-score {
+    font-size: var(--fs-xs);
+  }
+  .field-heading {
+    font-size: 1rem;
+    margin-bottom: .65rem;
+  }
+}
+

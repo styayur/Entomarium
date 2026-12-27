@@ -10,3 +10,7 @@ For each new photo verify its own record, active observation, uploader or suppli
 * Exclude NC, ND, unknown, withdrawn, incompatible and incompletely attributed records. Keep SA out of the release until a separately licensed derivative workflow is assessed. [Provider register](audit/source-register.json) records research leads only.
 
 Follow the [API policy](https://api.inaturalist.org/v1/docs/), cache locally, batch reads, honour rate limiting and avoid distributing API dumps, coordinates or EXIF. For a correction or takedown supply the asset ID and source privately to a maintainer where necessary. Suspend serving it, invalidate the cache, quarantine dependent marks and questions, rerun the full gates, publish a correction and retain a non-infringing audit entry. Do not silently replace a public release.
+
+## Observation and literature records
+
+The observer and photographer can differ. Retain both credits when reusing a record with a photograph. Ecology exports use original bilingual descriptions and references. Citations do not grant reuse of linked publications. Geography includes only records with independent CC BY 4.0 or CC0 1.0 authorisation. Keep the URL, observer, change notice and applicable licence. No exact location, private notes, raw API payload or precise date belongs in an export.

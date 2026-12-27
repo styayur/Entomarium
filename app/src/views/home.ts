@@ -13,7 +13,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const hero = document.createElement('section'); hero.className = 'hero';
   const m = getMode();
   hero.innerHTML = `
-    <p class="kicker">Entomarium · v${ds.manifest.version} — Discernment</p>
+    <p class="kicker">Entomarium · v${ds.manifest.version} — Ecology</p>
     <h1>${m === 'en' ? 'Identify a real insect specimen' : m === 'zh-CN' ? '观察一件昆虫标本' : '昆虫观察室 · Specimen study'}</h1>
     <p class="sub">${m === 'en' ? 'Inspect the wings, antennae and legs. Which order fits the evidence?' : '放大照片，观察翅、触角和足，再试着判断它属于哪个目。'}</p>`;
   root.appendChild(hero);
@@ -38,6 +38,7 @@ export function renderHome(root: HTMLElement, go: (route: string) => void) {
   const modes = document.createElement('nav'); modes.className = 'mode-grid';
   const items: [string, string, string][] = [
     ['practice', '练习 Train', '辨识、推理与盲检索'],
+    ['ecology', '生态 Ecology', '生境与生命周期'],
     ['progress', '进度 Progress', '复习与本地存档'],
     ['taxonomy', '分类 Taxonomy', '按目归置标本'],
     ['morphology', '形态 Morphology', '放大观察翅与触角'],

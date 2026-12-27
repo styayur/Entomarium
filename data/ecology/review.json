@@ -1,0 +1,2074 @@
+{
+  "schema_version": 1,
+  "review_date_utc": "2026-12-26",
+  "candidate_sha256": "b426e04b4a9cc95946cb742e250c6a3e5e1f03ae55b10e99636e42d3bd24ffb7",
+  "independent_agent_review": true,
+  "expert_signoff": false,
+  "evidence": {
+    "eco:inat:121237:habitat:unspecified": {
+      "id": "eco:inat:121237:habitat:unspecified",
+      "index": "0.0",
+      "source_digest": "d0db4634f1d2304120269030c21797ed2d2a1db9c0ec5cc77054cc19877e9f5f",
+      "anchor": "German cockroach · habitat, ootheca",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "00f728ae7c4e8b59515f820cc2e8d38fa5cd478ff0eccf509164935f0f4ead6c"
+    },
+    "eco:inat:121237:life_cycle:adult": {
+      "id": "eco:inat:121237:life_cycle:adult",
+      "index": "0.1",
+      "source_digest": "6abdb4c1502e2ebd06bcbffa62b9d13106545fd964fd1c1f46af944f14950175",
+      "anchor": "German cockroach · habitat, ootheca",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e17ea2f9fca7871c98930fc8ae9acf81b4d515601cb172d350695307576fa83c"
+    },
+    "eco:inat:203409:distribution:unspecified": {
+      "id": "eco:inat:203409:distribution:unspecified",
+      "index": "1.0",
+      "source_digest": "fdb51ca14539093bf54eede427892f2b7a6f4b5eb51f3867ff4915cc1a456692",
+      "anchor": "Habitat · UK and European native range",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "0a760d9a01927dd441cd83fd05487f952e165c96becc7c03d37912186df249b4"
+    },
+    "eco:inat:203409:life_cycle:nymph": {
+      "id": "eco:inat:203409:life_cycle:nymph",
+      "index": "1.1",
+      "source_digest": "ec92885a31b32497cc3130e5e24ebfc9a521bc4d14c48a44ce89926d77b80eef",
+      "anchor": "Phenology · instars, overwintering and habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "54a42ff8b22f94a510f5a98499a89e17ba3fee0b54c2ef4516da7f562fe2cdc9"
+    },
+    "eco:inat:203409:seasonality:nymph": {
+      "id": "eco:inat:203409:seasonality:nymph",
+      "index": "1.2",
+      "source_digest": "6142f4ab77a7a80868ae4e1d65f0ee9f04ff27eb9d8bf4d11305cef610c7bda6",
+      "anchor": "Phenology · instars, overwintering and habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5b4a5973896187cb6f670292400e541131b394951d728004dad166e536ebaeda"
+    },
+    "eco:inat:372251:habitat:unspecified": {
+      "id": "eco:inat:372251:habitat:unspecified",
+      "index": "2.0",
+      "source_digest": "505268a707e4dcc29a5252cf7f0d7c53619a4039fca6dd4e5b8ff6f6dd16a3df",
+      "anchor": "Florida woods cockroach · outdoor shelters, US native status, southeastern states",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a9c220c46595901f80a0187bf3bf32447b4cacc58fac538e0f847a17b411b3e0"
+    },
+    "eco:inat:372251:life_cycle:nymph": {
+      "id": "eco:inat:372251:life_cycle:nymph",
+      "index": "2.1",
+      "source_digest": "1be4b4c89045ae46809c4f89a6772737ae97e1dc0bc17ac8675b88a3534e297f",
+      "anchor": "Florida woods cockroach · early colour and moults",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "212ff467ac7c8a5263a8a6ab808efd13d0a59b727da7ce55682ac65a6c502ab1"
+    },
+    "eco:inat:372251:defence:unspecified": {
+      "id": "eco:inat:372251:defence:unspecified",
+      "index": "2.2",
+      "source_digest": "a08f64e14e0c586ad7d96da59ec93c78c0bdb873592d0f06d5b91d075960d7fb",
+      "anchor": "Florida woods cockroach · protective secretion",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ef5ae9c7bcd170df47a4655df4ec6f2c4fff0491eff3778e330512bcbb6f2620"
+    },
+    "eco:inat:372251:distribution:unspecified": {
+      "id": "eco:inat:372251:distribution:unspecified",
+      "index": "2.3",
+      "source_digest": "d35b2d9fc629e58beb4a6e0ee4463137c8308a80b19c6e97929915b4d88c7a31",
+      "anchor": "Florida woods cockroach · outdoor shelters, US native status, southeastern states",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "539604ba7ded39fe4f05f35ccaf9c59b4d62a3f5c6088a64b77bd2553a2edc2a"
+    },
+    "eco:inat:82231:habitat:unspecified": {
+      "id": "eco:inat:82231:habitat:unspecified",
+      "index": "3.0",
+      "source_digest": "c4363bfb942b6b28cb2aa87035c1944ff566fa6eae76baac26859a0719944910",
+      "anchor": "American cockroach · habitat, ootheca",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c0a3bee18674120c477315e71dc15b707b94997bd9a833d23c06b9bd53d7f1d2"
+    },
+    "eco:inat:82231:life_cycle:adult": {
+      "id": "eco:inat:82231:life_cycle:adult",
+      "index": "3.1",
+      "source_digest": "4675ad9f634b2e83e2e8193a0300b9ff9d2b6f790a1f96cc9883ca9b5761090e",
+      "anchor": "American cockroach · habitat, ootheca",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7201c6d30f923d37d320cf323be954a92a9c3a4d15c490a84dd41fb7445093ae"
+    },
+    "eco:inat:84635:distribution:unspecified": {
+      "id": "eco:inat:84635:distribution:unspecified",
+      "index": "4.0",
+      "source_digest": "6c341ed7926a3ea185c495e64f783cdc88308c24e770963ee5fe4b2f9bdb2304",
+      "anchor": "p.1 · Distribution, Hosts and damage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "bd5b4847c673f62a2b9adf5295ae4b07083830d94ba585075ab6c5b05f5b1185"
+    },
+    "eco:inat:84635:diet:unspecified": {
+      "id": "eco:inat:84635:diet:unspecified",
+      "index": "4.1",
+      "source_digest": "297f9e5531017c88f02dc08fb64610d8d73d0fac7f39d4ac8fa4f015700261f2",
+      "anchor": "p.1 · Distribution, Hosts and damage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "98657e1e5b3cd566afaa404bcafbd17c8e7446fbe0c2238187883d728da8c9b5"
+    },
+    "eco:inat:119931:seasonality:adult": {
+      "id": "eco:inat:119931:seasonality:adult",
+      "index": "5.0",
+      "source_digest": "d4849b99dfb0a6a0d25bd071a3e19aff0dce2e2ea0b77fc433b0a6d1d738aabf",
+      "anchor": "pp.4–5 · Dispersal flight season, Florida R. flavipes",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c0769803464f972e323e6e972308adf189ba1881fb0e7cff3ecaa8b3a3abda8f"
+    },
+    "eco:inat:119931:activity:adult": {
+      "id": "eco:inat:119931:activity:adult",
+      "index": "5.1",
+      "source_digest": "721b92a21a6d7f4bce81ab7f80a49ccaef66caa204664eb11dee6587ca17d3db",
+      "anchor": "pp.4–5 · Dispersal flight season, Florida R. flavipes",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "86004242f38af851300f777b74dc807502dbea173b57551b059e12dd58861a7a"
+    },
+    "eco:inat:216086:habitat:unspecified": {
+      "id": "eco:inat:216086:habitat:unspecified",
+      "index": "6.0",
+      "source_digest": "fb6bf932b6e19afe2aab6353bdab7a86476bbfb8977ae39259e67379251b62bb",
+      "anchor": "Habitat · river margins and lakeshores",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "183bdb0e9064e1e33418f6b828fbb963d9ecf37553915c8dbcb2de34a32e5c5d"
+    },
+    "eco:inat:51702:predation:larva_and_adult": {
+      "id": "eco:inat:51702:predation:larva_and_adult",
+      "index": "7.0",
+      "source_digest": "dc38b93f06006671f5dfbdffb1606facdef7f66c6c529cda0ac8e9df8e392c40",
+      "anchor": "PDF p.42 · Seven-spotted Lady Beetle / Prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3466fd1067202e123073aa922c7756e77fe00f05f310a10a65eef5a5b9863313"
+    },
+    "eco:inat:51702:diet:adult": {
+      "id": "eco:inat:51702:diet:adult",
+      "index": "7.1",
+      "source_digest": "e8a0a66c4d81612643c57a495182e154414be304dc99b6f9987c09ed4eb9ec19",
+      "anchor": "PDF p.42 · Seven-spotted Lady Beetle / Prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b621815b59ce7a0efec9b70317210ba9fca3bcc0ed6accbb2ea68727e976521d"
+    },
+    "eco:inat:205977:life_cycle:larva": {
+      "id": "eco:inat:205977:life_cycle:larva",
+      "index": "8.0",
+      "source_digest": "04c538c3d106db02a1004304f3f1ed07875bec4ffde6445ce24f1b235abbd1fd",
+      "anchor": "Life stages and annual cycle · prey-associated eggs, four instars and Canterbury winter shelters",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "d624ef3ced81d2991d4c44a8c9c2420381da23f4498ab253f05add957531f230"
+    },
+    "eco:inat:205977:seasonality:adult": {
+      "id": "eco:inat:205977:seasonality:adult",
+      "index": "8.1",
+      "source_digest": "1eaafb12d0f6806528974e5dc0b0050003a167e4e990f0a10a3e7ea216f38388",
+      "anchor": "Life stages and annual cycle · prey-associated eggs, four instars and Canterbury winter shelters",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "bcdf9f511d7ec8486dbc7c47318b51aebf869d6bd95cd152d98a6451da924602"
+    },
+    "eco:inat:205977:predation:larva_and_adult": {
+      "id": "eco:inat:205977:predation:larva_and_adult",
+      "index": "8.2",
+      "source_digest": "3ff23198fffee5b7664b3e10000b31dec60ae98bbe740e5faa771f0bb25eaa93",
+      "anchor": "Feeding · aphids and larval cannibalism",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8fb605ab8ddbd8f32b16f0c3e053c407b41b232b17336f5a6c315a23d770085f"
+    },
+    "eco:inat:124431:predation:larva_and_adult": {
+      "id": "eco:inat:124431:predation:larva_and_adult",
+      "index": "9.0",
+      "source_digest": "568f8d2c5cefb4af4a8fd18ca5d67eb5e0e7b475af648066d81e6a4c722fe822",
+      "anchor": "Life Cycle · adult nectar and pollen, both stages consuming aphids, larval instars",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "dd4151e8d324b46460834e2c97c616a8ad819defaa8e8a6b7297d0b2a146a1c9"
+    },
+    "eco:inat:124431:life_cycle:larva": {
+      "id": "eco:inat:124431:life_cycle:larva",
+      "index": "9.1",
+      "source_digest": "ee886bf9474efe65e3bfbd8a695dc0d7c6694520b41204dedefba564a68d7733",
+      "anchor": "Life Cycle · adult nectar and pollen, both stages consuming aphids, larval instars",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "983b2fdc5ae4e628ccec73a79db4f3e6dbc12b444a7cdb60e85a639eca48b1f4"
+    },
+    "eco:inat:48484:predation:larva_and_adult": {
+      "id": "eco:inat:48484:predation:larva_and_adult",
+      "index": "10.0",
+      "source_digest": "13eba8510067de6aecaf10fbe6fe3a25aae9be364138a6271152235893eba113",
+      "anchor": "PDF p.44, printed p.42 · Harmonia axyridis / Prey, General Biology",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "014272305100d6966f2c7bfc8035273d6266faf800cac8442e803893963e083e"
+    },
+    "eco:inat:48484:seasonality:adult": {
+      "id": "eco:inat:48484:seasonality:adult",
+      "index": "10.1",
+      "source_digest": "8dec27e3bdb47bd6fdedecab45f6379a23ba4e8cd69a52c333e4d324a4b2fc35",
+      "anchor": "PDF p.44, printed p.42 · Harmonia axyridis / Prey, General Biology",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7a9f860bb2a73a9f40805cc165b75585565d9e4527da63be3411995ca27fc36c"
+    },
+    "eco:inat:48484:distribution:unspecified": {
+      "id": "eco:inat:48484:distribution:unspecified",
+      "index": "10.2",
+      "source_digest": "20614e6019402e9b43efc0e5f756b9bcbf16ec20db82a8934699b5abba6f56de",
+      "anchor": "Biostatus and distribution · Central and Eastern Asia, deliberate releases",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "22b5e1a02f700b5da1f23deecf4d697d3bedf7a8dc4a84da0446e18470229afa"
+    },
+    "eco:inat:354799:host:unspecified": {
+      "id": "eco:inat:354799:host:unspecified",
+      "index": "11.0",
+      "source_digest": "c8ec24d4c82936a3c9e94706f1ab20fbed79b1a9c270d11b576177fe4e9cbdc3",
+      "anchor": "Northern Territory Field Guide (2014), p.42 (PDF 43) · Epilachna vigintioctopunctata, Host plants, Description, Life cycle, Damage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ffaebfcb62feac9a251f2597bdd4134d41cf8f9fc1e22fd60e705ffe3713ce97"
+    },
+    "eco:inat:354799:diet:larva_and_adult": {
+      "id": "eco:inat:354799:diet:larva_and_adult",
+      "index": "11.1",
+      "source_digest": "5aacc11b529229f612e5f581e03e73cdc01ef7766179bb268eb55538ef1b6c9e",
+      "anchor": "Northern Territory Field Guide (2014), p.42 (PDF 43) · Epilachna vigintioctopunctata, Host plants, Description, Life cycle, Damage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b474888616635f190dd9f909dab29850bcc7ddb2df6309aac007f3a8314053d1"
+    },
+    "eco:inat:354799:life_cycle:egg": {
+      "id": "eco:inat:354799:life_cycle:egg",
+      "index": "11.2",
+      "source_digest": "6d4daa9f70a8649c7978a6bef7dea417d2f0ff07ca4b4804cfa211bf9655ce2a",
+      "anchor": "Northern Territory Field Guide (2014), p.42 (PDF 43) · Epilachna vigintioctopunctata, Host plants, Description, Life cycle, Damage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "33882904ebebfaac9a77d48a0fe9b4a70593d3d8e38b2b0c156ccd91a334ca24"
+    },
+    "eco:inat:143617:predation:larva": {
+      "id": "eco:inat:143617:predation:larva",
+      "index": "12.0",
+      "source_digest": "38a0829ddabd15bda71bd3bce3b6441b7eebcb3c811e71efa27e004e4d3e0a00",
+      "anchor": "About · wingless females and predatory larvae",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "0d5ed34208a181511354ec038d40d6f197578f3eeb3df1ab24ebfcda35665e81"
+    },
+    "eco:inat:143617:communication:adult": {
+      "id": "eco:inat:143617:communication:adult",
+      "index": "12.1",
+      "source_digest": "9f4d60dd4873a0c76523f8b839245b6494d88a5cc353cc81431c2cc75721b7fb",
+      "anchor": "About · wingless females and predatory larvae",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "87acbb9a521dc46c10820cdb0558243222d75df10f5e404da7ce77ee600b9e79"
+    },
+    "eco:inat:129350:activity:adult": {
+      "id": "eco:inat:129350:activity:adult",
+      "index": "13.0",
+      "source_digest": "8f795eba57bee04d30bce28550a1df79b380c2a40c7a04e9ae474f2bcde0b903",
+      "anchor": "Common eastern firefly · male and female flash responses",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "629e28fb51c86265d6c81d9c7c1c108d1e48f07c771d9f643aa0ae8d835369b0"
+    },
+    "eco:inat:129350:communication:adult": {
+      "id": "eco:inat:129350:communication:adult",
+      "index": "13.1",
+      "source_digest": "f3c1e8c3ddf0a9964caa63dc7054e05a1873221417a191d92ee2451cbd8dbde0",
+      "anchor": "Common eastern firefly · male and female flash responses",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "431c6c0202b65e0cb468b04b605b27d6299b6165eb1f192741027dd3d318a42c"
+    },
+    "eco:inat:67760:diet:larva": {
+      "id": "eco:inat:67760:diet:larva",
+      "index": "14.0",
+      "source_digest": "431025ec9a6ef9c7cb0de6a0ebd03c8e78d6cf418a55ca52740ab0dcd63ef6c0",
+      "anchor": "Biology / Hosts · underground larvae and adult groups",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "68f0e4a15c3ec38eed73454a404bf4f2b23b0171d193be54ff3297278198c523"
+    },
+    "eco:inat:67760:diet:adult": {
+      "id": "eco:inat:67760:diet:adult",
+      "index": "14.1",
+      "source_digest": "36572c1c68ffdc5d0d19bdf503c9cbaba4e98e425e7471b9b13fd087ab03bcbd",
+      "anchor": "Biology / Hosts · underground larvae and adult groups",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "f9f78ca98c0d4659b2fcc1b2e031ae69fb248367e78c5d05775aa465a5f5ab8a"
+    },
+    "eco:inat:395569:habitat:larva": {
+      "id": "eco:inat:395569:habitat:larva",
+      "index": "15.0",
+      "source_digest": "1d981cb159befa49818da0cb42433b7060f4065a43d4aca917f378ce08be4d8d",
+      "anchor": "Te Ara 1966 · Huhu Beetle / adult and grub paragraphs",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "4791fcf7f384126b6f5cf1ab06297d1ed3f7da3a5b15dc02a38aa0b531265c52"
+    },
+    "eco:inat:395569:activity:adult": {
+      "id": "eco:inat:395569:activity:adult",
+      "index": "15.1",
+      "source_digest": "9ca70986f74695774056a7bb8fd72f5f1190d5a4b016c151e2b0342c9004301a",
+      "anchor": "Te Ara 1966 · Huhu Beetle / adult and grub paragraphs",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3b92582a3a4960eaef8a53c3a5d7825834a08a73230f4b247c68a7a20fef10a2"
+    },
+    "eco:inat:335483:distribution:unspecified": {
+      "id": "eco:inat:335483:distribution:unspecified",
+      "index": "17.0",
+      "source_digest": "313cd934c45b5146075037f572c36dee32a275af761e71d32f4463da2124c59f",
+      "anchor": "Florida earwig families · lined earwig, Doru taeniatum",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3c830d708b760b4dad10d32d70155b4d689bcafba8623956dbb3c220a5151a32"
+    },
+    "eco:inat:196419:parental_care:adult": {
+      "id": "eco:inat:196419:parental_care:adult",
+      "index": "18.0",
+      "source_digest": "ba0000d8895f3fd73e390e49d64d944d5151399577f7b00a1bca2bebfb1656a1",
+      "anchor": "p.2 · female tending eggs, figure caption",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "f6c18cf598159953ff0e42e0c0848ce596ea22054507f24d63c6c793ffe4a900"
+    },
+    "eco:inat:196419:seasonality:adult": {
+      "id": "eco:inat:196419:seasonality:adult",
+      "index": "18.1",
+      "source_digest": "6150a0329bc45d702260dcdf930db9698723a0b934b724b39fa4daf862cc2c3c",
+      "anchor": "p.1 · Description and Life Cycle, Illinois",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "750cd6a1bb27550a3a67cdd46cf220d857ac39091466c353866d0d4cd3fde4b6"
+    },
+    "eco:inat:307026:life_cycle:nymph": {
+      "id": "eco:inat:307026:life_cycle:nymph",
+      "index": "19.0",
+      "source_digest": "8df2d111cb8e4d5ec4e25e4a7524c50ba442c9032d0eeaefec200ac7842ece47",
+      "anchor": "Striped earwig · egg laying, nymphal instars and nocturnal activity",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b1c38a110dbda21ed5276dec2bf695e630e276a11d3186ee8e996a76f4eba225"
+    },
+    "eco:inat:307026:activity:unspecified": {
+      "id": "eco:inat:307026:activity:unspecified",
+      "index": "19.1",
+      "source_digest": "3e2edf540a53683b8b5ac3e4487a22f97f6e618f3f5d818b0690fce3ddf8186a",
+      "anchor": "Striped earwig · egg laying, nymphal instars and nocturnal activity",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a7a2b792cfa6ca2781932470b3d603c07806a8e1e02544fcd728e121269ad435"
+    },
+    "eco:inat:363204:diet:nymph_and_adult": {
+      "id": "eco:inat:363204:diet:nymph_and_adult",
+      "index": "20.0",
+      "source_digest": "53e001692168f58d5fe6769f0bf049b3e461ad73199e01df684386cfb88fc519",
+      "anchor": "Black field earwig introduction, Distribution, Damage, Life cycle · native, roots and brood care",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fb0914abbe55ab2355ad3e8a87cf28448149a791830d91551bd53481fbfd5a17"
+    },
+    "eco:inat:363204:parental_care:adult": {
+      "id": "eco:inat:363204:parental_care:adult",
+      "index": "20.1",
+      "source_digest": "add267c1a90a027b6eed557e856d16b9f40f838e3783e22c27b46edff383dcb7",
+      "anchor": "Black field earwig introduction, Distribution, Damage, Life cycle · native, roots and brood care",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "155790d6c0216bbb2e6befca1fe3ff99d8fe729158d86453f3af42c66a72b643"
+    },
+    "eco:inat:363204:distribution:unspecified": {
+      "id": "eco:inat:363204:distribution:unspecified",
+      "index": "20.2",
+      "source_digest": "fe0e76563862aa3d1fe1e6ff3c008b197a5011deb169076e2feba53716ffb5e7",
+      "anchor": "Black field earwig introduction, Distribution, Damage, Life cycle · native, roots and brood care",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "d9ac18503d7615c2edd643f5463072442edce3f0ced9a588489e8088f9cfefed"
+    },
+    "eco:inat:118968:predation:larva": {
+      "id": "eco:inat:118968:predation:larva",
+      "index": "21.0",
+      "source_digest": "6d264d47652922ec471d7d0442cfdfb6e7a8c47ca54ebeb5954f4f06d1a973d5",
+      "anchor": "p.1 · Introduction, adult visitation and larval prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "f2588fc39ccc79e993b74cba2b304ceae302c6939cf7b8a0e8676f199b70adab"
+    },
+    "eco:inat:118968:pollination:adult": {
+      "id": "eco:inat:118968:pollination:adult",
+      "index": "21.1",
+      "source_digest": "959b9b6178dd863db4861faff835545a9391afcfc8f5654aac2a775c5381d1e4",
+      "anchor": "p.1 · Introduction, adult visitation and larval prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "addc2277274adc728cb7c6eac1836d47c18172df1b2e46e7d43d680deef1d033"
+    },
+    "eco:inat:52490:habitat:unspecified": {
+      "id": "eco:inat:52490:habitat:unspecified",
+      "index": "23.0",
+      "source_digest": "f36eb89624baa49c97a6a68ab48611c2a8f6b219e56283b5d69ed3ccae6d8b91",
+      "anchor": "Habitat, When to see it · hedgerows and two seasonal peaks",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "36c0441123e3524a89c6819aa4101c0b0f1d88692e15108d3472e1873e8aeecf"
+    },
+    "eco:inat:52490:seasonality:unspecified": {
+      "id": "eco:inat:52490:seasonality:unspecified",
+      "index": "23.1",
+      "source_digest": "8c397db9c10bc600581e39dd4648d28ef0652b9aca59f8794b2537ee4645ded8",
+      "anchor": "Habitat, When to see it · hedgerows and two seasonal peaks",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "780b6a643bb7d6c2a1f2c5997345d75b25071af4da1b2094fb499566b641ba63"
+    },
+    "eco:inat:55719:morphology_function:larva": {
+      "id": "eco:inat:55719:morphology_function:larva",
+      "index": "24.1",
+      "source_digest": "ce6542190d0bef72d44c5a42596817f0a1cd8abbcf95a3a1324b5f2631003113",
+      "anchor": "p.4 · Larvae and Adults, respiration and female meals",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "21c75721c9d6b3d6deb13d329211405f9dc731163ea2b28a2c891c990ad07058"
+    },
+    "eco:inat:55719:diet:adult": {
+      "id": "eco:inat:55719:diet:adult",
+      "index": "24.2",
+      "source_digest": "db6c04d505c729393a44248a4cc68567f1f703e0f29da651302596bd22bfa33b",
+      "anchor": "p.4 · Larvae and Adults, respiration and female meals",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "496f2d56ce33624744680ae6e5c8acfaef39c4c3af210cd6f140dffad66342ed"
+    },
+    "eco:inat:52486:habitat:larva": {
+      "id": "eco:inat:52486:habitat:larva",
+      "index": "25.0",
+      "source_digest": "7dc9258b9d37080ae6c60f559ab54e4113a2307c2643a1bc75f3e768abd4e7b5",
+      "anchor": "About · sunny visits, shallow water and breathing tube",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "74f7f02a5913c22e593bda0b8bcdc40b3ad544521a879b43bdbd8f4a33f8e6e2"
+    },
+    "eco:inat:52486:morphology_function:larva": {
+      "id": "eco:inat:52486:morphology_function:larva",
+      "index": "25.1",
+      "source_digest": "b0deef886a7fb64ed855748a5c7cfeb46903a3b3ac0cc374afc978466b0f32a1",
+      "anchor": "About · sunny visits, shallow water and breathing tube",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "38cf89643acf52b88654b8db8fd47a2775d764974da2aee228dbaee24c9e60c8"
+    },
+    "eco:inat:52486:activity:adult": {
+      "id": "eco:inat:52486:activity:adult",
+      "index": "25.2",
+      "source_digest": "2c3f667c357a35552720868b8664f8c8054bebbe97ec1431e6cbc27ac731cc81",
+      "anchor": "About · sunny visits, shallow water and breathing tube",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6777c76e25fecad9884d33645c7220f8e0ab7d93ac90dcce767261e80e01f91a"
+    },
+    "eco:inat:342901:predation:larva": {
+      "id": "eco:inat:342901:predation:larva",
+      "index": "26.0",
+      "source_digest": "29354063e8514660037e8fc8b26ca7daa01677676716d530df1b91a54ed147cd",
+      "anchor": "Life History, When to see it · arboreal aphids and observation season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6fa6006aa47f92c4b29fdb5bd134443e284bce1202948be8a08fa2ef7f76992e"
+    },
+    "eco:inat:342901:seasonality:unspecified": {
+      "id": "eco:inat:342901:seasonality:unspecified",
+      "index": "26.1",
+      "source_digest": "5eda95374f9fd01a103ffe0710d90ee90141771e088794012cf0b0df1d296963",
+      "anchor": "Life History, When to see it · arboreal aphids and observation season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "11c8803938ddcdf8214a75fc995eeee1d633c8475201ed272d354212d36e1854"
+    },
+    "eco:inat:70211:habitat:larva": {
+      "id": "eco:inat:70211:habitat:larva",
+      "index": "27.0",
+      "source_digest": "a54cb9260181841b2f01069aef687c9092021fcb2ebfa093fd5f9a12469157b3",
+      "anchor": "About · nectar sources and larval development",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "702396371339bd5bafabdd6dc275ce9b6adc52a45e9320099b6e8c00ab751a87"
+    },
+    "eco:inat:70211:diet:adult": {
+      "id": "eco:inat:70211:diet:adult",
+      "index": "27.1",
+      "source_digest": "3f47d6a431ce36ba5c698456f209a400ca38a0a61fd3e736ee68664b90ec6b8c",
+      "anchor": "About · nectar sources and larval development",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fdf995fe5f859166c2ecbdc5c2b132d5c91e1de0a231abf3a083b266d66f7cfc"
+    },
+    "eco:inat:465662:habitat:unspecified": {
+      "id": "eco:inat:465662:habitat:unspecified",
+      "index": "28.0",
+      "source_digest": "3f7723ce4aff20916c3f9606728ee0553071a0c7ab3a7424e25b64fc41064e1f",
+      "anchor": "Habitat · ancient woodland rides",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "909eac1ea69d97f5b3eda528cb7fa108485446bb34658f53ad9ef1d0f6007601"
+    },
+    "eco:inat:465662:seasonality:unspecified": {
+      "id": "eco:inat:465662:seasonality:unspecified",
+      "index": "28.1",
+      "source_digest": "9b211b2802789e32de3a23f324a8c59fe5cbb9964f7640978c1718db26712eb2",
+      "anchor": "When to see it · May to October, peaking June and July",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "d85240819f02cc2f90235d89a2a6596f3d68d06cdb40775b9d3857641904cf0b"
+    },
+    "eco:inat:52488:diet:adult": {
+      "id": "eco:inat:52488:diet:adult",
+      "index": "30.0",
+      "source_digest": "abc5b2af165cb62ca1b4624344cb3a9656f0c58b18d50389276afba454491017",
+      "anchor": "Syrphus ribesii · opening species paragraph, resource by stage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "87077d77b98288fbfda8256212d87d7af157c64284d7bf6ee20458d5e883fef7"
+    },
+    "eco:inat:52488:predation:larva": {
+      "id": "eco:inat:52488:predation:larva",
+      "index": "30.1",
+      "source_digest": "897cde8404dd976b4c0ef47e6d5f793bb95d9e30d317816fb6eb6abee0ed0ab1",
+      "anchor": "Syrphus ribesii · opening species paragraph, resource by stage",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "80bd3b03bcb3a0ddda4b8790368b6f45a31693de08c62f0c1c581a1fddfd6c16"
+    },
+    "eco:inat:133799:activity:adult": {
+      "id": "eco:inat:133799:activity:adult",
+      "index": "32.0",
+      "source_digest": "aa8c15169ae04b20fa01e2f279904de611217a9a704bfe09ff73e953bfb9608b",
+      "anchor": "LSU AgCenter · Xylocopa virginica, paragraph on Xenox tigrinus",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5cc968784173d5c21e1ed8a268e6c8b40f2088a9645e459534d8863740042f82"
+    },
+    "eco:inat:133799:predation:larva": {
+      "id": "eco:inat:133799:predation:larva",
+      "index": "32.1",
+      "source_digest": "262e751f21d156cc35513ab6330c5950124c1dee04a73135240414afdae0d99c",
+      "anchor": "LSU AgCenter · Xylocopa virginica, paragraph on Xenox tigrinus",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "20b39e2099485be4e10eb81f6e13b17766b1030f85268c033e07f3e98490cb2c"
+    },
+    "eco:inat:61513:host:unspecified": {
+      "id": "eco:inat:61513:host:unspecified",
+      "index": "33.0",
+      "source_digest": "cee4c0a90e8a64a9e94932779194f8d8fe04a491248137a5a57ccf2fa1697b02",
+      "anchor": "Hosts and Life Cycle · sistens and progrediens",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "de4022ef75767b92fe0fdbbf59846f40cfd885e2a0fb763e730fde1dd9154982"
+    },
+    "eco:inat:61513:life_cycle:nymph": {
+      "id": "eco:inat:61513:life_cycle:nymph",
+      "index": "33.1",
+      "source_digest": "ef565a25dfe7cc252d7b81565847070f5a402c6cb576b695670588a5333ce11a",
+      "anchor": "Hosts and Life Cycle · sistens and progrediens",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "0c064a7c1cb6aa09e049aff76aa8acd6ce2bdc0859ecb7182df4274fe51f8053"
+    },
+    "eco:inat:61513:morphology_function:unspecified": {
+      "id": "eco:inat:61513:morphology_function:unspecified",
+      "index": "33.2",
+      "source_digest": "18f1bd1f0e4cc8a095c3007260119efcfdc9659f6fbfcdde099401160be108cd",
+      "anchor": "Identification · wax covering",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "175cd3413e25a7c13a1c316f417fdc87b1168ccea9427f32f843c4db84b4ab13"
+    },
+    "eco:inat:51666:habitat:unspecified": {
+      "id": "eco:inat:51666:habitat:unspecified",
+      "index": "36.0",
+      "source_digest": "0dabedbc43fd027abc60ef57f4c64658585895d834850a3336a20cda01e21327",
+      "anchor": "Habitat · gardens, grasslands, hedgerows and waste ground",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7d074b0f39d653c9c0cfafdce44d276273bc56d6fef2149d0d46775f706ad708"
+    },
+    "eco:inat:51666:seasonality:adult": {
+      "id": "eco:inat:51666:seasonality:adult",
+      "index": "36.1",
+      "source_digest": "687c5a44559aa08f296b64b8849439d43088f500383376f121912273b4edc472",
+      "anchor": "Life History · adult overwintering and emergence",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7590599ab1ede650dea6e28d15cc5529ed36d5af69bb411181bbe7821e22d4b7"
+    },
+    "eco:inat:360308:host:unspecified": {
+      "id": "eco:inat:360308:host:unspecified",
+      "index": "37.0",
+      "source_digest": "f69bf23d881620a3c855a90899d26132f19123ba2748ed345c32da5169bedcce",
+      "anchor": "Woolly Apple Aphid / Description of the Pest",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5a6f93c75e9e855809b4754327366faf2f40832ecf03daea63ce4655b8d89449"
+    },
+    "eco:inat:360308:activity:nymph": {
+      "id": "eco:inat:360308:activity:nymph",
+      "index": "37.1",
+      "source_digest": "0de666416aa258691b7e961f42dc9568ff80e303b2f68ef4eb7db55233c88a5b",
+      "anchor": "Woolly Apple Aphid / Description of the Pest",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6aca93fc8eefd8c10a6bd92eb0d24a2a0474cdde6fe6ea1794d16f307827c4c2"
+    },
+    "eco:inat:81923:distribution:unspecified": {
+      "id": "eco:inat:81923:distribution:unspecified",
+      "index": "38.0",
+      "source_digest": "d06c62a9bfb383fd070ff7eedce04547897061c76c74d83fffe8b955bc1053d1",
+      "anchor": "Distribution · East Asia, US and Minnesota",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7a23c737e29f2bea8df7a418e6c957f27a1fbea933506e2824fddc5d6dfb1b4f"
+    },
+    "eco:inat:81923:seasonality:unspecified": {
+      "id": "eco:inat:81923:seasonality:unspecified",
+      "index": "38.1",
+      "source_digest": "5996ce4dab2beb50916af44ace419e1454617d7abc64087cf0a61470f133a528",
+      "anchor": "Distribution · East Asia, US and Minnesota",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ea39c8db25eb66ae349990b461348f4f24229bdbec38c5e1697b3d9f9c95ac2d"
+    },
+    "eco:inat:141761:habitat:unspecified": {
+      "id": "eco:inat:141761:habitat:unspecified",
+      "index": "39.0",
+      "source_digest": "360af6bff3ab0e5480f07b58efb91dcafa454ad0e2ddb20fe4045c04d8e55740",
+      "anchor": "Habitat, When to see it · ivy and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "22f7f4e47dc37231d662ad9bbf29436881c5f503ed87aa90e627d2d7eb71d93d"
+    },
+    "eco:inat:141761:seasonality:adult": {
+      "id": "eco:inat:141761:seasonality:adult",
+      "index": "39.1",
+      "source_digest": "e9f3f67ab26de0e2fb6fbfbedae93150b7c232e726e0991dbad377577f4dd905",
+      "anchor": "Habitat, When to see it · ivy and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6ca2fe46535eb026c3d64ba5a69c980c51e634b3f6ea0272c28d828d735fbe16"
+    },
+    "eco:inat:141761:morphology_function:nymph": {
+      "id": "eco:inat:141761:morphology_function:nymph",
+      "index": "39.2",
+      "source_digest": "c9e00c95cfd3b7594fff09c332d61c2afb863a63c51483ae93c99746e791b025",
+      "anchor": "Science 341, 1254–1256 · Abstract, Fig. 1 and species in methods, DOI 10.1126/science.1240284",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "571caebed6ef3b595637c19b07a12bf34eaee477cd54d3d616fcb77c59960ea5"
+    },
+    "eco:inat:127669:host:unspecified": {
+      "id": "eco:inat:127669:host:unspecified",
+      "index": "40.0",
+      "source_digest": "4a437d394488151d112df951ecf33eb5c37b815ac4c0bc0ccb55917f565581e3",
+      "anchor": "p.2 · Hosts, Jadera haematoloma",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b3a5d2a80d6bba5e7be241e13b73bd7dcc2fcb21b8eb1767161fddf0ffc5c576"
+    },
+    "eco:inat:127669:seasonality:unspecified": {
+      "id": "eco:inat:127669:seasonality:unspecified",
+      "index": "40.1",
+      "source_digest": "d130bd56414f1d9eedec64708f4571cca879281cd036dc1f85e9d091b1659ace",
+      "anchor": "p.2 · Distribution, FSCA monthly records",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "4821f52a08f635b1592ce670028e561c47786c1d19bb48a03640bddcc1f3596e"
+    },
+    "eco:inat:407832:habitat:unspecified": {
+      "id": "eco:inat:407832:habitat:unspecified",
+      "index": "42.0",
+      "source_digest": "b3e414d56a279835c7931472b8a25e3699f9b89506a2df8984add1c2a02a2d65",
+      "anchor": "Biostatus and distribution · garden, park and native habitats",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fb4eb053568c0ac5bfa07982486bcba57e5ad6691975d0983ea1532e14a69d9d"
+    },
+    "eco:inat:407832:predation:nymph": {
+      "id": "eco:inat:407832:predation:nymph",
+      "index": "42.1",
+      "source_digest": "bce877cf853d27a8ffe4d590daebeb5d633c35cfb07efbc47edf9ac752ccd12e",
+      "anchor": "Feeding · first instar exception, stylets and maxillary ducts",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "efef615f61b1ac1a935008563352f582c10a37367d2b7df9e3e3db000df231dc"
+    },
+    "eco:inat:407832:morphology_function:adult": {
+      "id": "eco:inat:407832:morphology_function:adult",
+      "index": "42.2",
+      "source_digest": "956ec324bedc6be21672f02e243289e0976b5ee74dbb0722d7099b0de19b29aa",
+      "anchor": "Feeding · first instar exception, stylets and maxillary ducts",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "181c1910b4e5000977fed2b0901add53277fc166615c69b02275b6761961c810"
+    },
+    "eco:inat:62060:host:nymph": {
+      "id": "eco:inat:62060:host:nymph",
+      "index": "43.0",
+      "source_digest": "f4ea76c837527c500762df58ee05fe375d25af2f06c946d956c2ea1a3c336b40",
+      "anchor": "Life History · nymph feeding, generations and season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7b84f65438a7f7cdf4426e1cfe37c08b9514e5435bcb8bf7ea4d3f5ecd65e8f8"
+    },
+    "eco:inat:62060:seasonality:nymph": {
+      "id": "eco:inat:62060:seasonality:nymph",
+      "index": "43.1",
+      "source_digest": "f3b155514fad13e70dc8cf502a3abc92bec86163a650056c4a9a04ca8f817ff5",
+      "anchor": "Life History · nymph feeding, generations and season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "bef6fe18627ee57977473fb1b0a08b95f72e90e2ab553229000c24c2fd77227c"
+    },
+    "eco:inat:133826:morphology_function:unspecified": {
+      "id": "eco:inat:133826:morphology_function:unspecified",
+      "index": "44.0",
+      "source_digest": "db1389376100c9e399ef6dea7861d324a80a09634237425b83c9e1fc2e88422e",
+      "anchor": "p.5 · Feeding Behavior, sticky trap",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e04412e1c53c9ff2e945857088c0a8ac5f1403e36e0433eabe948c42291bc719"
+    },
+    "eco:inat:82530:nesting:adult": {
+      "id": "eco:inat:82530:nesting:adult",
+      "index": "45.0",
+      "source_digest": "4267e64ead3bf54e89d052f468c3dcb3cd5751da4276434ad407295be495b826",
+      "anchor": "Agapostemon virescens · lawns and campus flower records",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a8a3f089b56e9fe283fb1a2aea6c87f6012718c4a7d94dfa5426ef060ba64dea"
+    },
+    "eco:inat:82530:activity:adult": {
+      "id": "eco:inat:82530:activity:adult",
+      "index": "45.1",
+      "source_digest": "a1bfd90394a3207e1f0c243d98a14985de6b9561c70fb937bcba235eb35d9fc8",
+      "anchor": "Agapostemon virescens · lawns and campus flower records",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c33ccf89c300b55c54398dfbd50c90102e47212820f224d5542d1f0d766bdda5"
+    },
+    "eco:inat:118970:nesting:adult": {
+      "id": "eco:inat:118970:nesting:adult",
+      "index": "47.0",
+      "source_digest": "e87f64ec8be0720eb20afd3310f17f04fa19ce362a0e8d9241702073dece0f16",
+      "anchor": "Nest Structure / Activity Period",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "9903f0cbbba1f08ab73acc66a48b5d75b358ef62ed46633233bd2582328d63d0"
+    },
+    "eco:inat:118970:seasonality:adult": {
+      "id": "eco:inat:118970:seasonality:adult",
+      "index": "47.1",
+      "source_digest": "1e2bd65789ec7de77e99594fd48593578a21130d8ac554537c996fe61bc79098",
+      "anchor": "Nest Structure / Activity Period",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "92e9216f79f9f63a789452448ca872239918a6fed872df79250605e1ef1b5052"
+    },
+    "eco:inat:57516:nesting:adult": {
+      "id": "eco:inat:57516:nesting:adult",
+      "index": "48.0",
+      "source_digest": "6d47ed7540898983fa004adfef666b5e233686fd67abeda696ef266651b0b6d6",
+      "anchor": "About · tongue length, nest and southern English winter",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "679370ddcdbb304435afc31e76a947c831800002648087cd6fe9f50d6578d7af"
+    },
+    "eco:inat:57516:morphology_function:adult": {
+      "id": "eco:inat:57516:morphology_function:adult",
+      "index": "48.1",
+      "source_digest": "c855be3ff23f674579865f3d4cc34fc63e3594ab424a2a0d2267ab3788c96425",
+      "anchor": "About · tongue length, nest and southern English winter",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "56e766021fd5f0894d953a9f593de5c926e51df26a06a6a7d2d7de9f00c8c7b8"
+    },
+    "eco:inat:57516:seasonality:adult": {
+      "id": "eco:inat:57516:seasonality:adult",
+      "index": "48.2",
+      "source_digest": "48e03f7201d00283318ffbb223f72d574751b8097909ff1d872ab568d5cab5ef",
+      "anchor": "About · tongue length, nest and southern English winter",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "4e9ecf089a9bc7f33aec4b3af59d2777cdf85c0d9d081c9eedaa67c78772710e"
+    },
+    "eco:inat:119642:host:adult": {
+      "id": "eco:inat:119642:host:adult",
+      "index": "49.0",
+      "source_digest": "1dee7a7b4d0c8b5b1d63b80b765dfe43c1bb34b44352ba5b7f3d26e696d3f130",
+      "anchor": "Description · agamic generation emerging from oak galls",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2db403da82eefcddf932382fe7713b7f147aa20cea8ded212fb54b547a87b763"
+    },
+    "eco:inat:202000:nesting:adult": {
+      "id": "eco:inat:202000:nesting:adult",
+      "index": "51.0",
+      "source_digest": "7d2057a5266c782f181b9987b2d57bbbfee2627675653adf5fbf3d8c136705d8",
+      "anchor": "Nesting · mounds and interconnecting trails",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "128ecf799b88910d5f29d25d20735ba3cfaae68590a22c7e0ac8dc883dbc798f"
+    },
+    "eco:inat:202000:mutualism:adult": {
+      "id": "eco:inat:202000:mutualism:adult",
+      "index": "51.1",
+      "source_digest": "782743c8e30512120161a0a1c010c6327ee8af85e4ceab6cb3784a90e6dee9cc",
+      "anchor": "Interactions · caterpillar mutualism",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "15eaf2f2b8705018f1a44348f0a39aecb38617091958a8c6427617d892282e9d"
+    },
+    "eco:inat:198925:pollination:adult": {
+      "id": "eco:inat:198925:pollination:adult",
+      "index": "53.0",
+      "source_digest": "569b2c27f4f46b77393c2c00dcd016a947ecf5555ba616d93fc1f2e508558581",
+      "anchor": "p.1 · Description / Australian Cryptostylis pollination",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "eb9eb6cd7775d7682570d7ae64d649eb8d4707e80ec4dde144b3785bdbcff45b"
+    },
+    "eco:inat:117293:nesting:adult": {
+      "id": "eco:inat:117293:nesting:adult",
+      "index": "54.0",
+      "source_digest": "d523955d46fe96e319cac70184650135bd50f743bac4563db3cc825431504027",
+      "anchor": "JCU · Oecophylla smaragdina / Description",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "606c610cf4bcd158c379e213865dfc77aabb756a67512f2fc1b0666c44a94434"
+    },
+    "eco:inat:194690:diet:adult": {
+      "id": "eco:inat:194690:diet:adult",
+      "index": "55.0",
+      "source_digest": "9994ab5c10eb4917d97ca33e6e95efc9c44e5d96cf9f2f25d1ebbdc2f5ae7029",
+      "anchor": "Princeton report · P. barbatus foraging and antennal contact",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "68a001648f3c1fadfc980e007ee0c103498bc7fc94e4d69374bc00670c1e6dad"
+    },
+    "eco:inat:194690:communication:adult": {
+      "id": "eco:inat:194690:communication:adult",
+      "index": "55.1",
+      "source_digest": "11239f95639c8cea13c4130ca7a773e2373e5cb466ad969a9129e5e8a82ba240",
+      "anchor": "Princeton report · P. barbatus foraging and antennal contact",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8a11d41e29363e388edb2d96c0ec4b37cf40b83dfadfd52fee90d3743e64644e"
+    },
+    "eco:inat:85362:nesting:adult": {
+      "id": "eco:inat:85362:nesting:adult",
+      "index": "57.0",
+      "source_digest": "e5abd61dddf11162f1089e1813edace0fc9a56469aca25d2c5704cba05027c2e",
+      "anchor": "Biology · Michigan account",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b939dfd2f95a53c610f9d6fcffdae339932a06baaa5724a98a926b5327d12a25"
+    },
+    "eco:inat:85362:provisioning:adult": {
+      "id": "eco:inat:85362:provisioning:adult",
+      "index": "57.1",
+      "source_digest": "d911cc399e81eac828b76cfffc70aba18a2a4dfb55a8ce5356f467ae211230ba",
+      "anchor": "Biology · Michigan account",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e47e940758a587a4511fe453fd50667ccd79f8d520df71c46a57280dac1aadba"
+    },
+    "eco:inat:126155:distribution:unspecified": {
+      "id": "eco:inat:126155:distribution:unspecified",
+      "index": "59.0",
+      "source_digest": "09eda78b341cc9a66e4937811816aeabbe0f593ec74c3e7e300bb6746c72e912",
+      "anchor": "Te Ara · Wasps / German wasps, 1945",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c14f655d47946ce623d80c710e5869352c6e9d7ba6071fc4912f04c83c42b750"
+    },
+    "eco:inat:126155:habitat:unspecified": {
+      "id": "eco:inat:126155:habitat:unspecified",
+      "index": "59.1",
+      "source_digest": "a28bf95f80bddf99cd6cf5beb886b337f220a73bcc5906b60d5f54af7d9d071a",
+      "anchor": "Te Ara · Wasps / German wasps, 1945",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "860044c6b9a0a8e8ff478759eac5192e4fac97da02b7005dc5e7aadb148c4fd8"
+    },
+    "eco:inat:127777:nesting:adult": {
+      "id": "eco:inat:127777:nesting:adult",
+      "index": "60.0",
+      "source_digest": "ccebc6a9106a4afb1dcc2b3af7205b1061eb38fbe5a5d68eb804d3b6e0b62587",
+      "anchor": "About · nest materials, adult and juvenile food",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "9b7b8d5cb7fcc46177ec23ce9ea171f2fda1034941374a6141420b2eb06077ea"
+    },
+    "eco:inat:127777:diet:adult": {
+      "id": "eco:inat:127777:diet:adult",
+      "index": "60.1",
+      "source_digest": "c18583ce59a20df2b7fa1330c71c2c1737f87136b05605ad32aa5a6ba0525ec2",
+      "anchor": "About · nest materials, adult and juvenile food",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3a15f4eb5b4fee815845547ecf54fbf3fbf57a839d9a45ec8fc308f554c58d31"
+    },
+    "eco:inat:127777:diet:larva": {
+      "id": "eco:inat:127777:diet:larva",
+      "index": "60.2",
+      "source_digest": "99a67ec3748978482958246976104412c02150a389ef484fc38530cb8373d132",
+      "anchor": "About · nest materials, adult and juvenile food",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2103c026241884d2e68edb677738a29d053f1e5be0442ab191ddefe4c5bb802b"
+    },
+    "eco:inat:51110:nesting:adult": {
+      "id": "eco:inat:51110:nesting:adult",
+      "index": "61.0",
+      "source_digest": "e262f1e424dddf307e5fe4fce1d0f6a62458f836c11e32c637d44ec2e00fa299",
+      "anchor": "Carpenter bees · Xylocopa virginica",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a175d4a1c151ebe2eb7524f089de5d3e2cc1a8d6d45fc8fd7939aec2e9868a61"
+    },
+    "eco:inat:51110:seasonality:adult": {
+      "id": "eco:inat:51110:seasonality:adult",
+      "index": "61.1",
+      "source_digest": "fc78013c689bcc4a440cd53625044684f228dc339fbf7aa12f0e8a6822303b57",
+      "anchor": "Carpenter bees · Xylocopa virginica",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "225087eeb187f5e1b926a29d571c149cfa879cf9e79346e58b28976713b8dc1d"
+    },
+    "eco:inat:119086:host:larva": {
+      "id": "eco:inat:119086:host:larva",
+      "index": "63.0",
+      "source_digest": "592c3018dc66297c405c4bfefe75697d3bed7d9c16cfbbb80a5bff49744950e9",
+      "anchor": "Agrius cingulata · Caterpillar Hosts and Adult Food",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "50de13101737180fe99d963eb63da955c8b0d019b40af3765af874d7f406be8b"
+    },
+    "eco:inat:119086:diet:adult": {
+      "id": "eco:inat:119086:diet:adult",
+      "index": "63.1",
+      "source_digest": "516d3fe44fc9be79f65a918e2f4cab59d4a56f4cc1fadce71eabe1b3d2cc84a4",
+      "anchor": "Agrius cingulata · Caterpillar Hosts and Adult Food",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ca99055ebc94b422e39e2c19461e9ce2358d4552e901e5b90796c749aa20d77f"
+    },
+    "eco:inat:200008:distribution:unspecified": {
+      "id": "eco:inat:200008:distribution:unspecified",
+      "index": "64.0",
+      "source_digest": "2c745bd99b4cdb5da4841de776bbd34ab0386bf3d5adc216b95dc7be487d85e6",
+      "anchor": "Identification, Distribution and Seasonality · native Australian range and spring movement",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "07f599418a9d74b800dcbf4f7b7525c77bd2ae16db21bf487ee81ac5b1b43e6d"
+    },
+    "eco:inat:200008:migration:adult": {
+      "id": "eco:inat:200008:migration:adult",
+      "index": "64.1",
+      "source_digest": "8f99debfa1173004f7d5f69767d0d754e2afbc96397b70eda6092c38e14443e8",
+      "anchor": "Identification, Distribution and Seasonality · native Australian range and spring movement",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "9270e634821a133496eb808ff8cac929ce2432ba3cd5e305192564d600aeab0d"
+    },
+    "eco:inat:200008:seasonality:adult": {
+      "id": "eco:inat:200008:seasonality:adult",
+      "index": "64.2",
+      "source_digest": "c05e9d24b91790d711b033bfdd50d8023225804702ebba61df4bf6e6ed19fe02",
+      "anchor": "Seasonality, Feeding and diet · summer aestivation and winter seedling diet",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b1f0434ebdeb2b049e9e0fa829502b13984d0834d317b2706b6986a97e6062b6"
+    },
+    "eco:inat:200008:diet:larva": {
+      "id": "eco:inat:200008:diet:larva",
+      "index": "64.3",
+      "source_digest": "f1077be9b901fa03c5fde1a61255325f6d1e549e9e2af6d9d4649bc3fbaff0bc",
+      "anchor": "Seasonality, Feeding and diet · summer aestivation and winter seedling diet",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "282eeacbc2af420a8d335f1b18f515d99fa168e99b3ce4c7db3627d19cf04873"
+    },
+    "eco:inat:126276:activity:larva": {
+      "id": "eco:inat:126276:activity:larva",
+      "index": "65.0",
+      "source_digest": "f05f6735b369bbba4eea6b8e1ac9c0ae4f4b740ad7b769fd9d0923c34c5e3702",
+      "anchor": "Black cutworm · Damage, larval cutting at night",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "1148c5cb81aa0f10c280cbcbe4cb1f17c463b3ec48de6252dcdb581f27dbacd5"
+    },
+    "eco:inat:126276:life_cycle:pupa": {
+      "id": "eco:inat:126276:life_cycle:pupa",
+      "index": "65.1",
+      "source_digest": "fca859321294a37008e95c903747836b445b4d3b7f81453062f628d28e06f240",
+      "anchor": "Black cutworm · ufcutworm soil and colour, ufblackcut p.2 Pupa",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fd6c21b18df42790080004e5c172697814208b856ad5d93d32f021f611349d48"
+    },
+    "eco:inat:49761:host:larva": {
+      "id": "eco:inat:49761:host:larva",
+      "index": "66.0",
+      "source_digest": "4bbae8f2201c0c2a289a08e6e91b729212e21c936beb20c324173848640f54f8",
+      "anchor": "Anartia jatrophae · Caterpillar Hosts, Habitat, Life History",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e9fc62035f76cbc2936b9b3c2de74ee477933c2bfa208b02bb5b9e8aeac1061e"
+    },
+    "eco:inat:49761:habitat:unspecified": {
+      "id": "eco:inat:49761:habitat:unspecified",
+      "index": "66.1",
+      "source_digest": "509d0f96ff7438e7e8d06006a6d18a04b75cce451567e049562b10a01c6b05f3",
+      "anchor": "Anartia jatrophae · Caterpillar Hosts, Habitat, Life History",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "f7c8c409270782304a53c817cd306462e8fa648f770caf374859593bacec450e"
+    },
+    "eco:inat:49761:oviposition:adult": {
+      "id": "eco:inat:49761:oviposition:adult",
+      "index": "66.2",
+      "source_digest": "340ea6c0a50bdb409aab8a2ab1193ed6d84acf655b62b080b12d65f9da6c5493",
+      "anchor": "Anartia jatrophae · Caterpillar Hosts, Habitat, Life History",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "9538374fff5c60b966c6f879722473606cc33ea78b97d3915c1d42356862200d"
+    },
+    "eco:inat:81687:host:larva": {
+      "id": "eco:inat:81687:host:larva",
+      "index": "67.0",
+      "source_digest": "abc4765475772ca005d5fa3808d4c617bde15b0fb1eac6323b9741a6cd52cd60",
+      "anchor": "Species overview and About · caterpillar diet, overwintering and flight",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a7946a964c7ad87cbbfc6421e35805b6fe9ea5a56595f5edaa0730bd5152ce9e"
+    },
+    "eco:inat:81687:seasonality:larva": {
+      "id": "eco:inat:81687:seasonality:larva",
+      "index": "67.1",
+      "source_digest": "b965c4696cade778d6558d248ea080ac4c2a0807dccec4321382510669953853",
+      "anchor": "Species overview and About · caterpillar diet, overwintering and flight",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6d0b504289fde43058bcbb8d4a5a79a60d1dd05166d67d38f2ac5398d3d39e58"
+    },
+    "eco:inat:81687:activity:adult": {
+      "id": "eco:inat:81687:activity:adult",
+      "index": "67.2",
+      "source_digest": "66e2d8caa73e033f575f4175e3d43f4c676dbe52c77f55e10183b317dbd19c76",
+      "anchor": "Species overview and About · caterpillar diet, overwintering and flight",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a3974ca6eae0d6467a126386924879fac89f45c7f7c06f70a9b318414755dd22"
+    },
+    "eco:inat:410460:distribution:unspecified": {
+      "id": "eco:inat:410460:distribution:unspecified",
+      "index": "68.0",
+      "source_digest": "b89fa0d0ae1e2a6a9d90af1007cd1960ab650b787b8ed1755d6f89eca95eab40",
+      "anchor": "NZFFA · Distribution / cryptic species caveat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "534f936160caaecbaa52b9aabae6a3a4937252443d6227171533c0461aca8fe1"
+    },
+    "eco:inat:410460:activity:adult": {
+      "id": "eco:inat:410460:activity:adult",
+      "index": "68.1",
+      "source_digest": "cd874351bc8ec3ed7f3bde232885f836d804fe20df46b4bb8ca352eb8ad742b7",
+      "anchor": "NZFFA · adult activity and feeding",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "01d4c82e0a3ed9cd8ccf38e7b72d867482eaf3c63bef587b223067c1ab4f531a"
+    },
+    "eco:inat:410460:life_cycle:larva": {
+      "id": "eco:inat:410460:life_cycle:larva",
+      "index": "68.2",
+      "source_digest": "d6cf95cbbd55cb42dab4906786a7f66435857fca7ebe0012b57c34020a361bd8",
+      "anchor": "NZFFA · Larval feeding and prepupal descent on silk",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "08b44e6241317bc89ed0f750c9eaccf4588682b264df6f6a880846c4cde8c856"
+    },
+    "eco:inat:354819:host:larva": {
+      "id": "eco:inat:354819:host:larva",
+      "index": "69.0",
+      "source_digest": "32f7ff9f73f3abacd9d660f57e4ed812eb8cf62e89941f87027bc2b7deb232eb",
+      "anchor": "Life History, When to see it · Populus and adult emergence",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "389dff418bd3ff0fa8f40d66f6e593f499dd6b5afa62e46d08242df5afc009ba"
+    },
+    "eco:inat:354819:activity:adult": {
+      "id": "eco:inat:354819:activity:adult",
+      "index": "69.1",
+      "source_digest": "eec94c82bd14523fc50dc0df3a2fb957a0f12521945d590022d2eaec02f0a51f",
+      "anchor": "Life History, When to see it · Populus and adult emergence",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "44e593fc5a4b6878fd79859fbb4ff62dbd6375db1484f7e44640707d13443a36"
+    },
+    "eco:inat:48548:migration:adult": {
+      "id": "eco:inat:48548:migration:adult",
+      "index": "70.0",
+      "source_digest": "8d12b975d0215b9918a374bf4397fca845e50872d097d926d9322214984dfbba",
+      "anchor": "p.25 · Painted Lady / Flight period, Larval food plants, Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "9a7750cf0370cf2e20bce8d64aa529dbb9869e4c53bebc435e26b7504880eda7"
+    },
+    "eco:inat:48548:host:larva": {
+      "id": "eco:inat:48548:host:larva",
+      "index": "70.1",
+      "source_digest": "019e22533c7ff785cbdd5a0395b5587ee8b556e0cc4592ea78f9f33205cb3451",
+      "anchor": "p.25 · Painted Lady / Flight period, Larval food plants, Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "eb81a285f94e08b2a39e7b05fb7b4213af2890421f7108203d9a6a66fc47d5e7"
+    },
+    "eco:inat:48548:habitat:adult": {
+      "id": "eco:inat:48548:habitat:adult",
+      "index": "70.2",
+      "source_digest": "5690c00dc0f6c2be4a81bf03a1bfe8b4efc84c28be8623561831f7c5d73e0c6d",
+      "anchor": "p.25 · Painted Lady / Flight period, Larval food plants, Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5d7741cd678e8d32751dddf5a1f916f19f2f3f4c0c48d572fd1b9d2e5a3f6283"
+    },
+    "eco:inat:53905:predation:unspecified": {
+      "id": "eco:inat:53905:predation:unspecified",
+      "index": "71.0",
+      "source_digest": "8b1acbc8137c23676c7b17f9e6c4642e5b4658781d98593109624bfffe73ea92",
+      "anchor": "European Mantid, p.1 · prey of larger individuals",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "acb26dbc26df089990d6ea4b13df8f0d9fbf23c570e47911126c97aee458e495"
+    },
+    "eco:inat:53905:distribution:unspecified": {
+      "id": "eco:inat:53905:distribution:unspecified",
+      "index": "71.1",
+      "source_digest": "487aef8b2dc8fd88a07f9345a4e45f93be81f246ce17c8bce42a8e5fae70ef98",
+      "anchor": "California species list · native vs introduced mantids",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "65073859bef54840e286ea464b80634f1ecbf6b306dc2c2a85dfa1727a7931d3"
+    },
+    "eco:inat:207583:distribution:unspecified": {
+      "id": "eco:inat:207583:distribution:unspecified",
+      "index": "72.0",
+      "source_digest": "e7172b9e141698421271d53d7ac49bf9015017bea00666a0c17392630b535a18",
+      "anchor": "pmcmantis Introduction · invasive in New Zealand, ucmantis California species list · introduced",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "0292a3b2608e4321696535c3c87c55245aa50e216248dacf7003213e4b8d7c42"
+    },
+    "eco:inat:207583:predation:adult": {
+      "id": "eco:inat:207583:predation:adult",
+      "index": "72.1",
+      "source_digest": "132bcf4a1d1f874c8ff4679c298d586e6da310a7c8adae2e5b7a0372916a8fc5",
+      "anchor": "PMC3871360 · Methods and Results, Y-choice and separate pairings",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2682472c47616f300bceaa2e0d3d5eec1eedc4d6ce578a98bb19ecb4a2851de5"
+    },
+    "eco:inat:394124:distribution:unspecified": {
+      "id": "eco:inat:394124:distribution:unspecified",
+      "index": "73.0",
+      "source_digest": "2e4ee3374a8b8f5ae922425fadc4d953f10ef9704109ed86f8b5bb552d4982d4",
+      "anchor": "PMC3871360 · Introduction, native range",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2d180cccd836684a9517b8dbad062077b459609e4ef65fe4e6d139113f1ed24a"
+    },
+    "eco:inat:394124:communication:adult": {
+      "id": "eco:inat:394124:communication:adult",
+      "index": "73.1",
+      "source_digest": "f1253891655b662182ee7e89a62e9720419f2018ca50526f40cea18551bad459",
+      "anchor": "PMC3871360 · Results, Y-choice tests, figure 1",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "adb4b93dbf19b43eff02c5ee2ee1249eac5f9efa3a25c8c927eac5a784df39dc"
+    },
+    "eco:inat:121308:distribution:unspecified": {
+      "id": "eco:inat:121308:distribution:unspecified",
+      "index": "75.0",
+      "source_digest": "77180992bcc895e49618168000d485089fa28a22cf2be2a4abce57378ea49c99",
+      "anchor": "California species list · native vs introduced mantids",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "93daddd48420c7e2093380a9c7d5c25848212ad8ecbe201bbde5979f2e58d44e"
+    },
+    "eco:inat:121308:activity:adult": {
+      "id": "eco:inat:121308:activity:adult",
+      "index": "75.1",
+      "source_digest": "d45cc99f6ab44b7c9e6a73dac67fd48a183e05ecb6ac6f5cdc7dbf12b9635503",
+      "anchor": "Lantana narrative and Vacaville photograph caption",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "546fe504863a943611c3da7986c144528fc2aa912f45f160d10c89cd0f2c828d"
+    },
+    "eco:inat:71034:life_cycle:nymph": {
+      "id": "eco:inat:71034:life_cycle:nymph",
+      "index": "76.0",
+      "source_digest": "a4b341d52a4f0d78d6ce7c13a2bf4237134afe39df790442687fbee8667e1703",
+      "anchor": "Chinese mantid · grasping legs, ootheca, moults and older nymphs",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e9b6f8e1ea8115b1b21c83ea70f5d0484d625839e5bcf828f0dc5c0d6e9f3749"
+    },
+    "eco:inat:71034:morphology_function:unspecified": {
+      "id": "eco:inat:71034:morphology_function:unspecified",
+      "index": "76.1",
+      "source_digest": "e6b4621c27557e20d58e3a685446c634f4edfcb4456858da9569372f02ac1664",
+      "anchor": "Chinese mantid · grasping legs, ootheca, moults and older nymphs",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8b23ea6722b602835dd5234ac26c6f126f051815623ea0da9efe3a43adeed991"
+    },
+    "eco:inat:71034:distribution:unspecified": {
+      "id": "eco:inat:71034:distribution:unspecified",
+      "index": "76.2",
+      "source_digest": "ec4d776f5f9838484d34d1ea77e6c45332b047157bfc83dbc5b543e1d1f2f020",
+      "anchor": "California species list · native vs introduced mantids",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "bd29e3f2eb5d7a2e776afd931ab180b545c2923e522919c5fdc7cdf34d9d3740"
+    },
+    "eco:inat:59442:seasonality:adult": {
+      "id": "eco:inat:59442:seasonality:adult",
+      "index": "77.0",
+      "source_digest": "cafc202266ed76ae63b817fe881153907b3926f068f69baa700705712669f89f",
+      "anchor": "Biology · C. carnea and C. rufilabris overwintering",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c0b7be2cd561422e589dc7535a7e4b4aab89feb5fdcdeaf0bffbefed6820f54d"
+    },
+    "eco:inat:388754:habitat:unspecified": {
+      "id": "eco:inat:388754:habitat:unspecified",
+      "index": "78.0",
+      "source_digest": "46cf16d5a89bcf752ed7d6a7e22e8bd62d1a7dceeb9fd01805135153d69b9cbf",
+      "anchor": "Biostatus and distribution · trees, shrubs and prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6655957df0d1369954522c361442766e60fe168eb4b25ce3c4a79ad5a9b64100"
+    },
+    "eco:inat:388754:life_cycle:larva": {
+      "id": "eco:inat:388754:life_cycle:larva",
+      "index": "78.1",
+      "source_digest": "236d77a24c2a8d4b08f5ffe9c6bf7e899418359cd1e6cee7d5f686bac8dbdf1d",
+      "anchor": "Life stages and annual cycle · two cocoons and adult emergence",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "da5080b18c19c722b81fbcfb5a510a044d9b6444b79dbbfe3b2c735d6aa04cf7"
+    },
+    "eco:inat:388754:activity:larva_and_adult": {
+      "id": "eco:inat:388754:activity:larva_and_adult",
+      "index": "78.2",
+      "source_digest": "05f56a455487c73462c1482ca0d22ed78192a0574626c4c67bd8511aa8e28a45",
+      "anchor": "Life stages and annual cycle · daytime shelter and summer larvae",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "abcda5c070165cb6f27d01fc8b13316a73c01f52d08059a3dfbf77850363419e"
+    },
+    "eco:inat:211192:life_cycle:larva": {
+      "id": "eco:inat:211192:life_cycle:larva",
+      "index": "79.0",
+      "source_digest": "82957fa42dceb6c29188fc69eb4881712558d617a2cf2911b6b7ea261b743d99",
+      "anchor": "Life stages and annual cycle · larval instars, litter and cocoon",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fc0bffb26a4666f315926b62c865b2e22d8d7f0a339660fbddd1cf94f16df169"
+    },
+    "eco:inat:211192:morphology_function:larva": {
+      "id": "eco:inat:211192:morphology_function:larva",
+      "index": "79.1",
+      "source_digest": "88527576499bdd85d80a2b3382dc6d0a1b1c2c46314700b3b3093f85577e96be",
+      "anchor": "Life stages and annual cycle, Feeding · jaw anatomy, prey and nectar",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "cfad35bc3daf36e8c8e33277e4a5ef1394e12afb845e7b244c6a90686acb11b1"
+    },
+    "eco:inat:211192:predation:larva_and_adult": {
+      "id": "eco:inat:211192:predation:larva_and_adult",
+      "index": "79.2",
+      "source_digest": "b83a4215db020b57075bae258929268d188c54f4266c67c3cc96093e41565c93",
+      "anchor": "Life stages and annual cycle, Feeding · jaw anatomy, prey and nectar",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "77f49cdfcac5f48e93c74a2c3a5f2583f044817553de97f91a0da0a2833b2133"
+    },
+    "eco:inat:211192:parasitism:larva": {
+      "id": "eco:inat:211192:parasitism:larva",
+      "index": "79.3",
+      "source_digest": "1daedf904fd54e21c80e87810fa6c9ae6b22fe0bfc6014db6e49786921ddad38",
+      "anchor": "Natural enemies · Anacharis zealandica, development in larva",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2e1be4b9b4921ce92ab5da3ce34a3cc17c7908de8cc68c10a9fe19b3bc1ff883"
+    },
+    "eco:inat:323553:habitat:nymph": {
+      "id": "eco:inat:323553:habitat:nymph",
+      "index": "80.0",
+      "source_digest": "0629041da2807546af09817a1fc79de4e13089ed076f1d806d36e882e8049676",
+      "anchor": "Museums Victoria · Biology / Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "71c82488a3e98039c4ece75e081de4428184035b76ac6e35a0f0c686d9f8120c"
+    },
+    "eco:inat:323553:predation:adult": {
+      "id": "eco:inat:323553:predation:adult",
+      "index": "80.1",
+      "source_digest": "c93ed5006aebe854a38cfd9c1f2f112f6a669cd09979be609d229d7c6ee59e76",
+      "anchor": "Museums Victoria · Biology / Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5ae6d6707b1d120356d06d07aafaee15622a6bfd5c8e4553f7629df33f989d48"
+    },
+    "eco:inat:323553:oviposition:adult": {
+      "id": "eco:inat:323553:oviposition:adult",
+      "index": "80.2",
+      "source_digest": "1ed706bf2b69df6019796be9bc9f00c280a168ffac1b3ca56cf1582497198266",
+      "anchor": "Museums Victoria · Biology / Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "a3a19a4941ce000590c4d053b161d783682b26680faea7c454500f5cdddece86"
+    },
+    "eco:inat:157762:habitat:unspecified": {
+      "id": "eco:inat:157762:habitat:unspecified",
+      "index": "81.0",
+      "source_digest": "68ee39ac853ce2a75b2e7c600c81b2594756fdc62f874b47103b329a25ae596a",
+      "anchor": "Wandering percher · standing and slow-flowing waters",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "1193f5009dd4d7bd7d47bd1dbd8e495aa62a1a6ae54937c5d89b168d6ce493e2"
+    },
+    "eco:inat:157762:activity:adult": {
+      "id": "eco:inat:157762:activity:adult",
+      "index": "81.1",
+      "source_digest": "52f562ed1cb8d35d65dfb45bb6a6dd3e539f0e922f3f0ae460d1d49834d3cae0",
+      "anchor": "Wandering percher · low perches",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8e971328ae3ad859a184a3238ab4ff65a1238a13db153651bee46af26add0414"
+    },
+    "eco:inat:99901:habitat:unspecified": {
+      "id": "eco:inat:99901:habitat:unspecified",
+      "index": "82.0",
+      "source_digest": "8a473d2beca157d7e46a9cba08a16d9d100f83d88d60c3c1d0b179a26d510153",
+      "anchor": "Habitat · lakes and use of open water",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "37200e8748930ff6f9a2602b23781642cb45cef20e9b995c1e0d5c89295c867b"
+    },
+    "eco:inat:99901:activity:adult": {
+      "id": "eco:inat:99901:activity:adult",
+      "index": "82.1",
+      "source_digest": "e0aa323bdb6f28941c0080b4299d71247fa146254599f157b510d74a344a7947",
+      "anchor": "Habitat · lakes and use of open water",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "6a4ea1d4a4f6093b79612dc5048cf7fcf98fc455c224236a74885291d4af46a4"
+    },
+    "eco:inat:99901:seasonality:adult": {
+      "id": "eco:inat:99901:seasonality:adult",
+      "index": "82.2",
+      "source_digest": "19f4f3eaeba8ec661dbcec17703b6791156acbf75bffe9c7f1588a261448f4af",
+      "anchor": "About · Common blue damselfly, flight period",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fdac9f535fe0d0c34b1d1f85a3fb70c4f106f3d27874cf9cd5b998955a1130dc"
+    },
+    "eco:inat:102488:activity:adult": {
+      "id": "eco:inat:102488:activity:adult",
+      "index": "83.0",
+      "source_digest": "d8dff2133c12fdad0fa21faf7eecb4e8652493ecd8df286e0b034608f585a5e5",
+      "anchor": "Australian Emerald Dragonfly · male patrols",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "db2311ce57218bcec2e3f25b82e90e8d25f9a933b23b689c67488009d0e173e5"
+    },
+    "eco:inat:102488:predation:adult": {
+      "id": "eco:inat:102488:predation:adult",
+      "index": "83.1",
+      "source_digest": "27c335e03ff07d5068bc740314dc8c88139f9557a2a9faf629c886d4ac1bb622",
+      "anchor": "Australian Emerald Dragonfly · adult prey",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "fac0db15aa060aab67ac6c7a98e3a7a579b951cfccf58a47abff892b577a2f7d"
+    },
+    "eco:inat:201963:habitat:unspecified": {
+      "id": "eco:inat:201963:habitat:unspecified",
+      "index": "84.0",
+      "source_digest": "a0c706008cc10de0545c89bc8530fc41144308b1105ce4cab2f9d8192823c227",
+      "anchor": "Description · still and slow-running water",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "7bf3e8da76415e6df5cb979f2bf3eb78f31d3404b9ba6eb5cd0df52de2a1eb7e"
+    },
+    "eco:inat:201963:communication:adult": {
+      "id": "eco:inat:201963:communication:adult",
+      "index": "84.1",
+      "source_digest": "82ebf421a6b2968159b05b30200dfd40aa8a85d05d77191c40fa8b267e3ae43e",
+      "anchor": "PMC3909319 · Introduction / Discussion via Europe PMC XML",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "2ed83c87e0265c7e82ca582b8232659608fd14406511a134716bb807c81802b2"
+    },
+    "eco:inat:155504:habitat:unspecified": {
+      "id": "eco:inat:155504:habitat:unspecified",
+      "index": "87.0",
+      "source_digest": "4430483fae78e27e8cab488e30b7469f7ee750b269d3f0e1aa23c1997b4d73dc",
+      "anchor": "Blue skimmer · habitat and perching sites",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "e50f784538182f0d803897aab27d25c0a6fbf37599474f20bcd72f6db579ac0d"
+    },
+    "eco:inat:155504:activity:adult": {
+      "id": "eco:inat:155504:activity:adult",
+      "index": "87.1",
+      "source_digest": "b702208e9700f14aafc658e901e07fbb81c26240a7d428b77c2a1a914fcebdd5",
+      "anchor": "Blue skimmer · habitat and perching sites",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "40a68966f139ebd97ffab613614030e977060433cbafdd173a183585eeb3306e"
+    },
+    "eco:inat:68138:migration:adult": {
+      "id": "eco:inat:68138:migration:adult",
+      "index": "88.0",
+      "source_digest": "8b65303fc698ab1e7b22df32ecdae105385677c29306f8922a7a8c5df2ffcd11",
+      "anchor": "Range · Sympetrum corruptum, Montana Field Guide",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "c41be4ce4aa1293fb0d339196d28cd473a5bb337cc46ac09da0fca0953cd1ec0"
+    },
+    "eco:inat:113513:habitat:adult": {
+      "id": "eco:inat:113513:habitat:adult",
+      "index": "89.0",
+      "source_digest": "c461437a824b16418c7e80dd40391aeab5cc5776de92d7710f7688c7afa7939d",
+      "anchor": "pp. 177–178 (PDF 1–2), Abstract and introduction · paddy emergence, movement to forest gaps and oviposition",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "39747cfd75d1ea4744b2f90490df1c9cb7ef9ff0c1b26aa19e9fab08e50e3d76"
+    },
+    "eco:inat:113513:activity:adult": {
+      "id": "eco:inat:113513:activity:adult",
+      "index": "89.1",
+      "source_digest": "552ff7395779ab10e121cd7a3f3ae314413198bdac42d5cfd5fd9b0e4896e528",
+      "anchor": "pp. 177 and 179 (PDF 1 and 3), Abstract, methods and results · flights from perches, 12:00–14:00 maximum",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b9b79b64abbe2be41abab729f3e5ca6b5f849b5e3a56fc226ee2a78e8301b65e"
+    },
+    "eco:inat:132657:migration:unspecified": {
+      "id": "eco:inat:132657:migration:unspecified",
+      "index": "90.0",
+      "source_digest": "35e427915885536c9b8c80ac514061eb9c927dc2e4e7d8057362866a1baba7ff",
+      "anchor": "Status & Distribution / Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "17e969735cfad09335ba42680b834df03bebb4b63368abc9bbd1efdb7347237c"
+    },
+    "eco:inat:132657:habitat:unspecified": {
+      "id": "eco:inat:132657:habitat:unspecified",
+      "index": "90.1",
+      "source_digest": "448064990b07990d2854c3ce55dd0c774421366bd423e93b9995ebf216e0247a",
+      "anchor": "Status & Distribution / Habitat",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "73c4cbc4be5ece66b9fce53710efe786189fa688ca4e5980a721a2fd37325d2c"
+    },
+    "eco:inat:117313:habitat:unspecified": {
+      "id": "eco:inat:117313:habitat:unspecified",
+      "index": "91.0",
+      "source_digest": "84a27a5e3a2c992c880c1ae704cdee0cebd791160fcdf4c0767c1fdca762ce27",
+      "anchor": "Habitat, Phenology · grassland, nymphal emergence and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "886d4aa8ac35048c9940814b7fc995215eabcd42bd719c71db4c3aff434ba88d"
+    },
+    "eco:inat:117313:seasonality:nymph": {
+      "id": "eco:inat:117313:seasonality:nymph",
+      "index": "91.1",
+      "source_digest": "90e94d1ddd35a0443260a60bbfe76c6587c4018b223693ddc17a7d66eb7e2fd2",
+      "anchor": "Habitat, Phenology · grassland, nymphal emergence and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "4d67acf169562892a342dde0c7e425e0bd0388681ceee7585adf99b176a59a98"
+    },
+    "eco:inat:131035:morphology_function:adult": {
+      "id": "eco:inat:131035:morphology_function:adult",
+      "index": "92.0",
+      "source_digest": "d4d96128b57bd9fc6f699a42f723986d41123eddcf75df88e1a32c5789d283b7",
+      "anchor": "Description, Life History, When to see it · ovipositor, bark and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "66bfb1954bf534df15cb520133ca757cd5f7654af6df6ca42dc612c88f647b2b"
+    },
+    "eco:inat:131035:seasonality:adult": {
+      "id": "eco:inat:131035:seasonality:adult",
+      "index": "92.1",
+      "source_digest": "db2f62486b21ee940f46c3fd372af8639072075b8c76c638b381052ea6e3c47c",
+      "anchor": "Description, Life History, When to see it · ovipositor, bark and adult season",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8e02af4ad7fbe578a1195ee24c84ba06894372ae2d832931f12cf6f267231b69"
+    },
+    "eco:inat:201627:diet:unspecified": {
+      "id": "eco:inat:201627:diet:unspecified",
+      "index": "93.0",
+      "source_digest": "1b70c8f540613f0f0f52572f0a7f70edeb68858b2a6e4ed7dcacb1ad38484ecb",
+      "anchor": "Migratory locust · Queensland crops / egg beds and dry conditions",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3fa47aa9a3ac87d0bd9edd63786c080faeedba9ea227675846455ec3e8b844bb"
+    },
+    "eco:inat:201627:habitat:egg": {
+      "id": "eco:inat:201627:habitat:egg",
+      "index": "93.1",
+      "source_digest": "fbd693c8cb6a31d8db8309e18267fe826dfb0f824840f82c820bc602c85b9b8c",
+      "anchor": "Migratory locust · Queensland crops / egg beds and dry conditions",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "0c59dfe6ba328b2cff6950f8f845cb04ffdf8a44f7b4aab10eedeb683465d524"
+    },
+    "eco:inat:141737:habitat:unspecified": {
+      "id": "eco:inat:141737:habitat:unspecified",
+      "index": "95.0",
+      "source_digest": "c87cc4c8a0ffdb2e0d6682c218cab13ea660b5145066131fa95f5fdd08587242",
+      "anchor": "Habitat, Wings · warm scrub and flight",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "311549d445b76760de89758673f1e23dff487532010d44c2091c8aaafd1683f1"
+    },
+    "eco:inat:141737:morphology_function:adult": {
+      "id": "eco:inat:141737:morphology_function:adult",
+      "index": "95.1",
+      "source_digest": "1cd9ea61dea8455f13db977b883666fd09ca506043e06e30d3cac31763fb0385",
+      "anchor": "Habitat, Wings · warm scrub and flight",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "55b3bd73b0fbb255c93732ab0a1259e666e49eba1fdeea8b9f98ea11d9abdc2f"
+    },
+    "eco:inat:84403:habitat:unspecified": {
+      "id": "eco:inat:84403:habitat:unspecified",
+      "index": "96.0",
+      "source_digest": "3a0caa8e13e625febb08d790a9d9c0616212c409db640a25771ff3cbb57ec9a8",
+      "anchor": "Description / Habitat and Conservation · calling males and wetland vegetation",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "f5dad52cc1d33b2bdfb470031b858b4adeb4dd38b73fcc3e7ce3c2d533281476"
+    },
+    "eco:inat:84403:activity:adult": {
+      "id": "eco:inat:84403:activity:adult",
+      "index": "96.1",
+      "source_digest": "9adae7179a7e8b188a110cebea992e1f4ae7bd0026545befcf8e39f8a7b26ec0",
+      "anchor": "Description / Habitat and Conservation · calling males and wetland vegetation",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "013988fd08510b5e54a974c802163be11f734979107f2d6a0a093d7d874dfc59"
+    },
+    "eco:inat:354819:mimicry:adult": {
+      "id": "eco:inat:354819:mimicry:adult",
+      "index": "mimicry.0",
+      "source_digest": "3d3d4109503100114303e67215084261534132d49432782c94aa465b4c483a37",
+      "anchor": "Natural History Museum, July, final paragraph",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "4e357d9f3580e916beeb059ef7540d18ad63c927f27ca3522b709ab86cbd2284"
+    },
+    "xenox-xylocopa": {
+      "id": "xenox-xylocopa",
+      "index": "P0",
+      "source_digest": "b19b3714acb20466d6739d82d9e8e717ef8cc75a77aea0332d44336c2d44a756",
+      "anchor": "psupa species pair and LSU AgCenter Xenox tigrinus paragraph",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "b19b3714acb20466d6739d82d9e8e717ef8cc75a77aea0332d44336c2d44a756"
+    },
+    "harmonia-coccinella": {
+      "id": "harmonia-coccinella",
+      "index": "P3",
+      "source_digest": "8097576988555a8f6dba25e4d3444e60a5e0cfc114a91ab68910c59688875b08",
+      "anchor": "pp. 216 and 218 (PDF 2 and 4), Materials and Methods, Results just before Discussion · 18 observed events",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "8097576988555a8f6dba25e4d3444e60a5e0cfc114a91ab68910c59688875b08"
+    },
+    "miomantis-orthodera": {
+      "id": "miomantis-orthodera",
+      "index": "P6",
+      "source_digest": "5f158c6560d800fe859c7381c8ba19396df97b84ab235bb38c8e0301f94f1576",
+      "anchor": "PMC3871360 · Methods and Results, Y-choice and separate pairings",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "5f158c6560d800fe859c7381c8ba19396df97b84ab235bb38c8e0301f94f1576"
+    },
+    "micromus-eriosoma": {
+      "id": "micromus-eriosoma",
+      "index": "P10",
+      "source_digest": "da91861fc66f99ee4923b4836a68110951afbad7b01df0b532dfafccf5e34f49",
+      "anchor": "Plant-SyNZ prey table, 28 July 2017 · Eriosoma lanigerum (10)",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "da91861fc66f99ee4923b4836a68110951afbad7b01df0b532dfafccf5e34f49"
+    },
+    "undecimpunctata-eriosoma": {
+      "id": "undecimpunctata-eriosoma",
+      "index": "P11",
+      "source_digest": "3c9f06d0fe796e605e566f55c9c333496824f4ed5b80e5f05751281819e53bf2",
+      "anchor": "Plant-SyNZ prey table, 19 May 2015 · Eriosoma lanigerum (10)",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "3c9f06d0fe796e605e566f55c9c333496824f4ed5b80e5f05751281819e53bf2"
+    },
+    "undecimpunctata-micromus": {
+      "id": "undecimpunctata-micromus",
+      "index": "P12",
+      "source_digest": "ebdf31fa57fecb8ede6ea82ffc2b50f8fb94a7c238957ac4a9857d84f1042ee4",
+      "anchor": "Plant-SyNZ · nzele prey row Micromus tasmaniae (7), nzmicro natural enemy row Coccinella undecimpunctata (7)",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ebdf31fa57fecb8ede6ea82ffc2b50f8fb94a7c238957ac4a9857d84f1042ee4"
+    },
+    "drepanacra-eriosoma": {
+      "id": "drepanacra-eriosoma",
+      "index": "P13",
+      "source_digest": "ee5ab2552a143bbdfd9f97656f951edb6504cd1173ec1f9f0dc58ccda5fcfaa9",
+      "anchor": "Plant-SyNZ prey table · Eriosoma lanigerum (10)",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "ee5ab2552a143bbdfd9f97656f951edb6504cd1173ec1f9f0dc58ccda5fcfaa9"
+    },
+    "oechalia-pseudocoremia": {
+      "id": "oechalia-pseudocoremia",
+      "index": "P14",
+      "source_digest": "18d21b1fd5ac4486a1bc0c7e4c7676ca3a067af8214188305f1646bcee91b289",
+      "anchor": "Plant-SyNZ · nzoec prey row Pseudocoremia suavis (10), nzloop species limits",
+      "status": "cross_checked",
+      "confidence": "source_report",
+      "digest": "18d21b1fd5ac4486a1bc0c7e4c7676ca3a067af8214188305f1646bcee91b289"
+    }
+  },
+  "source_digest": "d274939bcebfcd934f14366d6a0a5c15f48a44e76a873e71559839c04fbd2593",
+  "held": [
+    {
+      "index": "16.0",
+      "sha256": "4335b71397997c0a6e573bc181a9f91f1b434b2af1583096c95250e7c643942e",
+      "reasons": [
+        "abstract_only",
+        "name_review",
+        "scope"
+      ]
+    },
+    {
+      "index": "22.0",
+      "sha256": "a9e8fb9210290f40b01fc29ddeb514f9dc5dc33e578815d0661c103ab966600d",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "24.0",
+      "sha256": "9139446141b5231341f878e89d8fc8ae7b86247a49464997e05a5f6d71f44483",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "29.0",
+      "sha256": "36ba51aef4228b577b413d0e074adb75489d36e4415615ee73a51d63de8c9790",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "29.1",
+      "sha256": "aed2809a9fcc067b79dfb8f2ce82d303cfdd1efc2ae68124c5841c4cb7b604b4",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "31.0",
+      "sha256": "7c2a889de24214f40d8570e9df40548e39a752b9dfe50e2d3b5172ab2195cc6f",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "34.0",
+      "sha256": "3ac457b10a4e0c9cf0ed662fd7bf305c71ede7f4c83842c45ebf1e9bfcbe6324",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "34.1",
+      "sha256": "3f03f1465ff5c215d0eed715a2fef46f6deac3ae830a55bf24c9114ca910aebd",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "34.2",
+      "sha256": "4755c50c0e7a60a7184d68f8ba072347a48329c2be8f1cd34df6c9e3174f3d9d",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "35.0",
+      "sha256": "def236c5f1a78b74a5b630c3139ac2ff06e93d8164d79fcc2607462d9bb24160",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "35.1",
+      "sha256": "5bd2038aadb97db0f5990b895329f2e52dbcefe0cec380962ad0fc6404093539",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "35.2",
+      "sha256": "e5d303ea80066cd67728c98e361ecb0200fb87547ab07514657b205e07bb14c8",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "41.0",
+      "sha256": "a7a3941f8ad8fc26947ca0f354ae991b9884fcc2c8b7951c42167ae8b178db4e",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "41.1",
+      "sha256": "efad06343a940eea9a4f89fa1d331a23af3a14a887542a5c59537cda6528de50",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "41.2",
+      "sha256": "583bf571340eb7e402c305e8acf5919d257dbc5bd006c10ba352f8e9808df7bb",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "46.0",
+      "sha256": "435dd6d01decdd7dede85596845101e10b9c02ba3d1a69e6de0756de24584937",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "46.1",
+      "sha256": "2bbb942b608ff2558da282dba126b12bc65535e3fefb4525bb921d204bf060a6",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "50.0",
+      "sha256": "69f0b35abf80928fba12880ff7c62e6c4b606bfcd344eb9236f52e0c75474f49",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "50.1",
+      "sha256": "622038075a45cab517754f9083e84075ce599cf90b35aece990ffe0910e35eb6",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "52.0",
+      "sha256": "b2faf13385b250c94c91bf54e6f195ad51dbee03a1605bef8ae5b6a15ed48174",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "52.1",
+      "sha256": "86685bdea18073de38a7c5bffb955a1f170c011796d2fb46d3f682b6cf2f884c",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "56.0",
+      "sha256": "b2faf13385b250c94c91bf54e6f195ad51dbee03a1605bef8ae5b6a15ed48174",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "56.1",
+      "sha256": "86685bdea18073de38a7c5bffb955a1f170c011796d2fb46d3f682b6cf2f884c",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "58.0",
+      "sha256": "6e286b1b0a14f6e062f76ec8d764d62ec5946832ed03e968f5be2b8354cce42d",
+      "reasons": [
+        "abstract_only",
+        "name_review",
+        "scope"
+      ]
+    },
+    {
+      "index": "62.0",
+      "sha256": "6ab9b5b44b9e161bf3ad7843883d33719d31fd6d69e17710ded9fe9f7699f596",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "62.1",
+      "sha256": "59eac634e5e19204e63354ceadc40cd3156eb62df5492d73f144145e96520026",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "74.0",
+      "sha256": "942ccc16ea4b631ee14d3a24e5ee3327b707913a65c7f00b32870edbcdb94046",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "74.1",
+      "sha256": "d369503eab4b5c618aaff9dd27d4c24bef2d02e71b90972e62d670fd2028dc64",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "74.2",
+      "sha256": "5abb2c10d52c6113789f9bc0cf0b795fede0f0ab6c1e57eda8205d418e56c82d",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "85.0",
+      "sha256": "9633d3fab8b916125f81628aee31f1b5a47346f3a5436e1ac65dec963efe2b79",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    },
+    {
+      "index": "86.0",
+      "sha256": "406d100c322aeff6aa413af6a97f031224505301beb3cef2fbcf3a099e79a5ae",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "86.1",
+      "sha256": "ea62b3248386a69998c835d1b1d9b59b1341ede806e5330b021f37e1d19dbf11",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "86.2",
+      "sha256": "52338c8f4116332dd2b298d23914f4ba612dc80bcd166c90fb40f4f2557f1e46",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "94.0",
+      "sha256": "d65d5ee778687fe9e149e0f767e972de177b5ff31028cb3cb52f96cc5e6767bf",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "94.1",
+      "sha256": "a461b92636b361258e58b8f5dcf0790ac32dd3b01d33638a269e5b929e7abc5b",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "94.2",
+      "sha256": "ca41bde41e3aae005b63bb38f0ab4ae5cd13249329d14f721abac8f832bc8391",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "94.3",
+      "sha256": "78d2aae93f676837a7d80d0c11f0c7cc761a10b79edd1c3a7dd7d2905ee40de5",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "97.0",
+      "sha256": "18e13280a190b761f58e5f090c1c4743294a5e4fcdc95ff6bdcf11aaee33d2e4",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "98.0",
+      "sha256": "5ce18a2c341755751d983dd63dca580dc2cb3d74aa89f8596a4c97f9d072c62d",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "98.1",
+      "sha256": "ea70b350b1385591edc239edc3b6e39864e28812cd6f3d437ecaa738d54e4906",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "99.0",
+      "sha256": "29f2bac128840a2156e33a39effb2547d50a0a1af53800b6822f3ecf24ba4bec",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "99.1",
+      "sha256": "0244c4249fd5288702138dfb084609c5425e70fb0f1337e3fa48fe2f8b128abc",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "100.0",
+      "sha256": "307e7d3d74b18779703054b4921b2fc5b56cad0494a367bd517dd5bb7f0685af",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "100.1",
+      "sha256": "bcd182a9caf6ca3122c3103fbbeaaffaf110a59c10f919a7176b2617a08d7101",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "101.0",
+      "sha256": "2ae37591bb2dbabd3876d44cf5c07dc123d0d3ecc7bc44a93ab538a8b5ec3414",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "101.1",
+      "sha256": "327d597c9df1d852e6370effbf293a8efccb5cb7137df42a4fc4befa6adbba7d",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "P1",
+      "sha256": "896d3679732e10414dcef91945c41b3e2a793cff398fa3bcc4b67e41a8705311",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "P2",
+      "sha256": "1e8c6e6eb92f5922bbedf43791f2ea67fdc28ecc290a1a66352d12d7ff55be14",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "P4",
+      "sha256": "9be1b4c256ea01d2f155df00c6af4f8f6afbf875982f732fa8c0cf4a69bde01d",
+      "reasons": [
+        "name_review"
+      ]
+    },
+    {
+      "index": "P5",
+      "sha256": "ebfb43b769e13e73fe8c5644bb0409c31d1ba206d9c8053b0e08d0c524056708",
+      "reasons": [
+        "abstract_only",
+        "name_review",
+        "scope"
+      ]
+    },
+    {
+      "index": "P7",
+      "sha256": "b1354abc2e430a36150cb5730ac9e71d2fc9d214d5327f47efa329b0b2590981",
+      "reasons": [
+        "abstract_only",
+        "name_review",
+        "scope"
+      ]
+    },
+    {
+      "index": "P8",
+      "sha256": "e7642f24d0adccf10d09438bb22bf2aae9d8b0ab027ba6e4b1c7ea660e8b3abc",
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "index": "P9",
+      "sha256": "8086c7a202a10bd67b5201a83abeec2d5f38b81e8270fe75be755ce8a788fa0a",
+      "reasons": [
+        "abstract_only",
+        "scope"
+      ]
+    }
+  ],
+  "supplement_digest": "bcb8d9f6937571f68706b6ecc4d7aba95c4328046f3e8531fb2610aab7789418"
+}
