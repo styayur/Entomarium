@@ -38,6 +38,36 @@
       "names": {
         "Strepsiptera": "捻翅目"
       }
+    },
+    {
+      "source": "彩万志等《普通昆虫学》第 2 版，全国大中专教材网络采选系统公开目录",
+      "url": "https://caixuan.aijiaocai.com/textbook/details?textbook_id=272604",
+      "names": {
+        "Odonata": "蜻蜓目",
+        "Mantodea": "螳螂目",
+        "Orthoptera": "直翅目",
+        "Dermaptera": "革翅目",
+        "Hemiptera": "半翅目",
+        "Neuroptera": "脉翅目",
+        "Coleoptera": "鞘翅目",
+        "Diptera": "双翅目",
+        "Lepidoptera": "鳞翅目",
+        "Hymenoptera": "膜翅目"
+      }
+    },
+    {
+      "source": "福建省林业局、福建省海洋与渔业局 2024 年第 1 号公告，昆虫纲",
+      "url": "https://lyj.fujian.gov.cn/zwgk/zygl/202402/t20240204_6392072.htm",
+      "names": {
+        "Phasmatodea": "竹节虫目"
+      }
+    },
+    {
+      "source": "南开大学生命科学学院“昆虫与大健康”研讨会，2019 年 9 月",
+      "url": "https://sky.nankai.edu.cn/2019/0916/c7806a203912/page.htm",
+      "names": {
+        "Blattodea": "蜚蠊目"
+      }
     }
   ]
 }

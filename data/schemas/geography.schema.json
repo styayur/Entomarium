@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entomarium geography v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "const": "iNaturalist"
+    },
+    "scope": {
+      "const": "recorded_observations"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "taxon_id": {
+            "type": "string",
+            "pattern": "^inat:[0-9]+$"
+          },
+          "observer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checked": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "license": {
+            "enum": [
+              "cc0",
+              "cc-by"
+            ]
+          },
+          "continent": {
+            "enum": [
+              97389,
+              97391,
+              97392,
+              97393,
+              97394,
+              97395,
+              null
+            ]
+          },
+          "month": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "observation",
+          "taxon_id",
+          "observer",
+          "checked",
+          "source",
+          "license",
+          "continent",
+          "month"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minProperties": 1
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "checked": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "places": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "changes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checked",
+        "api",
+        "places",
+        "changes",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "continents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "scope",
+    "observations",
+    "counts",
+    "evidence",
+    "continents",
+    "licenses"
+  ],
+  "additionalProperties": false
+}

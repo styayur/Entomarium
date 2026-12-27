@@ -1,0 +1,48 @@
+.ecology { overflow-wrap:anywhere; }
+.eco-study {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(24px,5vw,80px); margin-top:24px}
+.eco-study > * {min-width:0}
+.eco-study .section-title {line-height:1.2}
+.eco-study .viewer {margin-block:16px}
+.eco-nav {display:flex; flex-wrap:wrap;gap:8px 22px;align-items:baseline;border-block:1px solid var(--line-soft);padding-block:14px;margin-top:22px}
+.eco-nav a,.eco-exercise,.eco-related {display:inline-block;padding-block:7px}
+.eco-exercise {margin-right:20px}
+.eco-study details {margin:10px 0 16px; color:var(--ink-soft);font-size:.9rem}
+.eco-study summary {cursor:pointer;color:var(--accent-ink);min-height:30px}
+.eco-study details ul {max-height:18rem; overflow:auto; padding-left:20px}
+.eco-study p {margin-block:7px;max-width:64ch}
+.eco-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.eco-filters input {grid-column:1/-1}
+.eco-filters .select,.eco-filters .search {width:100%;min-width:0;max-width:100%; min-height:44px; padding-inline:8px}
+.eco-results {max-height:74vh;overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line)}
+.eco-row {display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--ink);padding:14px 6px;border-bottom:1px solid var(--line-soft);text-decoration:none}
+.eco-row i,.eco-preview i {font:italic 1.16rem var(--font-serif)}
+.eco-row small {color:var(--ink-soft);text-align:right;max-width:45%}
+.eco-row:is(:focus-visible,:hover) {background:var(--accent-wash);outline-offset:-2px}
+.eco-preview img {width:100%;height:clamp(190px,33vh,330px);display:block;object-fit:contain;background:var(--paper);margin-bottom:8px}
+.eco-bars {padding-block:10px}
+.eco-bars div {display:grid;align-items:center;font-size:.9rem;gap:8px;grid-template-columns:minmax(100px,42%) 1fr 3ch;margin:6px 0}
+.eco-bars span {height:8px;background:var(--accent);min-width:2px}
+.eco-bars strong {text-align:right}
+.eco-months {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:10px 0;list-style:none;padding:0;align-items:end;font-size:.8rem;text-align:center}
+.eco-months li {display:flex;flex-direction:column;align-items:center}
+.eco-months span {background:var(--ochre);width:55%;margin-block:3px}
+.eco-months small {font-size:.8rem;border-top:1px solid var(--line);width:100%}
+.eco-fact {padding:14px 0 10px;border-bottom:1px solid var(--line-soft)}
+.eco-cycle {font-size:1.16rem;color:var(--accent-ink)}
+.eco-range {font-weight:600}
+.eco-study .muted {font-size:.9rem}
+[data-theme=dark] .btn--primary {color:var(--desk)}
+@media(max-width:760px){
+ .eco-study {grid-template-columns:100%;gap:18px}
+ .eco-results {max-height:38vh}
+ .eco-filters {grid-template-columns:1fr 1fr}
+ .eco-filters select:last-child{grid-column:1/-1}
+ .eco-nav {gap:4px 16px}
+ .eco-months {font-size:.72rem}
+}
+
+
+.eco-preview img {height:clamp(215px,38vh,385px)}
+.ecology .lede {max-width:100ch}
+.ecology .eco-study .viewer-stage {min-height:180px;height:clamp(210px,35vh,400px)}
+.ecology .eco-study .viewer-stage img {max-height:100%}

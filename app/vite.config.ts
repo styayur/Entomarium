@@ -21,7 +21,7 @@ export default defineConfig({
       type View = {media_id:string;image:{width:number;height:number}};
       const shots = load('media').filter((m:View)=>eligible.has(m.media_id)&&annotated.has(m.media_id))
         .map((m:View)=>[Number(m.media_id.slice(4)),m.image.width,m.image.height]);
-      const data = ['manifest',...Object.keys(load('manifest').checksums).filter(name=>name!=='practice.json').map(name=>name.slice(0,-5))];
+      const data = ['manifest',...Object.keys(load('manifest').checksums).filter(name=>!['practice.json','ecology.json','geography.json'].includes(name)).map(name=>name.slice(0,-5))];
       const js = `if(navigator.onLine && (!location.hash || location.hash==='#/home')){
         const pool=${JSON.stringify(shots)};
         if(pool.length) {

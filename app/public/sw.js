@@ -1,7 +1,7 @@
 /* One atomic shell per build. Never evict another Pages project's cache. */
-const VERSION = 'entomarium-v0.4.0-__BUNDLE__';
+const VERSION = 'entomarium-v0.5.0-__BUNDLE__';
 const SCOPE = self.registration.scope;
-const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice'];
+const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice','ecology','geography'];
 const absolute = path => new URL(path, SCOPE).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
       if (hex !== manifest.checksums[file]) throw Error('Data changed during install: '+file);
     }
     const rows = async name => (await cache.match(absolute('data/'+name+'.json'))).json();
-    const [photos,atlas,quizzes] = await Promise.all(['media','atlas','quizzes','taxonomy','practice'].map(rows));
+    const [photos,atlas,quizzes] = await Promise.all(['media','atlas','quizzes'].map(rows));
     const eligible = new Set(quizzes.filter(q=>q.mode==='taxonomy').flatMap(q=>q.media_ids));
     const marked = new Set(atlas.hotspots.map(h=>h.media_id));
     const sampler = photos.filter(m=>eligible.has(m.media_id) && marked.has(m.media_id)).slice(0,2);

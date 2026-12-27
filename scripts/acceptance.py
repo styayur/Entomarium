@@ -104,13 +104,13 @@ def main() -> int:
           f"stored={mc.get('confusable_groups')} actual={conf_groups}")
 
     # ---- data-file checksums vs manifest ----
-    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json", "taxonomy.json", "practice.json"):
+    for f in ("taxa.json", "media.json", "quizzes.json", "morphology.json", "orders.json", "atlas.json", "taxonomy.json", "practice.json","ecology.json","geography.json"):
         stored = (manifest.get("checksums") or {}).get(f)
         check(f"checksum.{f}", bool(stored) and (D / f).exists() and sha256_file(D / f) == stored)
     required = {"json_schema","license_compliance","provenance_complete","hierarchy_consistency",
                 "no_restricted_in_release","referential_integrity","answer_consistency","train_test_disjoint",
                 "no_exact_duplicates","media_files_present","min_orders(12)","min_species(120)","min_images(240)",
-                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers","taxonomy_graph","family_evidence","practice_evidence"}
+                "min_quizzes(120)","min_confusable(12)","atlas_evidence","asset_digests","unique_answers","taxonomy_graph","family_evidence","practice_evidence","ecology_evidence","geography_privacy"}
     practice=load(D,"practice.json")["items"]
     check("practice.modes",len({q["mode"] for q in practice})==5 and len(practice)==mc["practice_items"] and len({q["id"] for q in practice})==len(practice))
     check("practice.answers",all(q["options"].count(q["answer"])==1 and len(q["options"])==len(set(q["options"])) for q in practice))
@@ -121,6 +121,38 @@ def main() -> int:
               {photos[mid]["source_record_id"] for q in quizzes if q["split"]==s for mid in q["media_ids"]} for s in ("train","test")}
     check("practice.observations",all(by_split.values()) and by_split["train"].isdisjoint(by_split["test"]))
     tree = load(D,"taxonomy.json")
+    eco = load(D,"ecology.json")
+    geo = load(D,"geography.json")
+    known = {t["id"]:t["name"] for t in tree["nodes"] if t["status"]=="aligned"}
+    subjects={r["taxon_id"] for r in eco["facts"]}
+    check("ecology.species",len(subjects)==mc["ecology_species"] and len(eco["facts"])==mc["ecology_facts"] and
+          all(known.get(x["taxon_id"])==x["scientific_name"] and photos[x["media_id"]]["taxon_id"]==x["taxon_id"]
+              and x["rank"]=="species" and set(x["habitats"])<=eco["habitats"].keys() for x in eco["facts"]))
+    check("ecology.relationships",len(eco["relationships"])==mc["relationships"] and
+          all(all(x[k]["taxon_id"] in subjects for k in ("from","to")) for x in eco["relationships"]))
+    extra=eco["supplement"]
+    claims=[*eco["facts"],*eco["relationships"],*extra["records"],*extra["exercises"]]
+    check("ecology.evidence",len(claims)==len(eco["evidence"])==len({x["id"] for x in claims})
+          and all(eco["evidence"][x["id"]]["status"]=="cross_checked" and eco["evidence"][x["id"]]["anchor"]
+          and hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+          ==eco["evidence"][x["id"]]["digest"] for x in claims))
+    check("ecology.references",all(x["sources"] and set(x["sources"])<=refs.keys()
+          for bag,refs in [(eco["facts"]+eco["relationships"],eco["sources"]),(extra["records"]+extra["exercises"],extra["sources"])]
+          for x in bag))
+    check("ecology.games",len(extra["exercises"])==mc["field_items"] and {x["mode"] for x in extra["exercises"]}==
+          {"life_cycle","habitat","morphology_function","relationship"} and
+          all(sum(c["id"]==q["answer_id"] for c in q["options"])==1 and
+          all(len({c["label"][lang] for c in q["options"]})==len(q["options"]) for lang in ("zh-CN","en"))
+          for q in extra["exercises"]))
+    obs=geo["observations"]
+    joins={(m["source_record_id"],m["taxon_id"],m["observation_license"]) for m in media}
+    check("geography.rights",len(obs)==mc["published_observations"]==len({x["observation"] for x in obs}) and
+          all(x["license"] in ("cc-by","cc0") and x["observer"]
+              and x["source"]=="https://www.inaturalist.org/observations/"+str(x["observation"]) and
+              (str(x["observation"]),x["taxon_id"],x["license"]) in joins for x in obs))
+    check("geography.precision",all(set(x)=={"observation","source","taxon_id","license","checked","observer","continent","month"}
+          and (x["continent"] is None or str(x["continent"]) in geo["continents"])
+          and (x["month"] is None or 1<=x["month"]<=12) for x in obs))
     check("tree.identity",tree.get("schema_version")==1 and len(tree["nodes"])==mc["nodes"] and
           len(tree["families"])==mc["family_keys"] and len(tree["families"])>=7 and
           sum(len(n["synonyms"]) for n in tree["nodes"])==mc["synonyms"])

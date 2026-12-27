@@ -37,6 +37,7 @@ const STRINGS: Record<string, LocalizedText> = {
   appTitle: { 'zh-CN': 'Entomarium', en: 'Entomarium' },
   tagline: { 'zh-CN': '开放昆虫分类标本馆', en: 'Open Insect Taxonomy Collection' },
   navPractice: { 'zh-CN': '练习', en: 'Train' },
+  navEcology: { 'zh-CN': '生态', en: 'Ecology' },
   navTree: { 'zh-CN': '谱系', en: 'Tree' },
   navTaxonomy: { 'zh-CN': '分类', en: 'Taxonomy' },
   navMorphology: { 'zh-CN': '形态', en: 'Morphology' },

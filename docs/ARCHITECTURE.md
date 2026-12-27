@@ -19,3 +19,7 @@ The schema describes shape. pipeline/intake.py binds observation evidence to inp
 ## Practice
 
 The offline build joins verified regions and paired examples to photographs. Every scored answer has a unique option and a review path. Training and test sets are disjoint at observation level, including both sides of a comparison. Transfer additionally checks both photo and observation history. Practice loads on demand and the worker verifies its digest. Browser-only progress is versioned and import is validated before writing any of the three storage keys.
+
+## Ecological evidence
+
+Ecology and geography load through a checksum-verified reader. Their schema version and file digests belong to the shell manifest. The worker installs both for offline use. Each reviewed claim retains its taxon, source section, life stage, region, scope, limitations and editorial decision. Review digests bind the exact approved wording. Geographic records are a separate licence and privacy projection. Join a filtered result to the observation ID before displaying a photograph.

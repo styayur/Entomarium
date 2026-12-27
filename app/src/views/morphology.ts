@@ -199,6 +199,11 @@ function specimenInfo(media: Media) {
   const tree = el('a','wb-tree',text('查看分类位置','Locate in tree')+' →');
   tree.href = '#/tree?taxon='+encodeURIComponent(media.taxon_id);
   info.append(tree);
+  if(media.species) {
+    const eco=el('a','wb-eco',text('生态与观察','Ecology & records')+' →');
+    eco.href='#/ecology?taxon='+encodeURIComponent(media.taxon_id)+'&media='+encodeURIComponent(media.media_id);
+    info.append(' · ',eco);
+  }
   if(media.adult_key && media.review?.approved_for?.includes('quiz') && getDataset().atlas.hotspots.some(h=>h.media_id===media.media_id)){
     const learn = el('a','wb-tree',text('用此图练习','Practise with this photo')+' →');
     learn.href='#/practice?media='+encodeURIComponent(media.media_id);

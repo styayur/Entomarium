@@ -1,9 +1,11 @@
-# Entomarium · Discernment 辨识
+# Entomarium · Ecology 生态
 
-**v0.4.0 Discernment** The current publication state and the reproducible
+**v0.5.0 Ecology** The current publication state and the reproducible
 baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
 [licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).
+
+Explore **Ecology** to filter by habitat or recorded continent. Read the source and life stage for each account before trying a field exercise. The [review](docs/audit/ecology-v0.5.zh-CN.md) distinguishes published claims from the [observation sample](docs/audit/geography-v0.5.zh-CN.md).
 
 Use **Practice** to compare adult forms, explain a visible feature or try an unseen observation. Review your errors and back up progress locally.
 

@@ -1,4 +1,5 @@
 import './styles/tokens.css';
+import { renderEcology } from './views/ecology';
 import './styles/base.css';
 import './styles/app.css';
 import './styles/practice.css';
@@ -21,7 +22,7 @@ import { renderAbout } from './views/about';
 import { closeModal } from './core/ui';
 import { registerSW } from './core/sw';
 
-const ROUTES = ['home', 'practice','progress','tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
+const ROUTES = ['home','ecology', 'practice','progress','tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
 type Route = (typeof ROUTES)[number];
 const NAV: { route: Route; key: string }[] = [
   { route: 'practice', key: 'navPractice' },
@@ -31,6 +32,7 @@ const NAV: { route: Route; key: string }[] = [
   { route: 'comparison', key: 'navComparison' },
   { route: 'key', key: 'navKey' },
   { route: 'collection', key: 'navCollection' },
+  { route: 'ecology', key: 'navEcology' },
   { route: 'about', key: 'navAbout' },
 ];
 const NAV_KEY_BY_ROUTE: Record<string, string> = Object.fromEntries(NAV.map((n) => [n.route, n.key]));
@@ -55,7 +57,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   const top = document.createElement('header'); top.className = 'topbar';
   const tw = document.createElement('div'); tw.className = 'wrap';
   const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
-  brand.innerHTML = `<b>Entomarium</b><span>Discernment</span>`;
+  brand.innerHTML = `<b>Entomarium</b><span>Ecology</span>`;
   brand.addEventListener('click', () => go('home'));
   tw.appendChild(brand);
 
@@ -124,6 +126,7 @@ function render() {
       case 'progress': renderProgress(shellParts.main); break;
       case 'key': renderDichotomy(shellParts.main); break;
       case 'collection': renderCollection(shellParts.main); break;
+      case 'ecology': renderEcology(shellParts.main); break;
       case 'about': renderAbout(shellParts.main); break;
     }
     if (!navigator.onLine) {

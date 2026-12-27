@@ -1,0 +1,1598 @@
+{
+  "schema_version": 1,
+  "source": "iNaturalist",
+  "snapshot": "2026-12-26T17:53:59+00:00",
+  "geography_sha256": "87c52ad54cc3d018a6c2f843d288804150a953dc3a42118e27edfe9cfe25d891",
+  "intake_sha256": "2b3bc18d527d023bb3ee6fde28751b52038e84b0328e4d891594e55c8496c4dc",
+  "catalogue": {
+    "source": "https://www.inaturalist.org/places/inaturalist-places.csv.zip",
+    "checked": "2026-12-26T17:38:46+00:00",
+    "sha256": "b86ee05656636e6c21c0ccb5a37ee415387401143b52bb36793013890b4b0c62"
+  },
+  "continents": {
+    "source": "https://api.inaturalist.org/v1/places/97389,97391,97392,97393,97394,97395?geom=false",
+    "checked": "2026-12-26T17:53:59+00:00",
+    "sha256": "cb6e641c0afec79d7335aec68ff9f7dde041efb2d69622d0003ab753791b7c2d"
+  },
+  "taxa": [
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/47219,48484,48548,49150,49761,51110,51584,51666,51699,51702,52053,52101,52158,52480,52482,52486,52488,52490,53905,55719,56530,57516,59442,61513,61851",
+      "checked": "2026-12-26T17:40:44+00:00",
+      "sha256": "49f40ad4b12bbf7ab1c2dfe826266dca98998c72110c32d17008c0c3eb4b6790"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/62060,67598,67760,68138,68165,68954,70211,71034,81657,81687,81923,81926,82175,82231,82530,83801,84284,84286,84403,84635,85362,94966,97063,99901,103487",
+      "checked": "2026-12-26T17:40:46+00:00",
+      "sha256": "a85692ed0d9fb3d0f4efeeee935ca35fed2106302ec73c27eaebebafe4a9f723"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/113513,117293,117313,118968,118970,119086,119248,119642,119931,119989,121237,121308,123051,123386,123758,124431,125537,126101,126155,126276,126571,126712,127669,127777,129350",
+      "checked": "2026-12-26T17:40:48+00:00",
+      "sha256": "da259adaf8b874b08204c5f7ac2852c9bfd81ac9cccb5a03f8a1dce37ad8d5f5"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/130846,131035,132657,132892,133787,133799,133826,134119,141737,141761,143121,143617,143948,145554,146945,154340,155504,157753,157762,173096,194690,196419,197079,198923,198925",
+      "checked": "2026-12-26T17:40:50+00:00",
+      "sha256": "9f4bd980a443c0bb1292075a04cbda2011aee4fabde6be644d3bbbc75079193e"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/200008,201627,201913,201944,201963,201975,202000,203409,205216,205977,207583,210209,211192,212059,213893,215974,216086,225465,228632,233558,243760,244226,244263,244344,258813",
+      "checked": "2026-12-26T17:40:52+00:00",
+      "sha256": "e2dc32e27e25089e90ef7a2b78031ff3f1d2eb5da296a7e48b9146ef1bd29e07"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/261458,292160,296470,300315,302724,307016,307026,307229,307233,308673,308903,311111,311218,318902,320043,320499,320914,321826,323553,323615,323643,323677,324128,324273,328037",
+      "checked": "2026-12-26T17:40:54+00:00",
+      "sha256": "3962b67a432ce1d7df466f8aee1a99e10e7082f9caf6ff36d91124524fb28870"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/335483,337441,337922,342899,342901,354116,354799,354819,355029,357883,359917,360308,361540,362296,362332,362333,362699,362840,363204,364111,366961,371436,372251,380120,380330",
+      "checked": "2026-12-26T17:40:55+00:00",
+      "sha256": "f5ca75beb3b6de3e1091dadf0a6dc83478e3c16cf2aa0db00dd4c440abc4b696"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/384872,384912,386057,386511,387556,387835,388221,388630,388754,389060,389292,389293,391177,392922,392926,394050,394064,394124,395569,396730,397176,397880,407524,407832,408639",
+      "checked": "2026-12-26T17:40:57+00:00",
+      "sha256": "44f11c32147a68c8d05a0ca9428d436a2c10147cbf9e66ba7997e22e18646d65"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/410053,410323,410460,415335,415893,416654,417954,424590,425322,430543,446775,451183,452500,460876,465662,468973,469367,469432,480103,483563,487367,487546,488475,490205,490577",
+      "checked": "2026-12-26T17:40:59+00:00",
+      "sha256": "4de100529d9c5fd93b3d75f2cdd9d8dd70eead2cd3c9c8ef42bd808e2e06df46"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/493892,499399,518234,518237,522255,533156,545461,546132,563098,565019,565020,565021,566220,568769,569804,574678,578625,603263,622538,622708,623543,626728,631080,633046,648094",
+      "checked": "2026-12-26T17:41:01+00:00",
+      "sha256": "7b8f3bd80f1f07f965841298d637588bcd515a1cfa797a05df7798c53c1f9887"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/663464,701183,702605,710408,713893,732964,733133,736036,736992,742586,742616,743851,743892,745047,745607,746551,749579,750963,772845,773007,776214,792133,794429,805156,829402",
+      "checked": "2026-12-26T17:41:03+00:00",
+      "sha256": "c3bdb5e037726f64aac9ef533a10b49ddf5ebcf24c8cc4eee46b1a550ddfdfee"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/856363,905318,911038,935778,978091,1051136,1107178,1122055,1128152,1151452,1195335,1319084,1350417,1392538,1423699,1469956,1470429,1470430,1473907,1473952,1479977,1480161,1488064,1519177,1649046",
+      "checked": "2026-12-26T17:41:04+00:00",
+      "sha256": "5e8b96f47b05df05c3ae917e65a0b1f7a6ed7f57f0665c6bfa04219b1aff7744"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/taxa/1649048,1664736,1683308,1715490,1715798,1720814,1724596,1729935",
+      "checked": "2026-12-26T17:41:06+00:00",
+      "sha256": "f15f9090ddac9e3cafb1302945a3cf4f78818698e348fb84854b387e4db17b5d"
+    }
+  ],
+  "observations": [
+    {
+      "source": "https://api.inaturalist.org/v1/observations/8554749,9147009,10629194,12641527,13237892,15301973,16777473,17309163,21525202,22567125,25314586,31212976,31375954,37221201,61461039,64705763,67680925,68940721,69129974,85468170,90577686,91583193,93559426,94318027,94905246",
+      "checked": "2026-12-26T17:41:09+00:00",
+      "sha256": "cd2780ab3f3e5f9467aa439356c7780900120483a6e9cb5a9a65986255b940b5"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/97129528,99852571,101024798,101183801,102204915,102896775,104251105,106529491,106587751,106681898,106740326,108014516,110560359,113747085,115845022,117325020,131986817,132212568,133072050,133581309,140965360,143497614,143753136,146651799,146817798",
+      "checked": "2026-12-26T17:41:11+00:00",
+      "sha256": "f52070adf3ed6586cc0d3f3d0d34ceba8a72f84b0ca63e0be1b43629231f0df8"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/152894646,153543482,170420795,182732297,188600366,190178454,190771627,194174000,195854585,209511768,214980020,225019982,227761181,241370349,251598343,256686896,257422310,271318120,277955995,282263202,287793329,292176681,295579598,297361206,304887781",
+      "checked": "2026-12-26T17:41:14+00:00",
+      "sha256": "60b38e5a0b28a7ac45bbfe14f82b04112a555f75eb133ab970f0f592c3406f12"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/305890028,308109166,317217449,320523636,322733680,323787005,324807187,324900227,332370531,334015099,336588427,337055861,338880569,339347414,344224267,345057919,351258248,353358071,366941381,367367180,373427402,374281819,377241546,381247539,381523600",
+      "checked": "2026-12-26T17:41:17+00:00",
+      "sha256": "020bca53f0d3f5f08a33635affe73d596bac4ad691873c2d443540def894c609"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/382087206,383420839,387128233,389931431,390037143,399699857,401535771,402701662,402925592,406528008,410955327,411835130,412845746,413537852,414956224,415166185,415432379,415468260,415554007,416056741,416126637,416152901,416173081,416284683,416474294",
+      "checked": "2026-12-26T17:41:19+00:00",
+      "sha256": "a3da4dddf1246bb9355658c4472f700955e5d8f9b2391ed1033bc6c09c017a7d"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/416820778,416894057,417062739,417351768,417507001,417554745,417564924,417904600,418045747,418088658,418385011,418389727,418455418,418474354,418630007,418633521,418658245,418669002,418733795,418831848,418848711,418974439,419049850,419100718,419119817",
+      "checked": "2026-12-26T17:41:21+00:00",
+      "sha256": "dce5451feb76ea6a7e48504923f956a20758eea9bef8cdb6ed4f59b4248f9b5b"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/419140631,419152287,419155909,419300923,419315794,419492440,419515038,419537599,419549752,419574818,419619292,419621355,419656481,419689983,419706804,419880548,419880551,419920220,419934876,419936848,419948585,419968489,420017061,420030343,420103701",
+      "checked": "2026-12-26T17:41:23+00:00",
+      "sha256": "98c521b38060ec37edfc1745bae9ec87a1f612ef33ef5d4a5ea17f45187b62a3"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/420128724,420160802,420172974,420173701,420176079,420204536,420320990,420348876,420350924,420356349,420361810,420418076,420418404,420423360,420430826,420442247,420493179,420566069,420592832,420643495,420644930,420666536,420668968,420669086,420677693",
+      "checked": "2026-12-26T17:41:25+00:00",
+      "sha256": "582d151c9e1f10dff7429a0302341997c96d7f1f77db3154aa6a7b40d2ec74d2"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/420686584,420703676,420711831,420718827,420739994,420782876,420793094,420826909,420845350,420862932,420896312,420916752,420929413,420930532,420990116,420997864,421011661,421033303,421054827,421067248,421072802,421072805,421074813,421079331,421088359",
+      "checked": "2026-12-26T17:41:27+00:00",
+      "sha256": "35d29c2d035f1b48c49184687dd6262abba032ad219a2db6fd8ad498fd12e2cf"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421088360,421088502,421089662,421091188,421095888,421106878,421111308,421145945,421166856,421170817,421180484,421193469,421193709,421200572,421209724,421223347,421232738,421247263,421258679,421266122,421266913,421287995,421324136,421324222,421324336",
+      "checked": "2026-12-26T17:41:29+00:00",
+      "sha256": "4fc90ba3190c70841d9d174bad9624f88f60a80bc51167e8b8d748043c9fced3"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421324981,421339690,421348414,421348602,421354563,421357447,421360896,421364785,421368066,421385144,421393068,421408485,421417468,421417469,421430411,421433199,421437326,421437516,421446476,421446533,421453705,421454224,421456168,421458308,421461040",
+      "checked": "2026-12-26T17:41:31+00:00",
+      "sha256": "fe90ebb79d00cf2642bd51f7c37b35b2695abc916cd7c314907accc82c94bcd6"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421461570,421467585,421469456,421470316,421473757,421477736,421491484,421494041,421494518,421494941,421500511,421500528,421505950,421511784,421518669,421518771,421527669,421529592,421529622,421532452,421540101,421553613,421556682,421558762,421564516",
+      "checked": "2026-12-26T17:41:33+00:00",
+      "sha256": "8697035b384ffd575f6137a557e40ba731aa935fab9d82ae67bf8d6a408f65fc"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421565857,421565859,421566899,421584206,421584555,421594175,421595040,421602444,421604767,421605949,421607695,421611044,421628785,421629197,421632166,421635659,421644864,421645062,421655666,421657864,421670124,421674179,421675858,421678091,421680454",
+      "checked": "2026-12-26T17:41:35+00:00",
+      "sha256": "09a99148740e3642878c8e6a9928b089dae36a3abd39db42777e5d2177fd00dd"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421693832,421694701,421695584,421695610,421695864,421699501,421703178,421706608,421707811,421709933,421725007,421725019,421732927,421734053,421734143,421734181,421741852,421742543,421746465,421747418,421748890,421749635,421751493,421756576,421757919",
+      "checked": "2026-12-26T17:41:37+00:00",
+      "sha256": "f60139d2bb8b50bdf603f2092143fd5e3ec8aaeaad1222a33805df9055e0a467"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421758805,421758806,421758812,421763053,421764580,421765201,421767600,421769289,421769301,421771320,421771721,421772266,421773099,421774103,421774934,421775036,421778035,421778704,421780771,421781597,421781646,421782797,421783258,421783259,421783996",
+      "checked": "2026-12-26T17:41:39+00:00",
+      "sha256": "9ec817a2ec4553f9f8c9903665c5669a0fb447fe5258a4b457500dc777816a0e"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421784023,421785032,421785073,421790087,421797026,421798738,421804577,421805180,421805206,421805405,421805519,421805743,421805929,421806114,421807122,421809108,421809600,421810573,421811073,421812702,421813566,421815253,421816484,421816577,421816629",
+      "checked": "2026-12-26T17:41:41+00:00",
+      "sha256": "b19f1f3a985b21d5b5b1862bc1772018069f970166fc2a9a660f647cf0a25de3"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421817141,421817380,421818041,421818788,421819021,421819766,421820489,421820770,421821505,421822001,421822213,421822686,421824159,421824166,421824183,421824184,421824185,421824322,421824384,421824470,421824485,421824518,421825667,421825756,421826998",
+      "checked": "2026-12-26T17:41:43+00:00",
+      "sha256": "3a1d2f72f66218dbc8aa4b9defbed9bdf0cb019233a1d92e2c49542a37cf300a"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421828041,421828094,421829462,421829480,421830850,421831266,421831418,421831441,421831547,421831963,421833146,421834517,421835791,421836554,421836668,421836671,421837272,421838504,421840057,421841770,421843432,421843667,421843895,421843913,421847837",
+      "checked": "2026-12-26T17:41:45+00:00",
+      "sha256": "b90d17fbdf059da7ab543124074381ccdea76562ae9c564bc50191acae2bb04a"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421848847,421850185,421850876,421851166,421852730,421852891,421853323,421853339,421853340,421853360,421853424,421853449,421854033,421855814,421855857,421855921,421859441,421859653,421859749,421859820,421861422,421862709,421864363,421864393,421864462",
+      "checked": "2026-12-26T17:53:57+00:00",
+      "sha256": "ea9699cafc9926849f12b5943f6f5bf36c35fc75f0937db90ae99540594515e2"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421864473,421864500,421864529,421864554,421864703,421864832,421865377,421865567,421866588,421867353,421868128,421871952,421873105,421873177,421875596,421876945,421877150,421877179,421877193,421877207,421877407,421878545,421879180,421879191,421879688",
+      "checked": "2026-12-26T17:41:49+00:00",
+      "sha256": "9b2f8baca51a9201bea0dbe81e64f4ce8c7d2ec5b3232256e044b194d48a0229"
+    },
+    {
+      "source": "https://api.inaturalist.org/v1/observations/421880181,421880306,421880335,421880343,421880345,421880654,421880872,421881613,421881624,421881626,421881629,421881634,421881947,421884140,421884237,421884300,421884320,421888019",
+      "checked": "2026-12-26T17:41:50+00:00",
+      "sha256": "83bf9d598daf89cb60ce617b0eef5516a46a0914cedaf86bccf7e76dccd4a770"
+    }
+  ],
+  "blocked": {
+    "8554749": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "10629194": [
+      "conservation_review"
+    ],
+    "12641527": [
+      "conservation_review"
+    ],
+    "17309163": [
+      "conservation_review"
+    ],
+    "21525202": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "22567125": [
+      "protected_location"
+    ],
+    "31375954": [
+      "taxon_privacy"
+    ],
+    "61461039": [
+      "taxon_privacy"
+    ],
+    "85468170": [
+      "protected_location"
+    ],
+    "90577686": [
+      "conservation_review"
+    ],
+    "91583193": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "97129528": [
+      "taxon_privacy"
+    ],
+    "101024798": [
+      "conservation_review"
+    ],
+    "106681898": [
+      "conservation_review"
+    ],
+    "132212568": [
+      "conservation_review"
+    ],
+    "133072050": [
+      "conservation_review"
+    ],
+    "146817798": [
+      "conservation_review"
+    ],
+    "152894646": [
+      "conservation_risk",
+      "protected_location"
+    ],
+    "188600366": [
+      "protected_location"
+    ],
+    "214980020": [
+      "taxon_privacy"
+    ],
+    "225019982": [
+      "conservation_review"
+    ],
+    "241370349": [
+      "conservation_review"
+    ],
+    "251598343": [
+      "conservation_review"
+    ],
+    "271318120": [
+      "conservation_review"
+    ],
+    "292176681": [
+      "conservation_review"
+    ],
+    "297361206": [
+      "conservation_review"
+    ],
+    "304887781": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "305890028": [
+      "conservation_risk"
+    ],
+    "320523636": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "323787005": [
+      "protected_location"
+    ],
+    "332370531": [
+      "protected_location"
+    ],
+    "367367180": [
+      "conservation_review"
+    ],
+    "373427402": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "374281819": [
+      "conservation_review"
+    ],
+    "377241546": [
+      "conservation_review"
+    ],
+    "383420839": [
+      "conservation_review"
+    ],
+    "389931431": [
+      "taxon_privacy"
+    ],
+    "390037143": [
+      "conservation_risk"
+    ],
+    "401535771": [
+      "conservation_review"
+    ],
+    "411835130": [
+      "conservation_review"
+    ],
+    "412845746": [
+      "conservation_risk"
+    ],
+    "413139379": [
+      "unresolved_identification"
+    ],
+    "415554007": [
+      "conservation_review"
+    ],
+    "416126637": [
+      "conservation_review"
+    ],
+    "416152901": [
+      "conservation_review"
+    ],
+    "417062739": [
+      "conservation_review"
+    ],
+    "418088658": [
+      "conservation_review"
+    ],
+    "418385011": [
+      "not_mappable"
+    ],
+    "418455418": [
+      "conservation_review"
+    ],
+    "418630007": [
+      "conservation_review"
+    ],
+    "418974439": [
+      "conservation_review"
+    ],
+    "419049850": [
+      "conservation_risk",
+      "protected_location"
+    ],
+    "419100718": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "419140631": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "419152287": [
+      "conservation_review"
+    ],
+    "419300923": [
+      "conservation_review"
+    ],
+    "419343967": [
+      "license_restricted"
+    ],
+    "419492440": [
+      "protected_location"
+    ],
+    "419515038": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "419537599": [
+      "protected_location"
+    ],
+    "419549486": [
+      "license_restricted"
+    ],
+    "419656481": [
+      "conservation_review"
+    ],
+    "419920220": [
+      "conservation_risk"
+    ],
+    "419936848": [
+      "conservation_review"
+    ],
+    "420070937": [
+      "license_restricted"
+    ],
+    "420204536": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "420350924": [
+      "conservation_risk"
+    ],
+    "420356349": [
+      "conservation_review"
+    ],
+    "420361810": [
+      "protected_location"
+    ],
+    "420418076": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "420430826": [
+      "conservation_risk"
+    ],
+    "420442247": [
+      "conservation_review"
+    ],
+    "420592832": [
+      "protected_location"
+    ],
+    "420703676": [
+      "protected_location"
+    ],
+    "420718827": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "420896312": [
+      "conservation_review"
+    ],
+    "420929413": [
+      "conservation_review"
+    ],
+    "420930532": [
+      "conservation_review"
+    ],
+    "421010164": [
+      "unresolved_identification"
+    ],
+    "421065811": [
+      "unresolved_identification"
+    ],
+    "421067248": [
+      "conservation_review"
+    ],
+    "421074813": [
+      "conservation_review"
+    ],
+    "421088359": [
+      "conservation_review"
+    ],
+    "421088360": [
+      "conservation_review"
+    ],
+    "421088502": [
+      "conservation_review"
+    ],
+    "421091188": [
+      "conservation_review"
+    ],
+    "421145945": [
+      "conservation_review"
+    ],
+    "421166856": [
+      "conservation_risk"
+    ],
+    "421180484": [
+      "conservation_risk"
+    ],
+    "421193709": [
+      "protected_location"
+    ],
+    "421200572": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421209724": [
+      "conservation_review"
+    ],
+    "421223347": [
+      "taxon_privacy"
+    ],
+    "421232738": [
+      "conservation_review"
+    ],
+    "421258679": [
+      "conservation_risk"
+    ],
+    "421266913": [
+      "taxon_flagged"
+    ],
+    "421269532": [
+      "license_restricted"
+    ],
+    "421274016": [
+      "license_restricted"
+    ],
+    "421287995": [
+      "conservation_review"
+    ],
+    "421324336": [
+      "conservation_review"
+    ],
+    "421324981": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "421364785": [
+      "conservation_review"
+    ],
+    "421408485": [
+      "conservation_review"
+    ],
+    "421433199": [
+      "conservation_review"
+    ],
+    "421440460": [
+      "unresolved_identification"
+    ],
+    "421441958": [
+      "license_restricted"
+    ],
+    "421442298": [
+      "unresolved_identification"
+    ],
+    "421446325": [
+      "license_restricted"
+    ],
+    "421454224": [
+      "taxon_privacy"
+    ],
+    "421458287": [
+      "unresolved_identification"
+    ],
+    "421461040": [
+      "taxon_privacy"
+    ],
+    "421464247": [
+      "license_restricted"
+    ],
+    "421464259": [
+      "license_restricted"
+    ],
+    "421469456": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "421470316": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "421477736": [
+      "conservation_review"
+    ],
+    "421500511": [
+      "conservation_review"
+    ],
+    "421500528": [
+      "conservation_review"
+    ],
+    "421505950": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421511784": [
+      "conservation_review"
+    ],
+    "421518669": [
+      "conservation_review"
+    ],
+    "421518771": [
+      "conservation_review"
+    ],
+    "421527669": [
+      "taxon_privacy",
+      "protected_location"
+    ],
+    "421529592": [
+      "taxon_privacy"
+    ],
+    "421534412": [
+      "unresolved_identification"
+    ],
+    "421556682": [
+      "taxon_privacy",
+      "protected_location"
+    ],
+    "421558762": [
+      "conservation_review"
+    ],
+    "421564516": [
+      "protected_location"
+    ],
+    "421565857": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421565859": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421574255": [
+      "license_restricted"
+    ],
+    "421574391": [
+      "license_restricted"
+    ],
+    "421581038": [
+      "license_restricted"
+    ],
+    "421581044": [
+      "license_restricted"
+    ],
+    "421584206": [
+      "taxon_privacy"
+    ],
+    "421604767": [
+      "conservation_review"
+    ],
+    "421607695": [
+      "conservation_review"
+    ],
+    "421611044": [
+      "protected_location"
+    ],
+    "421614456": [
+      "license_restricted"
+    ],
+    "421628785": [
+      "conservation_risk"
+    ],
+    "421655666": [
+      "conservation_review"
+    ],
+    "421674179": [
+      "conservation_review"
+    ],
+    "421675858": [
+      "protected_location"
+    ],
+    "421695584": [
+      "protected_location"
+    ],
+    "421695610": [
+      "protected_location"
+    ],
+    "421707811": [
+      "conservation_review"
+    ],
+    "421709933": [
+      "conservation_review"
+    ],
+    "421720000": [
+      "license_restricted"
+    ],
+    "421732927": [
+      "protected_location"
+    ],
+    "421734053": [
+      "protected_location"
+    ],
+    "421734143": [
+      "protected_location"
+    ],
+    "421734181": [
+      "protected_location"
+    ],
+    "421741240": [
+      "license_restricted"
+    ],
+    "421751493": [
+      "protected_location"
+    ],
+    "421756576": [
+      "taxon_privacy"
+    ],
+    "421758806": [
+      "conservation_risk"
+    ],
+    "421758812": [
+      "conservation_review"
+    ],
+    "421763053": [
+      "taxon_privacy",
+      "threatened_or_unknown"
+    ],
+    "421764580": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421765201": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421767600": [
+      "conservation_review"
+    ],
+    "421769301": [
+      "conservation_review"
+    ],
+    "421771320": [
+      "protected_location"
+    ],
+    "421771721": [
+      "conservation_review"
+    ],
+    "421772266": [
+      "taxon_privacy"
+    ],
+    "421774343": [
+      "license_restricted"
+    ],
+    "421775036": [
+      "taxon_privacy"
+    ],
+    "421775186": [
+      "license_restricted"
+    ],
+    "421780771": [
+      "conservation_review"
+    ],
+    "421781597": [
+      "conservation_risk"
+    ],
+    "421781646": [
+      "conservation_risk"
+    ],
+    "421782797": [
+      "conservation_risk"
+    ],
+    "421783258": [
+      "conservation_risk"
+    ],
+    "421784023": [
+      "conservation_review"
+    ],
+    "421785032": [
+      "conservation_review"
+    ],
+    "421785073": [
+      "taxon_privacy"
+    ],
+    "421804577": [
+      "conservation_review"
+    ],
+    "421805519": [
+      "conservation_review"
+    ],
+    "421805743": [
+      "conservation_review"
+    ],
+    "421805929": [
+      "conservation_review"
+    ],
+    "421806114": [
+      "taxon_privacy"
+    ],
+    "421809600": [
+      "taxon_privacy"
+    ],
+    "421816577": [
+      "conservation_risk"
+    ],
+    "421816629": [
+      "conservation_review"
+    ],
+    "421817141": [
+      "conservation_review"
+    ],
+    "421817535": [
+      "license_restricted"
+    ],
+    "421818041": [
+      "conservation_risk"
+    ],
+    "421818788": [
+      "taxon_flagged"
+    ],
+    "421820489": [
+      "conservation_review"
+    ],
+    "421821505": [
+      "conservation_review"
+    ],
+    "421822686": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421824322": [
+      "taxon_privacy"
+    ],
+    "421824485": [
+      "conservation_review"
+    ],
+    "421824518": [
+      "conservation_review"
+    ],
+    "421825667": [
+      "conservation_risk",
+      "threatened_or_unknown"
+    ],
+    "421830850": [
+      "conservation_review"
+    ],
+    "421831266": [
+      "taxon_flagged",
+      "conservation_review"
+    ],
+    "421831547": [
+      "conservation_review"
+    ],
+    "421834360": [
+      "license_restricted"
+    ],
+    "421834465": [
+      "license_restricted"
+    ],
+    "421835471": [
+      "license_restricted"
+    ],
+    "421837272": [
+      "conservation_review"
+    ],
+    "421841358": [
+      "license_restricted"
+    ],
+    "421841770": [
+      "conservation_review"
+    ],
+    "421843347": [
+      "license_restricted"
+    ],
+    "421843667": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421843895": [
+      "conservation_review"
+    ],
+    "421847773": [
+      "license_restricted"
+    ],
+    "421850231": [
+      "license_restricted"
+    ],
+    "421850876": [
+      "conservation_review"
+    ],
+    "421852892": [
+      "license_restricted"
+    ],
+    "421853323": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421853339": [
+      "conservation_risk",
+      "protected_location"
+    ],
+    "421853340": [
+      "conservation_risk",
+      "protected_location"
+    ],
+    "421853360": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421853424": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421853449": [
+      "conservation_review",
+      "protected_location"
+    ],
+    "421854717": [
+      "license_restricted"
+    ],
+    "421854720": [
+      "license_restricted"
+    ],
+    "421854723": [
+      "license_restricted"
+    ],
+    "421854727": [
+      "license_restricted"
+    ],
+    "421854731": [
+      "license_restricted"
+    ],
+    "421854746": [
+      "license_restricted"
+    ],
+    "421855211": [
+      "license_restricted"
+    ],
+    "421855671": [
+      "license_restricted"
+    ],
+    "421857141": [
+      "license_restricted"
+    ],
+    "421858491": [
+      "license_restricted"
+    ],
+    "421858858": [
+      "license_restricted"
+    ],
+    "421859441": [
+      "conservation_review"
+    ],
+    "421859653": [
+      "conservation_review"
+    ],
+    "421859749": [
+      "protected_location"
+    ],
+    "421859820": [
+      "conservation_review"
+    ],
+    "421860392": [
+      "license_restricted"
+    ],
+    "421860393": [
+      "license_restricted"
+    ],
+    "421860397": [
+      "license_restricted"
+    ],
+    "421860398": [
+      "license_restricted"
+    ],
+    "421860401": [
+      "license_restricted"
+    ],
+    "421861422": [
+      "conservation_review"
+    ],
+    "421862709": [
+      "protected_location"
+    ],
+    "421864393": [
+      "conservation_risk"
+    ],
+    "421864462": [
+      "taxon_flagged",
+      "conservation_review"
+    ],
+    "421864529": [
+      "taxon_flagged",
+      "conservation_review"
+    ],
+    "421864703": [
+      "conservation_review"
+    ],
+    "421864832": [
+      "taxon_flagged",
+      "conservation_review"
+    ],
+    "421865026": [
+      "license_restricted"
+    ],
+    "421865037": [
+      "license_restricted"
+    ],
+    "421865048": [
+      "license_restricted"
+    ],
+    "421865051": [
+      "license_restricted"
+    ],
+    "421865053": [
+      "license_restricted"
+    ],
+    "421865055": [
+      "license_restricted"
+    ],
+    "421865057": [
+      "license_restricted"
+    ],
+    "421865059": [
+      "license_restricted"
+    ],
+    "421865060": [
+      "license_restricted"
+    ],
+    "421865061": [
+      "license_restricted"
+    ],
+    "421865064": [
+      "license_restricted"
+    ],
+    "421865065": [
+      "license_restricted"
+    ],
+    "421865066": [
+      "license_restricted"
+    ],
+    "421865067": [
+      "license_restricted"
+    ],
+    "421865068": [
+      "license_restricted"
+    ],
+    "421865069": [
+      "license_restricted"
+    ],
+    "421865567": [
+      "conservation_review"
+    ],
+    "421865735": [
+      "license_restricted"
+    ],
+    "421868488": [
+      "license_restricted"
+    ],
+    "421868489": [
+      "license_restricted"
+    ],
+    "421868493": [
+      "license_restricted"
+    ],
+    "421868495": [
+      "license_restricted"
+    ],
+    "421868498": [
+      "license_restricted"
+    ],
+    "421868499": [
+      "license_restricted"
+    ],
+    "421868503": [
+      "license_restricted"
+    ],
+    "421868504": [
+      "license_restricted"
+    ],
+    "421868506": [
+      "license_restricted"
+    ],
+    "421868679": [
+      "license_restricted"
+    ],
+    "421868723": [
+      "license_restricted"
+    ],
+    "421868907": [
+      "license_restricted"
+    ],
+    "421869171": [
+      "license_restricted"
+    ],
+    "421869259": [
+      "license_restricted"
+    ],
+    "421869335": [
+      "license_restricted"
+    ],
+    "421871952": [
+      "conservation_review"
+    ],
+    "421873177": [
+      "conservation_review"
+    ],
+    "421875596": [
+      "conservation_review"
+    ],
+    "421876945": [
+      "taxon_privacy"
+    ],
+    "421877150": [
+      "taxon_privacy"
+    ],
+    "421877193": [
+      "conservation_review"
+    ],
+    "421877407": [
+      "taxon_privacy",
+      "threatened_or_unknown"
+    ],
+    "421880181": [
+      "taxon_privacy"
+    ],
+    "421888019": [
+      "conservation_review"
+    ]
+  },
+  "screening": {
+    "inat:47219": [
+      "taxon_flagged",
+      "conservation_review"
+    ],
+    "inat:48484": [
+      "conservation_review"
+    ],
+    "inat:48548": [
+      "conservation_review"
+    ],
+    "inat:49150": [],
+    "inat:49761": [],
+    "inat:51110": [
+      "conservation_risk"
+    ],
+    "inat:51584": [
+      "conservation_review"
+    ],
+    "inat:51666": [],
+    "inat:51699": [],
+    "inat:51702": [
+      "conservation_review"
+    ],
+    "inat:52053": [
+      "taxon_privacy"
+    ],
+    "inat:52101": [],
+    "inat:52158": [],
+    "inat:52480": [],
+    "inat:52482": [],
+    "inat:52486": [],
+    "inat:52488": [
+      "conservation_risk"
+    ],
+    "inat:52490": [],
+    "inat:53905": [
+      "taxon_privacy"
+    ],
+    "inat:55719": [
+      "conservation_review"
+    ],
+    "inat:56530": [
+      "conservation_review"
+    ],
+    "inat:57516": [],
+    "inat:59442": [
+      "conservation_review"
+    ],
+    "inat:61513": [
+      "conservation_review"
+    ],
+    "inat:61851": [
+      "conservation_review"
+    ],
+    "inat:62060": [],
+    "inat:67598": [],
+    "inat:67760": [
+      "conservation_review"
+    ],
+    "inat:68138": [
+      "conservation_risk"
+    ],
+    "inat:68165": [
+      "conservation_review"
+    ],
+    "inat:68954": [
+      "conservation_review"
+    ],
+    "inat:70211": [
+      "conservation_review"
+    ],
+    "inat:71034": [],
+    "inat:81657": [
+      "conservation_risk"
+    ],
+    "inat:81687": [
+      "conservation_review"
+    ],
+    "inat:81923": [
+      "conservation_review"
+    ],
+    "inat:81926": [],
+    "inat:82175": [],
+    "inat:82231": [
+      "conservation_review"
+    ],
+    "inat:82530": [
+      "conservation_review"
+    ],
+    "inat:83801": [],
+    "inat:84284": [
+      "taxon_privacy"
+    ],
+    "inat:84286": [
+      "conservation_risk"
+    ],
+    "inat:84403": [
+      "conservation_review"
+    ],
+    "inat:84635": [
+      "conservation_review"
+    ],
+    "inat:85362": [],
+    "inat:94966": [
+      "taxon_privacy"
+    ],
+    "inat:97063": [
+      "taxon_privacy"
+    ],
+    "inat:99901": [
+      "taxon_privacy"
+    ],
+    "inat:103487": [
+      "taxon_privacy"
+    ],
+    "inat:113513": [
+      "taxon_privacy"
+    ],
+    "inat:117293": [],
+    "inat:117313": [],
+    "inat:118968": [
+      "conservation_review"
+    ],
+    "inat:118970": [
+      "taxon_privacy"
+    ],
+    "inat:119086": [],
+    "inat:119248": [],
+    "inat:119642": [
+      "conservation_review"
+    ],
+    "inat:119931": [
+      "conservation_review"
+    ],
+    "inat:119989": [
+      "taxon_flagged"
+    ],
+    "inat:121237": [
+      "conservation_review"
+    ],
+    "inat:121308": [],
+    "inat:123051": [],
+    "inat:123386": [],
+    "inat:123758": [],
+    "inat:124431": [],
+    "inat:125537": [],
+    "inat:126101": [],
+    "inat:126155": [
+      "conservation_review"
+    ],
+    "inat:126276": [
+      "conservation_review"
+    ],
+    "inat:126571": [],
+    "inat:126712": [
+      "conservation_review"
+    ],
+    "inat:127669": [],
+    "inat:127777": [],
+    "inat:129350": [
+      "conservation_review"
+    ],
+    "inat:130846": [],
+    "inat:131035": [
+      "conservation_risk"
+    ],
+    "inat:132657": [
+      "taxon_privacy"
+    ],
+    "inat:132892": [
+      "conservation_review"
+    ],
+    "inat:133787": [
+      "taxon_privacy"
+    ],
+    "inat:133799": [
+      "conservation_risk"
+    ],
+    "inat:133826": [],
+    "inat:134119": [],
+    "inat:141737": [
+      "conservation_risk"
+    ],
+    "inat:141761": [],
+    "inat:143121": [
+      "conservation_review"
+    ],
+    "inat:143617": [
+      "conservation_risk"
+    ],
+    "inat:143948": [],
+    "inat:145554": [],
+    "inat:146945": [
+      "conservation_review"
+    ],
+    "inat:154340": [
+      "conservation_review"
+    ],
+    "inat:155504": [],
+    "inat:157753": [],
+    "inat:157762": [
+      "taxon_privacy"
+    ],
+    "inat:173096": [
+      "conservation_risk"
+    ],
+    "inat:194690": [],
+    "inat:196419": [
+      "conservation_review"
+    ],
+    "inat:197079": [],
+    "inat:198923": [],
+    "inat:198925": [],
+    "inat:200008": [
+      "conservation_risk"
+    ],
+    "inat:201627": [
+      "conservation_risk"
+    ],
+    "inat:201913": [],
+    "inat:201944": [],
+    "inat:201963": [],
+    "inat:201975": [],
+    "inat:202000": [],
+    "inat:203409": [
+      "conservation_review"
+    ],
+    "inat:205216": [
+      "conservation_review"
+    ],
+    "inat:205977": [
+      "conservation_review"
+    ],
+    "inat:207583": [],
+    "inat:210209": [
+      "conservation_review"
+    ],
+    "inat:211192": [],
+    "inat:212059": [
+      "conservation_review"
+    ],
+    "inat:213893": [
+      "conservation_review"
+    ],
+    "inat:215974": [
+      "conservation_review"
+    ],
+    "inat:216086": [
+      "conservation_review"
+    ],
+    "inat:225465": [
+      "conservation_review"
+    ],
+    "inat:228632": [
+      "conservation_review"
+    ],
+    "inat:233558": [
+      "conservation_risk"
+    ],
+    "inat:243760": [
+      "conservation_review"
+    ],
+    "inat:244226": [],
+    "inat:244263": [],
+    "inat:244344": [],
+    "inat:258813": [],
+    "inat:261458": [
+      "conservation_review"
+    ],
+    "inat:292160": [],
+    "inat:296470": [],
+    "inat:300315": [],
+    "inat:302724": [
+      "conservation_review"
+    ],
+    "inat:307016": [],
+    "inat:307026": [],
+    "inat:307229": [],
+    "inat:307233": [],
+    "inat:308673": [],
+    "inat:308903": [],
+    "inat:311111": [],
+    "inat:311218": [
+      "conservation_review"
+    ],
+    "inat:318902": [],
+    "inat:320043": [
+      "conservation_review"
+    ],
+    "inat:320499": [
+      "conservation_review"
+    ],
+    "inat:320914": [],
+    "inat:321826": [],
+    "inat:323553": [
+      "taxon_privacy"
+    ],
+    "inat:323615": [],
+    "inat:323643": [],
+    "inat:323677": [],
+    "inat:324128": [],
+    "inat:324273": [],
+    "inat:328037": [],
+    "inat:335483": [
+      "conservation_review"
+    ],
+    "inat:337441": [],
+    "inat:337922": [],
+    "inat:342899": [],
+    "inat:342901": [
+      "conservation_review"
+    ],
+    "inat:354116": [
+      "conservation_review"
+    ],
+    "inat:354799": [],
+    "inat:354819": [
+      "conservation_review"
+    ],
+    "inat:355029": [],
+    "inat:357883": [],
+    "inat:359917": [],
+    "inat:360308": [
+      "conservation_review"
+    ],
+    "inat:361540": [
+      "conservation_review"
+    ],
+    "inat:362296": [],
+    "inat:362332": [],
+    "inat:362333": [],
+    "inat:362699": [],
+    "inat:362840": [
+      "conservation_review"
+    ],
+    "inat:363204": [],
+    "inat:364111": [
+      "conservation_review"
+    ],
+    "inat:366961": [],
+    "inat:371436": [],
+    "inat:372251": [
+      "conservation_review"
+    ],
+    "inat:380120": [],
+    "inat:380330": [],
+    "inat:384872": [],
+    "inat:384912": [],
+    "inat:386057": [],
+    "inat:386511": [],
+    "inat:387556": [],
+    "inat:387835": [],
+    "inat:388221": [],
+    "inat:388630": [],
+    "inat:388754": [],
+    "inat:389060": [],
+    "inat:389292": [],
+    "inat:389293": [],
+    "inat:391177": [],
+    "inat:392922": [],
+    "inat:392926": [],
+    "inat:394050": [],
+    "inat:394064": [],
+    "inat:394124": [],
+    "inat:395569": [],
+    "inat:396730": [],
+    "inat:397176": [],
+    "inat:397880": [],
+    "inat:407524": [],
+    "inat:407832": [],
+    "inat:408639": [],
+    "inat:410053": [],
+    "inat:410323": [],
+    "inat:410460": [],
+    "inat:415335": [],
+    "inat:415893": [],
+    "inat:416654": [],
+    "inat:417954": [],
+    "inat:424590": [],
+    "inat:425322": [],
+    "inat:430543": [
+      "conservation_review"
+    ],
+    "inat:446775": [],
+    "inat:451183": [
+      "conservation_review"
+    ],
+    "inat:452500": [],
+    "inat:460876": [],
+    "inat:465662": [],
+    "inat:468973": [],
+    "inat:469367": [],
+    "inat:469432": [],
+    "inat:480103": [],
+    "inat:483563": [],
+    "inat:487367": [],
+    "inat:487546": [],
+    "inat:488475": [],
+    "inat:490205": [],
+    "inat:490577": [],
+    "inat:493892": [],
+    "inat:499399": [],
+    "inat:518234": [],
+    "inat:518237": [],
+    "inat:522255": [],
+    "inat:533156": [],
+    "inat:545461": [],
+    "inat:546132": [
+      "conservation_review"
+    ],
+    "inat:563098": [
+      "taxon_privacy"
+    ],
+    "inat:565019": [],
+    "inat:565020": [],
+    "inat:565021": [],
+    "inat:566220": [
+      "conservation_risk"
+    ],
+    "inat:568769": [],
+    "inat:569804": [],
+    "inat:574678": [],
+    "inat:578625": [],
+    "inat:603263": [],
+    "inat:622538": [],
+    "inat:622708": [],
+    "inat:623543": [],
+    "inat:626728": [],
+    "inat:631080": [],
+    "inat:633046": [],
+    "inat:648094": [],
+    "inat:663464": [],
+    "inat:701183": [],
+    "inat:702605": [],
+    "inat:710408": [],
+    "inat:713893": [],
+    "inat:732964": [],
+    "inat:733133": [],
+    "inat:736036": [],
+    "inat:736992": [
+      "conservation_risk"
+    ],
+    "inat:742586": [],
+    "inat:742616": [],
+    "inat:743851": [],
+    "inat:743892": [],
+    "inat:745047": [
+      "conservation_risk"
+    ],
+    "inat:745607": [],
+    "inat:746551": [],
+    "inat:749579": [],
+    "inat:750963": [],
+    "inat:772845": [],
+    "inat:773007": [],
+    "inat:776214": [],
+    "inat:792133": [],
+    "inat:794429": [],
+    "inat:805156": [],
+    "inat:829402": [],
+    "inat:856363": [],
+    "inat:905318": [],
+    "inat:911038": [],
+    "inat:935778": [
+      "conservation_review"
+    ],
+    "inat:978091": [],
+    "inat:1051136": [],
+    "inat:1107178": [],
+    "inat:1122055": [],
+    "inat:1128152": [],
+    "inat:1151452": [],
+    "inat:1195335": [],
+    "inat:1319084": [],
+    "inat:1350417": [],
+    "inat:1392538": [],
+    "inat:1423699": [],
+    "inat:1469956": [
+      "conservation_review"
+    ],
+    "inat:1470429": [
+      "conservation_review"
+    ],
+    "inat:1470430": [
+      "conservation_review"
+    ],
+    "inat:1473907": [],
+    "inat:1473952": [],
+    "inat:1479977": [],
+    "inat:1480161": [],
+    "inat:1488064": [],
+    "inat:1519177": [],
+    "inat:1649046": [
+      "conservation_review"
+    ],
+    "inat:1649048": [
+      "conservation_review"
+    ],
+    "inat:1664736": [],
+    "inat:1683308": [],
+    "inat:1715490": [],
+    "inat:1715798": [],
+    "inat:1720814": [],
+    "inat:1724596": [],
+    "inat:1729935": []
+  }
+}
