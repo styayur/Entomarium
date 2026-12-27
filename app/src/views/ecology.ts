@@ -25,7 +25,7 @@ export interface Ecology {
   evidence: Record<string,{anchor:string|string[];status:string}>;
 }
 interface Observation {taxon_id:string;continent:number|null;month:number|null;source:string;license:string;observation:number;observer:string}
-interface Geography {
+export interface Geography {
   schema_version:1; observations:Observation[]; continents:Record<string,{name:string}>;
   licenses:Record<string,{url:string;name:string}>;
 }

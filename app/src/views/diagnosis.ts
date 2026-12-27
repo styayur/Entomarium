@@ -1,0 +1,150 @@
+import { buildMatrix, characters, diagnose, type Judgment, matrixVersion } from '../core/diagnosis';
+import { orderLabel, t } from '../core/i18n';
+import { getDataset } from '../core/store';
+import { verifiedData } from '../core/verified';
+import type { Ecology, Geography } from './ecology';
+import type { Media } from '../core/types';
+import '../styles/diagnosis.css';
+
+const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
+function el<K extends keyof HTMLElementTagNameMap>(tag:K,value='',cls=''){
+  const e=document.createElement(tag);
+  e.textContent=value;e.className=cls;
+  return e;
+}
+function action(name:string,run:()=>void){
+  const b=el('button',name,'chip');b.type='button';b.onclick=run;return b;
+}
+function link(name:string,url:string){
+  const a=el('a',name);a.href=url;
+  if(url.startsWith('https:')){a.rel='noopener noreferrer';a.target='_blank';}
+  return a;
+}
+
+function context(){
+  const box=el('details','','diagnosis-context');
+  box.append(el('summary',tr('按地点、生境或习性找参考记录','Find records by place, habitat or behaviour')));
+  box.ontoggle=async()=>{
+    if(!box.open||box.children.length>1)return;
+    const status=el('p',tr('载入记录…','Loading records…'));box.append(status);
+    try{
+      const [eco,geo]=await Promise.all([verifiedData<Ecology>('ecology'),verifiedData<Geography>('geography')]);
+      const filters=el('div','','matrix-fields');
+      const menu=(name:string,options:[string,string][])=>{
+        const label=el('label',name);
+        const select=el('select');select.add(new Option(tr('不限','All'),''));
+        options.forEach(([id,label])=>select.add(new Option(label,id)));
+        label.append(select);filters.append(label);return select;
+      };
+      const place=menu(tr('大洲','Continent'),Object.entries(geo.continents).map(([k,v])=>[k,v.name]));
+      const habitat=menu(tr('生境','Habitat'),Object.entries(eco.habitats).map(([k,v])=>[k,t(v)]));
+      const topics=new Set(eco.facts.map(f=>f.topic));
+      const role=menu(tr('生态资料','Ecology'),Object.entries({diet:tr('食性','Diet'),host:tr('寄主','Host'),
+        pollination:tr('传粉','Pollination'),predation:tr('捕食','Predation'),mimicry:tr('拟态','Mimicry'),
+        parasitism:tr('寄生','Parasitism'),activity:tr('活动时间','Activity')}).filter(([k])=>topics.has(k)));
+      const list=el('div','','matrix-context-results');
+      const refresh=()=>{
+        const located=new Set(geo.observations.filter(o=>String(o.continent)===place.value).map(o=>o.taxon_id));
+        const taxa=new Map(getDataset().media.filter(m=>m.species&&(!place.value||located.has(m.taxon_id)))
+          .map(m=>[m.taxon_id,m.species]));
+        const hits=[...taxa].filter(([id])=> (!role.value||eco.facts.some(f=>f.taxon_id===id&&f.topic===role.value))
+          &&(!habitat.value||eco.facts.some(f=>f.taxon_id===id&&f.habitats.includes(habitat.value))));
+        status.textContent=hits.length+tr(' 种有相关记录。地点、习性可能来自不同观察或文献，未记录的种仍保留。',' species with contextual evidence. Localities and habits may come from different records. Missing records cannot exclude a species.');
+        list.replaceChildren(...hits.slice(0,8).map(([id,name])=>link(name,'#/ecology?taxon='+encodeURIComponent(id))));
+        list.append(link(tr('查看生态档案','Ecology archive'),'#/ecology?'+new URLSearchParams({
+          continent:place.value,habitat:habitat.value,topic:role.value})));
+      };
+      filters.onchange=refresh;box.append(filters,list);refresh();
+    }catch{status.textContent=tr('档案暂不可用，仍可使用形态检索。','Records unavailable. Morphological comparisons remain available.');}
+  };
+  return box;
+}
+
+export function matrixPanel(specimen?:Media){
+  const ds=getDataset();
+  const forms=buildMatrix(ds.atlas,ds.morphology);
+  const panel=el('details','','matrix-panel');
+  panel.append(el('summary',tr('多入口鉴定 · 比较可见结构','Multi-access key · Compare visible structures')));
+  const fields=el('div','','matrix-fields');
+  const history=el('div','','matrix-history');
+  const status=el('p','','matrix-status');status.setAttribute('role','status');
+  const output=el('div','','matrix-output');
+  const trail:Judgment[]=[];
+  const selects=new Map<string,HTMLSelectElement>();
+  const name=(order:string)=>orderLabel(order,ds.orders.find(o=>o.name===order)!.zh);
+  const hidden=tr('遮挡或未知','Hidden or unknown');
+  const choose=(axis:string,value:string)=>{
+    const previous=trail.findIndex(a=>a.axis===axis);
+    if(previous>=0)trail.splice(previous,1);
+    if(value)trail.push({axis,value,evidence:value==='?'?'unknown':'observed'});
+    render();
+  };
+  for(const [axis,character] of Object.entries(characters)){
+    const label=el('label',tr(...character.name));
+    const select=el('select');select.dataset.axis=axis;
+    select.add(new Option(tr('未记录','Unrecorded'),''));
+    for(const [value,text] of Object.entries(character.values))select.add(new Option(tr(...text),value));
+    if(axis!=='stage')select.add(new Option(hidden,'?'));
+    select.onchange=()=>choose(axis,select.value);
+    selects.set(axis,select);label.append(select);fields.append(label);
+  }
+  function render(){
+    for(const [key,select] of selects)select.value=trail.find(item=>item.axis===key)?.value??'';
+    const result=diagnose(forms,trail);
+    history.replaceChildren();output.replaceChildren();
+    for(const item of trail){
+      const c=characters[item.axis];
+      const b=action(tr(...c.name)+' · '+(item.value==='?'?hidden:tr(...c.values[item.value]))+' ×',()=>{
+        choose(item.axis,'');selects.get(item.axis)?.focus();
+      });
+      history.append(b);
+    }
+    if(trail.length)history.append(action(tr('撤销上一步','Undo last'),()=>{
+      const item=trail.pop()!;render();selects.get(item.axis)?.focus();
+    }));
+    if(!result.applicable){
+      status.textContent=tr('无法可靠鉴定。请先确认虫态，未成虫或不确定时暂停成虫推理。','Cannot identify reliably. Confirm the stage. Adult comparisons stop for immature or uncertain stages.');
+      output.append(link(tr('比较虫态','Compare stages'),'#/ontogeny?observations='+encodeURIComponent(specimen?.taxon_id??'')));
+      return;
+    }
+    status.textContent=(result.tentative?tr('暂定目级候选','Tentative order')+' · '+name(result.tentative):
+      tr('无法可靠鉴定','Cannot identify reliably'))+' · '+result.supported.length+tr(' 个形态有支持，',' supported forms, ')+
+      (forms.length-result.retained.length)+tr(' 个典型形态有冲突。',' conflicting forms.');
+    const n=result.next;
+    if(n)output.append(action(tr('建议观察','Inspect next')+' · '+tr(...characters[n.axis].name)+
+        ' ('+n.known+tr(' 个形态有记录，',' forms documented, ')+n.states+tr(' 种状态',' states')+')',
+      ()=>selects.get(n.axis)?.focus()));
+    const label=el('p',tr('优先比较已知状态较多的结构。只排除与证据冲突的代表型，无法由此确定物种。',
+      'Prefer characters with more distinct documented states. Conflicts only exclude reference forms. This key cannot resolve species.'),'muted');
+    output.append(label);
+    for(const candidate of result.candidates.filter(c=>c.conflicts.length||c.matches.length)){
+      const box=el('details');
+      const conflict=candidate.conflicts.length>0;
+      const prefix=conflict?tr('冲突','Conflict'):result.supported.includes(candidate)?tr('支持','Support'):tr('生态线索','Context');
+      box.append(el('summary',name(candidate.order)+' · '+prefix));
+      for(const cell of [...candidate.conflicts,...candidate.matches]){
+        const character=characters[cell.axis];
+        const source=cell.claim;
+        const para=el('p',(candidate.conflicts.includes(cell)?'× ':'+ ')+tr(...character.name)+' · '+
+          tr(...character.values[cell.value])+(cell.evidence==='variable'?tr('（类群内有变化）',' (variable)'):''));
+        para.append(el('span',' — '+t(source.scope)+' '));
+        for(const ref of source.sources)para.append(link(ref.title,ref.url),' ');
+        box.append(para);
+      }
+      if(candidate.unresolved.length)box.append(el('p',tr('未判定','Unresolved')+' · '+
+        candidate.unresolved.map(k=>tr(...characters[k].name)).join(' / ')));
+      const mark=ds.atlas.hotspots.find(h=>h.trait_id===candidate.trait&&h.order===candidate.order);
+      box.append(link(tr('术语与定位','Term and marked examples'),'#/morphology?trait='+candidate.trait+
+        (mark?'&media='+encodeURIComponent(mark.media_id):'')));
+      if(!conflict&&ds.taxonomy.families.some(f=>f.order===candidate.order))
+        box.append(' · ',link(tr('比较代表科','Compare families'),'#/family?order='+candidate.order));
+      output.append(box);
+    }
+    const unknown=result.retained.filter(c=>!c.matches.length);
+    if(unknown.length)output.append(el('p',tr('证据不足，保留','Retained without evidence')+' · '+unknown.map(c=>name(c.order)).join(' / '),'muted'));
+  }
+  panel.append(el('p',tr('按任意顺序记录。只选能确认的状态，文献特征与本次观察分开。','Enter confirmed states in any order. Literature describes reference forms, separate from your observations.')+' · v'+matrixVersion),
+    fields,history,status,output,context());
+  render();
+  return panel;
+}

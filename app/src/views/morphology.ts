@@ -60,10 +60,16 @@ function traitNotes(trait: AtlasTrait) {
   const grade = trait.grade === 'supporting' ? text('支持鉴定', 'Supporting evidence') : text('辅助特征', 'Auxiliary trait');
   section.append(title, el('p', '', t(trait.definition)),
     el('p', 'wb-scope', grade + ' · ' + t(trait.scope)), el('p', 'caveat', t(trait.limit)));
+  if (trait.ontology) {
+    const o=trait.ontology;
+    section.append(el('p','wb-scope',o.id+' · '+o.version+' · '),external('CC BY 4.0',o.license));
+    if(t(trait.definition)!==trait.definition.en)references.append(el('p','',trait.definition.en));
+  } else {
   if (trait.aliases.length) references.append(el('p', '', text('别名', 'Aliases') + ' · ' + trait.aliases.join(' / ')));
   references.append(el('p', '', text('正例', 'Example') + ' · ' + t(trait.positive)),
     el('p', '', text('反例', 'Contrast') + ' · ' + t(trait.negative)),
     el('p', '', text('资料已核对', 'Source checked') + ' · ' + trait.id));
+  }
   const list = el('ul');
   for (const id of trait.sources) {
     const ref = getDataset().atlas.sources[id];

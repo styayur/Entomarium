@@ -1,3 +1,4 @@
+import { matrixPanel } from './diagnosis';
 import { getDataset, getMedia, mediaByOrder } from '../core/store';
 import { s, orderLabel, t } from '../core/i18n';
 import { adultKeyApplicable, candidates, type Answer } from '../core/key';
@@ -33,7 +34,7 @@ export function renderDichotomy(root: HTMLElement) {
   }
   const families = node('a','btn key-family',tr('在八个目内比较成虫科别','Compare families within eight orders')+' →');
   families.href = '#/family';
-  root.append(families);
+  root.append(families, matrixPanel(specimen));
   const stage = node('section','key-stage');
   const results = node('section','key-result');
   const history = node('ol','key-trail');

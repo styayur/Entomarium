@@ -177,6 +177,7 @@ export interface MorphologyPayload {
 }
 
 export interface AtlasTrait {
+  ontology?: {id:string;version:string;sha256:string;license:string};
   id: string;
   name: LocalizedText;
   aliases: string[];
@@ -192,6 +193,7 @@ export interface AtlasTrait {
 }
 
 export interface Hotspot {
+  order?: string;
   id: string;
   media_id: string;
   trait_id: string;

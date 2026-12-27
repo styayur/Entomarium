@@ -1,0 +1,41 @@
+import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { buildMatrix, diagnose, type Judgment } from '../../src/core/diagnosis';
+const source=(name:string)=>JSON.parse(readFileSync('public/data/'+name+'.json','utf8'));
+const forms=buildMatrix(source('atlas'),source('morphology'));
+const fact=(axis:string,value:string):Judgment=>({axis,value,evidence:'observed'});
+const adult=fact('stage','adult');
+
+it('binds reviewed statements, distinguishes representative forms and preserves unknowns',()=>{
+  expect(forms.length).toBe(12);
+  const wing=fact('wing','covers');
+  const result=diagnose(forms,[wing,adult]);
+  expect(result.supported.map(c=>c.order)).toEqual(['Coleoptera']);
+  expect(result.tentative).toBeNull();
+  expect(result.retained.map(c=>c.order)).toContain('Hemiptera');
+  expect(result.retained.map(c=>c.order)).not.toContain('Orthoptera');
+  expect(result.candidates.find(c=>c.order==='Orthoptera')!.conflicts[0].claim.sources.length).toBeGreaterThan(0);
+  expect(diagnose(forms,[adult,wing])).toEqual(result);
+  expect(result.next?.known).toBeGreaterThan(1);
+  expect(diagnose(forms,[adult,wing,fact('mouth','chew')]).tentative).toBeNull();
+  expect(diagnose(forms,[adult]).retained.length).toBe(12);
+});
+it('does not apply adult comparisons to missing, disputed, mixed or invalid evidence',()=>{
+  const leg=fact('hindleg','jump');
+  for(const trial of [[leg],[leg,fact('stage','immature')],[adult,fact('wing','other')],
+    [adult,fact('wing','covers'),fact('wing','membrane')],[adult,fact('__proto__','x')]]){
+    const result=diagnose(forms,trial);
+    expect(result.applicable).toBe(false);
+    expect(result.retained).toHaveLength(12);
+    expect(result.supported).toHaveLength(0);
+  }
+  for(const evidence of ['unknown','disputed','inapplicable'] as const){
+    expect(diagnose(forms,[adult,{...leg,evidence}]).supported).toHaveLength(0);
+  }
+  expect(diagnose(forms,[adult,fact('habit','predator')]).supported).toHaveLength(0);
+});
+it('requires the stated reference for every character',()=>{
+  const morphology=source('morphology');
+  morphology.claims=morphology.claims.slice(1);
+  expect(()=>buildMatrix(source('atlas'),morphology)).toThrow('Unbound character');
+});
