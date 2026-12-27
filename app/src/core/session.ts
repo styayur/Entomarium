@@ -1,3 +1,4 @@
+import { topology, evolutionaryTasks } from './phylogeny';
 import { cycleTasks, selectCycles, type Development } from './cycles';
 import type { Dataset, Media, TaxonomyNode } from './types';
 import { getProgress, learningSummary, isUnseen, type PracticeRef } from './learning';
@@ -8,7 +9,7 @@ import type { Supplement } from '../views/fieldGame';
 export const tr = (zh:string,en:string) => t({'zh-CN':zh,en});
 export const ranks = () => ({order:tr('目','Order'), family:tr('科','Family'), genus:tr('属','Genus'), species:tr('种','Species')});
 export interface Settings {
-  stage:string;form:string;taxa:string[]; topic:string; rank:keyof ReturnType<typeof ranks>; format:string;
+  branch:string;hypothesis:string;stage:string;form:string;taxa:string[]; topic:string; rank:keyof ReturnType<typeof ranks>; format:string;
   level:string; count:number; review:string; unseen:boolean;
 }
 export interface Task extends PracticeRef {
@@ -40,7 +41,8 @@ export function ancestry(nodes:TaxonomyNode[]) {
 export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,development:Development) {
   const paths=ancestry(ds.taxonomy.nodes);
   const scope=c.form||c.stage?selectCycles(development,c).map(r=>r.taxon_id):c.taxa;
-  const chosen=new Set(scope.filter(id=>paths.has(id)));
+  const members=c.branch?topology(ds.taxonomy,c.hypothesis).members.get(c.branch)??[]:null;
+  const chosen=new Set(scope.filter(id=>paths.has(id)&&(!members||members.includes(paths.get(id)!.get('order')!.name))));
 
   const photos=new Map(ds.media.map(m=>[m.media_id,m]));
   const pool:Task[]=[];
@@ -61,11 +63,15 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
     if(!q.typed&&q.options.length<2)return;
     pool.push(q);
   }
+  if(wants('phylogeny')||wants('contrast')){
+    const subjects=new Map([...chosen].map(id=>[paths.get(id)!.get('order')!.name,id]));
+    evolutionaryTasks(ds.taxonomy,c,subjects,add);
+  }
   if(wants('cycle')||wants('stage'))cycleTasks(development,c,add);
   const names=new Map<string,TaxonomyNode>();
   for(const id of chosen){
     const n=paths.get(id)?.get(c.rank);
-    if(n)names.set(n.id,n);
+    if(n&&(c.rank!=='species'||n.status==='aligned'))names.set(n.id,n);
   }
   // A selected leaf never silently expands the candidate set.
   function classify(id:string,photo?:Media){
@@ -127,7 +133,21 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
   }
   const used=new Set<string>(), ids=new Set<string>();
   const queue:Task[]=[];
+  // Interleave topics so large photo banks cannot crowd out smaller cited exercise sets.
+  const groups=new Map<string,Task[]>();
   for(const q of shuffled(pool)){
+    if(!groups.has(q.mode))groups.set(q.mode,[]);
+    groups.get(q.mode)!.push(q);
+  }
+  function* rounds(){
+    while(groups.size){
+      for(const [mode,bucket] of shuffled([...groups])){
+        yield bucket.pop()!;
+        if(!bucket.length)groups.delete(mode);
+      }
+    }
+  }
+  for(const q of rounds()){
     if(ids.has(q.id)||q.observationIds.some(id=>used.has(id)))continue;
     ids.add(q.id);
     q.observationIds.forEach(id=>used.add(id));

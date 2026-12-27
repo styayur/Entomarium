@@ -85,7 +85,9 @@ def main() -> int:
     catalog = load(api, 'index.json')
     graph = load(api, 'graph.json')
     rights = load(api, 'licenses.json')
-    resources = {'graph.json', 'edges.csv', 'nodes.jsonl', 'licenses.json'}
+    phylogeny = load(api, 'phylogeny.json')
+    check("api.phylogeny", phylogeny == dict(load(D, 'taxonomy.json')['phylogeny'], version=manifest['version']))
+    resources = {'graph.json', 'edges.csv', 'nodes.jsonl', 'licenses.json', 'phylogeny.json'}
     hashes = manifest['api']['checksums']
     check("api.inventory", set(hashes) == resources | {'index.json'} == {p.name for p in api.iterdir()}
           and all(sha256_file(api/name)==sha for name,sha in hashes.items())

@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "root": "Dicondylia",
+  "scope": {
+    "zh-CN": "馆藏目级教学树，分支长度不代表年代。多分叉表示省略或未解决的次序。",
+    "en": "A teaching tree of sampled orders. Branch lengths do not encode time. Multifurcations collapse omitted or unresolved splits."
+  },
+  "sources": {
+    "misof": {
+      "title": "Misof et al. · Science (2014)",
+      "url": "https://doi.org/10.1126/science.1257570",
+      "section": "Insect phylogeny, Fig. 1"
+    },
+    "wings": {
+      "title": "Phylogenomics confirms Palaeoptera monophyly · PNAS (2026)",
+      "url": "https://doi.org/10.1073/pnas.2614706123",
+      "section": "Pterygote divergence and conflicting gene trees"
+    },
+    "hypotheses": {
+      "title": "NIGPAS · early evolution of winged insects (2026)",
+      "url": "https://english.cas.cn/newsroom/research-news/202610/t20261010_1202180.shtml",
+      "section": "Three hypotheses, A–C"
+    },
+    "poly": {
+      "title": "Wipfler et al. · PNAS (2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6386694/",
+      "section": "Figure 1 and alternative analyses"
+    },
+    "hemi": {
+      "title": "Johnson et al. · PNAS (2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30478043/",
+      "section": "Relationships of hemipteroid insects"
+    },
+    "holo": {
+      "title": "Peters et al. · BMC Evolutionary Biology (2014)",
+      "url": "https://doi.org/10.1186/1471-2148-14-52",
+      "section": "Results and morphological reconstruction"
+    },
+    "fleas": {
+      "title": "Tihelka et al. · Palaeoentomology (2020)",
+      "url": "https://doi.org/10.11646/palaeoentomology.3.6.16",
+      "section": "Flea placement within Mecoptera"
+    },
+    "mantispid": {
+      "title": "University of Florida · Mantidflies",
+      "url": "https://entnemdept.ufl.edu/projex/gallery/dl/beneficial_arthropods_predators/text/mantidflies.htm",
+      "section": "Recognition of adults"
+    },
+    "mantis": {
+      "title": "Raptorial appendages of praying mantises · Insect Science",
+      "url": "https://doi.org/10.1111/1744-7917.13423",
+      "section": "Abstract and comparative morphology"
+    },
+    "mouth": {
+      "title": "NC State · ENT 425 · Mouthparts",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/mouthparts/",
+      "section": "Illustrated comparison"
+    },
+    "wing": {
+      "title": "NC State · ENT 425 · Wings",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/wings-2/",
+      "section": "Illustrated comparison"
+    },
+    "leg": {
+      "title": "NC State · ENT 425 · Legs",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/legs/",
+      "section": "Illustrated comparison"
+    },
+    "stage": {
+      "title": "NC State · ENT 425 · Morphogenesis",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/morphogenesis/",
+      "section": "Illustrated comparison"
+    },
+    "ufblatt": {
+      "title": "UF/IFAS · German Cockroach, Blattella germanica (Linnaeus)",
+      "url": "https://ask.ifas.ufl.edu/publication/IN128/pdf",
+      "section": "p. 3, Life Cycle, p. 1, Fig. 2"
+    },
+    "iljpn": {
+      "title": "Illinois Department of Natural Resources · Japanese beetle",
+      "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutbeetles/waijapanesebeetle.html",
+      "section": "Species account, behaviour and development"
+    }
+  },
+  "nodes": [
+    {
+      "id": "Dicondylia",
+      "zh": "双髁类",
+      "children": [
+        "Zygentoma",
+        "Pterygota"
+      ],
+      "summary": {
+        "zh-CN": "本树从衣鱼目与有翅昆虫的共同分支开始。仅取有馆藏记录的目，未纳入石蛃目等外群。",
+        "en": "This sample starts with silverfish and winged insects. Outgroups such as jumping bristletails are outside the collection."
+      },
+      "sources": [
+        "misof"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Pterygota",
+      "zh": "有翅类",
+      "children": [
+        "Palaeoptera",
+        "Neoptera"
+      ],
+      "summary": {
+        "zh-CN": "翅是这条谱系的重要创新。蚤等后代已失去翅，现生无翅不能排除祖先有翅。",
+        "en": "Wings were an innovation in this lineage. Fleas illustrate subsequent loss. A wingless descendant can have winged ancestors."
+      },
+      "sources": [
+        "misof",
+        "wings",
+        "fleas"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Palaeoptera",
+      "zh": "古翅类",
+      "children": [
+        "Ephemeroptera",
+        "Odonata"
+      ],
+      "summary": {
+        "zh-CN": "蜉蝣与蜻蜓共享较近的祖先。近期基因组与化石综合研究支持此方案，部分基因树不一致。",
+        "en": "Mayflies and odonates share a closer ancestor here. Recent genomic and fossil analyses support this grouping despite gene-tree discordance."
+      },
+      "sources": [
+        "wings",
+        "hypotheses"
+      ],
+      "grade": "favoured"
+    },
+    {
+      "id": "Metapterygota",
+      "zh": "后翅类假说",
+      "children": [
+        "Odonata",
+        "Neoptera"
+      ],
+      "summary": {
+        "zh-CN": "将蜻蜓与新翅类配对的替代方案。用于检视不同拓扑的后果，近期综合研究不偏向此方案。",
+        "en": "This alternative joins odonates to neopterans. It illustrates an alternative branching order disfavoured by the recent synthesis."
+      },
+      "sources": [
+        "hypotheses",
+        "wings"
+      ],
+      "grade": "alternative"
+    },
+    {
+      "id": "Chiastomyaria",
+      "zh": "交翅类假说",
+      "children": [
+        "Ephemeroptera",
+        "Neoptera"
+      ],
+      "summary": {
+        "zh-CN": "将蜉蝣与新翅类配对的替代方案。它改变最近共同祖先的位置，近期综合研究不偏向此方案。",
+        "en": "This alternative pairs mayflies and neopterans, changing their most recent shared node. Recent analyses favour Palaeoptera instead."
+      },
+      "sources": [
+        "hypotheses",
+        "wings"
+      ],
+      "grade": "alternative"
+    },
+    {
+      "id": "Neoptera",
+      "zh": "新翅类",
+      "children": [
+        "Polyneoptera",
+        "Eumetabola"
+      ],
+      "summary": {
+        "zh-CN": "祖先具有向后折翅的能力。现生种可能失翅或失去这种折叠能力。",
+        "en": "Ancestral wing flexion allowed folding over the body. Some descendants have lost wings or that folding ability."
+      },
+      "sources": [
+        "misof",
+        "wings"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Polyneoptera",
+      "zh": "多新翅类",
+      "children": [
+        "Zoraptera",
+        "Dermaptera",
+        "Plecoptera",
+        "Orthoptera",
+        "Dictyoptera",
+        "Eukinolabia"
+      ],
+      "summary": {
+        "zh-CN": "以多分叉保留未展开的早期关系。螳螂的捕捉足是支系特化，不能代表整个类群。",
+        "en": "A multifurcation leaves early splits unspecified. Raptorial mantis legs are a specialization within this group."
+      },
+      "sources": [
+        "poly",
+        "mantis"
+      ],
+      "grade": "partial"
+    },
+    {
+      "id": "Dictyoptera",
+      "zh": "网翅类",
+      "children": [
+        "Blattodea",
+        "Mantodea"
+      ],
+      "summary": {
+        "zh-CN": "蜚蠊目与螳螂目在此汇合。白蚁归入蜚蠊目。",
+        "en": "Cockroaches and mantises meet here. Termites are included in Blattodea."
+      },
+      "sources": [
+        "poly"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Eukinolabia",
+      "zh": "竹节虫与纺足虫支系",
+      "children": [
+        "Phasmatodea",
+        "Embioptera"
+      ],
+      "summary": {
+        "zh-CN": "基因组研究将竹节虫与纺足虫联系起来。外观相似程度并非建树尺度。",
+        "en": "Phylogenomic analyses unite stick insects with webspinners. Branch lengths here do not measure resemblance."
+      },
+      "sources": [
+        "poly",
+        "misof"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Eumetabola",
+      "zh": "真变态类",
+      "children": [
+        "Condylognatha",
+        "Psocodea",
+        "Holometabola"
+      ],
+      "summary": {
+        "zh-CN": "啮虫目的位置在不同分析间有冲突。这里折叠该分叉，不能用它判定哪两支最近。",
+        "en": "Analyses conflict over the position of Psocodea. The unresolved split does not rank the three branches by relatedness."
+      },
+      "sources": [
+        "hemi",
+        "misof"
+      ],
+      "grade": "partial"
+    },
+    {
+      "id": "Condylognatha",
+      "zh": "缨翅与半翅支系",
+      "children": [
+        "Thysanoptera",
+        "Hemiptera"
+      ],
+      "summary": {
+        "zh-CN": "基因组分析支持缨翅目与半翅目成支。口器细节仍须分开核对。",
+        "en": "Phylogenomic analyses unite thrips with hemipterans. Their detailed feeding structures differ."
+      },
+      "sources": [
+        "hemi"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Holometabola",
+      "zh": "完全变态类",
+      "children": [
+        "Hymenoptera",
+        "Aparaglossata"
+      ],
+      "summary": {
+        "zh-CN": "幼虫和成虫之间存在蛹期。膜翅目与其余完全变态类互为姐妹群。",
+        "en": "A pupal phase separates larvae and adults. Hymenoptera are sister to the remaining holometabolous orders."
+      },
+      "sources": [
+        "holo",
+        "stage"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Aparaglossata",
+      "zh": "除膜翅目外的完全变态类",
+      "children": [
+        "Neuropteroidea",
+        "Mecopterida"
+      ],
+      "summary": {
+        "zh-CN": "本模型在这一节点连接两大完全变态谱系。",
+        "en": "This node joins two major holometabolous lineages after the hymenopteran split."
+      },
+      "sources": [
+        "holo"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Neuropteroidea",
+      "zh": "广义脉翅支系",
+      "children": [
+        "Neuropterida",
+        "Coleopterida"
+      ],
+      "summary": {
+        "zh-CN": "将脉翅总类与鞘翅、捻翅支系联系起来。",
+        "en": "This branch connects Neuropterida with beetles and twisted-wing parasites."
+      },
+      "sources": [
+        "holo"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Neuropterida",
+      "zh": "脉翅总类",
+      "children": [
+        "Raphidioptera",
+        "Megaloptera",
+        "Neuroptera"
+      ],
+      "summary": {
+        "zh-CN": "蛇蛉、广翅与脉翅目的共同分支。此处省略内部次序。",
+        "en": "Snakeflies, dobsonflies and lacewings meet here. Internal splits are collapsed."
+      },
+      "sources": [
+        "holo"
+      ],
+      "grade": "partial"
+    },
+    {
+      "id": "Coleopterida",
+      "zh": "鞘翅与捻翅支系",
+      "children": [
+        "Coleoptera",
+        "Strepsiptera"
+      ],
+      "summary": {
+        "zh-CN": "鞘翅目与捻翅目在该分析中为姐妹群。",
+        "en": "This analysis recovers beetles and twisted-wing parasites as sister groups."
+      },
+      "sources": [
+        "holo"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Mecopterida",
+      "zh": "广义长翅支系",
+      "children": [
+        "Amphiesmenoptera",
+        "Antliophora"
+      ],
+      "summary": {
+        "zh-CN": "连接鳞翅、毛翅一支和双翅、蚤、长翅一支。",
+        "en": "This split separates the moth and caddisfly branch from the fly, flea and scorpionfly branch."
+      },
+      "sources": [
+        "holo"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Amphiesmenoptera",
+      "zh": "鳞翅与毛翅支系",
+      "children": [
+        "Lepidoptera",
+        "Trichoptera"
+      ],
+      "summary": {
+        "zh-CN": "鳞翅与毛翅互为姐妹群。不能以部分成蝶的虹吸口器概括全支。",
+        "en": "Lepidoptera and Trichoptera are sisters. A butterfly proboscis does not characterize the entire branch."
+      },
+      "sources": [
+        "holo",
+        "mouth"
+      ],
+      "grade": "synthesis"
+    },
+    {
+      "id": "Antliophora",
+      "zh": "双翅、蚤与长翅支系",
+      "children": [
+        "Diptera",
+        "Siphonaptera",
+        "Mecoptera"
+      ],
+      "summary": {
+        "zh-CN": "有研究支持蚤嵌套于传统长翅目内。为与馆藏对应，这里只列传统目名，未断言三者各自单系。",
+        "en": "Some analyses nest fleas within traditional Mecoptera. The three catalogue labels are retained without assuming that each is monophyletic."
+      },
+      "sources": [
+        "holo",
+        "fleas"
+      ],
+      "grade": "partial"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "Palaeoptera",
+      "children": [
+        "Palaeoptera",
+        "Neoptera"
+      ],
+      "sources": [
+        "wings",
+        "hypotheses"
+      ]
+    },
+    {
+      "id": "Metapterygota",
+      "children": [
+        "Ephemeroptera",
+        "Metapterygota"
+      ],
+      "sources": [
+        "wings",
+        "hypotheses"
+      ]
+    },
+    {
+      "id": "Chiastomyaria",
+      "children": [
+        "Odonata",
+        "Chiastomyaria"
+      ],
+      "sources": [
+        "wings",
+        "hypotheses"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "forelegs",
+      "title": {
+        "zh-CN": "足 · 同源与趋同",
+        "en": "Legs · homology and convergence"
+      },
+      "orders": [
+        "Mantodea",
+        "Neuroptera"
+      ],
+      "traits": [
+        "raptorial",
+        "femur",
+        "tibia"
+      ],
+      "sources": [
+        "mantis",
+        "mantispid",
+        "leg",
+        "poly",
+        "holo"
+      ],
+      "prompt": {
+        "zh-CN": "螳螂和螳蛉的前足都用于捕捉，如何解释？",
+        "en": "How do the grasping forelegs of mantises and mantidflies compare?"
+      },
+      "options": [
+        {
+          "zh-CN": "前足同源，捕捉特化趋同",
+          "en": "Homologous forelegs, convergent grasping"
+        },
+        {
+          "zh-CN": "捕捉特化说明两目互为姐妹群",
+          "en": "Grasping proves the orders are sisters"
+        }
+      ],
+      "answer": 0,
+      "summary": {
+        "zh-CN": "前胸附肢的位置相同，都是前足。两条远缘支系各自形成捕捉结构。相似的功能不能独自确定亲缘。",
+        "en": "Both are appendages of the first thoracic segment. The two distant lineages evolved grasping specializations independently. Function alone cannot establish relationship."
+      }
+    },
+    {
+      "id": "wings",
+      "title": {
+        "zh-CN": "翅 · 前后翅的分化",
+        "en": "Wings · segment identity"
+      },
+      "orders": [
+        "Coleoptera",
+        "Diptera"
+      ],
+      "traits": [
+        "elytra",
+        "haltere",
+        "forewing",
+        "hindwing"
+      ],
+      "sources": [
+        "wing",
+        "holo"
+      ],
+      "prompt": {
+        "zh-CN": "甲虫的鞘翅与典型双翅目成虫的哪对翅位置对应？",
+        "en": "Which fly wings correspond in position to beetle elytra?"
+      },
+      "options": [
+        {
+          "zh-CN": "前翅，即飞行翅",
+          "en": "Flying forewings"
+        },
+        {
+          "zh-CN": "后翅，即平衡棒",
+          "en": "Hindwing halteres"
+        }
+      ],
+      "answer": 0,
+      "summary": {
+        "zh-CN": "鞘翅和蝇的飞行翅都来自中胸。蝇的平衡棒是后胸的后翅特化，对应甲虫的后翅。",
+        "en": "Elytra and fly flight wings occupy the middle thoracic segment. Fly halteres correspond to beetle hindwings on the third segment."
+      }
+    },
+    {
+      "id": "mouthparts",
+      "title": {
+        "zh-CN": "口器 · 同源部件",
+        "en": "Mouthparts · corresponding parts"
+      },
+      "orders": [
+        "Orthoptera",
+        "Lepidoptera"
+      ],
+      "traits": [
+        "maxilla",
+        "siphon",
+        "chewing"
+      ],
+      "sources": [
+        "mouth"
+      ],
+      "prompt": {
+        "zh-CN": "蝴蝶长喙的两半和蝗虫口器中的哪一部分对应？",
+        "en": "Which grasshopper parts correspond to the paired halves of a butterfly proboscis?"
+      },
+      "options": [
+        {
+          "zh-CN": "下颚的外颚叶",
+          "en": "Maxillary galeae"
+        },
+        {
+          "zh-CN": "上颚的切缘",
+          "en": "Mandibular cutting edges"
+        }
+      ],
+      "answer": 0,
+      "summary": {
+        "zh-CN": "蝗虫下颚参与操持食物。典型虹吸式蝶类中，左右下颚的外颚叶延伸并合成取食管。",
+        "en": "Grasshopper maxillae handle food. In a typical siphoning butterfly the two maxillary galeae elongate and couple into a feeding tube."
+      }
+    },
+    {
+      "id": "metamorphosis",
+      "title": {
+        "zh-CN": "变态 · 阶段的分化",
+        "en": "Development · stage transitions"
+      },
+      "orders": [
+        "Coleoptera",
+        "Blattodea"
+      ],
+      "traits": [
+        "nymph",
+        "larva",
+        "pupa"
+      ],
+      "sources": [
+        "stage",
+        "holo",
+        "ufblatt",
+        "iljpn"
+      ],
+      "prompt": {
+        "zh-CN": "日本金龟子与德国小蠊相比，哪个物种经历蛹期？",
+        "en": "Which passes through a pupa, Popillia japonica or Blattella germanica?"
+      },
+      "options": [
+        {
+          "zh-CN": "Popillia japonica",
+          "en": "Popillia japonica"
+        },
+        {
+          "zh-CN": "Blattella germanica",
+          "en": "Blattella germanica"
+        }
+      ],
+      "answer": 0,
+      "summary": {
+        "zh-CN": "金龟子幼虫在蛹期后成为成虫。德国小蠊若虫经蜕皮发育成成虫。具体生活史见物种资料。",
+        "en": "A beetle larva becomes an adult through pupation. German cockroach nymphs moult into adults. See the species life histories."
+      }
+    }
+  ]
+}

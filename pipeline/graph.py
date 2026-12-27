@@ -506,6 +506,65 @@ def _ecology(g, data, taxa, media, spots):
             g.link(key, "uses_media", q["media_id"])
 
 
+def _phylogeny(g, model, names, atlas):
+    """Check each alternative separately. Taxon.parent must remain purely classificatory."""
+    _require(model["schema_version"] == 1 and model["root"] == "Dicondylia", "phylogeny root")
+    clades = _index(model["nodes"])
+    tips = {name for rank,name in names if rank == "order"}
+    traits = _index(atlas["traits"])
+    schemes = _index(model["hypotheses"])
+    _require(set(schemes)=={"Palaeoptera","Metapterygota","Chiastomyaria"}
+             and not set(clades) & tips, "ambiguous phylogeny")
+    members = {}
+    for scheme, profile in schemes.items():
+        seen = set()
+
+        def walk(key):
+            _require(key not in seen, "cycle or duplicate evolutionary branch")
+            seen.add(key)
+            if key in tips:
+                return {key}
+            _require(key in clades, "unrecognized branch")
+            children = profile["children"] if key=="Pterygota" else clades[key]["children"]
+            _require(len(children)>=2, "empty or unary clade")
+            result = set().union(*(walk(child) for child in children))
+            _require(members.setdefault(key,result)==result, "shifting clade definition")
+            return result
+
+        _require(walk(model["root"])==tips and scheme in seen and len(set(schemes)&seen)==1
+                 and profile["sources"] and set(profile["sources"]) <= model["sources"].keys(),
+                 "missing tips or hypothesis evidence")
+    _require(set(members)==set(clades) and schemes["Palaeoptera"]["children"]==clades["Pterygota"]["children"],
+             "unreachable clade or inconsistent default")
+    for code, ref in model["sources"].items():
+        _require(_text(ref["section"]) and _url(ref["url"]), "unlocated phylogeny source")
+        g.reference("taxonomy","evidence:paper:"+code,ref,"published")
+    for category, rows in (("clade",clades),("comparison",_index(model["comparisons"]))):
+        for key, r in rows.items():
+            ident = "evidence:"+category+":"+key
+            if category=="clade":
+                subjects = members[key]
+                title,zh = key,r["zh"]
+                _require(r["grade"] in ("synthesis","favoured","alternative","partial"), "unknown topology grade")
+            else:
+                subjects = set(r["orders"])
+                _require(len(subjects)==2 and subjects<=tips and r["traits"] and set(r["traits"])<=traits.keys()
+                         and r["answer"] in (0,1) and len(r["options"])==2 and
+                         all(len({_text_value[lang] for _text_value in r["options"]})==2 for lang in ("zh-CN","en")),
+                         "invalid comparative evidence")
+                title,zh = r["title"]["en"],r["title"]["zh-CN"]
+                for trait in r["traits"]:
+                    g.link(ident,"uses_trait","trait:"+trait)
+            _require(r["sources"] and all(_text(r["summary"][lang]) for lang in ("zh-CN","en")),
+                     "unsupported evolutionary claim")
+            g.add(ident,"Evidence",title,"taxonomy","teaching",r,zh=zh)
+            for code in r["sources"]:
+                _require(code in model["sources"], "missing evolutionary source")
+                g.link(ident,"cites","evidence:paper:"+code)
+            for order in subjects:
+                g.link(ident,"about",names["order",order])
+
+
 def build_graph(data: dict, version: str) -> dict:
     """Build a deterministic projection from approved public JSON, keyed by stem."""
     try:
@@ -528,6 +587,8 @@ def build_graph(data: dict, version: str) -> dict:
         _claims(g, data["morphology"], names)
         _learning(g, data, media, names, spots, rules, pairs)
         _ecology(g, data["ecology"], taxa, media, spots)
+        if "phylogeny" in tree:
+            _phylogeny(g, tree["phylogeny"], names, atlas)
         return g.export(version)
     except (KeyError, IndexError, TypeError, AttributeError) as exc:
         raise ValueError(f"graph: broken or malformed source {exc}") from exc
@@ -590,6 +651,9 @@ def _check_links(nodes, outgoing, incoming):
             if key.startswith("spot."):
                 _require(len(edges["shows"]) == len(incoming[key]["annotated_by"]) == 1,
                          f"orphan hotspot {key}")
+            elif key.startswith(("evidence:clade:", "evidence:comparison:")):
+                _require(edges["about"] and edges["cites"] and all(c.startswith("evidence:paper:") for c in edges["cites"]),
+                         "unlinked evolutionary evidence")
             elif key.startswith("claim."):
                 _require(node["confidence"] == "teaching" and edges["cites"]
                          and all(nodes[c]["confidence"] == "published" for c in edges["cites"]),

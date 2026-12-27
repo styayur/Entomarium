@@ -66,8 +66,8 @@ export function renderProgress(root: HTMLElement) {
   path('transfer', label('新图验证', 'Try unseen photos'), label('首次验证答对 ', 'First attempts correct ') + tally(summary.transfer));
   path('custom', label('自定义练习', 'Custom practice'), label('限定范围、错题或薄弱点', 'Choose scope, missed items or weak topics'));
   next.append(actions);
-  const notes = [label('回顾只统计自适应练习。离线时可练题目取决于已缓存的照片。',
-    'Review counts cover adaptive practice. Offline availability depends on saved photos.')];
+  const notes = [label('自定义练习请用原配置并选择“上次答错”。复习统计含自定义记录，离线选图限本机缓存。',
+    'Counts include custom practice. To revisit custom errors, reuse a preset and select Last missed. Offline photos depend on the cache.')];
   if (summary.upcoming) {
     const date = new Date(summary.upcoming).toLocaleString(getMode() === 'en' ? 'en' : 'zh-CN', { dateStyle: 'medium', timeStyle: 'short' });
     notes.push(label('下次回顾时间为 ' + date + '。', 'Next scheduled review on ' + date + '.'));
@@ -99,6 +99,7 @@ export function renderProgress(root: HTMLElement) {
   const terms = new Map(ds.atlas.traits.map(v => [v.id, t(v.name)]));
   const pairs = new Map(ds.morphology.pairs.map(v => [v.id, label(v.zh, v.en)]));
   const modes = new Map([
+    ['phylogeny',label('演化关系','Phylogeny')],['contrast',label('比较形态','Comparative form')],
     ['cycle',label('生活史','Life cycles')],['stage',label('发育阶段','Developmental stages')],
     ['identify',label('分级辨识','Identification by rank')],['taxonomy',label('分类学','Taxonomy')],
     ['morphology',label('形态学','Morphology')],['ecology',label('生态学','Ecology')],

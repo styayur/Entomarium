@@ -1,3 +1,4 @@
+import { topology } from '../core/phylogeny';
 import { forms, stages } from '../core/cycles';
 import { getDataset, getMedia } from '../core/store';
 import { recordPractice } from '../core/learning';
@@ -47,7 +48,7 @@ export function customPractice(root:HTMLElement) {
       box.checked=n===ids.length;box.indeterminate=n>0&&n<ids.length;
     }
   }
-  function branch(id:string,parent:HTMLElement){
+  function addBranch(id:string,parent:HTMLElement){
     for(const n of nodes.filter(x=>x.parent===id)){
       const ids=[...paths].filter(([,p])=>p.get(n.rank)?.id===n.id).map(([k])=>k);
       if(!ids.length)continue;
@@ -61,11 +62,11 @@ export function customPractice(root:HTMLElement) {
         const group=el('div');group.hidden=true;
         const toggle=button('＋',()=>{group.hidden=!group.hidden;toggle.textContent=group.hidden?'＋':'−';toggle.setAttribute('aria-expanded',String(!group.hidden));},'scope-toggle');
         toggle.setAttribute('aria-label',title);toggle.setAttribute('aria-expanded','false');
-        line.prepend(toggle);parent.append(group);branch(n.id,group);
+        line.prepend(toggle);parent.append(group);addBranch(n.id,group);
       }
     }
   }
-  branch(nodes.find(n=>n.rank==='class')!.id,list);
+  addBranch(nodes.find(n=>n.rank==='class')!.id,list);
   search.oninput=()=>{
     const query=search.value.toLowerCase().trim();
     for(const row of list.querySelectorAll<HTMLElement>('.scope-line')){
@@ -99,7 +100,7 @@ export function customPractice(root:HTMLElement) {
     label.append(node);controls.append(label);fields.set(key,node);
     return node;
   }
-  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),mixed:tr('混合','Mixed')};
+  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),phylogeny:tr('演化关系','Phylogeny'),contrast:tr('比较形态','Comparative form'),mixed:tr('混合','Mixed')};
   const topic=select('topic',tr('内容','Topic'),topics);
   const rank=select('rank',tr('辨识层级','Identify to'),ranks());
   const format=select('format',tr('题型','Format'),{any:tr('自动','Automatic'),sequence:tr('排序','Sequence'),choice:tr('单选','Choice'),typed:tr('学名填答','Scientific name')});
@@ -113,6 +114,20 @@ export function customPractice(root:HTMLElement) {
     const tid=params.get('taxon');
     if(tid&&paths.has(tid)){selection.clear();selection.add(tid);sync();}
   }
+  const model=ds.taxonomy.phylogeny;
+  const hypothesis=select('hypothesis',tr('有翅类假说','Wing hypothesis'),Object.fromEntries(model.hypotheses.map(v=>[v.id,v.id])));
+  const branch=select('branch',tr('演化分支','Clade'),{});
+  function choices(selected:string){
+    branch.replaceChildren(new Option(tr('不限','Any'),''));
+    const phy=topology(ds.taxonomy,hypothesis.value);
+    for(const [id] of phy.paths)if(phy.internal.has(id))branch.add(new Option(id,id));
+    branch.value=selected;
+    if(branch.selectedIndex===-1)branch.value='';
+  }
+  hypothesis.onchange=()=>choices(branch.value);
+  if(params.get('topic')==='phylogeny')topic.value='phylogeny';
+  if(model.hypotheses.some(h=>h.id===params.get('hypothesis')))hypothesis.value=params.get('hypothesis')!;
+  choices(params.get('branch')||'');
   const count=el('input'),unseen=el('input'),name=el('input');
   count.type='number';count.min='1';count.max='100';count.value='10';count.name='count';
   unseen.type='checkbox';unseen.name='unseen';
@@ -120,12 +135,13 @@ export function customPractice(root:HTMLElement) {
   qty.append(count);fresh.append(unseen,tr('仅未见观察（排除同次观察的其他角度）','Unseen observations only, excluding other views'));
   name.placeholder=tr('为配置命名','Preset name');name.maxLength=55;name.setAttribute('aria-label',name.placeholder);
   function settings():Settings{
-    return {stage:stageFilter.value,form:formFilter.value,taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
+    return {branch:branch.value,hypothesis:hypothesis.value,stage:stageFilter.value,form:formFilter.value,taxa:[...selection],topic:topic.value,rank:rank.value as Settings['rank'],level:level.value,
       format:format.value,review:review.value,unseen:unseen.checked,count:count.valueAsNumber};
   }
   function restore(c:Settings){
     selection.clear();for(const k of c.taxa)if(paths.has(k))selection.add(k);
     for(const [key,input] of fields)input.value=String(c[key as keyof Settings]??input.options[0].value);
+    choices(c.branch||'');
     count.value=String(c.count);unseen.checked=c.unseen;sync();
     form.scrollIntoView({block:'nearest'});
   }

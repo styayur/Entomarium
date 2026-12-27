@@ -133,6 +133,14 @@ function shortcuts(n: Node, index: Index, mediaId: string, note: HTMLElement, li
   function unavailable() {
     if (note.isConnected) note.append(element('p', text('当前资料不可用。联网后刷新。', 'Record unavailable. Reconnect and reload.')));
   }
+  if (n.id.startsWith('evidence:clade:')) {
+    const branch=n.id.split(':')[2];
+    const hypothesis=ds.taxonomy.phylogeny.hypotheses.find(h=>h.id===branch);
+    action(text('系统发育树','Phylogeny'),'#/phylogeny?branch='+enc(branch)+(hypothesis?'&hypothesis='+enc(branch):''));
+  }
+  if (n.id.startsWith('evidence:comparison:')) {
+    action(text('比较形态','Comparative form'),'#/phylogeny?example='+enc(n.id.split(':')[2]));
+  }
   if (n.id.startsWith('claim.')) {
     const data = ds.morphology as {claims?: {id: string; scope: LocalizedText}[]};
     const record = data.claims?.find(c => c.id === n.id);
