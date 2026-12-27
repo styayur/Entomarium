@@ -1,0 +1,32 @@
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.wb-pane').first().locator('.wb-meta')
+    Expected substring: "larva"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('.wb-pane').first().locator('.wb-meta') with timeout 5000ms
+      - waiting for locator('.wb-pane').first().locator('.wb-meta')
+
+
+      132 |   await page.goto('./#/morphology?' + new URLSearchParams({ media: larva.media_id, with: unresolved.media_id }));
+      133 |   const juvenile = page.locator('.wb-pane').first();
+    > 134 |   await expect(juvenile.locator('.wb-meta')).toContainText('larva');
+          |                                              ^
+      135 |   await expect(juvenile.locator('.wb-key')).toContainText('does not apply');
+      136 |   await expect(juvenile.locator('.wb-key[href]')).toHaveCount(0);
+      137 |   const other = page.locator('.wb-pane').nth(1);
+        at D:\temp\user\ento-clean-0.4.0\app\tests\e2e\workbench.spec.ts:134:46
+
+    Error Context: test-results\workbench-immature-records-498a3--do-not-form-species-albums-webkit\error-context.md
+
+  1 failed
+    [webkit] › tests\e2e\workbench.spec.ts:128:1 › immature records stay outside the adult key and unresolved records do not form species albums 
+  104 passed (1.7m)
+              - paragraph [ref=e59]: Erebidae · 幼虫 / larva
+  ok 1 [webkit] › tests\e2e\workbench.spec.ts:128:1 › immature records stay outside the adult key and unresolved records do not form species albums (734ms)
+  ok 2 [webkit] › tests\e2e\workbench.spec.ts:128:1 › immature records stay outside the adult key and unresolved records do not form species albums (575ms)
+  ok 3 [webkit] › tests\e2e\workbench.spec.ts:128:1 › immature records stay outside the adult key and unresolved records do not form species albums (766ms)
+
+  3 passed (9.3s)
