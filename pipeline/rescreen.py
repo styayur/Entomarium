@@ -1,7 +1,9 @@
 """Stage a fresh continent-only projection. Fail closed on drift outside reviewed annotations."""
 from collections import defaultdict
+import argparse
 import json
 import hashlib
+from pathlib import Path
 
 from . import config, geo, intake
 from .harvest import Client, now, read
@@ -72,8 +74,7 @@ def refresh(client, approved):
     media = read(config.RELEASE_MEDIA/'media.json')
     geo.build_geography(media)
     refs, _ = geo._references(media)
-    pending = {r['observation'] for r in read(intake.ROOT/'naturalis.json')}
-    eligible = {k for k,v in refs.items() if v['resolved'] and v['license'] in geo.ALLOWED} - pending
+    eligible = {k for k,v in refs.items() if v['resolved'] and v['license'] in geo.ALLOWED}
     taxa = index(intake.rows(intake.ROOT/'taxa.jsonl'), 'id')
     frozen = intake.rows(intake.ROOT/'photos.jsonl')
     live = {int(m['source_photo_id']) for m in media}
@@ -112,6 +113,8 @@ def refresh(client, approved):
         for k,name in geo.CONTINENTS.items()), 'continent definition drift')
     proof['snapshot'] = proof['continents']['checked']
     proof['blocked'] = {str(k):r['withheld'] for k,r in records.items() if r['withheld']}
+    # A pending observation only leaves isolation after the same checks as the original corpus.
+    geo._project(media, data, proof)
     dump(WORK/'geography.json', data)
     # Preserve historical byte formatting outside changed rows.
     originals = (intake.ROOT/'photos.jsonl').read_bytes().splitlines(keepends=True)
@@ -126,6 +129,9 @@ def refresh(client, approved):
 
 
 if __name__ == '__main__':
-    reviewed = read(config.ROOT/'docs/audit/naturalis/recheck.json')['changes']
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reviewed', type=Path, help='Explicitly reviewed [photo, field diff, timestamp] changes')
+    args = parser.parse_args()
+    reviewed = read(args.reviewed)['changes'] if args.reviewed else []
     refresh(Client(), {pid: fields for pid,fields,_ in reviewed})
 

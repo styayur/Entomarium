@@ -122,10 +122,29 @@ def audit():
     check(len({nodes[k]['name'] for k in species})==len(species),'duplicate species name')
     authorities=[nodes[k]['authority'] for k in species if nodes[k]['status']=='aligned']
     check(len(set(authorities))==len(authorities),'duplicate accepted usage')
+    crosswalk=index([json.loads(line) for line in (ROOT/'data/taxonomy/col-match.jsonl').read_bytes().splitlines()],'inat')
+    for key in species:
+        node=nodes[key]
+        if node['status']!='aligned':
+            continue
+        match=crosswalk[int(key.split(':')[1])]
+        target=match['target']
+        check(match['name']==node['name'] and target['rank']=='SPECIES' and target['status']=='ACCEPTED'
+              and 'COL:'+target['key']==node['authority'] and target['name']==node['accepted'],
+              'accepted usage '+key)
+    stage_records={r['source_record_id']:r for items in species.values() for r in items
+                   if r['life_stage'] and r['annotation_source'] and r['observation_license'] in RIGHTS}
+    by_species=defaultdict(set)
+    for row in stage_records.values():
+        by_species[row['taxon_id']].add(row['life_stage'])
     return errors,media,nodes,species,orders,dict(
         counts=dict(species=len(species),media=len(media),traits=len(traits)),
         licenses=licenses,observations=len(observations),identification=confidence,
         alignedSpecies=len(set(authorities)),alignment=Counter(nodes[k]['status'] for k in species),
+        stageRecords=dict(observations=len(stage_records),species=len(by_species),
+            multipleStages=sum(len(s)>1 for s in by_species.values()),
+            stages=Counter(m['life_stage'] for m in stage_records.values())),
+        observationDepth=Counter(len({m['source_record_id'] for m in images}) for images in species.values()),
         speciesWithSynonyms=sum(bool(nodes[k]['synonyms']) for k in species),
         sexAnnotated=sum(bool(m['sex']) for m in media.values()),stageAnnotated=sum(bool(m['life_stage']) for m in media.values()),
         reviewedViews=len(views),diagnosticApprovals=sum(bool(m['adult_key']) for m in media.values()),
@@ -135,7 +154,9 @@ def audit():
 
 def coverage(media,nodes,species,orders):
     geography={r['taxon_id'] for r in read(D/'geography.json')['observations'] if r['continent']}
-    facts=read(D/'ecology.json')['facts']
+    ecodata=read(D/'ecology.json')
+    facts=ecodata['facts']
+    cycles=index(ecodata['ontogeny']['cycles'],'taxon_id')
     habitat={f['taxon_id'] for f in facts if f['habitats']}
     ecology={f['taxon_id'] for f in facts}
     marks={s['media_id'] for s in read(D/'atlas.json')['hotspots']}
@@ -160,11 +181,15 @@ def coverage(media,nodes,species,orders):
         if tid not in habitat:gaps.append('no_habitat')
         if tid not in ecology:gaps.append('no_ecology')
         if t['status']!='aligned':gaps.append('check_name')
+        cycle=cycles.get(tid)
+        if cycle and set(cycle['stages'])-stages:gaps.append('documented_stage_missing')
         profiles.append(dict(taxon=tid,name=t['name'],order=order,images=len(images),observations=len(records),
             views=sorted(viewpoints),stages=sorted(stages),sex=sorted({m['sex'] for m in images if m['sex']}),
-            missingAnnotations=sorted({'adult','larva','pupa','nymph'}-stages),gaps=gaps,
+            missingAnnotations=sorted({'egg','adult','larva','pupa','nymph'}-stages),gaps=gaps,
+            missingDocumentedStages=sorted(set(cycle['stages'])-stages) if cycle else None,
+            cycleSource=cycle['id'] if cycle else None,
             priority=4*('missing_confusion_evidence' in gaps)+3*(len(records)<2)+2*(len(viewpoints)<2)
-              +2*(not stages)+(tid not in ecology)+(tid not in geography)))
+              +2*(not stages)+(tid not in ecology)+(tid not in geography)+3*('documented_stage_missing' in gaps)))
     summary={}
     for name,items in sorted(orders.items()):
         ids={r['taxon_id'] for r in items if r['species']}
@@ -187,7 +212,9 @@ if __name__=='__main__':
     errors,media,nodes,species,orders,report=audit()
     report['errors']=errors
     report['targets']=TARGETS
-    report['shortfall']={k:max(0,n-report['counts'][k]) for k,n in TARGETS.items()}
+    # Unresolved names remain in the descriptive inventory, never in the release numerator.
+    report['eligibleCounts']={**report['counts'],'species':report['alignedSpecies']}
+    report['shortfall']={k:max(0,n-report['eligibleCounts'][k]) for k,n in TARGETS.items()}
     report['releaseScaleMet']=not errors and not any(report['shortfall'].values())
     report['manifestSHA256']=digest(D/'manifest.json')
     if args.coverage:

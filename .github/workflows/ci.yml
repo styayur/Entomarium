@@ -55,6 +55,8 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - name: Install
         run: npm ci
+      - name: Verify frozen identification split and baseline without scoring
+        run: node ../scripts/identification-benchmark.mjs
       - name: Lint
         run: |
           npm run lint

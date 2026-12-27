@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-import shutil
 import tempfile
 
 from . import config, intake
@@ -36,7 +35,8 @@ def prepare(ledger):
     photos = index(rows(src/'photos.jsonl'), 'photo')
     observations = {r['observation'] for r in photos.values()}
     names = {t['name'] for t in taxa.values()}
-    keys = {x['target']['key'] for x in rows(tax/'col-match.jsonl') if x.get('target')}
+    aligned = index(rows(tax/'col-match.jsonl'), 'inat')
+    keys = {x['target']['key'] for x in aligned.values() if x.get('target')}
     holdouts = read(config.DATA/'review/identification-v1.json')['cases']
     denied = {r['photo'] for r in read(src/'quarantine.json')['excluded'] + holdouts}
     observations.update(r['observation'] for r in holdouts)
@@ -45,24 +45,40 @@ def prepare(ledger):
     shas = {r['sha256_large'] for r in photos.values()} | {r['sha256'] for r in holdouts}
     chosen = []
     for pid, row in index(ledger, 'photo').items():
-        require(type(pid) is int and row['decision'] in ('collection','hold'), 'unknown decision')
+        require(type(pid) is int and row['decision'] in ('collection','hold')
+                and row.get('review') == 'agent_thumbnail', 'unknown decision')
         if row['decision'] != 'collection':
             continue
         if pid in photos:
-            require(photos[pid]['sha256_large'] == row['sha256'], 'changed prior approval')
+            current = photos[pid]
+            files = next(m['files'] for m in prior if m['source_photo_id']==str(pid))
+            require(current['sha256_large']==row['sha256'] and current['observation']==row['observation']
+                    and current['taxon']==row['taxon'] and files['full_sha256']==row['full']
+                    and files['thumb_sha256']==row['thumb'], 'changed prior approval')
             continue
         entry = read(REVIEW/f'candidate-{pid}.json')
         p,m,t,x = (entry[k] for k in ('photo','media','taxon','match'))
         tid = t['id']
         require(p['photo'] == pid and pid not in denied and p['observation'] not in observations
-                and tid == p['taxon'] and tid not in taxa and t['name'] not in names
+                and tid == p['taxon'] == row['taxon'] and row['observation']==p['observation']
                 and t['active'] and not t['provisional'] and t['rank'] == 'species', f'identity {pid}')
         usage = x['usage']
         require(not t['unresolved_flags'] and x['exact'] and x['doi']==col['doi'] and x['license']==col['license']
-                and usage['status']=='ACCEPTED' and usage['rank']=='SPECIES' and usage['key'] not in keys
+                and usage['status']=='ACCEPTED' and usage['rank']=='SPECIES'
                 and p['name']==x['name']==t['name']==usage['canonicalName']
                 and all(x['classification'][r] == t['ancestors'][r][1] for r in intake.RANKS),
                 f'crosswalk conflict {pid}')
+        if tid in taxa:
+            match = aligned.get(tid) or {}
+            target = match.get('target') or {}
+            require(taxa[tid] == dict(t,checked=taxa[tid]['checked']) and match.get('match')=='EXACT'
+                    and not match.get('reasons') and not match.get('differences')
+                    and match.get('doi')==x['doi'] and target.get('key')==usage['key']
+                    and target.get('name')==usage['name'] and target.get('status')=='ACCEPTED',
+                    f'prior authority conflict {pid}')
+        else:
+            require(t['name'] not in names and usage['key'] not in keys, f'duplicate authority {pid}')
+            aligned[tid]=dict(match='EXACT',target=usage,doi=x['doi'])
         sha = p['sha256_large']
         require(row['sha256'] == sha and sha not in shas and len(sha)==64 and
                 all(c in '0123456789abcdef' for c in sha), 'changed or duplicate input')
@@ -79,7 +95,7 @@ def prepare(ledger):
         chosen.append((p,m,t,x))
         names.add(t['name'])
         keys.add(usage['key'])
-        taxa[tid] = t
+        taxa.setdefault(tid,t)
         observations.add(p['observation'])
         shas.add(sha)
         hashes.append(m['phash'])
@@ -97,6 +113,8 @@ def publish(chosen):
     exclude, g, s = read(adult), read(geo), read(proof)
     evidence = read(tax/'col-evidence-naturalis.json')
     receipts = read(src/'naturalis.json')
+    known = set(index(rows(src/'taxa.jsonl'), 'id'))
+    new_taxa = []
     matches = []
     files = []
     for p,m,t,x in chosen:
@@ -112,8 +130,11 @@ def publish(chosen):
             continent=None,month=None,observer=None,withheld=['pending_screening']))
         s['blocked'][str(p['observation'])] = ['pending_screening']
         use = {k:v for k,v in x['usage'].items() if k not in ('genericName','specificEpithet','formattedName')}
-        matches.append(dict(inat=t['id'],name=t['name'],doi=x['doi'],match='EXACT',usage=use,target=use,
-            differences={},other_exact_or_same_name=[],reasons=[],notes=[],scope='name_and_lineage_match_only'))
+        if t['id'] not in known:
+            new_taxa.append(t)
+            known.add(t['id'])
+            matches.append(dict(inat=t['id'],name=t['name'],doi=x['doi'],match='EXACT',usage=use,target=use,
+                differences={},other_exact_or_same_name=[],reasons=[],notes=[],scope='name_and_lineage_match_only'))
         evidence.append(dict(taxon=t['id'],photo=p['photo'],observation=p['observation'],checked=p['checked'],
                              **{k:v for k,v in x.items() if k!='usage'},usage=use))
         receipts.append(dict(photo=p['photo'],observation=p['observation'],taxon=p['taxon'],
@@ -122,14 +143,15 @@ def publish(chosen):
     edits = {geo:data(g),adult:data(dict(sorted(exclude.items()))),src/'naturalis.json':data(receipts),
              tax/'col-evidence-naturalis.json':data(evidence),
              tax/'col-match.jsonl':(tax/'col-match.jsonl').read_bytes()+lines(matches)}
-    for i,name in enumerate(('photos','additions','taxa')):
+    for i,name in enumerate(('photos','additions')):
         target = src/(name+'.jsonl')
         edits[target] = target.read_bytes() + lines(r[i] for r in chosen)
+    edits[src/'taxa.jsonl'] = (src/'taxa.jsonl').read_bytes() + lines(new_taxa)
     s.update(geography_sha256=sha256_bytes(edits[geo]), intake_sha256=sha256_bytes(edits[src/'photos.jsonl']))
     edits[proof] = data(s)
     col['retrieved'] = max(r['checked'] for r in evidence)
     require(col['updates'][-1]['evidence']=='col-evidence-naturalis.json', 'unexpected authority version')
-    col['updates'][-1].update(retrieved=col['retrieved'],matched_species=len(evidence))
+    col['updates'][-1].update(retrieved=col['retrieved'],matched_species=len({r['taxon'] for r in evidence}))
     for name in col['sha256']:
         if tax/name in edits:
             col['sha256'][name] = sha256_bytes(edits[tax/name])

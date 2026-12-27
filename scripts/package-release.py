@@ -9,7 +9,6 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "app/dist"
 
 
 def command(*args):
@@ -31,7 +30,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out",type=Path)
     parser.add_argument("--sha",required=True)
+    parser.add_argument("--dist",type=Path,default=ROOT/"app/dist",help="Built application directory")
     args = parser.parse_args()
+    DIST = args.dist.resolve()
     if command("git","rev-parse","HEAD") != args.sha or command("git","status","--porcelain"):
         raise SystemExit("Expected a clean checkout of the specified full SHA")
     manifest = json.loads((DIST/"data/manifest.json").read_bytes())
@@ -52,7 +53,7 @@ def main():
     prefix = f"entomarium-v{version}-"
     epoch = int(command("git","show","-s","--format=%ct","HEAD"))
     subprocess.run([sys.executable,"scripts/verify-release.py"],cwd=ROOT,check=True)
-    subprocess.run([sys.executable,"scripts/acceptance.py","--data","app/dist/data","--assets","app/dist",
+    subprocess.run([sys.executable,"scripts/acceptance.py","--data",str(DIST/"data"),"--assets",str(DIST),
                     "--label",args.sha,"--out",str(out/(prefix+"acceptance.json"))],cwd=ROOT,check=True)
     credits = [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json",
                                               "THIRD-PARTY-NOTICES.md","DATA-SOURCES.md","docs/DATA-LICENSE-POLICY.md")]

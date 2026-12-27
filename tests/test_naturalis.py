@@ -35,16 +35,20 @@ class Naturalis(unittest.TestCase):
         public = {o["observation"] for o in self.tables["geography"]["observations"]}
         matches = json.loads(Path("data/taxonomy/col-evidence-naturalis.json").read_bytes())
         self.assertEqual(len(admitted), len(matches))
-        self.assertEqual(len({p["taxon"] for p in admitted}), len(admitted))
+        self.assertEqual(len({p["observation"] for p in admitted}), len(admitted))
+        self.assertEqual(len({p["sha256"] for p in admitted}), len(admitted))
+        blocked = json.loads(Path("data/ecology/geography-source.json").read_bytes())["blocked"]
+        accepted = {n["id"]: n.get("authority") for n in self.tables["taxonomy"]["nodes"]}
         for row in admitted:
             m = photos[str(row["photo"])]
             self.assertFalse(m["adult_key"])
             self.assertEqual(row["sha256"], m["integrity"]["sha256_original"])
-            self.assertNotIn(row["observation"], public)
+            self.assertEqual(row["observation"] in public, str(row["observation"]) not in blocked)
             self.assertEqual(row["observation"], int(m["source_record_id"]))
             hit, = [x for x in matches if x["photo"] == row["photo"]]
             self.assertTrue(hit["exact"])
             self.assertEqual(hit["taxon"], row["taxon"])
+            self.assertEqual(accepted[m["taxon_id"]], "COL:" + hit["usage"]["key"])
             self.assertEqual(hit["usage"]["canonicalName"], m["species"])
             self.assertEqual(hit["classification"]["family"], m["family"])
 
