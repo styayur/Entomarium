@@ -21,36 +21,40 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Both suites run source-only (build-mode: none):
+        # All three suites run source-only (build-mode: none):
         #  - the TS app lives under app/ so CodeQL's monorepo autobuild would not
         #    detect it, and the app is vanilla TS the analyzer reads directly;
         #  - the pipeline is plain Python with nothing to compile.
         include:
+          - language: actions
+            build-mode: none
           - language: python
             build-mode: none
           - language: javascript-typescript
             build-mode: none
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Setup Python (for the pipeline source)
         if: matrix.language == 'python'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
 
       - name: Autobuild (skipped — build-mode is none)
         if: matrix.build-mode == 'automatic'
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           category: '/language:${{ matrix.language }}'
-          build-mode: ${{ matrix.build-mode }}
