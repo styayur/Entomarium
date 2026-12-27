@@ -1,10 +1,12 @@
 """Run from repository root. Independent QA, no image outputs or metadata changes."""
-from PIL import Image,ImageOps
+import imagecodecs, numpy as np, sys
 from pathlib import Path
 import json,hashlib,itertools,collections
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline.validation.quality import resize, luminance
 def dhash(im):
-    im=im.convert('L').resize((9,8),Image.Resampling.LANCZOS)
-    return sum((im.getpixel((x,y))>im.getpixel((x+1,y)))<<(8*y+x) for y in range(8) for x in range(8))
+    g = resize(luminance(im), 9, 8)
+    return sum(1 << int(i) for i in np.flatnonzero(g[:,:-1] > g[:,1:]))
 root=Path("app/public")
 items=json.loads((root/'data/media.json').read_bytes())
 checks={}
@@ -12,13 +14,12 @@ for row in items:
     for label in ['full','thumb']:
         path=root/row['files'][label+'_webp']
         assert hashlib.sha256(path.read_bytes()).hexdigest()==row['files'][label+'_sha256']
-        with Image.open(path) as im:
-            im.load()
-            if label=='full':
-                assert min(im.size)>=360 and max(im.size)>=640
-                checks[row['media_id']]=(int(row['phash'],16),dhash(im),dhash(ImageOps.mirror(im)),dhash(ImageOps.flip(im)),row['source_record_id'])
-            else:
-                checks[row['media_id']]+= (dhash(im),)
+        im = imagecodecs.webp_decode(path.read_bytes())
+        if label=='full':
+            assert min(im.shape[:2])>=360 and max(im.shape[:2])>=640
+            checks[row['media_id']]=(int(row['phash'],16),dhash(im),dhash(im[:,::-1]),dhash(im[::-1]),row['source_record_id'])
+        else:
+            checks[row['media_id']]+= (dhash(im),)
 dist=collections.Counter()
 pairs=[]
 for (a,p),(b,q) in itertools.combinations(checks.items(),2):

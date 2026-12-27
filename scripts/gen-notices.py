@@ -92,7 +92,7 @@ def main() -> int:
         "## Software dependencies",
         "",
         "See `app/package.json` (MIT-licensed Vite/TypeScript/Vitest/Playwright) and the Python pipeline",
-        "(requests/Pillow/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
+        "(requests/imagecodecs/numpy/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
         "",
     ]
     tp.extend(["## Observation credits",""])
