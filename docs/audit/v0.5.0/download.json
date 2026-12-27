@@ -1,0 +1,378 @@
+{
+  "instrument": "entomarium-acceptance",
+  "label": "redownload-c722dc155c5080d34ae91f93d919ba71647c6014",
+  "release_version": "0.5.0",
+  "generated_at": "2026-12-27T03:28:03+00:00",
+  "data_dir": "D:\\temp\\user\\entomarium-public-0.5.0\\dist\\data",
+  "assets_dir": "D:\\temp\\user\\entomarium-public-0.5.0\\dist",
+  "measured": {
+    "counts": {
+      "orders": 24,
+      "orders_list": [
+        "Blattodea",
+        "Coleoptera",
+        "Dermaptera",
+        "Diptera",
+        "Embioptera",
+        "Ephemeroptera",
+        "Hemiptera",
+        "Hymenoptera",
+        "Lepidoptera",
+        "Mantodea",
+        "Mecoptera",
+        "Megaloptera",
+        "Neuroptera",
+        "Odonata",
+        "Orthoptera",
+        "Phasmatodea",
+        "Plecoptera",
+        "Psocodea",
+        "Raphidioptera",
+        "Siphonaptera",
+        "Strepsiptera",
+        "Thysanoptera",
+        "Trichoptera",
+        "Zygentoma"
+      ],
+      "species_by_name": 315,
+      "species_taxa": 315,
+      "media": 773,
+      "quizzes": 243,
+      "confusable_groups": 12
+    },
+    "license": {
+      "by_family": {
+        "cc0": 162,
+        "cc-by": 611
+      },
+      "summary": {
+        "cc0": 162,
+        "cc-by": 611
+      }
+    },
+    "duplicates": {
+      "exact_sha256_dups": 0,
+      "phash_identical": 0,
+      "unique_full_sha": 773
+    },
+    "quiz_splits": {
+      "train": 174,
+      "test": 69
+    }
+  },
+  "checks_total": 62,
+  "checks_passed": 62,
+  "overall": "PASS",
+  "checks": [
+    {
+      "check": "min_orders(12)",
+      "pass": true,
+      "detail": "orders=24"
+    },
+    {
+      "check": "min_species(120)",
+      "pass": true,
+      "detail": "species(name)=315 taxa=315"
+    },
+    {
+      "check": "min_media(240)",
+      "pass": true,
+      "detail": "media=773"
+    },
+    {
+      "check": "min_quizzes(120)",
+      "pass": true,
+      "detail": "quizzes=243"
+    },
+    {
+      "check": "min_confusable(12)",
+      "pass": true,
+      "detail": "groups=12"
+    },
+    {
+      "check": "orders_are_canonical_12",
+      "pass": true,
+      "detail": "orders=['Blattodea', 'Coleoptera', 'Dermaptera', 'Diptera', 'Embioptera', 'Ephemeroptera', 'Hemiptera', 'Hymenoptera', 'Lepidoptera', 'Mantodea', 'Mecoptera', 'Megaloptera', 'Neuroptera', 'Odonata', 'Orthoptera', 'Phasmatodea', 'Plecoptera', 'Psocodea', 'Raphidioptera', 'Siphonaptera', 'Strepsiptera', 'Thysanoptera', 'Trichoptera', 'Zygentoma']"
+    },
+    {
+      "check": "manifest.media_matches",
+      "pass": true,
+      "detail": "stored=773 actual=773"
+    },
+    {
+      "check": "manifest.quizzes_matches",
+      "pass": true,
+      "detail": "stored=243 actual=243"
+    },
+    {
+      "check": "manifest.species_matches",
+      "pass": true,
+      "detail": "stored=315 actual(name)=315"
+    },
+    {
+      "check": "manifest.confusable_matches",
+      "pass": true,
+      "detail": "stored=12 actual=12"
+    },
+    {
+      "check": "checksum.taxa.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.media.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.quizzes.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.morphology.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.orders.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.atlas.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.taxonomy.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.practice.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.ecology.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum.geography.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "practice.modes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "practice.answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "practice.links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "practice.observations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ecology.species",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ecology.relationships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ecology.evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ecology.references",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ecology.games",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "geography.rights",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "geography.precision",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "tree.identity",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest.gates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "integrity.asset_bytes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "quiz.unambiguous",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "license.code_in_allowlist",
+      "pass": true,
+      "detail": "non-allowlisted=0"
+    },
+    {
+      "check": "license.version_present_valid",
+      "pass": true,
+      "detail": "bad/missing version=0"
+    },
+    {
+      "check": "license.tier_release",
+      "pass": true,
+      "detail": "tier!=release=0"
+    },
+    {
+      "check": "license.redistributable",
+      "pass": true,
+      "detail": "not redistributable=0"
+    },
+    {
+      "check": "license.url_https",
+      "pass": true,
+      "detail": "missing/non-https url=0"
+    },
+    {
+      "check": "license.ccby_has_credit",
+      "pass": true,
+      "detail": "cc-by without creator=0"
+    },
+    {
+      "check": "prov.source_inaturalist",
+      "pass": true,
+      "detail": "bad source=0"
+    },
+    {
+      "check": "prov.record_id",
+      "pass": true,
+      "detail": "missing source_record_id=0"
+    },
+    {
+      "check": "prov.photo_id",
+      "pass": true,
+      "detail": "missing source_photo_id=0"
+    },
+    {
+      "check": "prov.page_url_https",
+      "pass": true,
+      "detail": "bad page url=0"
+    },
+    {
+      "check": "prov.original_url_https",
+      "pass": true,
+      "detail": "bad original url=0"
+    },
+    {
+      "check": "integrity.full_sha256",
+      "pass": true,
+      "detail": "bad full sha=0"
+    },
+    {
+      "check": "integrity.thumb_sha256",
+      "pass": true,
+      "detail": "bad thumb sha=0"
+    },
+    {
+      "check": "integrity.perceptual_hash",
+      "pass": true,
+      "detail": "missing phash=0"
+    },
+    {
+      "check": "prov.processing_log",
+      "pass": true,
+      "detail": "missing processing_log=0"
+    },
+    {
+      "check": "prov.fetched_at",
+      "pass": true,
+      "detail": "missing fetched_at=0"
+    },
+    {
+      "check": "prov.review_status",
+      "pass": true,
+      "detail": "missing review=0"
+    },
+    {
+      "check": "prov.integrity_present",
+      "pass": true,
+      "detail": "missing integrity=0"
+    },
+    {
+      "check": "sci.identification_confidence",
+      "pass": true,
+      "detail": "missing id_confidence=0"
+    },
+    {
+      "check": "taxon.media_resolves",
+      "pass": true,
+      "detail": "unresolvable media.taxon_id=0"
+    },
+    {
+      "check": "taxon.order_lineage_match",
+      "pass": true,
+      "detail": "order mismatch=0"
+    },
+    {
+      "check": "dedup.no_exact_image_dup",
+      "pass": true,
+      "detail": "exact sha dups=0"
+    },
+    {
+      "check": "ref.quiz_media_ids_resolve",
+      "pass": true,
+      "detail": "orphan quiz media refs=0"
+    },
+    {
+      "check": "ref.quiz_options_present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ref.quiz_answer_in_options",
+      "pass": true,
+      "detail": "answer not in options=0"
+    },
+    {
+      "check": "assets.full_present",
+      "pass": true,
+      "detail": "missing full files=0"
+    },
+    {
+      "check": "assets.thumb_present",
+      "pass": true,
+      "detail": "missing thumb files=0"
+    }
+  ]
+}
