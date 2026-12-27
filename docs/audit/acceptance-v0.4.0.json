@@ -2,7 +2,7 @@
   "instrument": "entomarium-acceptance",
   "label": "v0.4.0-candidate",
   "release_version": "0.4.0",
-  "generated_at": "2026-12-26T17:39:32+00:00",
+  "generated_at": "2026-12-26T17:54:20+00:00",
   "data_dir": "app\\public\\data",
   "assets_dir": "app\\public",
   "measured": {

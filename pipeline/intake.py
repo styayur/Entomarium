@@ -229,6 +229,21 @@ def check_expansion(batch, evidence, taxa, media, excluded):
     return names
 
 
+def validate_replacements(history, evidence, media, excluded):
+    retired = index(history["withdrawn"], "photo")
+    for previous, entry in retired.items():
+        require(entry.get("reason") and entry.get("since"), f"missing withdrawal reason {previous}")
+        current = entry.get("replacement")
+        if current is None:
+            continue
+        old, new = evidence[previous], evidence[current]
+        require(current not in retired and new["checked"] > old["checked"]
+                and all(old[k] == new[k] for k in ("observation","observer","taxon","name","rank","order"))
+                and new["sha256_large"] != old["sha256_large"]
+                and media[str(current)]["review"]["approved_for"] == ["index","collection"]
+                and excluded.get(f"med:{current}"), f"invalid replacement {previous}")
+
+
 def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     """Validate the frozen snapshot against legacy records and all new bytes."""
     taxa = index(rows(ROOT / "taxa.jsonl"), "id")
@@ -251,8 +266,14 @@ def apply(media: list[dict], resolved: dict) -> tuple[list[dict], dict]:
     check_multiview(json.loads((ROOT / "multiview-v0.3.json").read_bytes()), evidence, by_id, excluded)
     names = check_expansion(json.loads((ROOT / "expansion-v0.4.json").read_bytes()),
                             evidence, taxa, by_id, excluded)
+    validate_replacements(quarantine, evidence, by_id, excluded)
     for tid, labels in names.items():
         resolved[tid] = {**resolved[tid], **labels}
+    for hold in quarantine["withheld_names"]:
+        tid, field = hold["taxon"], hold["field"]
+        require(field in ("common_zh","common_en") and resolved[tid].get(field) == hold["value"]
+                and hold["reason"], f"unexpected withheld name {tid}")
+        resolved[tid] = {**resolved[tid], field: None}
     output, phashes, original, files = [], [], set(), []
     for m in all_media:
         pid = int(m["source_photo_id"])

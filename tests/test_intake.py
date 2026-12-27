@@ -38,6 +38,26 @@ class IntakeTests(unittest.TestCase):
             elif m["sex"] or m["life_stage"]:
                 self.assertEqual(m["annotation_source"], f"{config.INAT_BASE}/observations/{p['observation']}")
 
+    def test_source_replacement_and_withheld_locales(self):
+        from pipeline.build import normalize_media
+        media = intake.index(self.verified, "source_photo_id")
+        self.assertNotIn("777939133", media)
+        current = media["778073048"]
+        self.assertEqual(current["source_record_id"], "421861422")
+        self.assertEqual(current["life_stage"], "larva")
+        self.assertEqual(current["review"]["approved_for"], ["index","collection"])
+        h = json.loads((intake.ROOT/"quarantine.json").read_bytes())
+        self.assertEqual(len(h["withheld_names"]), 6)
+        released = normalize_media(self.verified, self.merged, {})
+        for hold in h["withheld_names"]:
+            matches = [m for m in released if m["taxon_id"] == "inat:"+hold["taxon"]]
+            self.assertTrue(matches)
+            self.assertTrue(all(not m.get(hold["field"]) for m in matches))
+        altered = copy.deepcopy(self.proof)
+        altered[778073048]["observation"] += 1
+        with self.assertRaises(ValueError):
+            intake.validate_replacements(h, altered, media, {"med:778073048": "larva"})
+
     def test_disputes_and_complex_never_assert_species(self):
         records = intake.index(self.verified, "media_id")
         for mid in ("med:760325872", "med:776287871"):
@@ -61,8 +81,15 @@ class IntakeTests(unittest.TestCase):
         records = intake.index(self.verified, "source_photo_id")
         exclusions = json.loads((config.DERIVED / "adult-exclusions.json").read_bytes())
         self.assertEqual(len({r["candidate"] for r in filled}), len(filled))
+        history = json.loads((intake.ROOT/"quarantine.json").read_bytes())
+        replacements = {r["photo"]: r["replacement"] for r in history["withdrawn"] if "replacement" in r}
         for row in filled:
-            old, new = [records[str(row[k])] for k in ("photo", "candidate")]
+            # Verify the original frozen link and the active image at the same observation.
+            first = self.proof[row["photo"]]
+            self.assertEqual((first["taxon"],first["observation"]), (row["taxon"],row["observation"]))
+            old = records[str(replacements.get(row["photo"], row["photo"]))]
+            self.assertEqual(old["source_record_id"], str(row["observation"]))
+            new = records[str(row["candidate"])]
             self.assertEqual(old["taxon_id"], new["taxon_id"])
             self.assertEqual(new["taxon_id"], f'inat:{row["taxon"]}')
             self.assertEqual(old["source_record_id"] == new["source_record_id"], row["same_observation"])
