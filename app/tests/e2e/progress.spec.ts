@@ -113,7 +113,8 @@ test('blocked browser storage still permits answering and exporting a session', 
 test('restored scores and favorites agree across taxonomy, detail and device', async ({ page }) => {
   await legacyPage(page);
   await page.goto('./#/taxonomy');
-  await expect(page.locator('.stats b')).toHaveText(['3','67%','0','24']);
+  const catalogue = await (await page.request.get('./data/manifest.json')).json();
+  await expect(page.locator('.stats b')).toHaveText(['3','67%','0',String(catalogue.counts.orders)]);
   await expect(page.locator('.stat .faint')).toHaveText('/2');
   await page.goto('./#/about');
   await expect(page.locator('.about-grid').last()).toContainText('3,');
