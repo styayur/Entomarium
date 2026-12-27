@@ -48,7 +48,7 @@ function validateJournal(log: Journal) {
   function validate(c:Settings) {
     const options = {
       rank:['order','family','genus','species'],level:['basic','advanced'],review:['all','errors','weak'],
-      topic:['identify','taxonomy','morphology','ecology','stage','cycle','phylogeny','contrast','mixed'],
+      topic:['identify','taxonomy','morphology','ecology','stage','cycle','evidence','phylogeny','contrast','mixed'],
       format:['any','sequence','choice','typed'],form:['','complete','incomplete','ametabolous'],
       stage:['','egg','larva','pupa','adult','nymph','juvenile']
     };
@@ -536,6 +536,22 @@ export function learningSummary(now = Date.now()) {
     byTrait, byGroup, byMode, wrong, due, upcoming, transfer: { ...l.transfer }, status,
     seen: l.mediaIds.length, observations: l.observationIds.length, favorites: state.favorites.length,
   };
+}
+
+export function evidenceReview(){
+  const topics=new Map<string,{attempts:number;misses:number;unresolved:number;overlooked:number}>();
+  for(const [id,card] of Object.entries(state.learning.cards)){
+    if(card.mode!=='evidence')continue;
+    const row=topics.get(card.trait)??{attempts:0,misses:0,unresolved:0,overlooked:0};
+    row.attempts+=card.answered;
+    row.misses+=card.answered-card.correct;
+    if(!state.progress.quizAnswers[id].correct){
+      row.unresolved++;
+      if(id.endsWith('.visible'))row.overlooked++;
+    }
+    topics.set(card.trait,row);
+  }
+  return [...topics].sort(([,a],[,b])=>b.unresolved-a.unresolved||b.misses-a.misses);
 }
 
 // Count distinct tasks per concept so repetitions cannot establish transfer.

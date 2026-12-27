@@ -26,8 +26,8 @@ The project filtered records and reduced precision to month and continent. No co
 
 ## Insect photographs
 
-- Total redistributable images in this release: **1013**
-- License distribution: cc-by: 810, cc0: 203
+- Total redistributable images in this release: **1272**
+- License distribution: cc-by: 1030, cc0: 242
 - Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.
 - CC-BY images require the attribution shown; CC0 images are public-domain.
 - Derived WebP files preserve the full frame (no cropping of diagnostic structures).

@@ -14,6 +14,15 @@ from pipeline.validation import quality
 
 
 class BatchTests(unittest.TestCase):
+    def test_withdrawal_isolated_to_requested_ids(self):
+        api=Mock()
+        api.get.return_value.json.return_value={'results':[{'id':3}]}
+        self.assertEqual(harvest.project_batch(api,'taxa',[2,3,3]),{3:{'id':3}})
+        with self.assertRaisesRegex(ValueError,'unrequested'):
+            harvest.project_batch(api,'observations',[1,2])
+        with self.assertRaisesRegex(ValueError,'batch scope'):
+            harvest.project_batch(api,'observations',range(26))
+
     def test_limited_hosts_and_retry(self):
         client = harvest.Client()
         limited = Mock(status_code=429, headers={'Retry-After':'120'})

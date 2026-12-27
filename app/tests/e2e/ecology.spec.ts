@@ -3,22 +3,31 @@ import { expect, test } from '@playwright/test';
 test('ecology separates sampling from distribution and keeps filters on refresh',async ({page})=>{
   await page.goto('./#/ecology');
   const rows=page.locator('.eco-row');
-  await expect(rows).toHaveCount(252);
-  await expect(page.locator('.eco-distribution h3')).toContainText('314');
+  const sightings=(await (await page.request.get('./data/geography.json')).json()).observations as {observation:number; continent:number|null;taxon_id:string}[];
+  const facts=(await (await page.request.get('./data/ecology.json')).json()).facts as {taxon_id:string}[];
+  const taxa=new Set([...facts,...sightings].map(x=>x.taxon_id));
+  expect(taxa.size).toBeGreaterThanOrEqual(252);
+  expect(sightings.length).toBeGreaterThanOrEqual(314);
+  await expect(rows).toHaveCount(taxa.size);
+  await expect(page.locator('.eco-distribution h3')).toHaveText(new RegExp('· '+sightings.length+'$'));
   await expect(page.locator('.eco-bars div')).toHaveCount(6);
   await expect(page.locator('.eco-months li')).toHaveCount(12);
-  await expect(page.locator('.eco-unknown')).toContainText('3');
+  const withheld=sightings.filter(x=>x.continent===null).length;
+  if(withheld)await expect(page.locator('.eco-unknown')).toContainText(String(withheld));
+  else await expect(page.locator('.eco-unknown')).toHaveCount(0);
   await page.locator('.eco-distribution summary').click();
-  await expect(page.locator('.eco-distribution li a[href*="inaturalist.org/observations/"]')).toHaveCount(314);
-  await expect(page.locator('.eco-distribution li a[href*="creativecommons.org"]')).toHaveCount(314);
-  const sightings=(await (await page.request.get('./data/geography.json')).json()).observations as {observation:number; continent:number}[];
+  const links=page.locator('.eco-distribution li a[href*="inaturalist.org/observations/"]');
+  await expect(links).toHaveCount(sightings.length);
+  expect((await links.evaluateAll(els=>els.map(a=>Number(a.getAttribute('href')?.split('/').pop())))).sort())
+    .toEqual(sightings.map(x=>x.observation).sort());
+  await expect(page.locator('.eco-distribution li a[href*="creativecommons.org"]')).toHaveCount(sightings.length);
   for(const id of ['97391','97389','97392']){
     await page.locator('[data-filter=continent]').selectOption(id);
     const preview=page.locator('.eco-preview a[data-observation]');
     const photo=Number(await preview.getAttribute('data-observation'));
     expect(sightings.find(x=>x.observation===photo)?.continent).toBe(Number(id));
+    await expect(page.locator('.eco-distribution h3')).toHaveText(new RegExp('· '+sightings.filter(x=>x.continent===Number(id)).length+'$'));
   }
-  await expect(page.locator('.eco-distribution h3')).toContainText('8');
   await page.locator('[data-filter=continent]').selectOption('');
   await page.locator('[data-filter=habitat]').selectOption('water');
   await expect(rows.first()).toBeVisible();

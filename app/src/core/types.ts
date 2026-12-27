@@ -193,6 +193,7 @@ export interface AtlasTrait {
 }
 
 export interface Hotspot {
+  full_sha256: string;
   order?: string;
   id: string;
   media_id: string;

@@ -1,3 +1,4 @@
+import { evidenceTasks } from './evidence';
 import { topology, evolutionaryTasks } from './phylogeny';
 import { cycleTasks, selectCycles, type Development } from './cycles';
 import type { Dataset, Media, TaxonomyNode } from './types';
@@ -67,6 +68,7 @@ export function buildSession(ds:Dataset,bank:Bank,field:Supplement,c:Settings,de
     const subjects=new Map([...chosen].map(id=>[paths.get(id)!.get('order')!.name,id]));
     evolutionaryTasks(ds.taxonomy,c,subjects,add);
   }
+  if(wants('evidence'))evidenceTasks(ds,bank,c.level==='advanced',add);
   if(wants('cycle')||wants('stage'))cycleTasks(development,c,add);
   const names=new Map<string,TaxonomyNode>();
   for(const id of chosen){

@@ -2,7 +2,7 @@ import '../styles/progress.css';
 import { getDataset } from '../core/store';
 import { getMode, orderLabel, t } from '../core/i18n';
 import {
-  MAX_BACKUP_BYTES, REVIEW_DAYS, conceptEvidence, clearLearning, exportLearning, getProgress, importLearning,
+  MAX_BACKUP_BYTES, REVIEW_DAYS, evidenceReview, conceptEvidence, clearLearning, exportLearning, getProgress, importLearning,
   learningSummary, previewImport, type Count,
 } from '../core/learning';
 
@@ -99,6 +99,7 @@ export function renderProgress(root: HTMLElement) {
   const terms = new Map(ds.atlas.traits.map(v => [v.id, t(v.name)]));
   const pairs = new Map(ds.morphology.pairs.map(v => [v.id, label(v.zh, v.en)]));
   const modes = new Map([
+    ['evidence',label('观察证据是否充分','Evidence sufficiency')],
     ['phylogeny',label('演化关系','Phylogeny')],['contrast',label('比较形态','Comparative form')],
     ['cycle',label('生活史','Life cycles')],['stage',label('发育阶段','Developmental stages')],
     ['identify',label('分级辨识','Identification by rank')],['taxonomy',label('分类学','Taxonomy')],
@@ -149,6 +150,22 @@ export function renderProgress(root: HTMLElement) {
   draw();
   page.append(breakdown);
 
+  const evidence=evidenceReview();
+  if(evidence.length){
+    const section=el('section','','study-results');
+    section.append(el('h2',label('观察证据复盘','Evidence review')),
+      el('p',label('错答按作答次数统计。遗漏只计最近一次未认出已标注结构的题目。',
+      'Misses count attempts. Overlooked marks count tasks whose latest answer missed a verified structure.')));
+    const list=el('ul');
+    for(const [id,v] of evidence){
+      const row=el('li'), term=el('a',terms.get(id)??id);
+      term.href='#/morphology?trait='+encodeURIComponent(id);
+      row.append(term,' · '+label('错答 ','Misses ')+v.misses+' / '+v.attempts+' · '+
+        label('遗漏 ','Overlooked ')+v.overlooked+' · '+label('待复习 ','To review ')+v.unresolved);
+      list.append(row);
+    }
+    section.append(list);page.append(section);
+  }
   const weak=[...conceptEvidence()].filter(([,topic])=>topic.errors.size)
     .sort(([,a],[,b])=>a.solved/a.tasks-b.solved/b.tasks);
   if(weak.length){

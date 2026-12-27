@@ -43,9 +43,10 @@ function context(){
         pollination:tr('传粉','Pollination'),predation:tr('捕食','Predation'),mimicry:tr('拟态','Mimicry'),
         parasitism:tr('寄生','Parasitism'),activity:tr('活动时间','Activity')}).filter(([k])=>topics.has(k)));
       const list=el('div','','matrix-context-results');
+      const documented=new Set([...geo.observations,...eco.facts].map(r=>r.taxon_id));
       const refresh=()=>{
         const located=new Set(geo.observations.filter(o=>String(o.continent)===place.value).map(o=>o.taxon_id));
-        const taxa=new Map(getDataset().media.filter(m=>m.species&&(!place.value||located.has(m.taxon_id)))
+        const taxa=new Map(getDataset().media.filter(m=>m.species&&documented.has(m.taxon_id)&&(!place.value||located.has(m.taxon_id)))
           .map(m=>[m.taxon_id,m.species]));
         const hits=[...taxa].filter(([id])=> (!role.value||eco.facts.some(f=>f.taxon_id===id&&f.topic===role.value))
           &&(!habitat.value||eco.facts.some(f=>f.taxon_id===id&&f.habitats.includes(habitat.value))));
@@ -70,10 +71,12 @@ export function matrixPanel(specimen?:Media){
   const status=el('p','','matrix-status');status.setAttribute('role','status');
   const output=el('div','','matrix-output');
   const trail:Judgment[]=[];
+  const edits:{axis:string;before:Judgment[]}[]=[];
   const selects=new Map<string,HTMLSelectElement>();
   const name=(order:string)=>orderLabel(order,ds.orders.find(o=>o.name===order)!.zh);
   const hidden=tr('遮挡或未知','Hidden or unknown');
   const choose=(axis:string,value:string)=>{
+    edits.push({axis,before:trail.slice()});
     const previous=trail.findIndex(a=>a.axis===axis);
     if(previous>=0)trail.splice(previous,1);
     if(value)trail.push({axis,value,evidence:value==='?'?'unknown':'observed'});
@@ -99,8 +102,10 @@ export function matrixPanel(specimen?:Media){
       });
       history.append(b);
     }
-    if(trail.length)history.append(action(tr('撤销上一步','Undo last'),()=>{
-      const item=trail.pop()!;render();selects.get(item.axis)?.focus();
+    if(edits.length)history.append(action(tr('撤销上一步','Undo last'),()=>{
+      const edit=edits.pop()!;
+      trail.splice(0,trail.length,...edit.before);
+      render();selects.get(edit.axis)?.focus();
     }));
     if(!result.applicable){
       status.textContent=tr('无法可靠鉴定。请先确认虫态，未成虫或不确定时暂停成虫推理。','Cannot identify reliably. Confirm the stage. Adult comparisons stop for immature or uncertain stages.');
@@ -144,7 +149,8 @@ export function matrixPanel(specimen?:Media){
     if(unknown.length)output.append(el('p',tr('证据不足，保留','Retained without evidence')+' · '+unknown.map(c=>name(c.order)).join(' / '),'muted'));
   }
   panel.append(el('p',tr('按任意顺序记录。只选能确认的状态，文献特征与本次观察分开。','Enter confirmed states in any order. Literature describes reference forms, separate from your observations.')+' · v'+matrixVersion),
-    fields,history,status,output,context());
+    fields,history,status,output,context(),
+    link(tr('练习判断证据是否充分','Practise judging evidence'),'#/practice?kind=custom&topic=evidence'));
   render();
   return panel;
 }

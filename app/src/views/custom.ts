@@ -92,7 +92,7 @@ export function customPractice(root:HTMLElement) {
     label.append(node);controls.append(label);fields.set(key,node);
     return node;
   }
-  const topics={identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),phylogeny:tr('演化关系','Phylogeny'),contrast:tr('比较形态','Comparative form'),mixed:tr('混合','Mixed')};
+  const topics={evidence:tr('观察证据是否充分','Evidence sufficiency'),identify:tr('标本辨识','Identification'),taxonomy:tr('分类学','Taxonomy'),morphology:tr('形态学','Morphology'),ecology:tr('生态学','Ecology'),stage:tr('虫态辨识','Stages'),cycle:tr('生命周期','Life cycles'),phylogeny:tr('演化关系','Phylogeny'),contrast:tr('比较形态','Comparative form'),mixed:tr('混合','Mixed')};
   const topic=select('topic',tr('内容','Topic'),topics);
   const rank=select('rank',tr('辨识层级','Identify to'),ranks());
   const format=select('format',tr('题型','Format'),{any:tr('自动','Automatic'),sequence:tr('排序','Sequence'),choice:tr('单选','Choice'),typed:tr('学名填答','Scientific name')});
@@ -101,6 +101,7 @@ export function customPractice(root:HTMLElement) {
   const stageFilter=select('stage',tr('发育阶段','Stage'),{'':tr('不限','Any'),...stages()});
   const formFilter=select('form',tr('变态类型','Development'),{'':tr('不限','Any'),...forms()});
   const params=new URLSearchParams(location.hash.split('?')[1]);
+  if(params.get('topic')==='evidence')topic.value='evidence';
   if(params.get('topic')==='cycle'){
     topic.value='cycle';
     const tid=params.get('taxon');

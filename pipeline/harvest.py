@@ -3,12 +3,10 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
-import hashlib
 import json
-from pathlib import Path
 import sqlite3
 import time
+from threading import Event
 from urllib.parse import urlencode, urlsplit
 
 import requests
@@ -27,20 +25,24 @@ class RateLimit(RuntimeError):
 
 
 class Client(Session):
-    def __init__(self):
+    def __init__(self, stop=None):
         super().__init__()
         self.next = {}
         self.calls = Counter()
+        self.stop = stop or Event()
 
     def get(self, url):
         host = urlsplit(url).hostname
         for attempt in range(config.MAX_RETRIES + 1):
             time.sleep(max(0, self.next.get(host, 0) - time.monotonic()))
+            if self.stop.is_set():
+                raise RateLimit('Intake paused after a rate limit')
             self.next[host] = time.monotonic() + config.MIN_INTERVAL
             self.calls[host] += 1
             try:
                 response = self.http.get(url, timeout=(10, config.REQUEST_TIMEOUT), allow_redirects=False)
                 if response.status_code == 429:
+                    self.stop.set()
                     raise RateLimit(f"Stop. {host} returned 429. Retry-After: {response.headers.get('Retry-After')}")
                 response.raise_for_status()
                 intake.require(response.status_code == 200, 'unexpected response')
@@ -100,7 +102,7 @@ def enqueue(db, obs, order, url, denied, seen):
             intake.credit(p)
             intake.require(order == p['order'], 'order')
         except (KeyError, ValueError, TypeError) as exc:
-            reason = str(exc).removesuffix(f' {pid}')[:60]
+            reason = 'invalid_photo_reference' if 'photo reference mismatch' in str(exc) else str(exc).removesuffix(f' {pid}')[:60]
             continue
         result = db.execute('''INSERT OR IGNORE INTO jobs
             (pid,oid,tid,ord,source,payload,modified) VALUES(?,?,?,?,?,?,?)''',
@@ -139,11 +141,23 @@ def plan(db, budget, max_per_species=3):
     candidates = [read(path)['photo'] for path in REVIEW.glob('candidate-*.json')]
     frozen = intake.rows(intake.ROOT / 'photos.jsonl')
     accepted = {p['photo'] for p in frozen}
+    existing_observations = set()
     for p in frozen + [r for r in candidates if r['photo'] not in accepted]:
+        if p['observation'] in existing_observations:
+            continue
+        existing_observations.add(p['observation'])
         species[p['taxon']] += 1
         stages[p['taxon']].add(p['stage'])
         depth[p['order']] += 1
     denied, seen = reserved()
+    # Discovered species remain distinct from accepted coverage. Never reschedule
+    # an observation reserved for benchmark assessment.
+    holdouts = read(config.DATA/'review/identification-v1.json')['cases']
+    seen.update(row['observation'] for row in holdouts)
+    coverage = {}
+    report = ROOT/'coverage.json'
+    if report.exists():
+        coverage = {r['taxon']:r['priority'] for r in read(report)['priorities']}
     groups = defaultdict(list)
     for raw, attempts in db.execute("""SELECT payload, attempts FROM jobs
             WHERE state IN ('pending','retry') ORDER BY attempts, pid"""):
@@ -152,7 +166,10 @@ def plan(db, budget, max_per_species=3):
             continue
         tid = p['taxon']
         new_stage = bool(p['stage'] and p['stage'] not in stages[tid])
-        groups[tid].append(((attempts, not new_stage, not p['sex'], p['photo']), p))
+        # Give an isolated transient failure one early recovery slot, then
+        # prefer untried records to repeatedly failing ones.
+        retry_rank = -1 if attempts == 1 else attempts
+        groups[tid].append(((retry_rank, -coverage.get(f'inat:{tid}',0), not new_stage, not p['sex'], -p['photo']), p))
     orders = defaultdict(list)
     for tid, rows in groups.items():
         for extra, (rank, p) in enumerate(sorted(rows)):
@@ -190,6 +207,16 @@ def download(db, client, p):
     return raw
 
 
+def project_batch(client, kind, ids):
+    """Only intake can isolate missing records. Rechecking the corpus stays strict."""
+    keys = sorted(set(ids))
+    intake.require(kind in ('taxa', 'observations') and 0 < len(keys) <= 25, 'batch scope')
+    url = f"{config.INAT_BASE}/{kind}/" + ','.join(map(str, keys))
+    data = intake.index(client.get(url).json()['results'], 'id')
+    intake.require(data.keys() <= set(keys), 'unrequested record')
+    return data
+
+
 def process(db, client, budget, max_per_species=3):
     from .biodiversity import catalogue, align
     from concurrent.futures import ThreadPoolExecutor
@@ -204,7 +231,7 @@ def process(db, client, budget, max_per_species=3):
     matches = {}
     # One worker for the checklist, one caller for images. Different hosts,
     # each limited independently. Never parallelise requests to the same host.
-    registry = Client()
+    registry = Client(client.stop)
 
     def lookup(t):
         key = json.dumps([source['doi'], t['name'], t['ancestors']], sort_keys=True)
@@ -216,14 +243,17 @@ def process(db, client, budget, max_per_species=3):
         for start in range(0, len(todo), 25):
             batch = todo[start:start + 25]
             try:
-                taxa = intake.index(client.records('taxa', [p['taxon'] for p in batch]), 'id')
-                obs = intake.index(client.records('observations', [p['observation'] for p in batch]), 'id')
+                taxa = project_batch(client, 'taxa', [p['taxon'] for p in batch])
+                obs = project_batch(client, 'observations', [p['observation'] for p in batch])
             except (ValueError, KeyError, requests.RequestException) as exc:
                 for p in batch:
                     mark(db, p['photo'], 'retry', type(exc).__name__)
                 continue
             pending = []
             for p in batch:
+                if p['taxon'] not in taxa or p['observation'] not in obs:
+                    mark(db, p['photo'], 'hold', 'missing_or_withdrawn')
+                    continue
                 try:
                     t = intake.project_taxon(taxa[p['taxon']])
                     intake.require(not t['unresolved_flags'] and t['name'] == p['name']
@@ -262,7 +292,8 @@ def process(db, client, budget, max_per_species=3):
 def stats(db):
     tally = Counter()
     for row, in db.execute('SELECT tally FROM pages'):
-        tally.update(json.loads(row))
+        for label,count in json.loads(row).items():
+            tally['invalid_photo_reference' if label.startswith('photo reference mismatch') else label]+=count
     return dict(pages=db.execute('SELECT COUNT(*) FROM pages').fetchone()[0], discovery=tally,
                 statuses=dict(db.execute('SELECT state,COUNT(*) FROM jobs GROUP BY state')),
                 reasons=dict(db.execute("SELECT reason,COUNT(*) FROM jobs WHERE reason<>'' GROUP BY reason")),
