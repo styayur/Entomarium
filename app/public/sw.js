@@ -45,25 +45,39 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+// A gallery scroll can start dozens of requests. Return the network response
+// immediately, then commit clones in order without listing the cache per photo.
+let writes = Promise.resolve();
+let runtime;
+async function savePhoto(cache, req, response) {
+  if (!runtime) {
+    const photos=(await cache.keys()).filter(r=>r.url.endsWith('.webp')).slice(8);
+    runtime = new Set(photos.map(r=>r.url));
+  }
+  await cache.put(req, response);
+  runtime.add(req.url);
+  while(runtime.size > 92) {
+    const old=runtime.values().next().value;
+    await cache.delete(old);
+    runtime.delete(old);
+  }
+}
 self.addEventListener('fetch', event=>{
   const req=event.request;
   if(req.method!=='GET' || !req.url.startsWith(SCOPE)) return;
-  event.respondWith((async()=>{
+  const target=req.mode==='navigate' ? absolute('index.html') : req;
+  const result=(async()=>{
     const cache=await caches.open(VERSION);
-    const target=req.mode==='navigate' ? absolute('index.html') : req;
-    // The precache requests omit Origin. Module and stylesheet requests
-    // can include it. This cache only serves public static files in SCOPE.
     const stored=await cache.match(target, {ignoreVary:true});
-    if(stored) return stored;
+    if(stored) return {response:stored};
     const response=await fetch(req);
     if(response.ok && req.url.endsWith('.webp')) {
-      try {
-        await cache.put(req,response.clone());
-        // Bound runtime photographs separately, keeping the offline sampler.
-        const photos=(await cache.keys()).filter(r=>r.url.endsWith('.webp')).slice(8);
-        for(const old of photos.slice(0,-92)) await cache.delete(old);
-      } catch { /* A full cache must not block online viewing. */ }
+      const copy=response.clone();
+      writes=writes.then(()=>savePhoto(cache,req,copy)).catch(()=>{ runtime=undefined; });
+      return {response, pending:writes};
     }
-    return response;
-  })());
+    return {response};
+  })();
+  event.respondWith(result.then(r=>r.response));
+  event.waitUntil(result.then(r=>r.pending,()=>{}));
 });

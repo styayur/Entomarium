@@ -42,6 +42,22 @@ export function renderCollection(root: HTMLElement) {
 
   const grid = document.createElement('div'); grid.className = 'grid'; root.appendChild(grid);
 
+  // Keep the complete, focusable result list without requesting every image
+  // crossed during a fast scroll. Retain the fixed 130 px image slot.
+  const waiting = new Map<HTMLImageElement,number>();
+  const visible = new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      const img=entry.target as HTMLImageElement;
+      clearTimeout(waiting.get(img));
+      waiting.delete(img);
+      if(entry.isIntersecting) waiting.set(img,window.setTimeout(()=>{
+        waiting.delete(img);
+        visible.unobserve(img);
+        if(img.isConnected && img.dataset.thumb) img.src=img.dataset.thumb;
+      },90));
+    }
+  },{rootMargin:'80px'});
+
   let limit=60;
   function paint(more=false) {
     if (!more) limit=60;
@@ -53,7 +69,12 @@ export function renderCollection(root: HTMLElement) {
     let list = query.trim() ? searchMedia(query, filterOrder || undefined) :
       filterOrder ? mediaByOrder(filterOrder) : ds.media;
     if (onlyFav) list = list.filter(m=>isFavorite(m.media_id));
-    if (!more) grid.replaceChildren();
+    if (!more) {
+      visible.disconnect();
+      waiting.forEach(id=>clearTimeout(id));
+      waiting.clear();
+      grid.replaceChildren();
+    }
     else grid.querySelector('.grid-end')?.remove();
     const shown = list.slice(0, limit);
     const fragment = document.createDocumentFragment();
@@ -78,8 +99,18 @@ export function renderCollection(root: HTMLElement) {
   }
   function tile(m: Media) {
     const b = document.createElement('button'); b.className = 'tile';
-    b.innerHTML = `<img loading="lazy" src="${assetUrl(m.files.thumb_webp)}" alt="${display(m)}">
-      <span class="tile-cap"><span class="sci">${display(m)}</span>${isFavorite(m.media_id) ? ' ★' : ''}</span>`;
+    const photo = document.createElement('img');
+    photo.alt=display(m);
+    photo.dataset.thumb=assetUrl(m.files.thumb_webp);
+    photo.decoding='async';
+    // Offline results already consist exclusively of complete cached photos.
+    if (!navigator.onLine) photo.src=photo.dataset.thumb;
+    else visible.observe(photo);
+    const cap=document.createElement('span'); cap.className='tile-cap';
+    const name=document.createElement('span'); name.className='sci';
+    name.textContent=display(m);
+    cap.append(name,isFavorite(m.media_id)?' ★':'');
+    b.append(photo,cap);
     b.addEventListener('click', () => detail(m));
     return b;
   }
