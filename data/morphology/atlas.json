@@ -5747,6 +5747,531 @@
       ],
       "verification": "source-checked",
       "confidence": "teaching"
+    },
+    {
+      "id": "anterior",
+      "name": {
+        "zh-CN": "前方",
+        "en": "Anterior"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "朝向虫体头端。",
+        "en": "Toward the head end of the body."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "前胸前缘",
+        "en": "Front rim of the prothorax"
+      },
+      "negative": {
+        "zh-CN": "腹末",
+        "en": "Abdominal tip"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "posterior",
+      "name": {
+        "zh-CN": "后方",
+        "en": "Posterior"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "沿身体长轴朝向腹末。",
+        "en": "Toward the abdominal end of the body."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "腹部后端",
+        "en": "Rear of abdomen"
+      },
+      "negative": {
+        "zh-CN": "头端",
+        "en": "Head end"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "dorsal",
+      "name": {
+        "zh-CN": "背侧",
+        "en": "Dorsal"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "位于身体背面，以虫体自身为准。",
+        "en": "On the back of the insect regardless of its orientation."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "前胸背板",
+        "en": "Pronotum"
+      },
+      "negative": {
+        "zh-CN": "胸部腹面",
+        "en": "Underside of thorax"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "lateral",
+      "name": {
+        "zh-CN": "侧方",
+        "en": "Lateral"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "朝虫体左右两侧。",
+        "en": "Toward either side of the body."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "胸侧壁",
+        "en": "Thoracic side wall"
+      },
+      "negative": {
+        "zh-CN": "背部正中线",
+        "en": "Dorsal midline"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "interocular",
+      "name": {
+        "zh-CN": "眼间的",
+        "en": "Interocular"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "位置在左右两复眼之间。",
+        "en": "Located in the space separating the compound eyes."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "两眼内缘之间的距离",
+        "en": "Distance between inner eye margins"
+      },
+      "negative": {
+        "zh-CN": "眼后方",
+        "en": "Behind the eyes"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "longitudinal",
+      "name": {
+        "zh-CN": "纵向的",
+        "en": "Longitudinal"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "走向与所述结构的长轴一致。",
+        "en": "Running along the main axis of the structure being described."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "鞘翅纵纹",
+        "en": "Lines running down an elytron"
+      },
+      "negative": {
+        "zh-CN": "横跨双鞘翅的带",
+        "en": "Band crossing both elytra"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "arcuate",
+      "name": {
+        "zh-CN": "弧形的",
+        "en": "Arcuate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "轮廓平缓弯成弓形。",
+        "en": "Following a curved outline like a bow."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "平滑弯曲的边",
+        "en": "A smoothly bowed edge"
+      },
+      "negative": {
+        "zh-CN": "直缘",
+        "en": "Straight edge"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "crenate",
+      "name": {
+        "zh-CN": "圆齿状",
+        "en": "Crenate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "边沿排列一系列钝圆的小齿。",
+        "en": "A succession of rounded lobes shapes the edge."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "连续圆钝齿",
+        "en": "Repeated blunt teeth"
+      },
+      "negative": {
+        "zh-CN": "尖锐锯齿",
+        "en": "Sharp saw teeth"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "explanate",
+      "name": {
+        "zh-CN": "展平的",
+        "en": "Explanate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "边缘向外扩展成扁平部分。",
+        "en": "The rim flares out into a flat extension."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "平展侧边",
+        "en": "A flat flaring side"
+      },
+      "negative": {
+        "zh-CN": "向上反折的边",
+        "en": "Upturned rim"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "reflexed",
+      "name": {
+        "zh-CN": "上反的",
+        "en": "Reflexed"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "所述边缘朝上折转。",
+        "en": "The edge turns up from the surrounding surface."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "上翘侧缘",
+        "en": "Upturned side"
+      },
+      "negative": {
+        "zh-CN": "向下倾斜的边",
+        "en": "Downward slope"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "hamate",
+      "name": {
+        "zh-CN": "钩状",
+        "en": "Hamate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "末部弯成钩形。",
+        "en": "The tip curves into a hook."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "钩形末端",
+        "en": "Hooked end"
+      },
+      "negative": {
+        "zh-CN": "直刺",
+        "en": "Straight spine"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "imbricate",
+      "name": {
+        "zh-CN": "覆瓦状",
+        "en": "Imbricate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "相邻单元依次部分重叠。",
+        "en": "Successive elements partly overlap in a regular pattern."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "交叠如瓦片的表面",
+        "en": "Overlapping tile pattern"
+      },
+      "negative": {
+        "zh-CN": "彼此分开的颗粒",
+        "en": "Separate granules"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "impunctate",
+      "name": {
+        "zh-CN": "无刻点的",
+        "en": "Impunctate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "所述表面缺少点状小凹陷。",
+        "en": "The described surface lacks small pit marks."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "无点窝的背板区域",
+        "en": "Unpitted patch on a dorsal plate"
+      },
+      "negative": {
+        "zh-CN": "一列刻点",
+        "en": "Row of pits"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "punctate_striate",
+      "name": {
+        "zh-CN": "刻点列状",
+        "en": "Punctate-striate"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "成行小凹点形成条纹外观。",
+        "en": "Lines of small pits give the impression of grooves."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "鞘翅上的刻点行",
+        "en": "Rows of pits on an elytron"
+      },
+      "negative": {
+        "zh-CN": "散乱刻点",
+        "en": "Scattered pits"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
+    },
+    {
+      "id": "frontoclypeal_suture",
+      "name": {
+        "zh-CN": "额唇基缝",
+        "en": "Frontoclypeal suture"
+      },
+      "aliases": [],
+      "group": "body",
+      "scope": {
+        "zh-CN": "金龟类形态描述",
+        "en": "Scarab beetle descriptions"
+      },
+      "definition": {
+        "zh-CN": "横隔在额和唇基之间的缝。",
+        "en": "A seam across the face at the boundary of the frons and clypeus."
+      },
+      "limit": {
+        "zh-CN": "先确定虫体方向和所指结构。遮挡、反光或焦外区域不能作为判断依据。",
+        "en": "Orient the body and locate the named structure first. Avoid scoring obscured, reflective or blurred areas."
+      },
+      "positive": {
+        "zh-CN": "额与唇基的界线",
+        "en": "Boundary below the frons"
+      },
+      "negative": {
+        "zh-CN": "唇基游离缘",
+        "en": "Free edge of the clypeus"
+      },
+      "grade": "auxiliary",
+      "sources": [
+        "beetle03"
+      ],
+      "verification": "source-checked",
+      "confidence": "teaching"
     }
   ],
   "hotspots": [

@@ -223,6 +223,22 @@ describe('untrusted files and storage failures', () => {
     expect(exportLearning()).toBe(original);
   });
 
+  it('restores session presets and history, preserves them on legacy import and rejects malformed data',()=>{
+    const settings={taxa:['inat:48484'],count:4,review:'all',level:'basic',topic:'cycle',
+      rank:'species',unseen:false,format:'sequence',stage:'',form:'complete',hypothesis:'Palaeoptera',branch:''};
+    const sessions={saved:[{name:'Life cycles',settings}],history:[{date:12345,total:3,score:2,settings}]};
+    localStorage.setItem('ema.sessions',JSON.stringify(sessions));
+    const text=exportLearning();
+    clearLearning();
+    expect(JSON.parse(localStorage.getItem('ema.sessions')!).saved).toHaveLength(0);
+    importLearning(text);
+    importLearning(JSON.stringify({progress:legacy,favorites:[]}));
+    expect(JSON.parse(exportLearning()).sessions).toEqual(sessions);
+    const before=exportLearning();
+    expect(()=>importLearning(text.replace('"score":2','"score":4'))).toThrow();
+    expect(exportLearning()).toBe(before);
+  });
+
   it('preserves unrecognized storage and still reads independently valid favorites', () => {
     localStorage.setItem('ema.progress', 'invalid');
     localStorage.setItem('ema.favorites', '["med:3"]');

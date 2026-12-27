@@ -13,15 +13,17 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text =
 
 let active = '';
 let trail: Answer[] = [];
+let sequence: string[] = [];
 export function renderDichotomy(root: HTMLElement) {
-  if (active !== location.hash) { active = location.hash; trail = []; }
+  if (active !== location.hash) { active = location.hash; trail = []; sequence = []; }
   const {atlas, orders} = getDataset();
-  const {key} = atlas;
+  const key = atlas.key.slice();
+  if (sequence.length) key.sort((a,b)=>sequence.indexOf(a.id)-sequence.indexOf(b.id));
   const specimen = getMedia(new URLSearchParams(location.hash.split('?')[1]).get('media') || '');
   const labels: Record<Answer, string> = {yes:tr('是','Yes'), no:tr('否','No'),
     unknown:tr('不确定','Unsure'), hidden:tr('无法观察','Hidden')};
   root.append(node('h2','section-title',s('navKey')),node('p','lede',
-    tr('仅比较 12 个目中的典型成虫。另 12 个目仅供馆藏观察。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults from 12 orders. The other 12 orders are for observation only. Skip anything hidden. A negative rules out a form, never the whole order.')));
+    tr('仅比较 12 个目中的典型成虫。其他目仅供馆藏观察。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults from 12 orders. Other orders are for observation only. Skip anything hidden. A negative rules out a form, never the whole order.')));
   const layout = node('div',specimen ? 'key-layout' : 'key-text');
   if (specimen) layout.append(createImageViewer(specimen, {showFull:true}));
   if (specimen && !adultKeyApplicable(specimen)) {
@@ -29,7 +31,7 @@ export function renderDichotomy(root: HTMLElement) {
     root.append(layout);
     return;
   }
-  const families = node('a','btn key-family',tr('在七个目内比较成虫科别','Compare families within seven orders')+' →');
+  const families = node('a','btn key-family',tr('在八个目内比较成虫科别','Compare families within eight orders')+' →');
   families.href = '#/family';
   root.append(families);
   const stage = node('section','key-stage');
@@ -48,9 +50,34 @@ export function renderDichotomy(root: HTMLElement) {
     const step = key[trail.length];
     if (step) {
       const trait = atlas.traits.find(v => v.id === step.trait_id)!;
+      const picker=node('select','key-picker');
+      const prompt=tr('从可见特征开始','Start with a visible character');
+      picker.setAttribute('aria-label',prompt);
+      for(const choice of key.slice(trail.length)){
+        const term=atlas.traits.find(v=>v.id===choice.trait_id)!;
+        picker.add(new Option(t(term.name),choice.id));
+      }
+      picker.onchange=()=>{
+        const index=key.findIndex(d=>d.id===picker.value);
+        key.splice(trail.length,0,...key.splice(index,1));
+        sequence=key.map(d=>d.id);
+        draw();
+      };
+      const label=node('label','key-entry',prompt+' ');
+      label.append(picker);
+      stage.append(label);
       title.textContent = t(step.question);
       stage.append(node('p','micro',String(trail.length+1).padStart(2,'0')+' / '+key.length),
         title, node('p','key-hint',t(step.hint)));
+      const bound=specimen && atlas.hotspots.find(h=>h.media_id===specimen.media_id && h.trait_id===trait.id);
+      if(bound){
+        const inspect=node('a','',tr('查看本图定位','Inspect this marked structure')+' →');
+        inspect.href='#/morphology?media='+encodeURIComponent(bound.media_id)+'&trait='+encodeURIComponent(trait.id);
+        stage.append(inspect);
+      }else if(specimen){
+        stage.append(node('p','muted',tr('此图没有该特征的定位证据。看不清时选“无法观察”，不要据此排除。',
+          'No verified mark for this character here. Choose Hidden if the view is obstructed.')));
+      }
       const examples = node('details','key-details');
       examples.append(node('summary','',tr('例子与依据','Examples and evidence')),
         node('p','',t(trait.definition)), node('p','', '+  '+t(trait.positive)),
@@ -82,7 +109,7 @@ export function renderDichotomy(root: HTMLElement) {
       const back = node('button','btn key-back','↶ '+s('back'));
       back.onclick=()=>{trail.pop();draw();};
       const reset = node('button','btn key-reset',tr('重新检索','Restart'));
-      reset.onclick=()=>{trail=[];draw();};
+      reset.onclick=()=>{trail=[];sequence=[];key.splice(0,key.length,...atlas.key);draw();};
       controls.append(back,reset);
     }
     stage.append(controls);
@@ -106,6 +133,9 @@ export function renderDichotomy(root: HTMLElement) {
     }
     list(result.supported,tr('有支持的候选目','Supported orders'),'key-supported');
     list(result.unresolved,tr('待观察','Unresolved'),'key-unresolved');
+    const excluded=key.filter((_,i)=>trail[i]==='no');
+    if(excluded.length) results.append(node('p','muted',tr('已排除的典型形态','Excluded reference forms')+' · '+
+      excluded.map(d=>orderLabel(d.order,orders.find(o=>o.name===d.order)!.zh)).join(' / ')));
     trail.forEach((answer,i)=>{
       const item=node('li','trail-step');
       const revise=node('button','chip',String(i+1)+' · '+labels[answer]);

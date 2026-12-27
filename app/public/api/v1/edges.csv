@@ -1952,6 +1952,8 @@ group:wasp_vs_clearwing,uses_trait,trait:clear_patch
 inat:1000759,parent,inat:245159
 inat:1000761,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:1000761,parent,inat:1000759
+inat:1007967,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:1007967,parent,inat:172727
 inat:102488,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:102488,parent,inat:88793
 inat:103487,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2007,6 +2009,7 @@ inat:119931,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:119931,parent,inat:119933
 inat:119933,parent,inat:1566816
 inat:119989,parent,inat:82009
+inat:120348,parent,inat:47863
 inat:120481,parent,inat:47651
 inat:120991,parent,inat:83187
 inat:121237,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2017,6 +2020,7 @@ inat:121290,parent,inat:48201
 inat:121308,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:121308,parent,inat:82009
 inat:121497,parent,inat:47198
+inat:121565,parent,inat:121850
 inat:121821,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:121821,parent,inat:121822
 inat:121822,parent,inat:48742
@@ -2030,6 +2034,8 @@ inat:123435,parent,inat:121850
 inat:123758,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:123758,parent,inat:123759
 inat:123759,parent,inat:1425426
+inat:1238320,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:1238320,parent,inat:364008
 inat:124431,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:124431,parent,inat:55490
 inat:124859,parent,inat:48670
@@ -2046,6 +2052,9 @@ inat:126276,parent,inat:61739
 inat:126571,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:126571,parent,inat:126572
 inat:126572,parent,inat:48111
+inat:126600,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:126600,parent,inat:126601
+inat:126601,parent,inat:47649
 inat:126712,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:126712,parent,inat:47865
 inat:126825,parent,inat:48111
@@ -2075,11 +2084,16 @@ inat:1319084,parent,inat:423660
 inat:132141,parent,inat:48111
 inat:132657,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:132657,parent,inat:51556
+inat:132716,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:132716,parent,inat:120348
 inat:132734,parent,inat:48112
 inat:132892,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:132892,parent,inat:132893
 inat:132893,parent,inat:47649
 inat:133320,parent,inat:52002
+inat:133448,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:133448,parent,inat:133449
+inat:133449,parent,inat:52955
 inat:133762,parent,inat:51558
 inat:133787,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:133787,parent,inat:90467
@@ -2119,6 +2133,8 @@ inat:143620,parent,inat:47731
 inat:143948,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:143948,parent,inat:143949
 inat:143949,parent,inat:48486
+inat:1445691,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:1445691,parent,inat:48299
 inat:145554,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:145554,parent,inat:145558
 inat:145558,parent,inat:62059
@@ -2139,6 +2155,9 @@ inat:1473952,parent,inat:82233
 inat:1479977,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:1479977,parent,inat:641794
 inat:1480161,parent,inat:148610
+inat:148182,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:148182,parent,inat:148183
+inat:148183,parent,inat:49363
 inat:148610,parent,inat:48508
 inat:1488064,parent,inat:1270851
 inat:149024,parent,inat:47198
@@ -2174,6 +2193,8 @@ inat:1720814,parent,inat:52784
 inat:1724596,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:1724596,parent,inat:643426
 inat:172725,parent,inat:61353
+inat:172727,parent,inat:172748
+inat:172748,parent,inat:48011
 inat:1729935,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:1729935,parent,inat:1041884
 inat:173096,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2186,6 +2207,7 @@ inat:174395,parent,inat:48670
 inat:176389,parent,inat:47822
 inat:176595,parent,inat:47742
 inat:176871,parent,inat:47961
+inat:176875,parent,inat:85862
 inat:176923,parent,inat:81969
 inat:178274,parent,inat:51573
 inat:178531,parent,inat:83200
@@ -2193,6 +2215,8 @@ inat:180701,parent,inat:1425426
 inat:180744,parent,inat:81769
 inat:183203,parent,inat:48300
 inat:194072,parent,inat:47336
+inat:194632,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:194632,parent,inat:121565
 inat:194657,parent,inat:52955
 inat:194690,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:194690,parent,inat:69114
@@ -2277,6 +2301,8 @@ inat:233558,parent,inat:61356
 inat:243760,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:243760,parent,inat:243761
 inat:243761,parent,inat:83443
+inat:244082,parent,inat:244083
+inat:244083,parent,inat:47794
 inat:244226,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:244226,parent,inat:244227
 inat:244227,parent,inat:47922
@@ -2287,6 +2313,8 @@ inat:244263,parent,inat:244262
 inat:244344,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:244344,parent,inat:52048
 inat:244820,parent,inat:48111
+inat:244908,parent,inat:84636
+inat:245136,parent,inat:83187
 inat:245158,parent,inat:47793
 inat:245159,parent,inat:47793
 inat:247396,parent,inat:48124
@@ -2302,6 +2330,8 @@ inat:251351,parent,inat:47951
 inat:252380,parent,inat:49528
 inat:252461,parent,inat:120991
 inat:252497,parent,inat:122216
+inat:252533,parent,inat:245136
+inat:252855,parent,inat:83443
 inat:252940,parent,inat:52425
 inat:253246,parent,inat:1425419
 inat:253249,parent,inat:82232
@@ -2378,6 +2408,8 @@ inat:328037,parent,inat:328038
 inat:328038,parent,inat:48111
 inat:333313,parent,inat:54964
 inat:333571,parent,inat:245158
+inat:333730,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:333730,parent,inat:252380
 inat:334169,parent,inat:60628
 inat:334886,parent,inat:49528
 inat:335483,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2406,6 +2438,11 @@ inat:354819,parent,inat:59201
 inat:355029,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:355029,parent,inat:355031
 inat:355031,parent,inat:52425
+inat:355798,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:355798,parent,inat:176875
+inat:357668,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:357668,parent,inat:357669
+inat:357669,parent,inat:49525
 inat:357846,parent,inat:62059
 inat:357882,parent,inat:70127
 inat:357883,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2432,6 +2469,7 @@ inat:362840,parent,inat:362839
 inat:363204,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:363204,parent,inat:363205
 inat:363205,parent,inat:85850
+inat:364008,parent,inat:69778
 inat:364111,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:364111,parent,inat:210207
 inat:366167,parent,inat:245159
@@ -2476,6 +2514,8 @@ inat:388221,parent,inat:376107
 inat:388630,parent,inat:247434
 inat:388754,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:388754,parent,inat:374073
+inat:388870,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:388870,parent,inat:252533
 inat:389060,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:389060,parent,inat:50195
 inat:389292,cites,evidence:col:97dd7cf74fc949d91f1ece09
@@ -2618,6 +2658,7 @@ inat:48112,parent,inat:47158
 inat:48124,parent,inat:47651
 inat:48130,parent,inat:48124
 inat:48201,parent,inat:47208
+inat:48299,parent,inat:48300
 inat:48300,parent,inat:48301
 inat:48301,cites,evidence:order:inat:48301
 inat:48301,parent,inat:47158
@@ -2663,10 +2704,12 @@ inat:49059,parent,inat:47198
 inat:49064,parent,inat:47198
 inat:49150,parent,inat:130349
 inat:49358,parent,inat:48763
+inat:49363,parent,inat:49369
 inat:49369,cites,evidence:order:inat:49369
 inat:49369,parent,inat:47158
 inat:493892,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:493892,parent,inat:201638
+inat:49525,parent,inat:47744
 inat:49528,parent,inat:47793
 inat:49530,parent,inat:47157
 inat:49567,parent,inat:47208
@@ -2896,10 +2939,13 @@ inat:68165,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:68165,parent,inat:68166
 inat:68166,parent,inat:47336
 inat:68864,parent,inat:52747
+inat:688846,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:688846,parent,inat:252855
 inat:68931,parent,inat:47336
 inat:68954,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:68954,parent,inat:62781
 inat:69114,parent,inat:47336
+inat:69778,parent,inat:47201
 inat:699332,parent,inat:49059
 inat:701183,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:701183,parent,inat:701184
@@ -3021,12 +3067,17 @@ inat:85362,parent,inat:48739
 inat:856363,cites,evidence:col:97dd7cf74fc949d91f1ece09
 inat:856363,parent,inat:47502
 inat:85850,parent,inat:47793
+inat:85862,parent,inat:62164
 inat:86096,parent,inat:47792
 inat:86494,parent,inat:47336
 inat:86771,parent,inat:550512
 inat:86780,parent,inat:51128
 inat:87308,parent,inat:47925
+inat:876417,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:876417,parent,inat:244908
 inat:87959,parent,inat:47819
+inat:885877,cites,evidence:col:97dd7cf74fc949d91f1ece09
+inat:885877,parent,inat:244082
 inat:88793,parent,inat:61430
 inat:89284,parent,inat:85850
 inat:90089,parent,inat:47336
@@ -5005,6 +5056,10 @@ med:107976532,depicts,specimen:66911574
 med:107976532,licensed_under,license:cc0
 med:109411680,depicts,specimen:67680925
 med:109411680,licensed_under,license:cc-by
+med:10964663,depicts,specimen:8266873
+med:10964663,licensed_under,license:cc-by
+med:11000915,depicts,specimen:8291310
+med:11000915,licensed_under,license:cc0
 med:111755100,depicts,specimen:68940721
 med:111755100,licensed_under,license:cc-by
 med:112105177,depicts,specimen:69129974
@@ -5015,6 +5070,8 @@ med:117983040,depicts,specimen:72370855
 med:117983040,licensed_under,license:cc-by
 med:12366286,depicts,specimen:9147009
 med:12366286,licensed_under,license:cc-by
+med:123931576,depicts,specimen:75731994
+med:123931576,licensed_under,license:cc-by
 med:140627319,depicts,specimen:85468170
 med:140627319,licensed_under,license:cc-by
 med:146417702,depicts,specimen:88722075
@@ -5033,6 +5090,8 @@ med:155539817,depicts,specimen:93815257
 med:155539817,licensed_under,license:cc-by
 med:156444944,depicts,specimen:94318027
 med:156444944,licensed_under,license:cc-by
+med:156861993,depicts,specimen:94552794
+med:156861993,licensed_under,license:cc0
 med:157489570,depicts,specimen:94905246
 med:157489570,licensed_under,license:cc-by
 med:159926870,depicts,specimen:96104635
@@ -5117,6 +5176,8 @@ med:252508412,depicts,specimen:146817798
 med:252508412,licensed_under,license:cc-by
 med:25323458,depicts,specimen:16777473
 med:25323458,licensed_under,license:cc-by
+med:253476501,depicts,specimen:147318626
+med:253476501,licensed_under,license:cc-by
 med:256164590,depicts,specimen:148723723
 med:256164590,licensed_under,license:cc-by
 med:258157696,depicts,specimen:149786156
@@ -5129,6 +5190,8 @@ med:265209388,depicts,specimen:153543482
 med:265209388,licensed_under,license:cc-by
 med:28109213,depicts,specimen:18391241
 med:28109213,licensed_under,license:cc-by
+med:29250775,depicts,specimen:19068005
+med:29250775,licensed_under,license:cc-by
 med:293906568,depicts,specimen:169520569
 med:293906568,licensed_under,license:cc-by
 med:294431071,depicts,specimen:169808391
@@ -5139,6 +5202,8 @@ med:295582807,depicts,specimen:170420795
 med:295582807,licensed_under,license:cc0
 med:301379794,depicts,specimen:173536976
 med:301379794,licensed_under,license:cc0
+med:31118856,depicts,specimen:20169754
+med:31118856,licensed_under,license:cc-by
 med:318658862,depicts,specimen:182732297
 med:318658862,licensed_under,license:cc-by
 med:318658965,depicts,specimen:182732297
@@ -5177,6 +5242,10 @@ med:380043696,depicts,specimen:214980020
 med:380043696,licensed_under,license:cc-by
 med:39195854,depicts,specimen:25314586
 med:39195854,licensed_under,license:cc-by
+med:3966418,depicts,specimen:3424150
+med:3966418,licensed_under,license:cc-by
+med:397163925,depicts,specimen:224118129
+med:397163925,licensed_under,license:cc-by
 med:398900925,depicts,specimen:225019982
 med:398900925,licensed_under,license:cc-by
 med:404085915,depicts,specimen:227761181
@@ -5205,6 +5274,10 @@ med:466252629,depicts,specimen:259705370
 med:466252629,licensed_under,license:cc-by
 med:477486746,depicts,specimen:265796377
 med:477486746,licensed_under,license:cc0
+med:477844175,depicts,specimen:265979893
+med:477844175,licensed_under,license:cc0
+med:483574122,depicts,specimen:269000829
+med:483574122,licensed_under,license:cc-by
 med:488030148,depicts,specimen:271318120
 med:488030148,licensed_under,license:cc-by
 med:48830289,depicts,specimen:31212976
@@ -5225,6 +5298,8 @@ med:510505658,depicts,specimen:284083481
 med:510505658,licensed_under,license:cc0
 med:517499096,depicts,specimen:287793329
 med:517499096,licensed_under,license:cc0
+med:5189262,depicts,specimen:4317595
+med:5189262,licensed_under,license:cc-by
 med:523760673,depicts,specimen:291117932
 med:523760673,licensed_under,license:cc-by
 med:525748055,depicts,specimen:292176681
@@ -5237,6 +5312,8 @@ med:534957063,depicts,specimen:297060446
 med:534957063,licensed_under,license:cc-by
 med:535524159,depicts,specimen:297361206
 med:535524159,licensed_under,license:cc0
+med:543693214,depicts,specimen:301707481
+med:543693214,licensed_under,license:cc-by
 med:549674265,depicts,specimen:304887781
 med:549674265,licensed_under,license:cc0
 med:550380119,depicts,specimen:305270481
@@ -6926,8 +7003,12 @@ med:80904588,depicts,specimen:50935892
 med:80904588,licensed_under,license:cc-by
 med:83791943,depicts,specimen:52701761
 med:83791943,licensed_under,license:cc-by
+med:97059742,depicts,specimen:60687717
+med:97059742,licensed_under,license:cc0
 med:98355856,depicts,specimen:61461039
 med:98355856,licensed_under,license:cc-by
+med:98936057,depicts,specimen:61800767
+med:98936057,licensed_under,license:cc-by
 obs:101183801,licensed_under,license:cc-by
 obs:102204915,licensed_under,license:cc-by
 obs:102896775,licensed_under,license:cc0
@@ -8091,6 +8172,8 @@ specimen:146651799,classified_as,inat:124431
 specimen:146651799,observed_in,obs:146651799
 specimen:146817798,classified_as,inat:546132
 specimen:146817798,observed_in,obs:146817798
+specimen:147318626,classified_as,inat:388870
+specimen:147318626,observed_in,obs:147318626
 specimen:148723723,classified_as,inat:121821
 specimen:148723723,observed_in,obs:148723723
 specimen:149786156,classified_as,inat:1371569
@@ -8127,6 +8210,8 @@ specimen:190178454,classified_as,inat:244263
 specimen:190178454,observed_in,obs:190178454
 specimen:190651083,classified_as,inat:473975
 specimen:190651083,observed_in,obs:190651083
+specimen:19068005,classified_as,inat:357668
+specimen:19068005,observed_in,obs:19068005
 specimen:190771627,classified_as,inat:603263
 specimen:190771627,observed_in,obs:190771627
 specimen:194174000,classified_as,inat:452500
@@ -8137,6 +8222,8 @@ specimen:197012437,classified_as,inat:320989
 specimen:197012437,observed_in,obs:197012437
 specimen:199716107,classified_as,inat:1000761
 specimen:199716107,observed_in,obs:199716107
+specimen:20169754,classified_as,inat:126600
+specimen:20169754,observed_in,obs:20169754
 specimen:209199282,classified_as,inat:82231
 specimen:209199282,observed_in,obs:209199282
 specimen:209511768,classified_as,inat:417954
@@ -8147,6 +8234,8 @@ specimen:214980020,classified_as,inat:563098
 specimen:214980020,observed_in,obs:214980020
 specimen:21525202,classified_as,inat:119931
 specimen:21525202,observed_in,obs:21525202
+specimen:224118129,classified_as,inat:148182
+specimen:224118129,observed_in,obs:224118129
 specimen:225019982,classified_as,inat:126712
 specimen:225019982,observed_in,obs:225019982
 specimen:22567125,classified_as,inat:133826
@@ -8175,6 +8264,10 @@ specimen:259705370,classified_as,inat:1000761
 specimen:259705370,observed_in,obs:259705370
 specimen:265796377,classified_as,inat:320989
 specimen:265796377,observed_in,obs:265796377
+specimen:265979893,classified_as,inat:194632
+specimen:265979893,observed_in,obs:265979893
+specimen:269000829,classified_as,inat:333730
+specimen:269000829,observed_in,obs:269000829
 specimen:271318120,classified_as,inat:320043
 specimen:271318120,observed_in,obs:271318120
 specimen:277955995,classified_as,inat:389293
@@ -8201,6 +8294,8 @@ specimen:297060446,classified_as,inat:48484
 specimen:297060446,observed_in,obs:297060446
 specimen:297361206,classified_as,inat:213893
 specimen:297361206,observed_in,obs:297361206
+specimen:301707481,classified_as,inat:1007967
+specimen:301707481,observed_in,obs:301707481
 specimen:304887781,classified_as,inat:143617
 specimen:304887781,observed_in,obs:304887781
 specimen:305270481,classified_as,inat:48484
@@ -8249,6 +8344,8 @@ specimen:338880569,classified_as,inat:127777
 specimen:338880569,observed_in,obs:338880569
 specimen:339347414,classified_as,inat:380120
 specimen:339347414,observed_in,obs:339347414
+specimen:3424150,classified_as,inat:132716
+specimen:3424150,observed_in,obs:3424150
 specimen:344224267,classified_as,inat:354799
 specimen:344224267,observed_in,obs:344224267
 specimen:345057919,classified_as,inat:387835
@@ -9283,6 +9380,8 @@ specimen:421888019,classified_as,inat:48548
 specimen:421888019,observed_in,obs:421888019
 specimen:421975055,classified_as,inat:82231
 specimen:421975055,observed_in,obs:421975055
+specimen:4317595,classified_as,inat:133448
+specimen:4317595,observed_in,obs:4317595
 specimen:48021550,classified_as,inat:48548
 specimen:48021550,observed_in,obs:48021550
 specimen:48571043,classified_as,inat:55719
@@ -9293,8 +9392,12 @@ specimen:52701761,classified_as,inat:211012
 specimen:52701761,observed_in,obs:52701761
 specimen:5500667,classified_as,inat:293566
 specimen:5500667,observed_in,obs:5500667
+specimen:60687717,classified_as,inat:1445691
+specimen:60687717,observed_in,obs:60687717
 specimen:61461039,classified_as,inat:94966
 specimen:61461039,observed_in,obs:61461039
+specimen:61800767,classified_as,inat:876417
+specimen:61800767,observed_in,obs:61800767
 specimen:64705763,classified_as,inat:384912
 specimen:64705763,observed_in,obs:64705763
 specimen:66690275,classified_as,inat:395789
@@ -9309,6 +9412,12 @@ specimen:69129974,classified_as,inat:320914
 specimen:69129974,observed_in,obs:69129974
 specimen:72370855,classified_as,inat:51702
 specimen:72370855,observed_in,obs:72370855
+specimen:75731994,classified_as,inat:1238320
+specimen:75731994,observed_in,obs:75731994
+specimen:8266873,classified_as,inat:355798
+specimen:8266873,observed_in,obs:8266873
+specimen:8291310,classified_as,inat:688846
+specimen:8291310,observed_in,obs:8291310
 specimen:85468170,classified_as,inat:417954
 specimen:85468170,observed_in,obs:85468170
 specimen:8554749,classified_as,inat:360308
@@ -9327,6 +9436,8 @@ specimen:93815257,classified_as,inat:205065
 specimen:93815257,observed_in,obs:93815257
 specimen:94318027,classified_as,inat:633046
 specimen:94318027,observed_in,obs:94318027
+specimen:94552794,classified_as,inat:885877
+specimen:94552794,observed_in,obs:94552794
 specimen:94905246,classified_as,inat:357883
 specimen:94905246,observed_in,obs:94905246
 specimen:96104635,classified_as,inat:48484
@@ -9635,6 +9746,8 @@ trait:antenna_ratio,cites,evidence:atlas:tett03
 trait:antenna_ratio,cites,evidence:atlas:uwkaty03
 trait:antenodal,cites,evidence:atlas:dragon03
 trait:antenodal,cites,evidence:atlas:irri03
+trait:anterior,cites,evidence:atlas:beetle03
+trait:arcuate,cites,evidence:atlas:beetle03
 trait:aristate,cites,evidence:atlas:ant
 trait:aristate,cites,evidence:atlas:dip
 trait:aristate,cites,evidence:atlas:odo
@@ -9679,6 +9792,7 @@ trait:corium,cites,evidence:atlas:truewing03
 trait:cornicle,cites,evidence:atlas:abd
 trait:coxa,cites,evidence:atlas:lab
 trait:coxa,cites,evidence:atlas:thorax
+trait:crenate,cites,evidence:atlas:beetle03
 trait:crossvein,cites,evidence:atlas:lab
 trait:crossvein,cites,evidence:atlas:wing
 trait:cuneus,cites,evidence:atlas:mirid03
@@ -9686,6 +9800,7 @@ trait:cuneus,cites,evidence:atlas:truewing03
 trait:cuneus,cites,evidence:atlas:ucrmir03
 trait:dimorphism,cites,evidence:atlas:ear
 trait:dimorphism,cites,evidence:atlas:nc
+trait:dorsal,cites,evidence:atlas:beetle03
 trait:elbow,cites,evidence:atlas:ant
 trait:elbow,cites,evidence:atlas:ants
 trait:elytra,cites,evidence:atlas:hand
@@ -9695,6 +9810,7 @@ trait:elytra,cites,evidence:atlas:spot
 trait:elytral_shoulder,cites,evidence:atlas:beetle03
 trait:elytral_suture,cites,evidence:atlas:beetle03
 trait:emarginate,cites,evidence:atlas:beetle03
+trait:explanate,cites,evidence:atlas:beetle03
 trait:eye_gap,cites,evidence:atlas:drag
 trait:eye_gap,cites,evidence:atlas:gom03
 trait:eye_gap,cites,evidence:atlas:ileyes03
@@ -9712,6 +9828,7 @@ trait:forewing,cites,evidence:atlas:thorax
 trait:forewing,cites,evidence:atlas:wing
 trait:fovea,cites,evidence:atlas:beetle03
 trait:frons,cites,evidence:atlas:head
+trait:frontoclypeal_suture,cites,evidence:atlas:beetle03
 trait:fusiform,cites,evidence:atlas:clear03
 trait:fusiform,cites,evidence:atlas:sphinx03
 trait:gaster,cites,evidence:atlas:antgloss03
@@ -9721,6 +9838,7 @@ trait:gaster,cites,evidence:atlas:ants
 trait:haltere,cites,evidence:atlas:dip
 trait:haltere,cites,evidence:atlas:hym
 trait:haltere,cites,evidence:atlas:wing
+trait:hamate,cites,evidence:atlas:beetle03
 trait:hamuli,cites,evidence:atlas:hym
 trait:hamuli,cites,evidence:atlas:wing
 trait:head,cites,evidence:atlas:head
@@ -9733,6 +9851,9 @@ trait:hindwing,cites,evidence:atlas:dip
 trait:hindwing,cites,evidence:atlas:poly
 trait:hindwing,cites,evidence:atlas:wing
 trait:hypopygium,cites,evidence:atlas:antgloss03
+trait:imbricate,cites,evidence:atlas:beetle03
+trait:impunctate,cites,evidence:atlas:beetle03
+trait:interocular,cites,evidence:atlas:beetle03
 trait:interval,cites,evidence:atlas:beetle03
 trait:labium,cites,evidence:atlas:mouth
 trait:labrum,cites,evidence:atlas:mouth
@@ -9744,7 +9865,9 @@ trait:lapping,cites,evidence:atlas:hym
 trait:lapping,cites,evidence:atlas:mouth
 trait:larva,cites,evidence:atlas:hand
 trait:larva,cites,evidence:atlas:stage
+trait:lateral,cites,evidence:atlas:beetle03
 trait:leaf,cites,evidence:atlas:poly
+trait:longitudinal,cites,evidence:atlas:beetle03
 trait:mandible,cites,evidence:atlas:hand
 trait:mandible,cites,evidence:atlas:mouth
 trait:maxilla,cites,evidence:atlas:mouth
@@ -9798,6 +9921,7 @@ trait:plumose,cites,evidence:atlas:ant
 trait:plumose,cites,evidence:atlas:lab
 trait:pointed_abdomen,cites,evidence:atlas:beetle03
 trait:pointed_abdomen,cites,evidence:atlas:mord03
+trait:posterior,cites,evidence:atlas:beetle03
 trait:postpetiole,cites,evidence:atlas:antgloss03
 trait:postpetiole,cites,evidence:atlas:antkey03
 trait:postpetiole,cites,evidence:atlas:antparts03
@@ -9811,11 +9935,13 @@ trait:prothorax,cites,evidence:atlas:lab
 trait:prothorax,cites,evidence:atlas:thorax
 trait:pterostigma,cites,evidence:atlas:hym
 trait:pterostigma,cites,evidence:atlas:odo
+trait:punctate_striate,cites,evidence:atlas:beetle03
 trait:puncture,cites,evidence:atlas:beetle03
 trait:pupa,cites,evidence:atlas:stage
 trait:raptorial,cites,evidence:atlas:mantis
 trait:raptorial,cites,evidence:atlas:poly
 trait:raptorial,cites,evidence:atlas:spot
+trait:reflexed,cites,evidence:atlas:beetle03
 trait:reticulate,cites,evidence:atlas:antgloss03
 trait:reticulate_punctate,cites,evidence:atlas:antgloss03
 trait:rostrum,cites,evidence:atlas:mouth

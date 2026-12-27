@@ -1,0 +1,96 @@
+// Capture local QA only. Photographs retain the licences in ATTRIBUTIONS.json.
+import {chromium,expect} from '@playwright/test';
+import {preview} from 'vite';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const dir=process.argv[2];
+if(!dir)throw Error('Supply an empty evidence directory');
+mkdirSync(dir,{recursive:false});
+const server=await preview({preview:{host:'127.0.0.1',port:5317,strictPort:true}});
+const browser=await chromium.launch();
+const results=[],errors=[];
+try{
+  const page=await browser.newPage({viewport:{width:1280,height:900},locale:'zh-CN'});
+  page.setDefaultTimeout(8000);
+  page.on('pageerror',err=>errors.push(err.message));
+  const go=path=>page.goto('http://127.0.0.1:5317/Entomarium/#/'+path);
+  const at=s=>page.locator(s).first();
+  const click=s=>at(s).click();
+  const snap=async name=>{
+    await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
+    const path=name+'.png';
+    const bytes=await page.screenshot({path:dir+'/'+path,fullPage:true});
+    results.push({path,hash:new URL(page.url()).hash,sha256:createHash('sha256').update(bytes).digest('hex'),
+      photos:await page.evaluate(()=>[...document.images].map(i=>i.currentSrc.split('/').at(-1)).filter(Boolean)),
+      overflow:await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth))});
+    console.log(name,results.at(-1).hash);
+  };
+  await go('study?media=med%3A777984524');
+  await click('[data-lang="zh-CN"]');
+  await click('.study-key');
+  await at('.key-picker').selectOption('key.scales');
+  await click('[data-answer=yes]');
+  await expect(at('.key-supported')).toContainText('Lepidoptera');
+  await snap('01-key');
+  await go('morphology?media=med%3A777984524');
+  await click('.lens-pin');
+  await click('.wb-detail summary');
+  await expect(at('.wb-detail a')).toHaveAttribute('href',/^https:/);
+  await snap('02-evidence');
+  await go('ontogeny?taxon=inat:48484');
+  await click('[data-stage=larva]');
+  await at('.learn-head + p + .learn-head select').selectOption('life.harmonia.pupa');
+  await expect(page.locator('.cycle-view')).toHaveCount(2);
+  await snap('03-cycle');
+  await go('ecology?taxon=inat:207583');
+  await click('.region:enabled');
+  await expect(at('.region-detail')).toContainText('Miomantis caffra');
+  await snap('04-distribution');
+  await click('.eco-related');
+  await expect(at('.eco-study')).toContainText('Orthodera novaezealandiae');
+  await go('phylogeny');
+  await at('.evo-search input').fill('Holometabola');
+  await click('[data-branch=Holometabola]');
+  await expect(at('.evo-note h2')).toContainText('Holometabola');
+  await snap('05-phylogeny');
+  await click('.evo-links a[href*="practice"]');
+  await click('.session-start');
+  await expect(at('.learn-prompt')).toBeVisible();
+  await snap('06-practice');
+  await go('practice');
+  const media=await (await page.request.get('http://127.0.0.1:5317/Entomarium/data/media.json')).json();
+  await expect(at('.learn-choice')).toBeVisible();
+  const src=await at('.learn-view img').getAttribute('src');
+  const photo=media.find(m=>src.includes('med_'+m.source_photo_id+'.webp'));
+  await click('.learn-choice:not([data-choice="'+photo.order+'"])');
+  await expect(at('.learn-feedback h3')).toHaveAttribute('data-correct','false');
+  await snap('07-feedback');
+  await click('.learn-tabs a[href*="review"]');
+  await click('[data-choice="'+photo.order+'"]');
+  await expect(at('.learn-feedback h3')).toHaveAttribute('data-correct','true');
+  await go('progress');
+  const download=page.waitForEvent('download');
+  await click('[data-study=export]');
+  const file=await (await download).path();
+  page.on('dialog',d=>d.accept());
+  await click('[data-study=clear]');
+  await expect(at('[data-total=attempts]')).toHaveText('0 / 0');
+  const chooser=page.waitForEvent('filechooser');
+  await click('[data-study=import]');
+  await (await chooser).setFiles(file);
+  await expect(at('[data-total=attempts]')).toHaveText('1 / 2');
+  await page.reload();
+  await expect(at('[data-total=attempts]')).toHaveText('1 / 2');
+  await snap('08-restored');
+  await page.setViewportSize({width:390,height:844});
+  await go('ontogeny?observations=inat%3A292160');
+  await expect(page.locator('.cycle-view')).toHaveCount(2);
+  await snap('09-mobile');
+  expect(errors).toEqual([]);
+  expect(results.every(r=>r.overflow<=1)).toBeTruthy();
+}catch(e){errors.push(String(e));throw e;}
+finally{
+  writeFileSync(dir+'/walk.json',JSON.stringify({browser:browser.version(),results,errors},null,2));
+  await browser.close();await server.close();
+}

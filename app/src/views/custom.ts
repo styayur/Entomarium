@@ -1,7 +1,7 @@
 import { topology } from '../core/phylogeny';
 import { forms, stages } from '../core/cycles';
 import { getDataset, getMedia } from '../core/store';
-import { recordPractice } from '../core/learning';
+import { recordPractice, sessionJournal, saveJournal, type Journal } from '../core/learning';
 import { ancestry, buildSession, ranks, tr, type Settings, type Task } from '../core/session';
 import { verifiedData } from '../core/verified';
 import type { Bank } from './practice';
@@ -20,14 +20,6 @@ function button(label:string,click:()=>void,cls='btn') {
 }
 function link(label:string,href:string){
   const a=el('a',label);a.href=href;return a;
-}
-interface Log {saved:{name:string;settings:Settings}[]; history:{date:number;score:number;total:number;settings:Settings}[]}
-function log():Log{
-  try{
-    const data=JSON.parse(localStorage.getItem('ema.sessions')||'null');
-    if(Array.isArray(data?.saved)&&Array.isArray(data.history))return data;
-  }catch{ /* private browsing */ }
-  return {saved:[],history:[]};
 }
 export function customPractice(root:HTMLElement) {
   const ds=getDataset(), paths=ancestry(ds.taxonomy.nodes);
@@ -145,10 +137,17 @@ export function customPractice(root:HTMLElement) {
     count.value=String(c.count);unseen.checked=c.unseen;sync();
     form.scrollIntoView({block:'nearest'});
   }
-  const journal=log(),history=el('div','','session-history');
+  let journal:Journal={saved:[],history:[]};
+  let protectedJournal=false;
+  try { journal=sessionJournal(); }
+  catch { protectedJournal=true;status.textContent=tr('旧记录无法读取，已保护原件。','Previous sessions unavailable. Original records protected.'); }
+  const history=el('div','','session-history');
   function save(){
-    try{localStorage.setItem('ema.sessions',JSON.stringify(journal));}
-    catch{status.textContent=tr('存储不可用，本次记录暂存内存。','Storage unavailable. Session kept in memory.');}
+    if(protectedJournal){
+      status.textContent=tr('旧记录已保护，本次仅在内存中保存。','Original sessions protected. Current changes stay in memory.');
+      records();return;
+    }
+    if(!saveJournal(journal))status.textContent=tr('存储不可用，本次记录暂存内存。','Storage unavailable. Session kept in memory.');
     records();
   }
   function records(){

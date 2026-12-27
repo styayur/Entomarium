@@ -1,3 +1,4 @@
+import { records as stageRecords, stageLink } from './stageRecords';
 import { getDataset, getMedia } from '../core/store';
 import { t } from '../core/i18n';
 import type { LocalizedText } from '../core/types';
@@ -74,7 +75,38 @@ function distribution(root:HTMLElement,geo:Geography,rows:Observation[]){
     el('p',tr('仅展示允许公开的记录。采样不均，不能推断完整分布或活动高峰。','Only cleared records are shown. Uneven sampling cannot establish range or peak activity.'),'muted'));
   if(!rows.length)return;
   const unknown=rows.filter(x=>x.continent===null).length;
-  root.append(bars);
+  const atlas=el('div','','region-atlas');
+  const selection=el('div','','region-detail');
+  selection.setAttribute('aria-live','polite');
+  for(const [id,place] of Object.entries(geo.continents)){
+    const local=rows.filter(x=>x.continent===Number(id));
+    const button=el('button',label(place.name)+' · '+(local.length||'—'),'region');
+    button.dataset.region=id;
+    button.disabled=!local.length;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      for(const b of atlas.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      const taxa=new Map(getDataset().taxonomy.nodes.map(n=>[n.id,n.name]));
+      const species=new Map<string,Observation[]>();
+      for(const r of local){
+        const group=species.get(r.taxon_id)??[];
+        group.push(r);species.set(r.taxon_id,group);
+      }
+      const list=el('ul');
+      for(const [key,observations] of species){
+        const item=el('li');
+        const dates=Array.from(new Set(observations.flatMap(r=>r.month?[r.month]:[]))).sort((a,b)=>a-b);
+        item.append(link(taxa.get(key)!,path(key),'sci'),' · '+observations.length,
+          dates.length?tr(' · 月份 ',' · Months ')+dates.join(', '):'');
+        list.append(item);
+      }
+      selection.replaceChildren(el('h4',label(place.name)+' · '+tr('公开采样','Published samples')),list);
+    };
+    atlas.append(button);
+  }
+  root.append(el('p',tr('大洲方位示意。选择有记录的大洲查看物种。破折号表示没有公开样本，不能推断物种缺失。',
+    'Schematic by continent. Select a sampled region for species. A dash means no public sample. Absence cannot be inferred.'),'muted'),
+    atlas,selection,bars);
   if(unknown)root.append(el('p',tr('大洲未确定','Continent unknown')+' · '+unknown,'muted eco-unknown'));
   root.append(el('h4',tr('按记录月份','By observation month')),months);
   const d=el('details');d.append(el('summary',tr('观察者与记录许可','Observer credits and licences')));
@@ -126,6 +158,7 @@ function subject(root:HTMLElement,db:Ecology,geo:Geography,id:string){
   }
   left.append(el('p',tr('照片仅用于认识该物种，不能证明文中行为、地点或阶段。','The photo illustrates the species. Behaviour, locality and stage require separate evidence.'),'muted'));
   const records=geo.observations.filter(r=>r.taxon_id===id);
+  if(stageRecords().has(id))left.append(stageLink(id));
   distribution(left,geo,records);
   const lessons=db.supplement.records.filter(x=>x.taxon_id===id);
   for(const x of lessons){

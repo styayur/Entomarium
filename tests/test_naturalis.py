@@ -1,0 +1,70 @@
+import json
+from pathlib import Path
+import unittest
+
+from pipeline.exchange import load_tables, occurrences
+from pipeline.expansion import priority
+from pipeline.intake import ORDERS
+
+
+class Naturalis(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = load_tables(Path("app/public"))
+
+    def test_screened_occurrences(self):
+        geo = self.tables["geography"]
+        rows = occurrences(self.tables)["@graph"]
+        self.assertEqual(len(rows), len(geo["observations"]))
+        self.assertEqual({r["@id"] for r in rows}, {r["source"] for r in geo["observations"]})
+        for r in rows:
+            self.assertEqual(r["@id"], r["occurrenceID"])
+            self.assertFalse(set(r) - {"@id", "@type", "occurrenceID", "taxonID", "basisOfRecord",
+                                       "scientificName", "license", "recordedBy", "continent", "month",
+                                       "lifeStage", "sex"})
+        with self.assertRaises(ValueError):
+            occurrences({**self.tables, "geography": {**geo, "observations": geo["observations"] * 2}})
+
+    def test_rare_orders_first(self):
+        self.assertEqual(priority([{"order": "Diptera"}])[-1], next(k for k,v in ORDERS.items() if v=="Diptera"))
+
+    def test_collection_boundary(self):
+        admitted = json.loads(Path("data/intake/naturalis.json").read_bytes())
+        photos = {m["source_photo_id"]: m for m in self.tables["media"]}
+        public = {o["observation"] for o in self.tables["geography"]["observations"]}
+        matches = json.loads(Path("data/taxonomy/col-evidence-naturalis.json").read_bytes())
+        self.assertEqual(len(admitted), len(matches))
+        self.assertEqual(len({p["taxon"] for p in admitted}), len(admitted))
+        for row in admitted:
+            m = photos[str(row["photo"])]
+            self.assertFalse(m["adult_key"])
+            self.assertEqual(row["sha256"], m["integrity"]["sha256_original"])
+            self.assertNotIn(row["observation"], public)
+            self.assertEqual(row["observation"], int(m["source_record_id"]))
+            hit, = [x for x in matches if x["photo"] == row["photo"]]
+            self.assertTrue(hit["exact"])
+            self.assertEqual(hit["taxon"], row["taxon"])
+            self.assertEqual(hit["usage"]["canonicalName"], m["species"])
+            self.assertEqual(hit["classification"]["family"], m["family"])
+
+    def test_frozen_transfer(self):
+        frozen = json.loads(Path("data/review/transfer-v1.json").read_bytes())
+        bank = self.tables["practice"]["items"]
+        media = {m["media_id"]: m for m in self.tables["media"]}
+        excluded = {oid for q in bank if q["split"] == "train" for oid in q["observationIds"]}
+        excluded.update(media[mid]["source_record_id"] for q in self.tables["quizzes"] for mid in q["media_ids"])
+        for name in ("ecology", "taxonomy", "morphology"):
+            data = json.dumps(self.tables[name])
+            excluded.update(m["source_record_id"] for mid, m in media.items() if '"'+mid+'"' in data)
+        self.assertEqual(len(frozen), 5)
+        concepts = set()
+        for row in frozen:
+            q = row["item"]
+            self.assertIn(q, bank)
+            self.assertEqual(q["split"], "test")
+            self.assertNotIn(q["trait"], concepts)
+            concepts.add(q["trait"])
+            self.assertTrue(q["observationIds"])
+            self.assertTrue(excluded.isdisjoint(q["observationIds"]))
+            excluded.update(q["observationIds"])
+            self.assertEqual(media[q["mediaIds"][0]]["files"]["full_sha256"], row["sha256"])

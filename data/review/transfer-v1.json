@@ -1,0 +1,122 @@
+[
+  {
+    "item": {
+      "id": "learn:recognition:spot.777974676.forewing",
+      "mode": "recognition",
+      "mediaIds": [
+        "med:777974676"
+      ],
+      "observationIds": [
+        "421879191"
+      ],
+      "order": "Lepidoptera",
+      "trait": "forewing",
+      "split": "test",
+      "options": [
+        "Diptera",
+        "Neuroptera",
+        "Lepidoptera",
+        "Blattodea"
+      ],
+      "answer": "Lepidoptera",
+      "spot": "spot.777974676.forewing"
+    },
+    "sha256": "b202d8b971325bc907b457ec482c0ab7eab0a0256440818fc7ea96f9e98a659e"
+  },
+  {
+    "item": {
+      "id": "learn:recognition:spot.777946469.thorax",
+      "mode": "recognition",
+      "mediaIds": [
+        "med:777946469"
+      ],
+      "observationIds": [
+        "421864529"
+      ],
+      "order": "Hymenoptera",
+      "trait": "thorax",
+      "split": "test",
+      "options": [
+        "Orthoptera",
+        "Hymenoptera",
+        "Diptera",
+        "Hemiptera"
+      ],
+      "answer": "Hymenoptera",
+      "spot": "spot.777946469.thorax"
+    },
+    "sha256": "01729efa19a02474591351e57696bc6945f51f3ea0290fdf5482117ea9b0d0e1"
+  },
+  {
+    "item": {
+      "id": "learn:recognition:spot.777923245.membrane",
+      "mode": "recognition",
+      "mediaIds": [
+        "med:777923245"
+      ],
+      "observationIds": [
+        "421854731"
+      ],
+      "order": "Diptera",
+      "trait": "membrane",
+      "split": "test",
+      "options": [
+        "Blattodea",
+        "Dermaptera",
+        "Hymenoptera",
+        "Diptera"
+      ],
+      "answer": "Diptera",
+      "spot": "spot.777923245.membrane"
+    },
+    "sha256": "d8e0999db2cf7a3ee5523ac013509577e5dc316c7c366d213424b1ae506325e9"
+  },
+  {
+    "item": {
+      "id": "learn:recognition:spot.776012907.forceps",
+      "mode": "recognition",
+      "mediaIds": [
+        "med:776012907"
+      ],
+      "observationIds": [
+        "420930532"
+      ],
+      "order": "Dermaptera",
+      "trait": "forceps",
+      "split": "test",
+      "options": [
+        "Dermaptera",
+        "Hemiptera",
+        "Neuroptera",
+        "Mantodea"
+      ],
+      "answer": "Dermaptera",
+      "spot": "spot.776012907.forceps"
+    },
+    "sha256": "f5ba003e6bb2bc849872ec1cd2ecf27e0127a028333d8b7268eb82c963da9539"
+  },
+  {
+    "item": {
+      "id": "learn:recognition:spot.777865308.hemelytral_membrane",
+      "mode": "recognition",
+      "mediaIds": [
+        "med:777865308"
+      ],
+      "observationIds": [
+        "421824166"
+      ],
+      "order": "Hemiptera",
+      "trait": "hemelytral_membrane",
+      "split": "test",
+      "options": [
+        "Dermaptera",
+        "Coleoptera",
+        "Diptera",
+        "Hemiptera"
+      ],
+      "answer": "Hemiptera",
+      "spot": "spot.777865308.hemelytral_membrane"
+    },
+    "sha256": "3990d2d23beb624988ee677c7fceb7dd68340b50cebed76b60e82b70f875fdf9"
+  }
+]

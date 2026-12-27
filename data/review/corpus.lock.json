@@ -1,24 +1,25 @@
 {
-  "attributions": "b9924e62dec6915ba3ada859b32e18e493ff6a1b5fa095afdf28b8ff9684010d",
-  "original_evidence": "743ad46c57c140520a0f0a7b23e8b1daa827eccfc51aa942971dbcdd97e3baff",
+  "attributions": "fd1d243d98424a29ca995474034ea93994c1218cda9307f0d4668b5cac7f5501",
+  "original_evidence": "a36b883c860101d435276690663493146dc9c50c1379ae7d10c18d141ed585c6",
   "rights_register": "5b9d91e0a2c43f953903afb67f82f73fcaa664ad7f57ccd524d59d8fccf3de7c",
   "schema_version": 1,
   "sha256": {
-    "api/v1/graph.json": "580c9c1d314acd96e5db7edc24b46b8e514604c3123a5279db623a4e89463ce1",
-    "api/v1/index.json": "8cf077683a02933cf9a9e00dd8ed81577db71b82b62616a0eb031a10f1b8abc9",
-    "api/v1/licenses.json": "c629b10af2e28bd50b20b00b8a061cce55b4baf6a4abd7b5c734de821be93d52",
-    "api/v1/phylogeny.json": "93274524505ff9248854c5f0358ca871f178604db24ad904a347109bd999a374",
-    "data/atlas.json": "d11f90c878e6db6b2fb67d83657a13e5bd94a5308575879506ba820ee64bc460",
+    "api/v1/graph.json": "d15910fb61345811173d4f017fdf2cf37cacc4fcdfa5c255332c755437ecf04b",
+    "api/v1/index.json": "a18c4625c8d1f18bde95803334761e9b15f7e1473b697778f54d372d6e5e78ee",
+    "api/v1/licenses.json": "37c8d8582c1e3fe8da9563634255bbbda64ef37e4544f96fb86e9f3b34eb7729",
+    "api/v1/occurrences.jsonld": "fdd5bc4de01eb066e013786f55be2029586080f4cf8ac69b04fca4994f92237f",
+    "api/v1/phylogeny.json": "c25d344b5e1252f416362c566119c67d591c96ead69bb857864f11b6146d1fc8",
+    "data/atlas.json": "42f55a2068a738ae45e3d1438c3305e8ed693b92ca6cacd8613f36bb56a649a4",
     "data/ecology.json": "366feaf03c96b93a4bf9ba422a97b07488c429a2c18b23fc571ecd31c0c22734",
-    "data/geography.json": "0a22ec592349dfbf4c38088e68a0bd5ecee7c62a189c7e7df55ef97ada279238",
-    "data/manifest.json": "fc59f5f20469d4a1308f82df7bc034a22a85ee69b67427d3a14823ef7f602b35",
-    "data/media.json": "360eea1eb34a3358ddd1c28760f43022933334aac61c0a165a4b2416579a1ede",
+    "data/geography.json": "230ed5c8d268615be7fa2ee68dfa2d6cbde42c992e753dc66b32f7867cda9cf1",
+    "data/manifest.json": "88f70f2b09bde1431aa123b9dc4073f4c680964ef950788f9fd21f9e211eba36",
+    "data/media.json": "5475800510fdc1e3874e80f19e3fd09f9a6cb4e232256303d8c0cc6f8900e545",
     "data/morphology.json": "8bb108d5c11b27ade523b19c8c76148796ee11de31214d3056af8a99887712b4",
     "data/orders.json": "73396b25df5b769f8b3cbd9daee4b85575a14217f96667b7942b29ec7c203d65",
     "data/practice.json": "6a403feb99227774dfc34b70f49cc779ea741a669bd77dcedd39e563cce9b1f8",
     "data/quizzes.json": "005268e17a8287a74f0de9920c58c7700459f54f1cd1a1fef48176de447998bf",
-    "data/taxa.json": "26339a4d6e697130fec74b3c1c323349d78ea2f1e1816e0f41e17f6fa48b70b8",
-    "data/taxonomy.json": "2ba42d02da851420b6f69127910d89ef2d7edef44bad80f8c89b14354fecdf1f"
+    "data/taxa.json": "61e52ae8be4455e05eaf43b454a858e9498cda4213ffa65e50846cb0636fc3bb",
+    "data/taxonomy.json": "c07fd31248d0e8ad186681bdd8f2b87d47b15495186833378a0981f1162e1873"
   },
-  "version": "0.9.0"
+  "version": "0.10.0"
 }

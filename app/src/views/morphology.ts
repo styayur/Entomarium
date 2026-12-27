@@ -117,7 +117,7 @@ function glossary(openPhoto: (media: Media, trait: string) => void) {
   }
   function search() {
     const needle = input.value.toLowerCase().trim();
-    const matches = traits.filter(trait => [trait.id, ...Object.values(trait.name), ...trait.aliases]
+    const matches = traits.filter(trait => [trait.id, ...Object.values(trait.name), ...trait.aliases, ...Object.values(trait.definition)]
       .some(name => name.toLowerCase().includes(needle)));
     results.replaceChildren();
     results.scrollTop = 0;

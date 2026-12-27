@@ -41,6 +41,10 @@ export function renderCollection(root: HTMLElement) {
   for (const o of ds.orders) chips.appendChild(mkChip(orderLabel(o.name, o.zh), o.name));
   root.appendChild(chips);
 
+  const status=document.createElement('p');
+  status.className='muted';
+  status.setAttribute('role','status');
+  root.append(status);
   const grid = document.createElement('div'); grid.className = 'grid'; root.appendChild(grid);
 
   // Keep the complete, focusable result list without requesting every image
@@ -70,6 +74,8 @@ export function renderCollection(root: HTMLElement) {
     let list = query.trim() ? searchMedia(query, filterOrder || undefined) :
       filterOrder ? mediaByOrder(filterOrder) : ds.media;
     if (onlyFav) list = list.filter(m=>isFavorite(m.media_id));
+    status.textContent=list.length ? list.length+' '+t({'zh-CN':'张符合条件的图像',en:'matching photographs'}) :
+      t({'zh-CN':'没有匹配的照片。试试学名、异名，或清除筛选。',en:'No matching photographs. Try a scientific name, synonym or clear the filters.'});
     if (!more) {
       visible.disconnect();
       waiting.forEach(id=>clearTimeout(id));

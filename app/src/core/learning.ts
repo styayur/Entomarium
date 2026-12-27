@@ -34,7 +34,73 @@ interface Schedule {
   mediaIds: string[];
   observationIds: string[];
 }
-interface Backup { progress: Progress; favorites: string[]; learning: Schedule }
+interface Backup { progress: Progress; favorites: string[]; learning: Schedule; sessions?: Journal }
+type Settings = import('./session').Settings;
+export interface Journal {
+  saved:{name:string;settings:Settings}[];
+  history:{date:number;score:number;total:number;settings:Settings}[];
+}
+const SESSIONS = 'ema.sessions';
+
+function validateJournal(log: Journal) {
+  shape(log,['saved','history']);
+  check(Array.isArray(log.saved) && log.saved.length<=20 && Array.isArray(log.history) && log.history.length<=30);
+  function validate(c:Settings) {
+    const options = {
+      rank:['order','family','genus','species'],level:['basic','advanced'],review:['all','errors','weak'],
+      topic:['identify','taxonomy','morphology','ecology','stage','cycle','phylogeny','contrast','mixed'],
+      format:['any','sequence','choice','typed'],form:['','complete','incomplete','ametabolous'],
+      stage:['','egg','larva','pupa','adult','nymph','juvenile']
+    };
+    const legacy = ['stage','form','hypothesis','branch'].filter(k=>!Object.hasOwn(c,k));
+    shape(c,['taxa','unseen','count','hypothesis','branch',...Object.keys(options)].filter(k=>!legacy.includes(k)));
+    ids(c.taxa,5000);
+    check(c.taxa.every(x=>/^inat:[1-9]\d*$/.test(x)) && typeof c.unseen==='boolean');
+    whole(c.count,100);
+    check(c.count>0);
+    for(const [key,values] of Object.entries(options)){
+      if(!legacy.includes(key))check(values.includes(String(c[key as keyof Settings])) && typeof c[key as keyof Settings]==='string');
+    }
+    for(const key of ['hypothesis','branch'] as const)if(!legacy.includes(key)&&c[key]!=='')identifier(c[key]);
+  }
+  for(const row of log.saved){
+    shape(row,['name','settings']);
+    check(typeof row.name==='string' && row.name.trim() && row.name.length<=55);
+    validate(row.settings);
+  }
+  for(const row of log.history){
+    shape(row,['date','total','score','settings']);
+    whole(row.date,8.64e15);whole(row.total,100);whole(row.score,row.total);
+    validate(row.settings);
+  }
+}
+
+let unsavedJournal:Journal|undefined;
+let protectJournal=false;
+export function saveJournal(journal:Journal){
+  validateJournal(journal);
+  unsavedJournal=journal;
+  if(protectJournal)return false;
+  try{
+    localStorage.setItem(SESSIONS,JSON.stringify(journal));
+    unsavedJournal=undefined;
+    return true;
+  }catch{return false;}
+}
+
+export function sessionJournal():Journal{
+  if(unsavedJournal)return unsavedJournal;
+  let text:string|null;
+  try{ text=localStorage.getItem(SESSIONS); }
+  catch{
+    protectJournal=true;
+    return {saved:[],history:[]};
+  }
+  if(text===null)return {saved:[],history:[]};
+  const data=parse(text);
+  validateJournal(data);
+  return data;
+}
 
 const PROGRESS = 'ema.progress', FAVORITES = 'ema.favorites', LEARNING = 'ema.learning';
 export const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
@@ -173,7 +239,7 @@ function write(next: Backup, keys: string[]) {
   const prior = new Map<string, string | null>();
   try {
     for (const key of keys) {
-      const value = key === LEARNING ? next.learning : key === FAVORITES ? next.favorites : next.progress;
+      const value = key === SESSIONS ? next.sessions : key === LEARNING ? next.learning : key === FAVORITES ? next.favorites : next.progress;
       const serialized = JSON.stringify(value);
       const old = localStorage.getItem(key);
       if (serialized === old) continue;
@@ -200,8 +266,9 @@ function save(...keys: string[]) {
 }
 
 function replace(next: Backup) {
-  write(next, [PROGRESS, FAVORITES, LEARNING]);
-  state = next;
+  write(next, next.sessions ? [PROGRESS, FAVORITES, LEARNING, SESSIONS] : [PROGRESS, FAVORITES, LEARNING]);
+  if(next.sessions){unsavedJournal=undefined;protectJournal=false;}
+  state = {progress:next.progress, favorites:next.favorites, learning:next.learning};
   pendingTransfer = undefined;
   status = 'saved';
 }
@@ -228,6 +295,8 @@ export function initializeLearning(
   media: Pick<Media, 'media_id' | 'source_record_id' | 'files'>[] = [],
   quizzes: Pick<QuizItem, 'quiz_id' | 'media_ids'>[] = [],
 ) {
+  unsavedJournal=undefined;
+  protectJournal=false;
   observationOf.clear();
   imagesOf.clear();
   visiblePaths.clear();
@@ -261,14 +330,21 @@ export function initializeLearning(
   save(LEARNING);
 }
 
-export function exportLearning(): string { return JSON.stringify(state); }
+export function exportLearning(): string {
+  const sessions=sessionJournal();
+  const text=JSON.stringify(protectJournal && !unsavedJournal ? state : {...state,sessions});
+  check(new TextEncoder().encode(text).length<=MAX_BACKUP_BYTES);
+  return text;
+}
 
 function backup(text: string): Backup {
   const candidate = parse(text);
   const current = candidate && Object.hasOwn(candidate, 'learning');
-  shape(candidate, current ? ['progress', 'favorites', 'learning'] : ['progress', 'favorites']);
+  const journal=current && Object.hasOwn(candidate,'sessions');
+  shape(candidate, journal ? ['progress','favorites','learning','sessions'] : current ? ['progress', 'favorites', 'learning'] : ['progress', 'favorites']);
   const data = candidate as unknown as Backup;
   if (!current) data.learning = emptySchedule();
+  if (journal) validateJournal(data.sessions!);
   validateProgress(data.progress);
   validateFavorites(data.favorites);
   validateSchedule(data.learning, data.progress);
@@ -290,8 +366,7 @@ export function isUnseen(item:PracticeRef){
 }
 
 export function clearLearning() {
-  try { localStorage.removeItem('ema.sessions'); } catch { /* storage unavailable */ }
-  replace({ progress: emptyProgress(), favorites: [], learning: emptySchedule() });
+  replace({ progress: emptyProgress(), favorites: [], learning: emptySchedule(), sessions:{saved:[],history:[]} });
 }
 
 // Keep the old reset button's semantics. Only the explicit clear-all operation
@@ -463,6 +538,20 @@ export function learningSummary(now = Date.now()) {
   };
 }
 
+// Count distinct tasks per concept so repetitions cannot establish transfer.
+export function conceptEvidence(){
+  const topics=new Map<string,{tasks:number;solved:number;errors:Set<string>}>();
+  for(const [id,card] of Object.entries(state.learning.cards)){
+    if(!card.trait)continue;
+    const topic=topics.get(card.trait)??{tasks:0,solved:0,errors:new Set<string>()};
+    topic.tasks++;
+    if(state.progress.quizAnswers[id].correct)topic.solved++;
+    else topic.errors.add(card.mode);
+    topics.set(card.trait,topic);
+  }
+  return topics;
+}
+
 const miss = (c?: Count) => c?.answered ? (c.answered - c.correct) / c.answered : 0;
 
 export function pickPractice<T extends PracticeRef>(items: T[], kind: PracticeKind, avoidId?: string): T | undefined {
@@ -508,10 +597,14 @@ export function pickPractice<T extends PracticeRef>(items: T[], kind: PracticeKi
 
   // Every training item retains a chance. Errors in a confusable group have
   // more influence than general order errors. See the progress page for weights.
+  const topics=conceptEvidence();
   const weights = pool.map(v => {
+    const topic=topics.get(v.trait);
+    const extension=topic && !l.cards[v.id] && unseen(v) ?
+      (topic.errors.size ? 3 : topic.tasks>=2 && ['reasoning','blind','differential'].includes(v.mode) ? 2 : 0) : 0;
     const card = l.cards[v.id];
     const priority = !card ? 0 : !card.run ? 4 : dueAt(v.id, card) <= now ? 2 : 0;
-    return 1 + Number(unseen(v)) + priority + 2 * miss(p.byOrder[v.order]) +
+    return 1 + extension + Number(unseen(v)) + priority + 2 * miss(p.byOrder[v.order]) +
       3 * miss(summary.byTrait[v.trait]) + 5 * miss(summary.byGroup[v.group ?? '']);
   });
   let draw = Math.random() * weights.reduce((sum, value) => sum + value, 0);

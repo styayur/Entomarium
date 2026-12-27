@@ -2,7 +2,7 @@ import '../styles/progress.css';
 import { getDataset } from '../core/store';
 import { getMode, orderLabel, t } from '../core/i18n';
 import {
-  MAX_BACKUP_BYTES, REVIEW_DAYS, clearLearning, exportLearning, getProgress, importLearning,
+  MAX_BACKUP_BYTES, REVIEW_DAYS, conceptEvidence, clearLearning, exportLearning, getProgress, importLearning,
   learningSummary, previewImport, type Count,
 } from '../core/learning';
 
@@ -149,11 +149,28 @@ export function renderProgress(root: HTMLElement) {
   draw();
   page.append(breakdown);
 
+  const weak=[...conceptEvidence()].filter(([,topic])=>topic.errors.size)
+    .sort(([,a],[,b])=>a.solved/a.tasks-b.solved/b.tasks);
+  if(weak.length){
+    const focus=el('section','','study-results');
+    focus.append(el('h2',label('待复核的知识点','Concepts to revisit')),
+      el('p',label('按不同题目的末次作答统计。复习同一题不会增加题数。','Latest response per distinct task. Repeating a task never adds another item.'),'muted'));
+    const list=el('ul');
+    for(const [trait,topic] of weak){
+      const row=el('li');
+      const term=el('a',terms.get(trait)??trait);
+      if(terms.has(trait))term.href='#/morphology?trait='+encodeURIComponent(trait);
+      row.append(term,' · '+topic.solved+' / '+topic.tasks+' · '+
+        [...topic.errors].map(mode=>modes.get(mode)??mode).join(' / '));
+      list.append(row);
+    }
+    focus.append(list);page.append(focus);
+  }
   const how = el('details', '', 'study-method');
   const intervals = REVIEW_DAYS.join(' / ');
   how.append(el('summary', label('如何安排下一题', 'How the next exercise is chosen')),
-    el('p', label('练习题随机抽取，每题起始权重为 1。未见图加 1，上次答错加 4，答对后到期加 2。再加该目、特征和易混组错误率分别乘以 2、3 和 5。错误率按 0 到 1 计算。',
-      'Training uses a weighted draw. Start at 1, add 1 for unseen photos and add 4 for a miss or 2 for a scheduled review. Add the error fractions for order, trait and group multiplied by 2, 3 and 5 respectively.')),
+    el('p', label('练习题随机抽取，每题起始权重为 1。未见图加 1，上次答错加 4，答对后到期加 2。再加该目、特征和易混组错误率分别乘以 2、3 和 5。同一知识点有错题时，未做过的新图题加 3。已答对至少两道不同题且无待纠正错误时，新图推理、比较或盲检索加 2。',
+      'Training uses a weighted draw. Start at 1, add 1 for unseen photos and add 4 for a miss or 2 for a scheduled review. Add the error fractions for order, trait and group multiplied by 2, 3 and 5 respectively. For a new task with unseen photos, add 3 if the concept has unresolved errors, or 2 for reasoning, comparison or blind keys after success on at least two distinct tasks with no current errors.')),
     el('p', label('错题立即进入回顾。连续答对同一题后，间隔依次为 ' + intervals + ' 天，之后保持 30 天。再次答错会重新开始。可选时会避开上一题和同一观察记录。',
       'Misses enter review immediately. Successive correct answers schedule the same item after ' + intervals + ' days, then every 30 days. A miss resets the interval. When possible, the previous item and observation are skipped.')),
     el('p', label('新图验证仅用预留题，排除本机已显示的照片及同一观察记录中的其他照片。旧存档只能从已答题和收藏恢复已见记录，无法追溯此前所有浏览。清除或更换设备也会影响判定。',
@@ -162,8 +179,8 @@ export function renderProgress(root: HTMLElement) {
 
   const data = el('section', '', 'study-backup');
   data.append(el('h2', label('本地备份', 'Local backup')),
-    el('p', label('包含答题、回顾时间、已见记录和 ' + summary.favorites + ' 张收藏。导入会替换本机记录。文件只在此浏览器读取。',
-      'Includes answers, review dates, seen records and ' + summary.favorites + ' favorites. Import replaces local records. The file is read only in this browser.'), 'muted'));
+    el('p', label('包含练习配置、最近练习、答题、回顾时间、已见记录和 ' + summary.favorites + ' 张收藏。导入会替换本机记录。文件只在此浏览器读取。',
+      'Includes presets, recent sessions, answers, review dates, seen records and ' + summary.favorites + ' favorites. Import replaces local records. The file is read only in this browser.'), 'muted'));
   const toolbar = el('div', '', 'study-tools');
   const notice = el('p', '', 'study-notice');
   notice.tabIndex = -1;
@@ -187,7 +204,10 @@ export function renderProgress(root: HTMLElement) {
   }
   action(label('导出 JSON', 'Export JSON'), 'export').onclick = () => {
     const a = el('a');
-    a.href = URL.createObjectURL(new Blob([exportLearning()], { type: 'application/json' }));
+    let backup:string;
+    try { backup=exportLearning(); }
+    catch { message(label('备份超出限制或无法读取练习记录，未导出。','Backup too large or session records unreadable. Export cancelled.'));return; }
+    a.href = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
     a.download = 'entomarium-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
@@ -212,8 +232,8 @@ export function renderProgress(root: HTMLElement) {
       const text = await selected.text();
       const preview = previewImport(text);
       if (!page.isConnected) return;
-      if (!window.confirm(label('用备份中的 ' + preview.answered + ' 次答题和 ' + preview.favorites + ' 张收藏替换本机记录？',
-        'Replace local records with ' + preview.answered + ' attempts and ' + preview.favorites + ' favorites from this backup?'))) return;
+      if (!window.confirm(label('用备份中的 ' + preview.answered + ' 次答题和 ' + preview.favorites + ' 张收藏替换本机记录？若备份含练习配置和历史，也将同时替换。',
+        'Replace local records with ' + preview.answered + ' attempts and ' + preview.favorites + ' favorites from this backup? Included presets and session history will also replace local ones.'))) return;
       try { importLearning(text); }
       catch { message(failed); return; }
       refreshed(label('已恢复进度和收藏。', 'Progress and favorites restored.'));

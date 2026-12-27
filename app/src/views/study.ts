@@ -4,6 +4,7 @@ import { getDataset, getMedia } from '../core/store';
 import { verifiedData } from '../core/verified';
 import type { Media, TaxonomyNode } from '../core/types';
 import type { Bank } from './practice';
+import { stageLink, records } from './stageRecords';
 import type { Ecology } from './ecology';
 import { renderMorphology } from './morphology';
 import { renderNetwork, type Graph } from './network';
@@ -127,6 +128,7 @@ export function renderStudy(root:HTMLElement){
     if(m.species){
       verifiedData<Ecology>('ecology').then(db=>{
         field(account,m,db);
+        if(records().has(m.taxon_id))nature.append(stageLink(m.taxon_id));
         if(db.ontogeny.cycles.some(c=>c.taxon_id===m.taxon_id))nature.append(
           link(tr('生命周期','Life history')+' →','#/ontogeny?taxon='+enc(m.taxon_id)+'&stage='+(m.life_stage||'')));
       }).catch(unavailable(account));
