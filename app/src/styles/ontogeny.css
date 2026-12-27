@@ -9,4 +9,8 @@
 .cycle-view:only-child{display:flow-root}
 .cycle-view:only-child>div:first-of-type{float:left;width:54%;margin:0 2rem 1rem 0}
 .cycle-view summary{color:var(--accent);cursor:pointer}
+.cycle-evidence h2{font:1.3rem var(--font-serif)}
+.cycle-evidence ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.8rem}
+.cycle-evidence li+li::before{content:'→';margin-inline-end:.8rem}
+.cycle-evidence a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.cycle-view:only-child>div:first-of-type{float:none;width:100%}.cycle-path{gap:.15rem}.cycle-path button.btn{padding:.6rem .45rem}}

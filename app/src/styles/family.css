@@ -8,5 +8,5 @@
 .family-outcome:not(:empty) {border-block:1px solid var(--line);padding:1.25rem 0;margin:1rem 0}
 .family-outcome a,.family-outcome strong {font:italic 1.75rem Georgia,serif}
 .wb-tree {display:inline-block;margin-top:8px}
-.key-family {margin:4px 0 16px}
+.key-family {display:inline-flex;align-items:center;min-height:44px;margin:8px 0 12px}
 @media(max-width:700px){.family-choice:not([hidden]){grid-template-columns:minmax(0,1fr)}}

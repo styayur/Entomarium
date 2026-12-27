@@ -18,7 +18,7 @@ test('family couplets bind inspected media, preserve unknowns and stop at order'
     await expect(page.locator('.family-choice')).toBeHidden();
     const outcome=page.locator('.family-outcome');
     await expect(outcome.locator('a')).toContainText(key[arm].family);
-    await expect(outcome).toContainText('Moderate confidence');
+    await expect(outcome).toContainText('Other families remain possible');
     await outcome.locator('button').click();
   }
   for(const b of await page.locator('.family-actions button').all()) {

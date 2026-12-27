@@ -1,10 +1,45 @@
 {
   "status": "BLOCKED",
-  "base": "ceebd580b13b396742fae366a9c69842ca84b0d9",
   "branch": "road/naturalis",
+  "base": "ceebd580b13b396742fae366a9c69842ca84b0d9",
   "pr": "https://github.com/styayur/Entomarium/pull/23",
+  "currentCommit": "4da547c0fd002ca4c259c650a22a168d6dcaddcc",
+  "updated": "2026-12-27T15:56:20+00:00",
+  "stage": "Expansion / Diagnosis / Metamorphosis / Biogeography / Cognition · development",
   "internalVersion": "0.10.0",
-  "datasetManifestSHA256": "d7c001ac38dfdd289c5f9d7f322c91876ce8e7539d8fd277f8422c29a0196283",
+  "datasetManifestSHA256": "e09465d9accde6e34399a50003413545d87dfad288eda96825ab874639c35e6b",
+  "counts": {
+    "ecology_species": 80,
+    "ecology_facts": 178,
+    "relationships": 8,
+    "habitats": 9,
+    "field_items": 27,
+    "field_modes": 4,
+    "field_records": 27,
+    "ecology_sources": 95,
+    "life_cycles": 9,
+    "stage_views": 22,
+    "published_observations": 333,
+    "orders": 25,
+    "species": 861,
+    "species_taxa": 861,
+    "families": 230,
+    "genera": 698,
+    "practice_items": 449,
+    "practice_modes": 5,
+    "family_keys": 8,
+    "nodes": 1825,
+    "synonyms": 1044,
+    "traits": 374,
+    "hotspots": 275,
+    "annotated_media": 188,
+    "media": 1360,
+    "quizzes": 243,
+    "quizzes_train": 174,
+    "quizzes_test": 69,
+    "confusable_groups": 12,
+    "media_in_quizzes": 231
+  },
   "gates": {
     "json_schema": "pass",
     "license_compliance": "pass",
@@ -32,124 +67,108 @@
     "teaching_claims": "pass",
     "knowledge_graph": "pass"
   },
-  "licenses": {
-    "cc0": 182,
-    "cc-by": 675
-  },
-  "counts": {
-    "ecology_species": 80,
-    "ecology_facts": 178,
-    "relationships": 8,
-    "habitats": 9,
-    "field_items": 27,
-    "field_modes": 4,
-    "field_records": 27,
-    "ecology_sources": 95,
-    "life_cycles": 9,
-    "stage_views": 22,
-    "published_observations": 314,
-    "orders": 25,
-    "species": 358,
-    "species_taxa": 358,
-    "families": 134,
-    "genera": 314,
-    "practice_items": 449,
-    "practice_modes": 5,
-    "family_keys": 8,
-    "nodes": 842,
-    "synonyms": 1044,
-    "traits": 159,
-    "hotspots": 275,
-    "annotated_media": 188,
-    "media": 857,
-    "quizzes": 243,
-    "quizzes_train": 174,
-    "quizzes_test": 69,
-    "confusable_groups": 12,
-    "media_in_quizzes": 231
-  },
-  "observations": 684,
-  "stageRecords": {
-    "photos": 360,
-    "observations": 286,
-    "species": 214,
-    "multipleStages": 17,
-    "lifeHistories": 9
-  },
   "targets": {
     "species": 1000,
     "media": 3000,
     "traits": 350
   },
-  "dataAudit": {
-    "checks_total": 71,
-    "checks_passed": 71,
-    "overall": "PASS"
+  "eligibleCounts": {
+    "species": 806,
+    "media": 1360,
+    "traits": 374
   },
-  "e2e": {
-    "startTime": "2026-12-27T14:30:07.389Z",
-    "duration": 78286.37,
-    "expected": 174,
-    "skipped": 0,
-    "unexpected": 0,
-    "flaky": 0
-  },
-  "screenshots": 9,
-  "python": 126,
-  "unit": 33,
-  "externalExpertReview": false,
-  "independentSubjectsTracked": 0,
-  "security": "open GHSA-rr9w-vmjp-9cg9",
-  "release": {
-    "merged": false,
-    "tag": false,
-    "latest": false,
-    "deployed": false,
-    "anonymousAssetVerification": false,
-    "productionRetest": false
-  },
-  "remaining": [
-    "review outstanding source annotation changes",
-    "expand vetted coverage and geographic evidence",
-    "complete independent scientific review and hardening",
-    "resolve dependency finding",
-    "full RC and production verification"
-  ],
   "shortfall": {
-    "species": 642,
-    "media": 2143,
-    "traits": 191
+    "species": 194,
+    "media": 1640,
+    "traits": 0
   },
-  "accessibility": {
-    "tool": "axe-core 4.10.3",
-    "scenarios": 9,
-    "initialTargets": 12,
-    "finalViolations": 0,
-    "manualReview": [
-      "color-contrast",
-      "link-in-text-block"
-    ]
+  "observations": 1187,
+  "licenses": {
+    "cc0": 255,
+    "cc-by": 1105
   },
-  "liveReview": {
-    "taxa": 390,
-    "photos": 857,
-    "observations": 684,
-    "differences": 8,
-    "fields": [
-      "sex",
-      "stage"
-    ]
+  "stageRecords": {
+    "observations": 758,
+    "species": 681,
+    "multipleStages": 17,
+    "stages": {
+      "pupa": 4,
+      "larva": 17,
+      "adult": 679,
+      "egg": 9,
+      "nymph": 45,
+      "subimago": 3,
+      "teneral": 1
+    }
   },
-  "frozenBytes": {
-    "cached": 774,
-    "refetched": 83,
-    "matched": 857
+  "individualSeries": 0,
+  "alignment": {
+    "aligned": 806,
+    "review": 55
   },
-  "discovery3": {
-    "queries": 25,
-    "staged": 23,
-    "held": 15,
-    "awaitingFullImage": 8,
-    "admitted": 0
-  }
+  "coverageGaps": {
+    "views_unreviewed": 855,
+    "missing_confusion_evidence": 131,
+    "no_public_continent": 650,
+    "documented_stage_missing": 4,
+    "no_habitat": 834,
+    "no_ecology": 781,
+    "single_observation": 612,
+    "check_name": 55,
+    "no_hotspot": 579,
+    "single_view_label": 6
+  },
+  "dataAudit": "science-4.json",
+  "releaseScaleMet": false,
+  "release": false,
+  "benchmark": {
+    "path": "data/review/identification-v1.json",
+    "sha256": "e1eb4f8a32ad0db1e2393b84a9e432534889f95c5cfafdd52698206491c8aa8a",
+    "freeze": "d078796",
+    "baseline": "a33d82c",
+    "cases": 20,
+    "controls": 4,
+    "scored": false,
+    "limitation": "No explicit adult confirmation in frozen observations. Do not infer it from metadata."
+  },
+  "sourceDrift": {
+    "changes": 8,
+    "scope": "sex/stage",
+    "reviewed": "rescreen.json"
+  },
+  "security": {
+    "advisory": "GHSA-rr9w-vmjp-9cg9",
+    "branch": "Pillow removed",
+    "production": "open #18"
+  },
+  "releaseGates": {
+    "G1": "below scale",
+    "G2": "benchmark frozen, independent evaluation pending",
+    "G3": "development checks only",
+    "G4": "branch checks only",
+    "G5": "desktop browser automation only",
+    "G6": "local verification only",
+    "G7": "no approvals, merge, tag or deployment"
+  },
+  "externalExpertReview": false,
+  "prReviews": 0,
+  "production": "v0.9.0",
+  "draft": true,
+  "excluded": [
+    "generated illustrations as specimens",
+    "duplicate observations as species",
+    "automatic acceptance of aliases",
+    "stage inference from taxonomy",
+    "unreviewed location projection",
+    "unvalidated probability labels",
+    "expert self-certification"
+  ],
+  "remaining": [
+    "admit rights-cleared independent observations",
+    "verify more stages, viewpoints, taxon conflicts and citations",
+    "resolve expert and code review",
+    "freeze RC and validate all gates before publishing"
+  ],
+  "lastGreenCI": 52132153411,
+  "lastGreenCodeQL": 52132153328
 }

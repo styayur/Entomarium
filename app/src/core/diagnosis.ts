@@ -1,12 +1,16 @@
 import type { Atlas, MorphologyPayload, TeachingClaim } from './types';
 
-export const matrixVersion = '1.0.0';
+export const matrixVersion = '1.1.0';
 export type Evidence = 'observed'|'literature'|'variable'|'unknown'|'inapplicable'|'disputed';
 type Pair = [string,string];
 interface Character { name:Pair; values:Record<string,Pair>; exclusive?:boolean }
 // Separate axes whenever two states might describe the same wing.
 export const characters:Record<string,Character> = {
   stage:{name:['虫态','Stage'], values:{adult:['成虫','Adult'],immature:['未成虫','Immature'],unknown:['未确定','Unconfirmed']}},
+  prolegs:{name:['幼虫腹部','Larval abdomen'],values:{present:['可见肉质腹足','Fleshy abdominal prolegs visible']}},
+  thoracicLegs:{name:['幼虫胸部','Larval thorax'],values:{absent:['胸部完整可见，无分节胸足','Entire thorax visible, no jointed thoracic legs']}},
+  immatureHabit:{name:['幼体观察','Immature observation'],values:{
+    aquatic:['水生稚虫','Aquatic nymph'],predator:['幼虫捕食','Predatory larva']}},
   wing:{name:['前翅构造','Forewing structure'],exclusive:true,values:{
     covers:['硬鞘沿直缝闭合','Rigid covers meeting at a straight seam'],
     half:['基半部硬化、端部膜质','Hardened base and membranous tip'],
@@ -34,6 +38,14 @@ export const characters:Record<string,Character> = {
 // Representative adults only. Multiple or variable states cannot eliminate.
 // The third column binds each state to a reviewed claim in morphology.json.
 type Row = [string,string,string,'variable'?];
+// These clues can point to reading material only. No exhaustive immature key.
+const immatureRows:Row[] = [
+  ['Lepidoptera','prolegs:present','prolegs'],
+  ['Diptera','thoracicLegs:absent','development'],
+  ['Odonata','immatureHabit:aquatic','development'],
+  ['Neuroptera','immatureHabit:predator','feeding'],
+];
+export const immatureAxes=new Set(immatureRows.map(r=>r[1].split(':')[0]));
 const rows:Row[] = [
   ['Lepidoptera','surface:scales','scales'],['Lepidoptera','pairs:two','scales'],
   ['Lepidoptera','mouth:coil','proboscis','variable'],
@@ -57,19 +69,20 @@ const rows:Row[] = [
 ];
 
 export interface Cell {axis:string;value:string;evidence:Evidence;claim:TeachingClaim}
-export interface Form {order:string;trait:string;cells:Cell[]}
+export interface Form {order:string;trait:string;cells:Cell[];immature:Cell[]}
 export function buildMatrix(atlas:Atlas, morphology:MorphologyPayload):Form[] {
   const claims=new Map(morphology.claims.map(c=>[c.id,c]));
   return atlas.key.map(key=>{
-    const cells=rows.filter(r=>r[0]===key.order).map(([order,input,suffix,status]):Cell=>{
+    const bind=(data:Row[])=>data.filter(r=>r[0]===key.order).map(([order,input,suffix,status]):Cell=>{
       const [axis,value]=input.split(':');
       const claim=claims.get('claim.order.'+order.toLowerCase()+'.'+suffix);
       if(!claim || claim.order!==order || claim.status!=='source_checked' || !claim.sources.length
           || !characters[axis]?.values[value])throw Error('Unbound character '+input);
       return {axis,value,claim,evidence:status??'literature'};
     });
+    const cells=bind(rows);
     if(!cells.length)throw Error('No cited form for '+key.order);
-    return {order:key.order,trait:key.trait_id,cells};
+    return {order:key.order,trait:key.trait_id,cells,immature:bind(immatureRows)};
   });
 }
 
@@ -89,7 +102,7 @@ export function diagnose(forms:Form[], trail:Judgment[]) {
     const matches:Cell[]=[],conflicts:Cell[]=[];
     const unresolved:string[]=[];
     if(applicable)for(const [axis,value] of facts){
-      if(axis==='stage')continue;
+      if(axis==='stage'||immatureAxes.has(axis))continue;
       const cells=form.cells.filter(c=>c.axis===axis&&['literature','observed','variable'].includes(c.evidence));
       const hit=cells.find(c=>c.value===value);
       if(hit)matches.push(hit);
@@ -108,6 +121,8 @@ export function diagnose(forms:Form[], trail:Judgment[]) {
     const cells=retained.flatMap(c=>c.cells.filter(f=>f.axis===axis&&f.evidence==='literature'));
     return {axis,known:cells.length,states:new Set(cells.map(c=>c.value)).size};
   }).filter(c=>c.known>0).sort((a,b)=>b.states-a.states||b.known-a.known);
-  return {applicable,invalid,tentative,supported,retained,candidates,next:applicable?coverage[0]:undefined};
+  const reading=stage==='immature'&&!invalid?forms.flatMap(form=>
+    form.immature.filter(c=>facts.get(c.axis)===c.value)):[];
+  return {applicable,invalid,tentative,supported,retained,candidates,reading,next:applicable?coverage[0]:undefined};
 }
 

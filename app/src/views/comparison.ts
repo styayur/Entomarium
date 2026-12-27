@@ -6,6 +6,7 @@ import { createImageViewer } from '../components/imageView';
 import { openModal } from '../core/ui';
 import { s, orderLabel, getMode } from '../core/i18n';
 import { assetUrl } from '../components/imageView';
+import { credit } from './morphology';
 
 export function renderComparison(root: HTMLElement) {
   const ds = getDataset();
@@ -14,8 +15,20 @@ export function renderComparison(root: HTMLElement) {
   head.innerHTML = `<h2 class="section-title">${s('navComparison')}</h2>
     <p class="lede">易混淆组合：用真实可观察特征解释差异。Confusable sets explained by real, observable features.</p>`;
   root.appendChild(head);
+  const selected=new URLSearchParams(location.hash.split('?')[1]).get('pair');
+  if(selected){
+    const back=document.createElement('a');
+    back.href='#/comparison';
+    back.textContent=getMode()==='en'?'All comparisons':'全部对照';
+    head.append(back);
+    if(!ds.morphology.pairs.some(p=>p.id===selected)){
+      head.append(getMode()==='en'?' · Unknown pair':' · 未收录该组对照');
+      return;
+    }
+  }
 
   for (const pair of ds.morphology.pairs) {
+    if(selected&&pair.id!==selected)continue;
     const note = ds.morphology.comparison_notes[pair.id];
     const medias = ds.media.filter((m) => m.pair === pair.id);
     if (!medias.length && !note) continue;
@@ -35,8 +48,14 @@ export function renderComparison(root: HTMLElement) {
       if (ms.length) {
         ms.slice(0, 2).forEach((m) => {
           const thumb = document.createElement('button'); thumb.className = 'pair-thumb';
-          thumb.innerHTML = `<img loading="lazy" src="${assetUrl(m.files.thumb_webp)}" alt="${m.species}">`;
-          thumb.addEventListener('click', () => openModal(createImageViewer(m, { showFull: true }), { title: m.species, wide: true }));
+          const img=document.createElement('img');
+          img.loading='lazy';img.src=assetUrl(m.files.thumb_webp);img.alt=m.species||m.order;
+          thumb.append(img);
+          thumb.addEventListener('click', () => {
+            const panel=document.createElement('div');
+            panel.append(createImageViewer(m,{showFull:true}),credit(m));
+            openModal(panel,{title:m.species||m.order,wide:true});
+          });
           col.appendChild(thumb);
         });
       } else {
@@ -62,7 +81,9 @@ export function renderComparison(root: HTMLElement) {
       body.textContent = getMode() === 'en' ? note.en : note.zh;
       card.appendChild(body);
       const basis = document.createElement('p'); basis.className = 'pair-basis';
-      basis.innerHTML = `<span class="micro">鉴别依据 basis</span> ${note.basis}`;
+      const label=document.createElement('span');label.className='micro';
+      label.textContent=getMode()==='en'?'Basis':'鉴别依据';
+      basis.append(label,' ',note.basis);
       card.append(basis,citation(c=>c.kind==='comparison' && c.group===pair.id));
     }
 

@@ -18,7 +18,12 @@ test('multi-access evidence, conflicts and stage stop are reversible',async({pag
   await field('stage').selectOption('immature');
   await expect(panel.locator('.matrix-output details')).toHaveCount(0);
   await expect(panel.locator('.matrix-output a')).toHaveAttribute('href',/^#\/ontogeny/);
+  await expect(field('wing')).toBeHidden();
+  await field('prolegs').selectOption('present');
+  await expect(panel.locator('.matrix-reading')).toContainText('Lepidoptera');
+  await expect(panel.locator('.matrix-reading a').first()).toHaveAttribute('href',/^https:/);
   await field('stage').selectOption('adult');
+  await expect(panel.locator('.matrix-reading')).toHaveCount(0);
   await field('wing').selectOption('?');
   await expect(panel.locator('.matrix-output details')).toHaveCount(0);
   await panel.locator('.matrix-history button').last().click();
@@ -32,6 +37,11 @@ test('multi-access evidence, conflicts and stage stop are reversible',async({pag
   await panel.locator('.diagnosis-context select').first().selectOption('97391');
   await expect(panel.locator('.matrix-context-results a').last()).toHaveAttribute('href',/continent=97391/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await supported.locator('summary').click();
+  await supported.locator('[href$="pair=beetle_vs_bug"]').click();
+  await expect(page.locator('.pair-card')).toHaveCount(1);
+  await expect(page.locator('.pair-card a[href^="#/morphology"]')).toHaveAttribute('href',/&with=/);
+  await expect(page.locator('.pair-basis')).toBeVisible();
 });
 
 test('evidence tasks cite the mark and persist after a reload',async({page})=>{

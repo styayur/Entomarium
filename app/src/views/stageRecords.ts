@@ -1,6 +1,7 @@
 import { getDataset } from '../core/store';
 import { tr } from '../core/session';
-import { stages, type Cycle } from '../core/cycles';
+import { stages, forms, type Development } from '../core/cycles';
+import { t } from '../core/i18n';
 import { createImageViewer } from '../components/imageView';
 import { credit } from './morphology';
 import type { Media } from '../core/types';
@@ -28,9 +29,11 @@ export function stageLink(id=''){
   return link;
 }
 
-export function stageRecords(page:HTMLElement, id:string, cycles:Cycle[]){
+export function stageRecords(page:HTMLElement, id:string, {cycles,sources}:Development){
   const data=records();
   const labels=stages();
+  labels.teneral=tr('初羽化','Teneral');
+  labels.subimago=tr('亚成虫','Subimago');
   const species=[...data].map(([key,map])=>({key,rows:[...map.values()]}))
     .sort((a,b)=>a.rows[0][0].species.localeCompare(b.rows[0][0].species));
   const link=(href:string,text:string)=>{
@@ -62,13 +65,35 @@ export function stageRecords(page:HTMLElement, id:string, cycles:Cycle[]){
   nav.append(link('#/tree?taxon='+taxon,tr('分类','Taxonomy')),
     link('#/ecology?taxon='+taxon,tr('生态与分布','Ecology & distribution')),
     link('#/phylogeny?branch='+order+'&A='+order,tr('演化位置','Phylogeny')));
-  if(cycles.some(c=>c.taxon_id===key))nav.append(link('#/ontogeny?taxon='+taxon,tr('本种生活史','Life history for this species')));
+  const cycle=cycles.find(c=>c.taxon_id===key);
+  if(cycle)nav.append(link('#/ontogeny?taxon='+taxon,tr('本种生活史','Life history for this species')));
   const intro=document.createElement('p');
   intro.textContent=tr('每项是一条独立观察。同一记录的多图共用虫态和性别注释，未逐图确认。不要据此推断连续发育或雌雄差异。',
     'Each entry is an independent record. Stage and sex apply to the observation as a whole. These views cannot establish development of one individual or sexual dimorphism.');
   const panes=document.createElement('div');
   panes.className='cycle-plate';
-  page.append(nav,intro,panes);
+  page.append(nav,intro);
+  if(cycle){
+    const sequence=document.createElement('section');
+    sequence.className='cycle-evidence';
+    const title=document.createElement('h2');
+    title.textContent=tr('文献顺序与馆藏记录数','Published sequence and record counts')+' · '+forms()[cycle.metamorphosis];
+    const steps=document.createElement('ol');
+    for(const stage of cycle.stages){
+      const count=rows.filter(([m])=>m.life_stage===stage).length;
+      const step=document.createElement('li');
+      step.append(link('#/ontogeny?taxon='+taxon+'&stage='+stage,labels[stage]),' · ',
+        count?String(count):tr('未收录','No record'));
+      steps.append(step);
+    }
+    sequence.append(title,steps,t(cycle.limit));
+    page.append(sequence);
+  }
+  page.append(panes);
+  const selection:HTMLSelectElement[]=[];
+  const warning=document.createElement('p');
+  warning.setAttribute('role','status');
+  page.append(warning);
   function addPane(initial:number){
     const pane=document.createElement('section');
     pane.className='cycle-view';
@@ -79,6 +104,7 @@ export function stageRecords(page:HTMLElement, id:string, cycles:Cycle[]){
       choose.add(new Option([String(i+1),labels[m.life_stage!]||m.life_stage,sex].join(' · ')));
     }
     choose.selectedIndex=initial;
+    selection.push(choose);
     const frame=document.createElement('div');
     function show(i:number){
       const views=rows[choose.selectedIndex], m=views[i];
@@ -87,6 +113,15 @@ export function stageRecords(page:HTMLElement, id:string, cycles:Cycle[]){
       frame.replaceChildren(viewer,credit(m),
         link(m.annotation_source!,tr('来源','Source')+' #'+m.source_record_id),' · ',
         link('#/study?media='+encodeURIComponent(m.media_id),tr('标本工作台','Study specimen')));
+      const note=cycle?.notes.find(n=>n.stage===m.life_stage);
+      if(note){
+        const text=document.createElement('p');
+        text.textContent=tr('文献记载','Published account')+' · '+t(note.summary)+' ';
+        for(const key of note.sources)text.append(link(sources[key].url,sources[key].title),' ');
+        frame.append(text);
+      }
+      warning.textContent=selection.length===2&&selection[0].selectedIndex===selection[1].selectedIndex?
+        tr('两栏是同一观察，只计一次。','Both panes show one observation. Count it once.'):'';
       if(views.length>1){
         const next=document.createElement('button');
         next.className='btn';

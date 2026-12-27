@@ -21,7 +21,7 @@ export function renderOntogeny(root:HTMLElement){
   verifiedData<Ecology>('ecology').then(db=>{
     const {cycles,sources}=db.ontogeny;
     const params=new URLSearchParams(location.hash.split('?')[1]);
-    if(params.has('observations'))return stageRecords(page,params.get('observations')||'',cycles);
+    if(params.has('observations'))return stageRecords(page,params.get('observations')||'',db.ontogeny);
     const cycle=cycles.find(r=>r.taxon_id===params.get('taxon'))??cycles[0];
     const labels=stages();
     const current=params.get('stage')||'';

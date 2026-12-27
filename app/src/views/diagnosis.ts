@@ -1,4 +1,4 @@
-import { buildMatrix, characters, diagnose, type Judgment, matrixVersion } from '../core/diagnosis';
+import { buildMatrix, characters, diagnose, immatureAxes, type Judgment, matrixVersion } from '../core/diagnosis';
 import { orderLabel, t } from '../core/i18n';
 import { getDataset } from '../core/store';
 import { verifiedData } from '../core/verified';
@@ -88,28 +88,51 @@ export function matrixPanel(specimen?:Media){
     select.add(new Option(tr('未记录','Unrecorded'),''));
     for(const [value,text] of Object.entries(character.values))select.add(new Option(tr(...text),value));
     if(axis!=='stage')select.add(new Option(hidden,'?'));
-    select.onchange=()=>choose(axis,select.value);
+    select.onchange=()=>{
+      choose(axis,select.value);
+      if(axis==='stage'){
+        // Switching to fewer fields can leave the focused control under the sticky header.
+        requestAnimationFrame(()=>{
+          const bottom=document.querySelector('.topbar')?.getBoundingClientRect().bottom??0;
+          if(select.isConnected&&select.getBoundingClientRect().top<bottom+12)
+            select.scrollIntoView({block:'start',behavior:'instant'});
+        });
+      }
+    };
     selects.set(axis,select);label.append(select);fields.append(label);
   }
   function render(){
-    for(const [key,select] of selects)select.value=trail.find(item=>item.axis===key)?.value??'';
+    const immature=trail.find(item=>item.axis==='stage')?.value==='immature';
+    for(const [key,select] of selects){
+      select.value=trail.find(item=>item.axis===key)?.value??'';
+      select.closest('label')!.hidden=key!=='stage'&&immatureAxes.has(key)!==immature;
+    }
     const result=diagnose(forms,trail);
     history.replaceChildren();output.replaceChildren();
     for(const item of trail){
       const c=characters[item.axis];
       const b=action(tr(...c.name)+' · '+(item.value==='?'?hidden:tr(...c.values[item.value]))+' ×',()=>{
-        choose(item.axis,'');selects.get(item.axis)?.focus();
+        choose(item.axis,'');focusAxis(item.axis);
       });
       history.append(b);
     }
     if(edits.length)history.append(action(tr('撤销上一步','Undo last'),()=>{
       const edit=edits.pop()!;
       trail.splice(0,trail.length,...edit.before);
-      render();selects.get(edit.axis)?.focus();
+      render();focusAxis(edit.axis);
     }));
     if(!result.applicable){
       status.textContent=tr('无法可靠鉴定。请先确认虫态，未成虫或不确定时暂停成虫推理。','Cannot identify reliably. Confirm the stage. Adult comparisons stop for immature or uncertain stages.');
       output.append(link(tr('比较虫态','Compare stages'),'#/ontogeny?observations='+encodeURIComponent(specimen?.taxon_id??'')));
+      if(immature){
+        output.append(el('p',tr('仅显示未成虫资料。以下线索可能见于多个目，不据此排除或判定分类群。',
+          'Immature references only. These clues may occur in several orders and cannot exclude or determine a taxon.')));
+        for(const {claim} of result.reading){
+          const item=el('p',name(claim.order!)+' · '+t(claim.scope)+' ','matrix-reading');
+          for(const ref of claim.sources)item.append(link(ref.title,ref.url),' ');
+          output.append(item);
+        }
+      }
       return;
     }
     status.textContent=(result.tentative?tr('暂定目级候选','Tentative order')+' · '+name(result.tentative):
@@ -143,10 +166,24 @@ export function matrixPanel(specimen?:Media){
         (mark?'&media='+encodeURIComponent(mark.media_id):'')));
       if(!conflict&&ds.taxonomy.families.some(f=>f.order===candidate.order))
         box.append(' · ',link(tr('比较代表科','Compare families'),'#/family?order='+candidate.order));
+      if(!conflict&&result.supported.includes(candidate)){
+        const pairs=ds.morphology.pairs.filter(p=>[p.left.order,p.right.order].includes(candidate.order));
+        for(const pair of pairs){
+          const other=pair.left.order===candidate.order?pair.right.order:pair.left.order;
+          const entry=el('p',tr('易混对照','Look-alikes')+' · ');
+          entry.append(link(tr(pair.zh,pair.en),'#/comparison?pair='+encodeURIComponent(pair.id)));
+          if(!forms.some(f=>f.order===other))entry.append(tr('（检索表范围外）',' (outside key)'));
+          box.append(entry);
+        }
+      }
       output.append(box);
     }
     const unknown=result.retained.filter(c=>!c.matches.length);
     if(unknown.length)output.append(el('p',tr('证据不足，保留','Retained without evidence')+' · '+unknown.map(c=>name(c.order)).join(' / '),'muted'));
+  }
+  function focusAxis(axis:string){
+    const field=selects.get(axis)!;
+    (field.closest('label')!.hidden?selects.get('stage')!:field).focus();
   }
   panel.append(el('p',tr('按任意顺序记录。只选能确认的状态，文献特征与本次观察分开。','Enter confirmed states in any order. Literature describes reference forms, separate from your observations.')+' · v'+matrixVersion),
     fields,history,status,output,context(),

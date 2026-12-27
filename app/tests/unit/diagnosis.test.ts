@@ -6,6 +6,18 @@ const forms=buildMatrix(source('atlas'),source('morphology'));
 const fact=(axis:string,value:string):Judgment=>({axis,value,evidence:'observed'});
 const adult=fact('stage','adult');
 
+it('connects larval structures only to scoped literature and never eliminates adult forms',()=>{
+  const clue=fact('prolegs','present');
+  const result=diagnose(forms,[fact('stage','immature'),clue,fact('wing','half')]);
+  expect(result.reading.map(c=>c.claim.order)).toEqual(['Lepidoptera']);
+  expect(result.retained).toHaveLength(12);
+  expect(result.supported).toHaveLength(0);
+  expect(result.tentative).toBeNull();
+  for(const trail of [[clue],[adult,clue],[fact('stage','immature'),{...clue,evidence:'unknown' as const}]]){
+    expect(diagnose(forms,trail).reading).toEqual([]);
+  }
+});
+
 it('binds reviewed statements, distinguishes representative forms and preserves unknowns',()=>{
   expect(forms.length).toBe(12);
   const wing=fact('wing','covers');

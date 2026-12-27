@@ -2,8 +2,9 @@
 .matrix-panel summary { cursor:pointer; padding:.45rem 0; font-weight:600; }
 .matrix-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.7rem 1rem; }
 .matrix-fields label { display:grid; gap:.3rem; min-width:0; }
+.matrix-fields label[hidden] { display:none; }
 .matrix-fields select { width:100%; min-width:0; min-height:44px; font:inherit; color:inherit; background:transparent; border:1px solid currentColor; padding:.25rem; }
-.matrix-fields select:focus { scroll-margin-block:8rem; }
+.matrix-fields select,.matrix-history button { scroll-margin-block:9rem; }
 .matrix-panel a { text-decoration:underline; text-underline-offset:.15em; overflow-wrap:anywhere; }
 .matrix-history, .matrix-context-results { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:.75rem; }
 .matrix-panel .chip { white-space:normal; text-align:start; min-height:42px; }
