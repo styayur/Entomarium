@@ -2,6 +2,7 @@
 
 | Scope | Reproduction | Blocking failure |
 |---|---|---|
+| Graph and exchange | python -I -S -B scripts/verify-open.py and python -m pipeline.contributions audit | stale graph, credits, stale or missing projections, unreviewed corpus change |
 | Frozen input | python -m pipeline.build and git diff | changed outputs, licence conflict, missing evidence, any failed gate |
 | Committed public corpus | python scripts/verify-release.py and python scripts/acceptance.py | invalid bytes, counts, credits, split, provenance or schema |
 | Negative tests | python -m unittest discover -s tests | unsupported ranks, duplicated answers, orphan hotspots, changed pixels or claims accepted |

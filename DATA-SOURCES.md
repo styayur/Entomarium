@@ -3,7 +3,7 @@
 ## Primary release source
 - **iNaturalist** — research-grade observations, filtered to photo-level CC0 / CC-BY, with per-photo
   license re-verification, SHA256 integrity, perceptual-hash dedup and full ranked lineage.
-  Release build: 2026-12-26T17:53:59+00:00 · v0.5.0.
+  Release build: 2026-12-26T17:53:59+00:00 · v0.6.0.
 
 ## Taxonomic names
 

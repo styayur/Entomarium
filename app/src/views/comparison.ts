@@ -1,3 +1,4 @@
+import { citation } from '../components/citation';
 import type { QuizItem, Media } from '../core/types';
 import { getDataset, quizzesByMode } from '../core/store';
 import { renderQuizCard } from '../components/quizCard';
@@ -62,7 +63,7 @@ export function renderComparison(root: HTMLElement) {
       card.appendChild(body);
       const basis = document.createElement('p'); basis.className = 'pair-basis';
       basis.innerHTML = `<span class="micro">鉴别依据 basis</span> ${note.basis}`;
-      card.appendChild(basis);
+      card.append(basis,citation(c=>c.kind==='comparison' && c.group===pair.id));
     }
 
     // inline 2-option drill

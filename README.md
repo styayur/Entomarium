@@ -1,9 +1,13 @@
-# Entomarium · Ecology 生态
+# Entomarium · Entomogenesis
 
-**v0.5.0 Ecology** The current publication state and the reproducible
+**v0.6.0 Entomogenesis** The current publication state and the reproducible
 baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
 [licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).
+
+Open [Specimen study](https://styayur.github.io/Entomarium/#/study) to keep one photograph in view while following its classification, marks, evidence, licence and related exercises. Compare another photograph or investigate the field account. Start with the [versioned public API](https://styayur.github.io/Entomarium/api/v1/index.json), the [data dictionary and offline examples](docs/OPEN-DATA.zh-CN.md) or the [review workflow](docs/CONTRIBUTIONS.zh-CN.md).
+
+The current collection covers 24 orders, 120 families, 276 genera and 315 photographed species. Its 773 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Reviewed accounts cover 80 species.
 
 Explore **Ecology** to filter by habitat or recorded continent. Read the source and life stage for each account before trying a field exercise. The [review](docs/audit/ecology-v0.5.zh-CN.md) distinguishes published claims from the [observation sample](docs/audit/geography-v0.5.zh-CN.md).
 
@@ -24,15 +28,15 @@ when present, refer to the source observation.
 > licence-clean specimen & observation photographs** — no generative-AI animals,
 > no fabricated data. · 一款基于**真实、许可合规**的标本/观察照片构建的开放昆虫分类学习游戏。
 
-**Entomarium** · Source **AGPL-3.0** · Structured data **CC0** · Original
-content **CC BY 4.0** · Third-party photographs retain their own licences.
+**Entomarium** · Source **AGPL-3.0** · Own structured data **CC0** · Original
+content **CC BY 4.0** · Third-party records and photographs retain their own licences.
 
 ---
 
 ## What it is
 
 Entomarium is a static, offline-capable web game for learning how entomologists
-actually tell insects apart. Five modes:
+actually tell insects apart. The original collection modes include the following.
 
 | Mode | 中文 | What you do |
 |------|------|-------------|
@@ -50,8 +54,8 @@ Bilingual **zh-CN / en**, plus a combined mode. Light/dark. Responsive. Installa
 Every image carries: unique ID, source record + original URL, creator, **per-photo**
 licence (name + version + URL), attribution, retrieval time, SHA256 (original *and*
 derived), dimensions, a processing log, the linked taxon, and a review status.
-Scientific names are reconciled against the iNaturalist ranked lineage; Chinese
-common names are flagged **community-unverified** because they are. Nothing that
+Scientific names are reconciled against the iNaturalist ranked lineage; community names
+remain unverified. The tree separately cites documented Chinese usage by source and region. Nothing that
 could not be licensed for redistribution is shipped, and the build **refuses to
 produce a release** that fails any gate.
 

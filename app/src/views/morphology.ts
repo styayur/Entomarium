@@ -1,3 +1,4 @@
+import { citation } from '../components/citation';
 import { adultKeyApplicable } from '../core/key';
 import type { AtlasTrait, Hotspot, Media } from '../core/types';
 import { getDataset, getMedia, getTaxon } from '../core/store';
@@ -143,8 +144,12 @@ function orderNotes(order: string) {
   if (!diag) return el('div');
   notes.append(el('p', 'muted', text('教学概述。部分特征在照片中不可见。', 'Teaching overview. Some traits may be hidden in the photo.')));
   const list = el('ul', 'feat-list');
-  diag.features_zh.forEach((zh, i) => list.append(el('li', '', text(zh, diag.features_en[i]))));
-  notes.append(list, el('p', 'caveat', text(diag.caveat_zh, diag.caveat_en)));
+  diag.features_zh.forEach((zh, i) => {
+    const li=el('li','',text(zh,diag.features_en[i]));
+    li.append(citation(c=>c.kind==='order_feature' && c.order===order && c.index===i));
+    list.append(li);
+  });
+  notes.append(list, el('p', 'caveat', text(diag.caveat_zh, diag.caveat_en)),citation(c=>c.kind==='order_caveat' && c.order===order));
   return notes;
 }
 
@@ -161,19 +166,19 @@ function legend() {
   for (const [name, traits] of Object.entries(getDataset().morphology.trait_groups)) {
     const group = el('section', 'trait-group');
     group.append(el('h4', '', text(groups[name] || name, name)));
-    for (const tr of Object.values(traits)) {
+    for (const [key,tr] of Object.entries(traits)) {
       const grade = grades[tr.grade] || (tr.grade.startsWith('defining-supporting')
         ? text('强鉴别', 'Strong support') : text('定义性', 'Defining'));
       const row = el('div', 'trait-row');
       row.append(el('span', 'wb-grade', grade), el('b', '', text(tr.zh, tr.en)), el('span', 'trait-note', text(tr.note_zh, tr.note_en)));
-      group.append(row);
+      group.append(row,citation(c=>c.kind==='trait' && c.key===key && c.bucket===name));
     }
     details.append(group);
   }
   return details;
 }
 
-function specimenInfo(media: Media) {
+function specimenInfo(media: Media, study: boolean) {
   const labels: Record<string, string> = {
     adult: '成虫', larva: '幼虫', nymph: '若虫', pupa: '蛹', egg: '卵', juvenile: '幼体', immature: '未成熟',
     male: '雄', female: '雌', unknown: '未知', teneral: '初羽化', subimago: '亚成虫',
@@ -204,15 +209,15 @@ function specimenInfo(media: Media) {
     eco.href='#/ecology?taxon='+encodeURIComponent(media.taxon_id)+'&media='+encodeURIComponent(media.media_id);
     info.append(' · ',eco);
   }
-  if(media.adult_key && media.review?.approved_for?.includes('quiz') && getDataset().atlas.hotspots.some(h=>h.media_id===media.media_id)){
-    const learn = el('a','wb-tree',text('用此图练习','Practise with this photo')+' →');
-    learn.href='#/practice?media='+encodeURIComponent(media.media_id);
+  if(!study){
+    const learn = el('a','wb-study',text('标本工作台','Study this specimen')+' →');
+    learn.href='#/study?media='+encodeURIComponent(media.media_id);
     info.append(' · ',learn);
   }
   return info;
 }
 
-export function renderMorphology(root: HTMLElement) {
+export function renderMorphology(root: HTMLElement, onStudy?: (m:Media)=>void) {
   const ds = getDataset();
   const params = new URLSearchParams(location.hash.split('?')[1]);
   const traits = new Map(ds.atlas.traits.map(tr => [tr.id, tr]));
@@ -267,7 +272,7 @@ export function renderMorphology(root: HTMLElement) {
     terms.focus({ preventScroll: true });
     lookup.open();
   });
-  top.append(el('h2', 'section-title', s('navMorphology')), terms, compare);
+  top.append(el('h2', 'section-title', onStudy ? text('标本工作台','Specimen study') : s('navMorphology')), terms, compare);
   bench.append(top, panes, legend(), lookup.dialog);
   function notice(zh: string, en: string) {
     const note = el('p', 'wb-notice', text(zh, en));
@@ -281,6 +286,7 @@ export function renderMorphology(root: HTMLElement) {
   const other = getMedia(params.get('with') || '');
   let secondary = other ? makePane('B', other, params.get('withTrait') || '') : undefined;
   ready = true;
+  onStudy?.(primary.current());
   setComparison();
   if (initialTrait && !example && traits.has(initialTrait)) lookup.open(initialTrait);
 
@@ -298,7 +304,8 @@ export function renderMorphology(root: HTMLElement) {
       q.set('with', secondary.current().media_id);
       if (secondary.trait()) q.set('withTrait', secondary.trait());
     }
-    history.replaceState(history.state, '', '#/morphology?' + q);
+    if(onStudy)onStudy(primary.current());
+    history.replaceState(history.state, '', (onStudy?'#/study?':'#/morphology?') + q);
     bench.querySelectorAll('.wb-notice').forEach(note => note.remove());
   }
 
@@ -396,7 +403,7 @@ export function renderMorphology(root: HTMLElement) {
         photo.append(strip, el('p', 'wb-album-note', caption));
       }
       photo.append(footer);
-      notes.replaceChildren(specimenInfo(m), choices, detail, orderNotes(m.order), key);
+      notes.replaceChildren(specimenInfo(m,!!onStudy), choices, detail, orderNotes(m.order), key);
       const index = spots.findIndex(h => h.trait_id === traitId);
       if (index >= 0) viewer.focusMark(index);
       else if (traitId) notice('此图没有对应的标注。', 'No mark for that term on this photo.');

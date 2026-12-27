@@ -65,7 +65,25 @@ try {
       return {...window.metrics,heap:performance.memory?.usedJSHeapSize,offlineBytes};
     });
     if (!run) await page.screenshot({path:file+'.png'});
-    report.samples.push({...initial,ready,search,...final});
+    const started=await page.evaluate(()=>performance.now());
+    let batches=0;
+    const more=page.locator('.grid-end button');
+    while(await more.count()){
+      await more.click();
+      if(++batches>100)throw Error('collection did not finish');
+    }
+    const last=page.locator('.tile img').last();
+    await last.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('.tile:last-of-type img')?.getAttribute('src') ||
+      Array.from(document.querySelectorAll('.tile img')).at(-1)?.getAttribute('src'));
+    await last.evaluate(img=>img.decode());
+    const browse=await page.evaluate(start=>({
+      elapsed:performance.now()-start,tiles:document.querySelectorAll('.tile').length,
+      loaded:document.querySelectorAll('.tile img[src]').length,heap:performance.memory?.usedJSHeapSize,
+    }),started);
+    if(!browse.tiles||browse.tiles!==await page.evaluate(async()=>(
+        await (await fetch('./data/manifest.json')).json()).counts.media))throw Error('Incomplete catalogue');
+    report.samples.push({...initial,ready,search,...final,browse:{...browse,batches}});
     await page.context().close();
   }
   console.log(report);

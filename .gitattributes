@@ -1,5 +1,6 @@
 # Text released and checksummed across Windows and Linux must be LF-stable.
 app/public/data/*.json text eol=lf
+app/public/api/v1/* text eol=lf
 data/**/*.json text eol=lf
 data/intake/*.jsonl text eol=lf
 data/taxonomy/*.jsonl text eol=lf

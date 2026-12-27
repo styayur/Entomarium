@@ -304,9 +304,16 @@ def main() -> int:
         "order_diag": ORDER_DIAG,
         "key_source": "atlas.json",
         "comparison_notes": COMPARISON_NOTES,
-        "verification": "curated-consensus (textbook-level; NOT expert-per-specimen reviewed)",
+        "verification": "source-checked teaching summaries (no specimen determination)",
         "reference_works": REFERENCE_WORKS,
     }
+
+    from pipeline.claims import bind_claims
+    from pipeline.exchange import write_exchange
+    morphology['claims'] = bind_claims(morphology, atlas)
+    for key, obj in [('atlas',atlas), ('morphology',morphology)]:
+        jsonschema.validate(obj, json.loads((config.DATA/'schemas'/(key+'.schema.json')).read_bytes()))
+    gate_status['teaching_claims'] = 'pass'
 
     # write release files
     def dump(path: Path, obj):
@@ -333,7 +340,12 @@ def main() -> int:
     dump(APP_DATA / "geography.json",geography)
     files = ["ecology","geography","practice","taxonomy","taxa", "media", "quizzes", "morphology", "orders", "atlas"]
     checksums = {name+".json": sha256_file(APP_DATA / (name+".json")) for name in files}
+    api = write_exchange(APP_DATA.parent, config.VERSION)
+    graph = json.loads((APP_DATA.parent / api['path'] / 'graph.json').read_bytes())
+    jsonschema.validate(graph, json.loads((config.DATA/'schemas/graph.schema.json').read_bytes()))
+    gate_status['knowledge_graph'] = 'pass'
     manifest = {
+        "api": api,
         "version": config.VERSION, "generated_at": max(geography["evidence"]["checked"],max(max(m["license"]["verified_at"], m["fetched_at"]) for m in media)),
         "counts": {**ecology["counts"], "published_observations":geography["counts"]["published"],
                    "orders": len(orders_covered), "species": species_covered,

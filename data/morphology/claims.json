@@ -1,0 +1,2713 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "abd": {
+      "title": "NC State · ENT 425 · Abdomen",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/abdomen/",
+      "section": "Cerci, ovipositor and sting",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "ad3351788165cbdb8f7d4565f7fcb2bcbea2f20ef752bfa071585c2134611d90"
+    },
+    "adult06": {
+      "title": "Missouri Department of Conservation · Antlion Adults",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/antlion-adults",
+      "section": "Description and similar species",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "21eaeb504c48a81582c6e698c284f9fd0bff94831aa80686996a1b3112e4cdb6"
+    },
+    "alate06": {
+      "title": "University of Maryland Extension · Ants and Termites · How to Tell the Difference",
+      "url": "https://extension.umd.edu/resource/ants-and-termites-how-tell-difference",
+      "section": "Comparison of ants and termites",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "8962a82e4dee1bc8daf6a1df918745da1ce9bc78bb8a67ea541ed49fa6c123d7"
+    },
+    "ant": {
+      "title": "NC State · ENT 425 · Antennae",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/head/antennae/",
+      "section": "Types of Antennae",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "2317512a6df2c817814f8eca5b65f7d27e741033fb296ed1dd2f7484e1bd924a"
+    },
+    "antparts03": {
+      "title": "Arizona State University · Ant Anatomy",
+      "url": "https://askabiologist.asu.edu/explore/ant-anatomy",
+      "section": "Worker body and antennae",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "883c928724a82c85af5250925ad2c1878f3c09e5f314e69e228794c9dd26e696"
+    },
+    "ants": {
+      "title": "Australian Museum · Ants, identification",
+      "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-ants-look-like/",
+      "section": "Body, antennae and castes",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "ad4f44c13e6ebe030257dab3cb10fd68a752c0bb699e10109f1c17fde4a90cea"
+    },
+    "asil03": {
+      "title": "NC State University · ENT 425 · Family Asilidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-asilidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "7a63f256df5faf1026c9734f0d150afac8cf7a79e738b4d055bc869664fa62ea"
+    },
+    "bee06": {
+      "title": "NDSU Extension · Insects That Look Like Bees",
+      "url": "https://www.ndsu.edu/agriculture/extension/publications/insects-look-bees",
+      "section": "Flies, hover flies and bee flies",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "a584dbd9a6ae1e831a22575607d3e1923b511317fca1820a37eabc152300ca1a"
+    },
+    "beefly06": {
+      "title": "NC State · ENT 425 · Family Bombyliidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-bombyliidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "68f948c186ce7c1faaf1f8f2a39363900c41536ce6e1ed4a86b8d07993730d09"
+    },
+    "blad06": {
+      "title": "NC State · ENT 425 · Order Blattodea",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-blattodea/",
+      "section": "Cockroach body and antennae only",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "093ba841be5aaeb8e00cac7a97813bb388769a4c75248a262ab1e30de35bc0b7"
+    },
+    "cic06": {
+      "title": "UW–Madison · Cicada Basics",
+      "url": "https://cicadas.wisc.edu/cicada-basics/",
+      "section": "Adult body and wing characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "67b31081a609af61261998c1638ba2a06dd0f0ce7933aa35103f102f5f61ffd5"
+    },
+    "click06": {
+      "title": "NC State · ENT 425 · Family Elateridae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-elateridae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "e6155244823c668a2e576089d3ed054ee8bd8fafef60743a091346d517767410"
+    },
+    "col06": {
+      "title": "NC State · ENT 425 · Order Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "990033dd77ad6d293e9926810292ff839de01d952213f5dc511b61e83b13924b"
+    },
+    "dip": {
+      "title": "NC State · ENT 425 · Order Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "e2899e652f959e241b02d023111486e55523f104cc968d462d95d2036e2e5b75"
+    },
+    "drag": {
+      "title": "Australian Museum · Dragonflies and damselflies, identification",
+      "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-dragonflies-and-damselflies-look-like/",
+      "section": "Adult head, mouthparts, wings and posture",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "ec270452df50130aae519c41825fc8e5daf7c548ffbef5ab332a0f5c1bb29665"
+    },
+    "ear": {
+      "title": "Australian Museum · Earwigs",
+      "url": "https://australian.museum/learn/animals/insects/earwigs/",
+      "section": "Adult cerci and wing characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "bb5d26416ad0852afade8d96bccaa1d84e9bddcfd227997cd9f04979a0d4ef91"
+    },
+    "ear06": {
+      "title": "NC State · ENT 425 · Order Dermaptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-dermaptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "f1d6f82855466a58906cc6cfd11e97c1d0f71883ea4b57a83d5d9f5277485f64"
+    },
+    "fire06": {
+      "title": "NC State · ENT 425 · Family Lampyridae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-lampyridae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "6d7676a0f3dabccb2670c044e83ceffd971760bc03ed183631ea7e520234789e"
+    },
+    "flea06": {
+      "title": "UW–Madison Extension · Flea Beetle",
+      "url": "https://hort.extension.wisc.edu/articles/flea-beetles/",
+      "section": "Adult hind legs and jumping",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "a03f328821ccb763f37cbd8faa03897d4f57851f6668585567aec058cd322dec"
+    },
+    "hand": {
+      "title": "NC State Extension · Extension Gardener Handbook, ch. 4, Insects",
+      "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/4-insects",
+      "section": "Chapter 4, insect anatomy and metamorphosis",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "e6b5b20fd210cbdda35053b96ca4279948eed60131a3709108a4381c646b5646"
+    },
+    "head": {
+      "title": "NC State · ENT 425 · Head",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/head/",
+      "section": "External features of the head",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "daf937cfc258a3b4a82cae134e90973bb684fbaa898861f08a4097385bfde205"
+    },
+    "hem": {
+      "title": "NC State · ENT 425 · Hemiptera · Heteroptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "196225559c97741eafc63307f2fd289024326fee23b20980e72b4af359c9afac"
+    },
+    "honey06": {
+      "title": "UF/IFAS · EENY568 · European Honey Bee",
+      "url": "https://ask.ifas.ufl.edu/publication/IN1005",
+      "section": "Worker morphology and pollen collection",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "176f3c252ddd2117b8d94f4752bdd91e7400dfa29753f11ae0e415de09af895c"
+    },
+    "hym": {
+      "title": "NC State · ENT 425 · Order Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "b999a09bbdb1017dbb42bb4834f44919af2f49c5252445c9382f7043408f4ea9"
+    },
+    "ked06": {
+      "title": "Cornell CALS · Sheep Ked (M. ovinus)",
+      "url": "https://cals.cornell.edu/integrated-pest-management/outreach-education/fact-sheets/sheep-ked-m-ovinus-livestock-ipm-fact-sheet",
+      "section": "Identification of sheep ked",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "e2a00260e9c79c3f73125dc9b873f91971fc5f3f1195c94436424f512a2536b3"
+    },
+    "lamp06": {
+      "title": "Oklahoma State University Extension · An Introduction to Fireflies",
+      "url": "https://extension.okstate.edu/fact-sheets/an-introduction-to-fireflies",
+      "section": "Fireflies, Lightning Bugs or Glowworms",
+      "checked": "2026-12-27",
+      "method": "browser"
+    },
+    "leg": {
+      "title": "NC State · ENT 425 · Legs",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/legs/",
+      "section": "Leg Adaptations and Modifications, Abdominal Prolegs",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "62a295c95e1bc11b9280da33698d863dd48e0914c7372a74dce6d8f3a102df94"
+    },
+    "lep": {
+      "title": "NC State · ENT 425 · Order Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "fd6b42ba06fc35059b3abe7dd05035482125862050623136323b840970487f33"
+    },
+    "lions06": {
+      "title": "CSIRO · Neuroptera · Lacewings and Antlions",
+      "url": "https://ento.csiro.au/education/insects/neuroptera.html",
+      "section": "Adult wings and antennae",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "0ee6bfed684ba6eeab8767d8431733d36cad213319d7749a0a4178df73eef1ae"
+    },
+    "mant06": {
+      "title": "NC State · ENT 425 · Order Mantodea",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-mantodea/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "dcffe65df139471768abd6807d6a05b134ac20b36689022440fd294ebbd871c5"
+    },
+    "mantis": {
+      "title": "Australian Museum · Praying mantises",
+      "url": "https://australian.museum/learn/animals/insects/praying-mantises-order-mantodea/",
+      "section": "Head, limbs and wing characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "5ae05d699f055128aa86f68f4d94cbff5c550d19568eb639b3bff1a796d16e22"
+    },
+    "mantisfly06": {
+      "title": "NC State · ENT 425 · Family Mantispidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/family-mantispidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "6761c1d6ea90daec77d36552576c13ce41fde0d04208bcde3f0e03104bfe6421"
+    },
+    "mouth": {
+      "title": "NC State · ENT 425 · Mouthparts",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/mouthparts/",
+      "section": "Modified mandibulate and fluid-feeding mouthparts",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "47e7b1b3b0725a04b6573b1b929d11aa8dc7890a96ea741e4249190275f6c346"
+    },
+    "mov06": {
+      "title": "NC State · ENT 425 · Locomotion",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/locomotion/",
+      "section": "Walking and Running, Swimming and Skating",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "7e3739706a5afacfb73306c182f16bffd21bebbbe2d37469160f696b66a86272"
+    },
+    "neu": {
+      "title": "NC State · ENT 425 · Order Neuroptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "0201c948bc3c05532e02bb4eb12d1db3a678b3a999a0122287997393956f0c0f"
+    },
+    "nymph03": {
+      "title": "NC State University · ENT 425 · Family Nymphalidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-nymphalidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "9d222f1de42c7f67127a18d1662c11b084e7814016f1a0986126dc0ddf74e46c"
+    },
+    "odo": {
+      "title": "NC State · ENT 425 · Order Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "176cc70a493120450e19f73dd3414b2a600ee6e2f0bfd7b90515c14defe29528"
+    },
+    "ort": {
+      "title": "NC State · ENT 425 · Order Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "851a15e67755745cf68bda80f00a1770b1ba4f363248a3367e77300ba116fb70"
+    },
+    "owl06": {
+      "title": "NC State · ENT 425 · Family Noctuidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-noctuidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "527436fd9a8ef09c4c993c7d15fd2946fecdee441682df023c878fd3fb207485"
+    },
+    "pent03": {
+      "title": "NC State University · ENT 425 · Family Pentatomidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-pentatomidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "78da121fa8475f07bfda455a04ecab56735469651a096a35e26bfef5c7456df4"
+    },
+    "phas06": {
+      "title": "NC State · ENT 425 · Order Phasmatodea",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-phasmatodea/",
+      "section": "Spot ID Key Characters, development and adult or immature morphology",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "495bb140b798284ac9b4ccaee50ac2effe0ad480af87505a4668eba08fe64c2a"
+    },
+    "rov06": {
+      "title": "UW–Madison Extension · Rove Beetles (Staphylinidae)",
+      "url": "https://hort.extension.wisc.edu/articles/rove-beetles-staphylinidae/",
+      "section": "Adult elytra and abdominal movement",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "d3ff64a520c4bb69b05971ec0cb4fa39bef20e76bb2bd9f95914261490c78bd4"
+    },
+    "rove06": {
+      "title": "NC State · ENT 425 · Family Staphylinidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-staphylinidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "c8dcc7b41d9d053b90913a8989202a06051ec1cd6de3a0eae390e4ee01daab50"
+    },
+    "saw": {
+      "title": "Australian Museum · Sawflies",
+      "url": "https://australian.museum/learn/animals/insects/sawflies/",
+      "section": "Adult waist and identification",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "33e860bde4773ad2077957446b830724a11612e3f05e5fb79a33f0fb4f2bb468"
+    },
+    "scar06": {
+      "title": "NC State · ENT 425 · Family Scarabaeidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-scarabaeidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "f328fe0f07bb7f53b822e0cf3bab62dda57058d74214175d72b62dc8428d2504"
+    },
+    "sesiid03": {
+      "title": "NC State University · ENT 425 · Family Sesiidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sesiidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "64c811b1615eff8167d36e233b0e16b9e0720286dd782898802cb7dfb0e62307"
+    },
+    "sold06": {
+      "title": "University of Minnesota Extension · Soldier beetles",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/soldier-beetles",
+      "section": "Adult identification and exposed head",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "a715c39dc8850d17852dc004ae1ae3568e7c46c089cf3ee1fbe3a8f9a7457e96"
+    },
+    "soldier06": {
+      "title": "NC State · ENT 425 · Family Cantharidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-cantharidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "fe9b9855825a218da5dca00596016e436bb71930ecb1e31180a5ec9fbc50d790"
+    },
+    "sphecid06": {
+      "title": "NC State · ENT 425 · Family Sphecidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-sphecidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "f0e00acea78b7c29c9d71aebf42245c21fab8e6a8fff2e7d81d7acbc7292b611"
+    },
+    "stick06": {
+      "title": "Australian Museum · What do stick insects look like?",
+      "url": "https://australian.museum/learn/species-identification/ask-an-expert/what-do-stick-insects-look-like/",
+      "section": "Body form, limbs and feeding",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "622f093ed1b646f6126c167beb9ca99e25200a17ed60e09003d37e1671899790"
+    },
+    "sub06": {
+      "title": "NC State · ENT 425 · Order Hemiptera Suborder Homoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-homoptera/",
+      "section": "Beak position and wings in cicadas and aphids only",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "025829a348c89dfaa1aa7418251af31858185e0ece3e6d3ae6498d69bd90410a"
+    },
+    "syrph03": {
+      "title": "NC State University · ENT 425 · Family Syrphidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-syrphidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "8a93bce5664b0f235edd3240fb6e590f1261ec8c720113f74ad7f7eb0bd07f8f"
+    },
+    "ter06": {
+      "title": "UF/IFAS · EENY121 · Formosan Subterranean Termite",
+      "url": "https://ask.ifas.ufl.edu/publication/IN278",
+      "section": "Classification and antennal characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "9d5d02928141eefe4773a8748ff0aacd80506648674d47b07ff531a69c38a868"
+    },
+    "tett03": {
+      "title": "NC State University · ENT 425 · Family Tettigoniidae",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tettigoniidae/",
+      "section": "Description and Spot ID Key Characters",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "ade87bdb7bce4fcb8ce8add4689ddecbad29e2a3269b06e302e97c09f711398e"
+    },
+    "uwkaty03": {
+      "title": "University of Wisconsin–Madison Extension · Katydids",
+      "url": "https://hort.extension.wisc.edu/articles/katydids/",
+      "section": "Body shape, wings and sound production",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "8586418cf263c39c0bbbc3aed22e22f67c7af8b77ec3ea01d4439288069c3354"
+    },
+    "wing": {
+      "title": "NC State · ENT 425 · Wings",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/thorax/wings-2/",
+      "section": "Wing attachment and specializations",
+      "checked": "2026-12-27",
+      "method": "http",
+      "page_sha256": "128edff82b0887dd61c6ba4c105c773445294812819ac348dc063501a14675f3"
+    }
+  },
+  "records": [
+    {
+      "id": "claim.order.lepidoptera.scales",
+      "kind": "order_feature",
+      "order": "Lepidoptera",
+      "index": 0,
+      "trait_ids": [
+        "scales",
+        "two_pairs",
+        "clear_patch"
+      ],
+      "scope": {
+        "zh-CN": "典型有翅成虫。透明翅区需另查色鳞。",
+        "en": "Typical winged adults. Check clear patches separately for pigmented scales."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "sesiid03"
+      ],
+      "sha256": "ef3f3966b8cd91d06f5bdd13997718acfb9768930b94b853780739f50101f535",
+      "binding_sha256": "31e9db55a136d33fc31a736256c7cac4a3cd22149ee5c131632819c3a1f0c7c6"
+    },
+    {
+      "id": "claim.order.lepidoptera.proboscis",
+      "kind": "order_feature",
+      "order": "Lepidoptera",
+      "index": 1,
+      "trait_ids": [
+        "siphon"
+      ],
+      "scope": {
+        "zh-CN": "限具有发达喙的成虫，在静息时观察。",
+        "en": "Resting adults with a developed proboscis."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "mouth"
+      ],
+      "sha256": "f3b9b3f6c8088830b034133a281d65b6276be0eee52ec9ec6078a5bb6ea73fd2",
+      "revision": {
+        "previous_sha256": "a5b547ab32494114295ebdf45f6752b1fa3a4c33d682dcfb6d7a6815f89459b2",
+        "reason_zh": "指出卷曲是静息时的常见状态，保留非虹吸式例外。"
+      },
+      "binding_sha256": "f0508fd29545974cedcc900e5f0da162e143d5d7bbfd19a4f7beb3c83c2dfd6e"
+    },
+    {
+      "id": "claim.order.lepidoptera.metamorphosis",
+      "kind": "order_feature",
+      "order": "Lepidoptera",
+      "index": 2,
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "scope": {
+        "zh-CN": "需结合发育史。",
+        "en": "Requires life-history evidence."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep"
+      ],
+      "sha256": "4625a5e7030a2cfaf44fffd0ff28a5406324a408d84ab2e46ba046bb8e4e1c92",
+      "revision": {
+        "previous_sha256": "2f5f42caeee02126effb55ba939d6696f79d5815dd85f63a6cd8d98c4f7e6586",
+        "reason_zh": "中英文均列出四个阶段。"
+      },
+      "binding_sha256": "7977454be22ae41d0da9d32299ef15135fba8ce60b33373746a43f89f81bdaf5"
+    },
+    {
+      "id": "claim.order.lepidoptera.prolegs",
+      "kind": "order_feature",
+      "order": "Lepidoptera",
+      "index": 3,
+      "trait_ids": [
+        "proleg",
+        "larva"
+      ],
+      "scope": {
+        "zh-CN": "毛虫腹部，勿把胸足计入。",
+        "en": "Caterpillar abdomen. Exclude thoracic legs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "leg"
+      ],
+      "sha256": "91bf9b11250ec162efcf9ef4ebd294874bdad643d360c1368180a30b384f68ca",
+      "revision": {
+        "previous_sha256": "4f363d5729fa96fd8310d64727dab4e387f640e2054715e2e5a5f6cba82ea25b",
+        "reason_zh": "避免把腹足概括到所有幼虫。"
+      },
+      "binding_sha256": "460aa9f100b8fdbe73cee55082b95bf5f7773899277dfd655cf9e19f65e7a2fc"
+    },
+    {
+      "id": "claim.order.lepidoptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Lepidoptera",
+      "trait_ids": [
+        "thread",
+        "comb",
+        "clear_patch"
+      ],
+      "scope": {
+        "zh-CN": "成蛾触角类型与透翅蛾的局部翅面。",
+        "en": "Adult moth antennae and clear areas on sesiid wings."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "sesiid03"
+      ],
+      "sha256": "3b5ffa96089668adc70ff4eff62e70ef85327aef2cf243817a0a954b8b62a961",
+      "revision": {
+        "previous_sha256": "7a8e373454008e8cb44bf8eb3724eaca6051c18ae14e5b929c896ee29fb95497",
+        "reason_zh": "把翅面鳞片稀少落实到可核查的透翅蛾局部翅区。"
+      },
+      "binding_sha256": "f89031cca3b22456b15783e32e5514fa59c21a89bb24f7307401686def4530cf"
+    },
+    {
+      "id": "claim.order.hymenoptera.hamuli",
+      "kind": "order_feature",
+      "order": "Hymenoptera",
+      "index": 0,
+      "trait_ids": [
+        "hamuli",
+        "hindwing"
+      ],
+      "scope": {
+        "zh-CN": "典型有翅成虫。需辨清后翅前缘。",
+        "en": "Typical winged adults with the leading edge of the hindwing visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym"
+      ],
+      "sha256": "5608da8c028c63e0c37c61c3ab778ddda81c52d04c9103db56229f243236c13a",
+      "binding_sha256": "6eafe10aafe61f374ae542c6e12c6fd491f16d575cd7f4313e1ff00afb7991c1"
+    },
+    {
+      "id": "claim.order.hymenoptera.mouthparts",
+      "kind": "order_feature",
+      "order": "Hymenoptera",
+      "index": 1,
+      "trait_ids": [
+        "chewing",
+        "lapping"
+      ],
+      "scope": {
+        "zh-CN": "比较成虫口器，嚼吸式以蜜蜂为例。",
+        "en": "Adult mouthparts. Honey bees illustrate chewing and lapping."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym",
+        "mouth"
+      ],
+      "sha256": "9860a4aef4399d493b4f50e77ea2ce80c287d273aebea8dfbedf0ad4953a15fb",
+      "binding_sha256": "4ce8729721c5da7a3d04d7b029816c7475298af7d4485e7792bd0138cb82476c"
+    },
+    {
+      "id": "claim.order.hymenoptera.waist",
+      "kind": "order_feature",
+      "order": "Hymenoptera",
+      "index": 2,
+      "trait_ids": [
+        "waist"
+      ],
+      "scope": {
+        "zh-CN": "仅指细腰亚目，需看躯体连接处。",
+        "en": "Apocrita only. Inspect the body junction."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym"
+      ],
+      "sha256": "accd8710695d9f49f88e69cadfcd3430b67eb62069bca6ffda19949e261d0e42",
+      "binding_sha256": "e74d7a39d62f0ebeae01579251de83f11f387d44d7b16003688c7b5f2e4af080"
+    },
+    {
+      "id": "claim.order.hymenoptera.metamorphosis",
+      "kind": "order_feature",
+      "order": "Hymenoptera",
+      "index": 3,
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "scope": {
+        "zh-CN": "发育史，含蛹期。",
+        "en": "Development including a pupal stage."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym"
+      ],
+      "sha256": "cb138e993e85b281d1fb51574e26e5770ba7297cbf114d8be2ec0159ab40ed4f",
+      "binding_sha256": "75bb654c4e9b09be5c5790a739200d21d3735d3e8e3055fb9f1ffc90a5d0f5f1"
+    },
+    {
+      "id": "claim.order.hymenoptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Hymenoptera",
+      "trait_ids": [
+        "waist",
+        "hamuli"
+      ],
+      "scope": {
+        "zh-CN": "分别比较锯蜂的腰与工蚁的翅。",
+        "en": "Waist in sawflies and wing condition in worker ants."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym",
+        "saw",
+        "ants"
+      ],
+      "sha256": "ff254c70a49a37a659ff5760a8cc366a1f9e83d33379b1fb16e6bd63d7e22112",
+      "revision": {
+        "previous_sha256": "b7f537b256c3fa2b5e2b4973fc8adf1e91499b5cfdc4489b38b26f19e644e370",
+        "reason_zh": "英文 many castes 与中文工蚁范围不一致，两端明确区分两类例外。"
+      },
+      "binding_sha256": "06ced9e9c19e7a64bc9839fccf1a1dce872bfe499e277a365cc76606716551ab"
+    },
+    {
+      "id": "claim.order.coleoptera.elytra",
+      "kind": "order_feature",
+      "order": "Coleoptera",
+      "index": 0,
+      "trait_ids": [
+        "elytra",
+        "elytral_suture"
+      ],
+      "scope": {
+        "zh-CN": "背面观察典型静息成虫。短鞘翅与柔软鞘翅是例外。",
+        "en": "Dorsal view of typical resting adults. Allow for short or soft elytra."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06",
+        "rove06",
+        "soldier06"
+      ],
+      "sha256": "4144f38d2b564fb8b1e4d342542d52ac685db12c46ae05450f50691d4247c007",
+      "binding_sha256": "1a849cb36c168e590eb9dab9f45ce26bdcb0fae752cac5f0d47107e53b4c84ca"
+    },
+    {
+      "id": "claim.order.coleoptera.hindwings",
+      "kind": "order_feature",
+      "order": "Coleoptera",
+      "index": 1,
+      "trait_ids": [
+        "hindwing",
+        "membrane",
+        "elytra"
+      ],
+      "scope": {
+        "zh-CN": "后翅发达的成虫。遮挡时不可断言缺失。",
+        "en": "Adults with developed hindwings. Hidden wings may still be present."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06"
+      ],
+      "sha256": "0cfd0bf7833b9d440813a557dea264d68103b6f4aaf0e7dc57ace1cb13ae1ecf",
+      "revision": {
+        "previous_sha256": "27a08db0669b04b338b671486cee2a70449de4a4a3943408b1e4434875612f35",
+        "reason_zh": "限制到具有发达后翅的种类。"
+      },
+      "binding_sha256": "ced1fa08344d13aaa112f9163f9c9c8ea7acb61fbe30ff9b114388a27c2f8f3c"
+    },
+    {
+      "id": "claim.order.coleoptera.mouthparts",
+      "kind": "order_feature",
+      "order": "Coleoptera",
+      "index": 2,
+      "trait_ids": [
+        "chewing",
+        "mandible"
+      ],
+      "scope": {
+        "zh-CN": "典型成虫，需看清口器。",
+        "en": "Typical adults with mouthparts in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06"
+      ],
+      "sha256": "7d7322750ccfedfb837df0a174f8608dbcd27520b2aff7fa052611f82e9881bd",
+      "binding_sha256": "ef1979cb1673c638645a22e417c3a3440f8467b1f43ad9a4aa11a623b3d5bb72"
+    },
+    {
+      "id": "claim.order.coleoptera.metamorphosis",
+      "kind": "order_feature",
+      "order": "Coleoptera",
+      "index": 3,
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "scope": {
+        "zh-CN": "发育史，含蛹期。",
+        "en": "Development including a pupal stage."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06"
+      ],
+      "sha256": "7913cbe94ed36cde158726e6f63c10187b9c2e83b6588e78c499e1782c4f3193",
+      "binding_sha256": "f8eba25b0727dc6b1e1cfaa35b2323f9978ff181955aa9870be4f7f3a09a3fd4"
+    },
+    {
+      "id": "claim.order.coleoptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Coleoptera",
+      "trait_ids": [
+        "elytra",
+        "abdomen"
+      ],
+      "scope": {
+        "zh-CN": "仅举隐翅虫科和花萤科成虫。",
+        "en": "Examples from adult Staphylinidae and Cantharidae."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "rove06",
+        "soldier06"
+      ],
+      "sha256": "99fc10a820b8dfb72a5817ee2d6bcf6fb0a0dd919a695e12d9db89ee9f80688c",
+      "revision": {
+        "previous_sha256": "1d9c40afa1b782237e1441134bbb8ec303d030bcced6a8a05485ab43516244c3",
+        "reason_zh": "旧文把部分雌萤的无翅与短鞘翅混在一起，中文还漏掉种类限制。删除该泛化，保留有文献的短鞘翅与柔软鞘翅例。"
+      },
+      "binding_sha256": "632a4515bc56bbaf325964e6e7a69f82694c76c739cc661f84470aa023eb25d6"
+    },
+    {
+      "id": "claim.order.diptera.halteres",
+      "kind": "order_feature",
+      "order": "Diptera",
+      "index": 0,
+      "trait_ids": [
+        "one_pair",
+        "haltere",
+        "forewing"
+      ],
+      "scope": {
+        "zh-CN": "典型有翅成虫。需区分飞行翅和平衡棒。",
+        "en": "Typical winged adults. Distinguish flight wings from halteres."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip"
+      ],
+      "sha256": "d4616e86af572307585c0ad6085741d8cb2ef670339ff750122a16bda13b58e9",
+      "binding_sha256": "695b6a4e30b345b6a87f8d324c083cb8e679422f7c435a825c369875dd1ead56"
+    },
+    {
+      "id": "claim.order.diptera.development",
+      "kind": "order_feature",
+      "order": "Diptera",
+      "index": 1,
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "thorax"
+      ],
+      "scope": {
+        "zh-CN": "结合发育史。足的描述只适用于幼虫。",
+        "en": "Life history. The leg condition refers to larvae only."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip"
+      ],
+      "sha256": "b26a908f152051500eb830dc4962dae1851980007600a0e445a6c69bae6dee3e",
+      "revision": {
+        "previous_sha256": "b2392c3df3519577ba46dbbeaa16fc92f971e5ab3caac55b1430274fccf2d36e",
+        "reason_zh": "用足的着生位置区分真正的胸足和其他突起。"
+      },
+      "binding_sha256": "ea967850d8412ee8bd20f91e15b0e98d2bdfc1ecbaa46a5835f854aa6123b71a"
+    },
+    {
+      "id": "claim.order.diptera.mouthparts",
+      "kind": "order_feature",
+      "order": "Diptera",
+      "index": 2,
+      "trait_ids": [
+        "sponge"
+      ],
+      "scope": {
+        "zh-CN": "限成虫的取食类型举例，蚊与蝇有差异。",
+        "en": "Adult feeding examples. Mosquitoes and other flies differ."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip",
+        "mouth",
+        "hand"
+      ],
+      "sha256": "6aac17daf29397352335f13109e2bc63c59c1ecb18ebea6f6872c9e9f97a05c4",
+      "binding_sha256": "3e9715d2e47e56120b14d6c753bc60fc545a48b507d13d9a7e33ec1894679d15"
+    },
+    {
+      "id": "claim.order.diptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Diptera",
+      "trait_ids": [
+        "haltere",
+        "one_pair"
+      ],
+      "scope": {
+        "zh-CN": "平衡棒常难观察，无翅例限羊虱蝇。",
+        "en": "Halteres can be hard to see. The wingless example is a sheep ked."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip",
+        "ked06"
+      ],
+      "sha256": "817fe818fde3267ff88bf38b278efe25f01b5dd460d74b4d769467f5af040b1e",
+      "revision": {
+        "previous_sha256": "c2be25fb0d271c4330032511b64d8679f4de5af7204b2c1851847061047de491",
+        "reason_zh": "小结构并非总要借助放大设备。无翅例落实到羊虱蝇。"
+      },
+      "binding_sha256": "128a06ac0f509935513c85487e5b4b924b5dd7653f7343e756cc281cc222aa31"
+    },
+    {
+      "id": "claim.order.odonata.eyes",
+      "kind": "order_feature",
+      "order": "Odonata",
+      "index": 0,
+      "trait_ids": [
+        "odonate",
+        "compound",
+        "setaceous",
+        "net",
+        "two_pairs"
+      ],
+      "scope": {
+        "zh-CN": "翅与头部可辨的典型成虫。",
+        "en": "Typical adults with head and wings visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo",
+        "drag"
+      ],
+      "sha256": "0abed2e3b725681194e63f0c0eb8436de2685dd2b4f283a6128395f7bf759f12",
+      "binding_sha256": "2909224b9c517d881b821eb7ccfee6f7385f0d21b828eb1943fe1d856c11700e"
+    },
+    {
+      "id": "claim.order.odonata.feeding",
+      "kind": "order_feature",
+      "order": "Odonata",
+      "index": 1,
+      "trait_ids": [
+        "chewing",
+        "mandible"
+      ],
+      "scope": {
+        "zh-CN": "成虫口器与取食行为。",
+        "en": "Adult jaws and feeding behaviour."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo",
+        "drag"
+      ],
+      "sha256": "7f5083b42870216649fc8c38df5b8591d0a4ae0c8aaaea987df9f41b12d3d2f6",
+      "binding_sha256": "801ea4ad62aa54e0837f89a683d33b1beb5d7cd8818cec65c071b79a676f3d83"
+    },
+    {
+      "id": "claim.order.odonata.development",
+      "kind": "order_feature",
+      "order": "Odonata",
+      "index": 2,
+      "trait_ids": [
+        "nymph",
+        "wingpad"
+      ],
+      "scope": {
+        "zh-CN": "典型水生稚虫。不能据单张成虫照片推断具体水域。",
+        "en": "Typical aquatic nymphs. Adult images cannot establish a particular water body."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo"
+      ],
+      "sha256": "5dddb03fcf5124d78e2e5553e24ec8d30e30a736fed3d703993944ddfa9b6616",
+      "binding_sha256": "13ed767aec8d530f8d627ef76f4fadc80eaf2054effb4bd5bdb3883f454f3465"
+    },
+    {
+      "id": "claim.order.odonata.exceptions",
+      "kind": "order_caveat",
+      "order": "Odonata",
+      "trait_ids": [
+        "broad_base",
+        "stalked"
+      ],
+      "scope": {
+        "zh-CN": "成虫翅基清晰时比较蜻蜓与豆娘。",
+        "en": "Compare dragonflies and damselflies with adult wing bases in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo",
+        "drag"
+      ],
+      "sha256": "aaf1869eb6c283946a90af25e6d56fc88a33dfcfb979a301e535f74598bbec4d",
+      "binding_sha256": "2eb38faaee8b4fe844d4eee2d1ad0faad945cdd5826e652018c3c1011e2523cb"
+    },
+    {
+      "id": "claim.order.orthoptera.hindleg",
+      "kind": "order_feature",
+      "order": "Orthoptera",
+      "index": 0,
+      "trait_ids": [
+        "saltatorial",
+        "femur",
+        "tegmen"
+      ],
+      "scope": {
+        "zh-CN": "典型成虫。先辨后足与前翅。",
+        "en": "Typical adults. Locate hind legs and forewings separately."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ort"
+      ],
+      "sha256": "13feab1bb92c5785592f90c518f76cadbc1dc00318e74dffa79065bf7d53a32e",
+      "binding_sha256": "ef0f0a60473bfb3883aa871ed347419e999e7fec818475702a86fed7f8547c62"
+    },
+    {
+      "id": "claim.order.orthoptera.sound",
+      "kind": "order_feature",
+      "order": "Orthoptera",
+      "index": 1,
+      "trait_ids": [
+        "foreleg_tympanum",
+        "abdominal_tympanum"
+      ],
+      "scope": {
+        "zh-CN": "鸣声或听觉器官因类群而异，检查足与腹部。",
+        "en": "Sound organs vary by group. Check legs and abdomen."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ort",
+        "uwkaty03"
+      ],
+      "sha256": "06104c548a9f56d63cc1ee268665349903202142dc562794f5bd8d1e63baf97e",
+      "binding_sha256": "1b8723311e6f137f51850841a888a4d9e2c676794cc577990069394b6bd418e5"
+    },
+    {
+      "id": "claim.order.orthoptera.development",
+      "kind": "order_feature",
+      "order": "Orthoptera",
+      "index": 2,
+      "trait_ids": [
+        "nymph",
+        "wingpad"
+      ],
+      "scope": {
+        "zh-CN": "典型若虫到成虫的发育。",
+        "en": "Typical nymph to adult development."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ort"
+      ],
+      "sha256": "88a8924070e38f611660dce5197553affb4ee8830d8af9fb295286a17b35e145",
+      "binding_sha256": "0eafc958fa2f19b636b66f167431331ba53d15a9cca698ae258bf0211f490e1b"
+    },
+    {
+      "id": "claim.order.orthoptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Orthoptera",
+      "trait_ids": [
+        "forewing",
+        "hindwing"
+      ],
+      "scope": {
+        "zh-CN": "以翅缩短的螽斯为例。",
+        "en": "Short-winged katydids provide examples."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "uwkaty03"
+      ],
+      "sha256": "d8d1a0c09c11d7648eb88c9be00d82693c29b5accdf847e9f5f7c1067e7468c0",
+      "binding_sha256": "cfe0e0d00e503c3d19d1df5831cd71105b0ea351ac7876132d16cad202beadd3"
+    },
+    {
+      "id": "claim.order.hemiptera.beak",
+      "kind": "order_feature",
+      "order": "Hemiptera",
+      "index": 0,
+      "trait_ids": [
+        "beak",
+        "labium"
+      ],
+      "scope": {
+        "zh-CN": "口器发达的取食型。需辨清下唇和口针。",
+        "en": "Feeding forms with developed mouthparts. Resolve the labium and stylets."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hem",
+        "sub06",
+        "mouth"
+      ],
+      "sha256": "cc391bead5935fabf8f9a5a9b1826e32a8735636bc31084a3bd0fd4fcb42aec4",
+      "binding_sha256": "af4ddeec689a1a891fba85db7f07c798bb80ee511688c0790ddb0294159f6b9a"
+    },
+    {
+      "id": "claim.order.hemiptera.hemelytra",
+      "kind": "order_feature",
+      "order": "Hemiptera",
+      "index": 1,
+      "trait_ids": [
+        "hemelytra",
+        "hemelytral_membrane"
+      ],
+      "scope": {
+        "zh-CN": "许多有翅异翅类成虫。",
+        "en": "Many winged adult true bugs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hem"
+      ],
+      "sha256": "6ee4ab6ab7873c373560daa160fa28fce13590519c0b4db45c0082f32aaeab26",
+      "binding_sha256": "7de040f601655ff95e6b36b62c71973d332879b5fc63ca137b14fc1d3f4c9d37"
+    },
+    {
+      "id": "claim.order.hemiptera.development",
+      "kind": "order_feature",
+      "order": "Hemiptera",
+      "index": 2,
+      "trait_ids": [
+        "nymph",
+        "wingpad"
+      ],
+      "scope": {
+        "zh-CN": "典型发育，以异翅类为例。",
+        "en": "Typical development illustrated by true bugs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hem",
+        "sub06",
+        "hand"
+      ],
+      "sha256": "983f0daa42e6e0219fba7c24810d44c1dfd381f125cd6f0b6f1b81aa3f4225d1",
+      "revision": {
+        "previous_sha256": "240cac57ca0ed287e26f47f0cd0491f417d0aee239a28563d01a3703d777ac1b",
+        "reason_zh": "本科普卡只描述典型发育模式。"
+      },
+      "binding_sha256": "e871c1bbceb299048a9707ac1cad686534507109bec6863961cb4678440e3016"
+    },
+    {
+      "id": "claim.order.hemiptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Hemiptera",
+      "trait_ids": [
+        "beak",
+        "head",
+        "membrane"
+      ],
+      "scope": {
+        "zh-CN": "比较蝽、蝉与蚜虫的口器着生位置及成虫翅质。",
+        "en": "Compare beak origin and adult wing texture in bugs, cicadas and aphids."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hem",
+        "sub06",
+        "cic06"
+      ],
+      "sha256": "78c06cf857896943be4b17ad0ff0bcd4b13f5cc1a7880bd18ae22e534649c26f",
+      "binding_sha256": "b4b9ffa6e0cc6afa43de532c349e2801421a6162263ef9904085ae20419f76eb"
+    },
+    {
+      "id": "claim.order.mantodea.forelegs",
+      "kind": "order_feature",
+      "order": "Mantodea",
+      "index": 0,
+      "trait_ids": [
+        "raptorial",
+        "head"
+      ],
+      "scope": {
+        "zh-CN": "捕捉足与头形可见，活动幅度需连续观察。",
+        "en": "Forelegs and head shape visible. Assess movement over time."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06",
+        "mantis"
+      ],
+      "sha256": "78cf9f6d9b42607d6f5d4b3dc47ed94202687bb2d82838b7bbb4d5f17f6c9ac6",
+      "binding_sha256": "43fd07349c86319226bcb0cb4208302d5cc979001a479bcf12f5f2988011c30b"
+    },
+    {
+      "id": "claim.order.mantodea.prothorax",
+      "kind": "order_feature",
+      "order": "Mantodea",
+      "index": 1,
+      "trait_ids": [
+        "prothorax"
+      ],
+      "scope": {
+        "zh-CN": "观察头后第一胸节。",
+        "en": "First thoracic segment behind the head."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06"
+      ],
+      "sha256": "62e0baba83ff4addf4485eb9f2b230c858000c423b60d890872a612203ef267e",
+      "binding_sha256": "03a6ebf5a203eb8763633804710eee8ebf2ef75d912437a669be887cb750a468"
+    },
+    {
+      "id": "claim.order.mantodea.forewings",
+      "kind": "order_feature",
+      "order": "Mantodea",
+      "index": 2,
+      "trait_ids": [
+        "forewing",
+        "tegmen"
+      ],
+      "scope": {
+        "zh-CN": "有翅成虫，分别看前后翅质地。",
+        "en": "Winged adults. Compare forewing and hindwing textures."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06",
+        "mantis"
+      ],
+      "sha256": "beefa376c7f1841668ef9252cc7e7a2046f35ee3f40dde1c94713e50c509cb91",
+      "binding_sha256": "e22326c5a209a882fdc91d61471af23168134ebc544cab3497cbc7270a92c4b0"
+    },
+    {
+      "id": "claim.order.mantodea.feeding",
+      "kind": "order_feature",
+      "order": "Mantodea",
+      "index": 3,
+      "trait_ids": [
+        "raptorial"
+      ],
+      "scope": {
+        "zh-CN": "捕食习性来自行为记载。",
+        "en": "Predation is documented behaviour."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06",
+        "mantis"
+      ],
+      "sha256": "e2537499bb116b82601bd6777cee4e053415280896ee0edaf991306fce11c8de",
+      "binding_sha256": "b4ef4c4191b269c0d39cf69d56bed626f524eeda398499cb7a95bdda0b6684b0"
+    },
+    {
+      "id": "claim.order.mantodea.exceptions",
+      "kind": "order_caveat",
+      "order": "Mantodea",
+      "trait_ids": [
+        "raptorial",
+        "prothorax",
+        "membrane",
+        "net"
+      ],
+      "scope": {
+        "zh-CN": "有翅成虫与螳蛉科比较。",
+        "en": "Compare winged adults with Mantispidae."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06",
+        "mantisfly06",
+        "neu"
+      ],
+      "sha256": "6bc19bdcf048ae196534c31131ed6ae0aabf0441543d5df5d7216f1fe8e70dc1",
+      "binding_sha256": "0274f15ca52131309a0fb82dde451ffe5a3054c296a43670db41d3f76fbd6f24"
+    },
+    {
+      "id": "claim.order.blattodea.shield",
+      "kind": "order_feature",
+      "order": "Blattodea",
+      "index": 0,
+      "trait_ids": [
+        "shield",
+        "pronotum"
+      ],
+      "scope": {
+        "zh-CN": "典型蜚蠊成虫背面，白蚁不适用。",
+        "en": "Dorsal view of typical adult cockroaches. Excludes termites."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "blad06"
+      ],
+      "sha256": "2dc089a8c863990265751edf100102689fdfee31790360ea060debb03a54fd65",
+      "binding_sha256": "314b34e8cbb1f4fc61aeb473b917626612116410df3a842339057cb7649de2e9"
+    },
+    {
+      "id": "claim.order.blattodea.antennae",
+      "kind": "order_feature",
+      "order": "Blattodea",
+      "index": 1,
+      "trait_ids": [
+        "thread",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "蜚蠊成虫，需看到多节。",
+        "en": "Adult cockroaches with multiple segments in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "blad06"
+      ],
+      "sha256": "14e465f92aaacaf4869c050ca07fd8b2b5fec6595af5c24aebedaa09ee4d64f7",
+      "binding_sha256": "67f4cc041467b74a17bed0799b7dd524dd406850c8deb32e5704488b1156f831"
+    },
+    {
+      "id": "claim.order.blattodea.termites",
+      "kind": "order_feature",
+      "order": "Blattodea",
+      "index": 2,
+      "trait_ids": [
+        "beaded",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "白蚁触角，需看清相邻小节。",
+        "en": "Termites with adjacent antennal segments resolved."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ter06",
+        "ant"
+      ],
+      "sha256": "cc864b1a6f4f5ed850cb57ba700133b910fe3eb118a2acb46c8437ccb8da1894",
+      "binding_sha256": "a9c36309262bcf0fab4ccaecd4096a251f3299c6bd1196a43ab8411942faaccb"
+    },
+    {
+      "id": "claim.order.blattodea.exceptions",
+      "kind": "order_caveat",
+      "order": "Blattodea",
+      "trait_ids": [
+        "waist",
+        "beaded",
+        "elbow"
+      ],
+      "scope": {
+        "zh-CN": "分类位置据佛罗里达大学。体形比较限蚂蚁与白蚁。",
+        "en": "Placement follows UF/IFAS. Body comparison limited to ants and termites."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ter06",
+        "blad06",
+        "alate06"
+      ],
+      "sha256": "fbd3699dde0e8c1cd869d9657b2855b70d7c7ff5b38b074cb30121b01c743144",
+      "binding_sha256": "edf609a647ea2cfd7df38321a7d90d59206055b00608e5e8b665981451bc87c0"
+    },
+    {
+      "id": "claim.order.phasmatodea.form",
+      "kind": "order_feature",
+      "order": "Phasmatodea",
+      "index": 0,
+      "trait_ids": [
+        "stick",
+        "leaf"
+      ],
+      "scope": {
+        "zh-CN": "比较身体轮廓。拟态相似不构成确证。",
+        "en": "Body outline. Mimicry alone is inconclusive."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "phas06",
+        "stick06"
+      ],
+      "sha256": "24439c432bd257a8ad2bba1f359c351979e5a03564b7b7bcfc101ea9c6dd12fe",
+      "binding_sha256": "31ca4e6c7d44f2c5e14ca9388f44dc882e5507a0a0f5af91a9150e735f78505a"
+    },
+    {
+      "id": "claim.order.phasmatodea.legs",
+      "kind": "order_feature",
+      "order": "Phasmatodea",
+      "index": 1,
+      "trait_ids": [
+        "leaf",
+        "stick"
+      ],
+      "scope": {
+        "zh-CN": "比较足节整体轮廓，无需断定某一节的位置。",
+        "en": "Compare leg outlines without assigning the lobe to a specific segment."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "phas06",
+        "stick06"
+      ],
+      "sha256": "6f01921935e0a89c2d482bdb6688227765f469b9049b9de8337c654311952f52",
+      "revision": {
+        "previous_sha256": "24cda6db55ae29fa3f185caaa0305c4503f4fc8bcd67e1998ceb9f7b2d712671",
+        "reason_zh": "用可观察到的足节轮廓替换空泛的形态可变。"
+      },
+      "binding_sha256": "982be19fe0afca0fd6a31f9bda33bae363d12ab9e9d57f2793544527d62df2ed"
+    },
+    {
+      "id": "claim.order.phasmatodea.feeding",
+      "kind": "order_feature",
+      "order": "Phasmatodea",
+      "index": 2,
+      "trait_ids": [
+        "chewing"
+      ],
+      "scope": {
+        "zh-CN": "取食习性来自生活史资料。",
+        "en": "Feeding habit from life-history sources."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "phas06",
+        "stick06"
+      ],
+      "sha256": "9c740334fd918bca4efcde1cfe5c276bdd6743861f32cf9955a1d65a6f1c7c91",
+      "binding_sha256": "77baa56a902a70ec89c072e65c8126ba3ca50a4fa746948242e15e9ce4596899"
+    },
+    {
+      "id": "claim.order.phasmatodea.development",
+      "kind": "order_feature",
+      "order": "Phasmatodea",
+      "index": 3,
+      "trait_ids": [
+        "nymph"
+      ],
+      "scope": {
+        "zh-CN": "典型卵、若虫、成虫三个阶段。",
+        "en": "Typical egg, nymph and adult stages."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "phas06"
+      ],
+      "sha256": "e39ed3e6d3eb42dcafa56e28a2a1d042e2631631061bd618207bdb36c6b8fec8",
+      "binding_sha256": "c6ff069cfa4f4f12b8ef08032f7b25576f1512b87c0568bdb31afec4d60ba5f9"
+    },
+    {
+      "id": "claim.order.phasmatodea.exceptions",
+      "kind": "order_caveat",
+      "order": "Phasmatodea",
+      "trait_ids": [
+        "leaf",
+        "saltatorial"
+      ],
+      "scope": {
+        "zh-CN": "叶形螽斯与叶形竹节虫比较。",
+        "en": "Compare leaf-mimicking katydids and phasmids."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "uwkaty03",
+        "phas06"
+      ],
+      "sha256": "c0e3604187eeb8b7b2c060200fef44cc03c553b2f2c640e74b028cd4bc0e4ec9",
+      "binding_sha256": "08ff3a5d667cae3082b568d73ccc616053cbe5da900e5cc985f729922876e830"
+    },
+    {
+      "id": "claim.order.neuroptera.venation",
+      "kind": "order_feature",
+      "order": "Neuroptera",
+      "index": 0,
+      "trait_ids": [
+        "lacewing",
+        "crossvein",
+        "membrane",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "典型成虫，重点查看翅前缘。",
+        "en": "Typical adults with the leading wing margin in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "neu"
+      ],
+      "sha256": "42ec03b221934d90e4d5c4817be9a947cc3de4969d04abc37b559fa7962aac39",
+      "binding_sha256": "5e99fa90d6bd10ab09a4eccbeb5d9085b74cbc5820d7f7a3dd61e0863c157fc4"
+    },
+    {
+      "id": "claim.order.neuroptera.antennae",
+      "kind": "order_feature",
+      "order": "Neuroptera",
+      "index": 1,
+      "trait_ids": [
+        "thread",
+        "club"
+      ],
+      "scope": {
+        "zh-CN": "成虫触角，以蚁蛉为棒状实例。",
+        "en": "Adult antennae. Antlions illustrate the clubbed form."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "neu",
+        "lions06",
+        "adult06"
+      ],
+      "sha256": "72d5614df442216e4e7b83f2a9a30a8ed6a2f25b8439a221d48ab99c918ff639",
+      "binding_sha256": "2088afb6692be4b0d3322a2596b410c16afa4062bfae2cdfe9e0d453703bef67"
+    },
+    {
+      "id": "claim.order.neuroptera.metamorphosis",
+      "kind": "order_feature",
+      "order": "Neuroptera",
+      "index": 2,
+      "trait_ids": [
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "scope": {
+        "zh-CN": "发育史，含蛹期。",
+        "en": "Development including a pupal stage."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "neu"
+      ],
+      "sha256": "3be15b1986d67c8753de32db0aeebea5ea1fb85972c857a5d9f2751bab93d16c",
+      "binding_sha256": "8f96da0e6bb7142d84159d256404757ac282f7597902e34284184baabe14a040"
+    },
+    {
+      "id": "claim.order.neuroptera.feeding",
+      "kind": "order_feature",
+      "order": "Neuroptera",
+      "index": 3,
+      "trait_ids": [
+        "larva",
+        "mandible"
+      ],
+      "scope": {
+        "zh-CN": "捕食性幼虫，以蚁蛉为例。",
+        "en": "Predatory larvae exemplified by antlions."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "neu"
+      ],
+      "sha256": "cfbb04e86972b3188bd0e4629056e11d459e9b15f2bd74b86488465ba60f2dde",
+      "binding_sha256": "3474ee7ad454885de4fd6fa487ad90a46c686103d963778460514ca9740c311c"
+    },
+    {
+      "id": "claim.order.neuroptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Neuroptera",
+      "trait_ids": [
+        "net",
+        "crossvein",
+        "setaceous",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "只比较成虫，遮挡触角时保留不确定性。",
+        "en": "Adults only. Keep the result open when antennae are obscured."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "neu",
+        "odo",
+        "drag"
+      ],
+      "sha256": "3baee3bec426d6d3ee2532678010e8be0130c09afe407ffc01ab7c3b717bc7d9",
+      "revision": {
+        "previous_sha256": "97c80095ef4cba36eddd8fcdf6de3bc58e925f6cd24a8136916004a0d8b593ca",
+        "reason_zh": "停栖姿态重复且并非稳定分界，明确触角与前缘横脉的组合。"
+      },
+      "binding_sha256": "364033b9ea39a54d1ce8eb930a2c7933a139fd0633c0f09fcf08d36749c9606c"
+    },
+    {
+      "id": "claim.order.dermaptera.forceps",
+      "kind": "order_feature",
+      "order": "Dermaptera",
+      "index": 0,
+      "trait_ids": [
+        "forceps",
+        "cerci"
+      ],
+      "scope": {
+        "zh-CN": "典型成虫，腹末两侧应可见。",
+        "en": "Typical adults with both sides of the abdominal tip visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06",
+        "ear"
+      ],
+      "sha256": "b04cc835e0d572e2c37dd5f00162c66944ab19414a3ff1f8f647485a46c2e0cc",
+      "binding_sha256": "86d0100799e3534f5c402f0f9ce4a672e49f8eb6a34f10a11fc9dbdd02bf22cc"
+    },
+    {
+      "id": "claim.order.dermaptera.forewings",
+      "kind": "order_feature",
+      "order": "Dermaptera",
+      "index": 1,
+      "trait_ids": [
+        "tegmen",
+        "forewing"
+      ],
+      "scope": {
+        "zh-CN": "有翅成虫，辨认短前翅。",
+        "en": "Winged adults with short forewings in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06"
+      ],
+      "sha256": "b34fd59b51ddb59d069d0bf80cf8560a7418bbc9b00d685453603b5ee6a6dea2",
+      "revision": {
+        "previous_sha256": "d9ce15184c49c995269815f8647021f46e5b9b2de48eeba5e97f85f64efe55ce",
+        "reason_zh": "限定有翅成虫。"
+      },
+      "binding_sha256": "302505e07add515c4fb0229e917192373faf7d0ccdcff0be63d0bc3618a9bc93"
+    },
+    {
+      "id": "claim.order.dermaptera.hindwings",
+      "kind": "order_feature",
+      "order": "Dermaptera",
+      "index": 2,
+      "trait_ids": [
+        "hindwing"
+      ],
+      "scope": {
+        "zh-CN": "后翅发达的成虫。",
+        "en": "Adults with well-developed hindwings."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06"
+      ],
+      "sha256": "0ba5dc47342ebb465089b25a5395e8f61cea2121ca14ef00576f9ee984c68c14",
+      "revision": {
+        "previous_sha256": "926944456a369bd71373d08bfa756a88764e0c387ac9be0c25cb8260e909ca9e",
+        "reason_zh": "限定后翅发达的成虫。"
+      },
+      "binding_sha256": "69897bc3b37aa4b494a6aa76bebaa978d31c242852200edd9a19b24a567398f6"
+    },
+    {
+      "id": "claim.order.dermaptera.development",
+      "kind": "order_feature",
+      "order": "Dermaptera",
+      "index": 3,
+      "trait_ids": [
+        "nymph"
+      ],
+      "scope": {
+        "zh-CN": "典型若虫到成虫的发育。",
+        "en": "Typical nymph to adult development."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06",
+        "hand"
+      ],
+      "sha256": "c3c561ae6a9f6e5a8b75c5ee27e15057c5b3ffc1b0565dc74844ee2ee1ce4bcc",
+      "binding_sha256": "a35dbffc0fc8e6e254e96ffe04d814c4aedd78d212845c44f2202c2ee0d362ee"
+    },
+    {
+      "id": "claim.order.dermaptera.exceptions",
+      "kind": "order_caveat",
+      "order": "Dermaptera",
+      "trait_ids": [
+        "cerci",
+        "forceps",
+        "forewing"
+      ],
+      "scope": {
+        "zh-CN": "仅少数类群尾须未形成明显尾铗。",
+        "en": "Weakly developed forceps occur in a limited set of taxa."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06"
+      ],
+      "sha256": "0f7cfca5c56159e479431cbc89657a1cb5ac6d0069d770f1e1c9b58a76e45959",
+      "revision": {
+        "previous_sha256": "30355888c45d6c5b0edb9c8891bc4e618f5a76ad1567aaf1b5096642a18b8d22",
+        "reason_zh": "尾须可见性与形态是否发达是两个问题，区分尾铗与尾须。"
+      },
+      "binding_sha256": "b90ffd50bc5734d16cd194ec52dde1c7c5b4ff81425f65ec5b7373bcb54d4720"
+    },
+    {
+      "id": "claim.trait.wings.scaled",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "scaled",
+      "trait_ids": [
+        "scales",
+        "clear_patch"
+      ],
+      "scope": {
+        "zh-CN": "蝶蛾成虫翅面。注意透明部分。",
+        "en": "Adult lepidopteran wings, including transparent areas."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "sesiid03"
+      ],
+      "sha256": "286e0daab5e409b7399c744bdd27b7a568a087ce044a3a93dc79d03cd5e17ddd",
+      "revision": {
+        "previous_sha256": "de9598517a93caf56b71bb5c19af67d8c6b9369325bd17257cf4ca4e5058ed0e",
+        "reason_zh": "透明翅区只说明色鳞的覆盖情况，避免由透明推断完全无鳞。"
+      },
+      "binding_sha256": "aa3abaa45e7226e9b6dfedb4b940c3c59856801bab3075f48ed1012cd7db6198"
+    },
+    {
+      "id": "claim.trait.wings.elytra",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "elytra",
+      "trait_ids": [
+        "elytra",
+        "elytral_suture"
+      ],
+      "scope": {
+        "zh-CN": "甲虫成虫前翅，另查长度与质地。",
+        "en": "Adult beetle forewings. Check length and texture."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06",
+        "rove06",
+        "soldier06"
+      ],
+      "sha256": "f7a13a9f921d5cb1ac8f83ce379e8815b838e9353ae711b8d14d3e72a6b3c4f0",
+      "revision": {
+        "previous_sha256": "19d369ff6d0271cc45bdf017543fd9fa110c521ef043d09d0e01e8c8f3d674ea",
+        "reason_zh": "移除无条件定义与飞行方式的推论。"
+      },
+      "binding_sha256": "29a35ca5d063d77e64ad8db05145dcdc6f17c5aeba4fb465217b042186f55fbc"
+    },
+    {
+      "id": "claim.trait.wings.hemelytra",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "hemelytra",
+      "trait_ids": [
+        "hemelytra",
+        "corium",
+        "hemelytral_membrane"
+      ],
+      "scope": {
+        "zh-CN": "比较有翅异翅类与蝉的前翅。",
+        "en": "Compare forewings in winged true bugs and cicadas."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hem",
+        "sub06",
+        "cic06"
+      ],
+      "sha256": "a534d195b5b91f09736a12c934115bea52c4c464f9427d8123f1c911756bb295",
+      "revision": {
+        "previous_sha256": "cbb29bc10040c15d13577e1c7c104225d3a764036d92d671b7aa071f7b60b923",
+        "reason_zh": "避免将均质膜翅泛化到所有蚜虫，给出蝉的对照。"
+      },
+      "binding_sha256": "7b206fe79ff466d9dda67cacc0bb7c5d2d5ba130b9969be8b2ddb6b5b18ceab2"
+    },
+    {
+      "id": "claim.trait.wings.membranous",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "membranous",
+      "trait_ids": [
+        "membrane"
+      ],
+      "scope": {
+        "zh-CN": "在翅面透光且边缘清晰时使用。",
+        "en": "Inspect the translucent wing surface with visible margins."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym",
+        "dip",
+        "neu"
+      ],
+      "sha256": "30edbc3ceb3d03d9798a4479b6728e319089607522cce359d1e0d78c26c837a6",
+      "binding_sha256": "5f3961521cbd661d1a3eee56d378aeb390068a86ba2f276551e48d93c28bd89e"
+    },
+    {
+      "id": "claim.trait.wings.halteres",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "halteres",
+      "trait_ids": [
+        "haltere",
+        "one_pair"
+      ],
+      "scope": {
+        "zh-CN": "典型有翅双翅目成虫，需看清翅基。",
+        "en": "Typical winged adult flies with visible wing bases."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip",
+        "ked06"
+      ],
+      "sha256": "3ced21b4d320f902cf648213039530d92bed92c2823f2afecfc440bdad059c82",
+      "revision": {
+        "previous_sha256": "189e6b5fcf74568ff33c985ea2b15b3acc2ca99a17bf6dac6f70afa771e8e169",
+        "reason_zh": "说明平衡棒是特化后翅并要求明确着生位置。"
+      },
+      "binding_sha256": "090588178448609709773dca23b113f6da9cafab1e7535e6ed53b4b0f6fd64a2"
+    },
+    {
+      "id": "claim.trait.wings.two_pairs",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "two_pairs",
+      "trait_ids": [
+        "two_pairs",
+        "mesothorax",
+        "metathorax"
+      ],
+      "scope": {
+        "zh-CN": "翅基可辨的成虫。",
+        "en": "Adults with the points of attachment visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "wing",
+        "hym"
+      ],
+      "sha256": "10be37662cc42fb14ca211a87ecd9b120363b85d4ef2f69918b0f425fe7a0bbd",
+      "revision": {
+        "previous_sha256": "a1ee41859dea894167316dd98485b9751135e3eca62498f77948380390e73927",
+        "reason_zh": "给出两对翅的着生位置与重叠限制。"
+      },
+      "binding_sha256": "48c46b0c1cbaa28b430d9f76b0dbac8b9f223a3c1c673a810de2adaeb091cac1"
+    },
+    {
+      "id": "claim.trait.wings.venation_net",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "venation_net",
+      "trait_ids": [
+        "net",
+        "crossvein"
+      ],
+      "scope": {
+        "zh-CN": "比较蜻蜓与蚁蛉成虫的翅脉。",
+        "en": "Adult dragonflies and antlions."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo",
+        "neu",
+        "adult06"
+      ],
+      "sha256": "c1bc87bfd06601b1550beec80998d623dfb580bf754a59bbe47540c74615f704",
+      "binding_sha256": "63b5444dbc96b1ea01a6c8ccd5f55931a1efddbeb9fa4dee509794f8a8518dbb"
+    },
+    {
+      "id": "claim.trait.wings.roofed",
+      "kind": "trait",
+      "bucket": "wings",
+      "key": "roofed",
+      "trait_ids": [
+        "forewing",
+        "hindwing"
+      ],
+      "scope": {
+        "zh-CN": "翅在自然静息状态的成虫。",
+        "en": "Resting adults with wings in a natural position."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "cic06",
+        "uwkaty03"
+      ],
+      "sha256": "92e589b93dd066b1291af94b93e4b37507c43ba69e705751a46a99c632c81cf4",
+      "revision": {
+        "previous_sha256": "11ffa343d9d6094d142da596d677844f4f166fc03279b5e24d8d7513aad28f19",
+        "reason_zh": "旧例仅笼统提及蛾类与直翅目，换成有直接姿势记录的蝉与螽斯。"
+      },
+      "binding_sha256": "759a6e3f3c3bcffc84cf27d58fcd33a73e565f06a2a57d1ba15b4c6db9951fc0"
+    },
+    {
+      "id": "claim.trait.antennae.filiform",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "filiform",
+      "trait_ids": [
+        "thread"
+      ],
+      "scope": {
+        "zh-CN": "触角连续多节可辨。",
+        "en": "Several consecutive antennal segments visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant",
+        "neu",
+        "blad06"
+      ],
+      "sha256": "26b7317d96b5f6a515e3500fae6aef6d98914ae01a20fc72b85b469413ddb300",
+      "binding_sha256": "4e62ff9af7f41320547b7db5ea553afe801b2fa021f56dd56429de1aa20656c8"
+    },
+    {
+      "id": "claim.trait.antennae.clavate",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "clavate",
+      "trait_ids": [
+        "club"
+      ],
+      "scope": {
+        "zh-CN": "完整触角，从基部追到末端。",
+        "en": "Follow an intact antenna from base to tip."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant",
+        "lep",
+        "adult06"
+      ],
+      "sha256": "6b18753da1f760ab4f9c59ab19d05dc955477febeca3025971b13c9752e2dc05",
+      "revision": {
+        "previous_sha256": "47aaa26ac8ff2321a9b1faf9c067c67ba0bf63a1923fea8b8e05f41ace354a4d",
+        "reason_zh": "强调渐粗与突然膨大有别，示例替换宽泛的羽状例。"
+      },
+      "binding_sha256": "6d42dd955164489bdfff2fee7d6634604e574677e34645d22791c324b2369bfb"
+    },
+    {
+      "id": "claim.trait.antennae.plumose",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "plumose",
+      "trait_ids": [
+        "plumose",
+        "comb"
+      ],
+      "scope": {
+        "zh-CN": "须分辨长毛和枝状突起。",
+        "en": "Resolve individual hairs and branches."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant"
+      ],
+      "sha256": "05c1869cd4af750d7da109174b3a04c351f772b2c2faaac2f9b5a0d5dc2a84f9",
+      "revision": {
+        "previous_sha256": "4135e79e355df26e463be0a4049ac7452aec7a4fd2b2d1efca125d42117ca1a4",
+        "reason_zh": "旧文将雄蛾的栉齿状分支与轴上的长毛混用。改用形态定义并指明与栉齿状的辨别点。"
+      },
+      "binding_sha256": "33fe14ff9134377abe2395d2eb4da845580680ad39db9aa01f23943588f5d3a4"
+    },
+    {
+      "id": "claim.trait.antennae.geniculate",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "geniculate",
+      "trait_ids": [
+        "elbow",
+        "scape"
+      ],
+      "scope": {
+        "zh-CN": "完整工蚁触角，需定位柄节。",
+        "en": "Intact worker ant antennae with the scape located."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ants",
+        "antparts03",
+        "hym"
+      ],
+      "sha256": "322f87d17dfdd0a6b910546450246c64a9c0ab28f5a0f6ae0e139dac238130e2",
+      "binding_sha256": "2f202c5fc284f601b949c9e0bffacc5a50166e1db667f59ea17b28d2d0e3a376"
+    },
+    {
+      "id": "claim.trait.antennae.serrat",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "serrat",
+      "trait_ids": [
+        "sawtooth"
+      ],
+      "scope": {
+        "zh-CN": "取触角侧面轮廓。",
+        "en": "Side outline of the antenna."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant",
+        "click06"
+      ],
+      "sha256": "f90947458ff6c6d57122816ec65e02fd0519dd5853121e2751f282f28fdbd375",
+      "revision": {
+        "previous_sha256": "b838e9a648f09d785f2c7d4b0477991488b2ad70afea5843eac104c1a891d6df",
+        "reason_zh": "添加可观察结构与明确的叩甲例。"
+      },
+      "binding_sha256": "3358bd27b8b8e91764e16e1401779c329b000cd9f1beb4a638f2c9efe606972a"
+    },
+    {
+      "id": "claim.trait.antennae.lamellate",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "lamellate",
+      "trait_ids": [
+        "lamellate"
+      ],
+      "scope": {
+        "zh-CN": "金龟子科成虫触角末端。",
+        "en": "Antennal tips of adult scarab beetles."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant",
+        "scar06"
+      ],
+      "sha256": "a2cd232a6921b116b9b6d3c7966542e35189f135d5226a0c0a7299a4e6677de6",
+      "binding_sha256": "9a202ac2d1b1470f13e1767ecf3c4524a181de66d7e8579f10801a7ff61255a5"
+    },
+    {
+      "id": "claim.trait.antennae.moniliform",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "moniliform",
+      "trait_ids": [
+        "beaded"
+      ],
+      "scope": {
+        "zh-CN": "白蚁与蚂蚁，须比较相邻触角节。",
+        "en": "Compare adjacent antennal segments in termites and ants."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ant",
+        "ter06",
+        "alate06"
+      ],
+      "sha256": "decbec83eaa53f2f6bc0764ecf5e3ed2a9cba1cbb950e2a400e1e22454fd2e84",
+      "revision": {
+        "previous_sha256": "ee4f261d3c8f4009216bc752ce3214fceb697ee5ee59d3b95b155054759865c6",
+        "reason_zh": "避免有翅蚂蚁无条件膝状，中英文统一限定。"
+      },
+      "binding_sha256": "8915e85bdd79a5a5cc3d6c67848131a2f08c8d3e9a13ab517c39cbecdbad2cf1"
+    },
+    {
+      "id": "claim.trait.antennae.aristate",
+      "kind": "trait",
+      "bucket": "antennae",
+      "key": "aristate",
+      "trait_ids": [
+        "aristate",
+        "setaceous"
+      ],
+      "scope": {
+        "zh-CN": "辨别触角侧芒与整根渐细的触角。",
+        "en": "Separate a lateral bristle from tapering of the whole antenna."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip",
+        "ant",
+        "odo"
+      ],
+      "sha256": "fcbde76f32942847fc77347f6586ba0f6db157d980ccc1ff301e80416ab3c056",
+      "binding_sha256": "f1d438bd5008702569ceede2f68df3afeeac75502830d1a999701171efd37da4"
+    },
+    {
+      "id": "claim.trait.legs.cursorial",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "cursorial",
+      "trait_ids": [
+        "femur",
+        "tibia",
+        "tarsus"
+      ],
+      "scope": {
+        "zh-CN": "典型奔跑足，以蜚蠊为例。",
+        "en": "Running legs exemplified by cockroaches."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "leg",
+        "mov06"
+      ],
+      "sha256": "422683ef9e4c6145708fda599e8e4147f956c257e37dbab54b9236954533716c",
+      "binding_sha256": "61e7d31feb024d58d6ec804c61f56474e8e2ae4b2e5e361559220978f15655e1"
+    },
+    {
+      "id": "claim.trait.legs.saltatorial",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "saltatorial",
+      "trait_ids": [
+        "saltatorial",
+        "femur"
+      ],
+      "scope": {
+        "zh-CN": "比较后足与其他足的粗细。",
+        "en": "Compare hind leg width with the other legs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "leg",
+        "ort",
+        "flea06"
+      ],
+      "sha256": "353376771d2e9f4f6af5ccd61f00697469fbac55b6af9c57fcbe85e0f80c2456",
+      "binding_sha256": "45305d96a06103f00ee5791eb58235ac959c08a20b54fd9136d28803932332d0"
+    },
+    {
+      "id": "claim.trait.legs.raptorial",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "raptorial",
+      "trait_ids": [
+        "raptorial"
+      ],
+      "scope": {
+        "zh-CN": "螳螂与螳蛉抓握猎物的前足。",
+        "en": "Grasping forelegs in mantises and mantidflies."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "leg",
+        "mant06",
+        "mantisfly06"
+      ],
+      "sha256": "35517b405dc70be3a8da669c009d312b497b497079f0e2bbd3963e19e0e411f1",
+      "revision": {
+        "previous_sha256": "5fd861b708518add6c0e93ee377b4bb4eb0a89c3b6de7d603b532257d847b051",
+        "reason_zh": "删除未核查到具体例证的猎蝽类比和笼统的螯状表述，换成文献确证的螳蛉。"
+      },
+      "binding_sha256": "c274050c2ce2ad27f4e7052687c0cb06814f00d00a7195f55806247134012fb2"
+    },
+    {
+      "id": "claim.trait.legs.natatorial",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "natatorial",
+      "trait_ids": [
+        "tibia",
+        "tarsus"
+      ],
+      "scope": {
+        "zh-CN": "水生甲虫的中足或后足整体。",
+        "en": "Entire middle or hind legs in aquatic beetles."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "leg",
+        "mov06"
+      ],
+      "sha256": "f9b3de3d6092d5e35d06ad541e0a99d73a2937db7c526a4f445bd1b338a08bb4",
+      "revision": {
+        "previous_sha256": "d6027971606dd8959e08fe9ab9a8fe30ea6e961f1fd8b967835f6bd1b90f26ab",
+        "reason_zh": "指出扁平处及足的着生位置，限制到有适应的水生种类。"
+      },
+      "binding_sha256": "7dbe0a6341f203c8ef350baf6f1673d7792c455557971c565a92d299691ca1a1"
+    },
+    {
+      "id": "claim.trait.legs.fossorial",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "fossorial",
+      "trait_ids": [
+        "femur",
+        "tibia"
+      ],
+      "scope": {
+        "zh-CN": "蝼蛄的前足整体。",
+        "en": "Entire forelegs in mole crickets."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "leg",
+        "ort"
+      ],
+      "sha256": "8b2acfaf6ea025fc9c9c4625254f53242a5c9661b9da275f095c15a97280398d",
+      "revision": {
+        "previous_sha256": "0c21dbf28dbefc34bba89e643f6c446fe676f3043780db9d65c1174cbf5e01f2",
+        "reason_zh": "宽扁具齿并非所有开掘足都可核实，改用明确的足位与例子。"
+      },
+      "binding_sha256": "cce74330cb2b173ab29bd36f0185fb2adfc4ec23def978037b718d823e9bedce"
+    },
+    {
+      "id": "claim.trait.legs.corbicula",
+      "kind": "trait",
+      "bucket": "legs",
+      "key": "corbicula",
+      "trait_ids": [
+        "corbicula"
+      ],
+      "scope": {
+        "zh-CN": "限采粉的蜜蜂工蜂。",
+        "en": "Pollen-collecting honey bee workers."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "honey06"
+      ],
+      "sha256": "69f8ce31e8584ccb997439338fbbba5bebb4d5e21e020d08c9737174d9604585",
+      "revision": {
+        "previous_sha256": "8c5468112cd971cb23e9ff0303d1bb0c17f57ff0e6f00b8991dfeda8cb43702a",
+        "reason_zh": "保留可核查的工蜂后足和粉团，避免仅凭花粉推断携粉结构。"
+      },
+      "binding_sha256": "7d81fe83b8acfff06c959375ae223dcb86775cf9e9cbbf467297a5eaa67d32cc"
+    },
+    {
+      "id": "claim.trait.body.head_thorax_abdomen",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "head_thorax_abdomen",
+      "trait_ids": [
+        "head",
+        "thorax",
+        "abdomen",
+        "larva"
+      ],
+      "scope": {
+        "zh-CN": "比较典型成虫和无胸足的双翅目幼虫。",
+        "en": "Typical adults compared with fly larvae that lack thoracic legs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hand",
+        "leg",
+        "dip"
+      ],
+      "sha256": "001914c3b80f004454e37420ae1681bd024eaf79afce2363120a2f7e452987a0",
+      "binding_sha256": "693d0b46aa9c38004451934df7f3bb4ea7e1fa03b8a8a7079a6ec94a27cc2d3d"
+    },
+    {
+      "id": "claim.trait.body.compound_eyes",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "compound_eyes",
+      "trait_ids": [
+        "compound"
+      ],
+      "scope": {
+        "zh-CN": "观察成虫头部两侧。",
+        "en": "Sides of the adult head."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "head",
+        "hand"
+      ],
+      "sha256": "45812dba0326851ebbd9d119d786013764f094888ca04e6ba9b984ae36c8bf58",
+      "revision": {
+        "previous_sha256": "6180e98e7c1254dedd3267418b56d437f271872d309bf7f12b6b6369aa0bbd5b",
+        "reason_zh": "将缺乏分母的频率改写为可实查的结构。"
+      },
+      "binding_sha256": "3d0a8b35a1ebcf82fc937148e38317c838dad64594805e0542d53bd85409e2a9"
+    },
+    {
+      "id": "claim.trait.body.wasp_waist",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "wasp_waist",
+      "trait_ids": [
+        "waist"
+      ],
+      "scope": {
+        "zh-CN": "比较细腰亚目成虫与锯蜂。",
+        "en": "Adult Apocrita compared with sawflies."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym",
+        "saw"
+      ],
+      "sha256": "63fb3ecd538179546c4c7bef88132633edc119a5cdbb7eebf087b9bd610a460e",
+      "revision": {
+        "previous_sha256": "96bf179d715b23f8ac9192022c16696caefdac35d03d1a447be5d96a9354f85e",
+        "reason_zh": "中文针尾部仅指 Aculeata，与英文 Apocrita 层级不同。改用细腰亚目和锯蜂的对照。"
+      },
+      "binding_sha256": "356ba30d1cef6e7c239b785e6c15c5aaa28eabf883284c27df3d7855f25eb272"
+    },
+    {
+      "id": "claim.trait.body.cerci",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "cerci",
+      "trait_ids": [
+        "cerci",
+        "forceps"
+      ],
+      "scope": {
+        "zh-CN": "腹部末端，尾铗以典型蠼螋为例。",
+        "en": "Abdominal tip. Typical earwigs illustrate forceps."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "abd",
+        "ear06"
+      ],
+      "sha256": "5ef584684efe9a93fdf6856f2863476ea472036403f54346c11e3713495219ff",
+      "binding_sha256": "e65dd9b2c7a5c65687140bb84e748026b263f2b99d9973c9351f5cdad3efbc0a"
+    },
+    {
+      "id": "claim.trait.body.ovipositor",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "ovipositor",
+      "trait_ids": [
+        "ovipositor",
+        "sting"
+      ],
+      "scope": {
+        "zh-CN": "雌性腹部末端，功能随类群变化。",
+        "en": "Female abdominal tip. Function varies across groups."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "abd"
+      ],
+      "sha256": "a15ed48e3f4adaaf93f829c239343e57bad1f0f3b4963e3e3d8a598b1926b842",
+      "revision": {
+        "previous_sha256": "0837b4c7901180f07be201dc84456acb8b5c7c155a4bc46f45ad79ef52f28520",
+        "reason_zh": "将螫针例限定到膜翅目内部分雌虫。"
+      },
+      "binding_sha256": "5d7b782aa6bdf4cff4d20a4f0e1d7606475082c2bb398d80819e5db960133a61"
+    },
+    {
+      "id": "claim.trait.body.sclerite_pattern",
+      "kind": "trait",
+      "bucket": "body",
+      "key": "sclerite_pattern",
+      "trait_ids": [
+        "sclerite",
+        "clear_patch"
+      ],
+      "scope": {
+        "zh-CN": "体壁可见的成虫。色带单独使用易混淆。",
+        "en": "Adults with visible integument. Bands alone can mislead."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hand",
+        "sesiid03"
+      ],
+      "sha256": "8dceb748bc68d1e959ea8d4a6b0729f605f8d8b3c60428e77fe1e03f5973c1b0",
+      "revision": {
+        "previous_sha256": "c7e5ff74712a69f7eaca521b82cf2078d01e18c61701f68c93fd9a6fdb31786e",
+        "reason_zh": "用有出处的拟态实例替换极易趋同的频率推断。"
+      },
+      "binding_sha256": "ed1b3ef4515b9d7ce37432c9f39ff5c4c150abc30655ac753bfde8dc3a16e117"
+    },
+    {
+      "id": "claim.comparison.bee_vs_hoverfly",
+      "kind": "comparison",
+      "group": "bee_vs_hoverfly",
+      "trait_ids": [
+        "two_pairs",
+        "one_pair",
+        "corbicula",
+        "haltere",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "比较成年蜜蜂与食蚜蝇，花粉篮仅指工蜂。",
+        "en": "Adult honey bees and hoverflies. Baskets refer to workers."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "honey06",
+        "dip",
+        "syrph03",
+        "bee06"
+      ],
+      "sha256": "84680066332374f7c954199c811233873ecfcbc0e7c3f9c8220ba97a9448b12b",
+      "binding_sha256": "9309865140962e74c1ec2e6ddd50d68f8b911aba0eff9e08e8fe95780bfb4bc0"
+    },
+    {
+      "id": "claim.comparison.wasp_vs_clearwing",
+      "kind": "comparison",
+      "group": "wasp_vs_clearwing",
+      "trait_ids": [
+        "waist",
+        "hamuli",
+        "clear_patch",
+        "scales"
+      ],
+      "scope": {
+        "zh-CN": "有翅胡蜂与透翅蛾成虫。",
+        "en": "Winged adult yellowjackets and clearwing moths."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "hym",
+        "sesiid03"
+      ],
+      "sha256": "fce6cf51d90b64adf4ece93c1d86d42bc9a4c61c971e69f87001d5e2dd55e35e",
+      "revision": {
+        "previous_sha256": "679e4960f7bdb69f7803b163c8ec530b67ba9844603661447cee645f7ef2b7cf",
+        "reason_zh": "透翅蛾透明区常在后翅，不能笼统限定为窄前翅的透明区。"
+      },
+      "binding_sha256": "eb75c071ba64cbd4bf400ae45e66394e65e0b4633a01b045dd41d3065025dc02"
+    },
+    {
+      "id": "claim.comparison.dragonfly_vs_antlion",
+      "kind": "comparison",
+      "group": "dragonfly_vs_antlion",
+      "trait_ids": [
+        "compound",
+        "setaceous",
+        "club",
+        "net"
+      ],
+      "scope": {
+        "zh-CN": "蜻蜓与蚁蛉成虫，需可辨完整触角。",
+        "en": "Adult dragonflies and antlions with intact antennae."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "odo",
+        "drag",
+        "neu",
+        "adult06"
+      ],
+      "sha256": "ee5f302e4739d1487f556106af3901d9a1ce37ee08524ce0ba6c27ecf581d0bc",
+      "revision": {
+        "previous_sha256": "21af841d6dcc9da64902fe4cbb9d22134e3e1caa4c323f53b86ed042f24b540a",
+        "reason_zh": "部分蚁蛉触角末端弯曲，屋脊状翅姿不作主要判据。"
+      },
+      "binding_sha256": "128fd2e364da7518f11a0fea342ae24439548f0acc208bbfae533117de779888"
+    },
+    {
+      "id": "claim.comparison.beetle_vs_bug",
+      "kind": "comparison",
+      "group": "beetle_vs_bug",
+      "trait_ids": [
+        "elytra",
+        "elytral_suture",
+        "chewing",
+        "beak",
+        "hemelytral_membrane",
+        "nymph"
+      ],
+      "scope": {
+        "zh-CN": "比较瓢虫科和蝽科，翅质限成虫。",
+        "en": "Lady beetles and stink bugs. Wing texture applies to adults."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "col06",
+        "hem",
+        "pent03"
+      ],
+      "sha256": "d439f41430ee93377c40c5a10e059f4ae78be03aa269530a32e4a12b24b53d77",
+      "binding_sha256": "02a5464eeb4cf18cdbffb8de8109aae2eef0f67ceea3a0992c4be6d01dd7ab36"
+    },
+    {
+      "id": "claim.comparison.butterfly_vs_moth",
+      "kind": "comparison",
+      "group": "butterfly_vs_moth",
+      "trait_ids": [
+        "club",
+        "thread",
+        "brush_legs"
+      ],
+      "scope": {
+        "zh-CN": "仅限所列蛱蝶科和夜蛾科的典型成虫。",
+        "en": "Typical adults of Nymphalidae and Noctuidae only."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "lep",
+        "nymph03",
+        "owl06"
+      ],
+      "sha256": "d78d8b9441f8a30fae234e2a7dc7a26fe5d30437e47bf055c74b95651ca4ac57",
+      "binding_sha256": "b1ad1aeda8f49d073f6bc860d91fd927c6360cf2c07e98f7a690301026311c14"
+    },
+    {
+      "id": "claim.comparison.ant_vs_termite",
+      "kind": "comparison",
+      "group": "ant_vs_termite",
+      "trait_ids": [
+        "elbow",
+        "waist",
+        "beaded",
+        "forewing",
+        "hindwing"
+      ],
+      "scope": {
+        "zh-CN": "工蚁腰部和触角可观察，翅长仅比较有翅型。",
+        "en": "Inspect worker waist and antennae. Compare wing length in alates only."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "antparts03",
+        "ter06",
+        "alate06"
+      ],
+      "sha256": "cd64dc1c15aaab29c18817081d37d6233e657d1b83a2cd528635b35a690d92ea",
+      "binding_sha256": "9ab9c05d6333875596320d8760606f8a956b17c4cfbd6de7656c94498b57e344"
+    },
+    {
+      "id": "claim.comparison.cicada_vs_katydid",
+      "kind": "comparison",
+      "group": "cicada_vs_katydid",
+      "trait_ids": [
+        "beak",
+        "setaceous",
+        "membrane",
+        "chewing",
+        "antenna_ratio",
+        "saltatorial"
+      ],
+      "scope": {
+        "zh-CN": "比较成虫口器、触角和后足。",
+        "en": "Adult mouthparts, antennae and hind legs."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "cic06",
+        "sub06",
+        "tett03",
+        "uwkaty03",
+        "ort"
+      ],
+      "sha256": "186f38976dfabe0853961fa6b5c287347c65740f9a4353e15b8e2e6d43c4ff23",
+      "binding_sha256": "4d24f17710bd96b60af50b8237c7f4eccdfc1bc1c924ae2056204ee01d1e96d3"
+    },
+    {
+      "id": "claim.comparison.firefly_vs_soldierbeetle",
+      "kind": "comparison",
+      "group": "firefly_vs_soldierbeetle",
+      "trait_ids": [
+        "pronotum",
+        "head"
+      ],
+      "scope": {
+        "zh-CN": "背面观察两科典型成虫。",
+        "en": "Typical adult fireflies and soldier beetles seen from above."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "fire06",
+        "sold06",
+        "lamp06"
+      ],
+      "sha256": "bddd31f2cf8e24b15e5c0081d758d27e87654e335c689422ad7dbd5b7158b71f",
+      "binding_sha256": "8c4c1a95092458525662211f93db375e48ff9cb0873826b290630c686f865f6f"
+    },
+    {
+      "id": "claim.comparison.mantis_vs_mantisfly",
+      "kind": "comparison",
+      "group": "mantis_vs_mantisfly",
+      "trait_ids": [
+        "raptorial",
+        "prothorax",
+        "tegmen",
+        "membrane",
+        "net"
+      ],
+      "scope": {
+        "zh-CN": "翅可辨的螳螂与螳蛉成虫。",
+        "en": "Adult mantises and mantidflies with visible wings."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "mant06",
+        "mantisfly06",
+        "neu"
+      ],
+      "sha256": "e0e64321fbc4e111c5b6ec1fecac0be0603c71322af4131d84969d8251e927da",
+      "binding_sha256": "802e1b2d3c48657e7961985db409b5e6f8db775c386e0cc4ff0187a7bd3c136b"
+    },
+    {
+      "id": "claim.comparison.earwig_vs_rovebeetle",
+      "kind": "comparison",
+      "group": "earwig_vs_rovebeetle",
+      "trait_ids": [
+        "forceps",
+        "cerci",
+        "elytra",
+        "abdomen"
+      ],
+      "scope": {
+        "zh-CN": "腹末可辨的蠼螋和隐翅虫成虫。",
+        "en": "Adult earwigs and rove beetles with abdominal tips visible."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "ear06",
+        "rove06",
+        "rov06"
+      ],
+      "sha256": "46d47d23142718ccf930f52a2521aae82ea2ab955978b46974d60b3ec26a76c2",
+      "binding_sha256": "af5bba3b578dd08d6568dac89b062eb8e02bfdaba97cceecf6a2c530323a2102"
+    },
+    {
+      "id": "claim.comparison.robberfly_vs_sphecidwasp",
+      "kind": "comparison",
+      "group": "robberfly_vs_sphecidwasp",
+      "trait_ids": [
+        "one_pair",
+        "haltere",
+        "mystax",
+        "waist",
+        "two_pairs"
+      ],
+      "scope": {
+        "zh-CN": "比较典型有翅成虫，需观察面部。",
+        "en": "Typical winged adults with the face in view."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "dip",
+        "asil03",
+        "hym",
+        "sphecid06"
+      ],
+      "sha256": "72ba654095d72fc5afab0b9a4609f741dc55d9b80539c3f17db8e57514641911",
+      "revision": {
+        "previous_sha256": "1fdf87ae675240d82c226bd66a605919dad2743af0963d5cb26aa4a376beea4e",
+        "reason_zh": "刚毛可因物种或视角不清楚，英文与中文使用同样限定。"
+      },
+      "binding_sha256": "5ce177d8f5bc52c25da227c87cd79ff7814493b8d5421c6ea6de0fe75118ea57"
+    },
+    {
+      "id": "claim.comparison.beefly_vs_bumblebee",
+      "kind": "comparison",
+      "group": "beefly_vs_bumblebee",
+      "trait_ids": [
+        "one_pair",
+        "haltere",
+        "two_pairs",
+        "antenna"
+      ],
+      "scope": {
+        "zh-CN": "比较两类有翅成虫。触角长短为相对特征。",
+        "en": "Winged adults. Relative antennal length is a supporting clue."
+      },
+      "confidence": "teaching",
+      "status": "source_checked",
+      "source_ids": [
+        "bee06",
+        "beefly06",
+        "hym",
+        "dip"
+      ],
+      "sha256": "33cfa7b31c7d928fcb692507590caf727bb0be78f53ed6bad1409138044d45b3",
+      "binding_sha256": "2865281a680f28128b4a1d2496453504f1395e4855082fa5372bf4dac7c4da01"
+    }
+  ]
+}

@@ -100,6 +100,7 @@ export interface QuizItem {
 }
 
 export interface Manifest {
+  api:{schema_version:number;path:string;checksums:Record<string,string>};
   version: string;
   generated_at: string;
   counts: Record<string, number>;
@@ -152,7 +153,14 @@ export interface OrderDiag {
   caveat_en: string;
 }
 
+export interface TeachingClaim {
+  id:string; kind:'order_feature'|'order_caveat'|'trait'|'comparison';
+  order?:string; index?:number; bucket?:string; key?:string; group?:string;
+  scope:LocalizedText; confidence:string; status:string;
+  sources:{id:string;title:string;url:string;section:string}[];
+}
 export interface MorphologyPayload {
+  claims:TeachingClaim[];
   pairs: {id: string; zh: string; en: string; left: { order: string }; right: { order: string }}[];
   trait_groups: Record<string, Record<string, TraitEntry>>;
   order_diag: Record<string, OrderDiag>;

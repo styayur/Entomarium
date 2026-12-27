@@ -79,6 +79,38 @@ def main() -> int:
     taxon_by_id = {t.get("taxon_id"): t for t in taxa}
     media_ids = {m.get("media_id") for m in media}
 
+    # Cross-read each exchange format without importing the generator.
+    import csv
+    api = D.parent / 'api/v1'
+    catalog = load(api, 'index.json')
+    graph = load(api, 'graph.json')
+    rights = load(api, 'licenses.json')
+    resources = {'graph.json', 'edges.csv', 'nodes.jsonl', 'licenses.json'}
+    hashes = manifest['api']['checksums']
+    check("api.inventory", set(hashes) == resources | {'index.json'} == {p.name for p in api.iterdir()}
+          and all(sha256_file(api/name)==sha for name,sha in hashes.items())
+          and set(catalog['resources']) == resources
+          and all(r == {'sha256':hashes[k], 'bytes':(api/k).stat().st_size} for k,r in catalog['resources'].items()))
+    check("api.release", all(x['schema_version']==1 and x['version']==manifest['version']
+          for x in (catalog, graph, rights)) and catalog['counts']==manifest['api']['counts'])
+    nodes, edges = graph['nodes'], graph['edges']
+    ids = {n['id'] for n in nodes}
+    kinds = {n['kind'] for n in nodes}
+    check("api.endpoints", len(ids)==len(nodes)==catalog['counts']['nodes']
+          and len({tuple(sorted(e.items())) for e in edges})==len(edges)==catalog['counts']['edges']
+          and all({e['source'],e['target']} <= ids and e['source']!=e['target'] for e in edges)
+          and {n['id'] for n in nodes if n['kind']=='Media'}==media_ids)
+    check("api.kinds", kinds == set("Taxon Specimen Media Morphology DiagnosticRule Habitat Ecology Observation ConfusionGroup LearningItem Evidence License".split())
+          and {k:sum(n['kind']==k for n in nodes) for k in kinds}==catalog['counts']['kinds'])
+    with (api/'edges.csv').open(encoding='utf8',newline='') as f:
+        check('api.csv', list(csv.DictReader(f))==edges)
+    check('api.jsonl', [json.loads(line) for line in (api/'nodes.jsonl').read_bytes().splitlines()]==nodes)
+    check('api.credits', set(rights['media'])==media_ids and all(
+        r['license']==m['license']['code'] and r['terms']==m['license']['url']
+        and r['download']==m['source_download_url'] and r['credit']==m['attribution']['credit_text'] and r['sha256']==m['integrity']['sha256_original']
+        for m in media for r in [rights['media'][m['media_id']]]))
+    MEAS['api'] = catalog['counts']
+
     # ---- counts ----
     orders = sorted({m.get("order") for m in media if m.get("order")})
     species = len({m.get("species") for m in media if m.get("species")})

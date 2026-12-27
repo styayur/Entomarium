@@ -1,3 +1,4 @@
+import { citation } from '../components/citation';
 import type { Media } from '../core/types';
 import { getDataset, searchMedia, mediaByOrder, getProgress, isFavorite } from '../core/store';
 import { createImageViewer, assetUrl } from '../components/imageView';
@@ -138,6 +139,15 @@ export function renderCollection(root: HTMLElement) {
         <div class="faint creator"></div>
         <div class="faint mono">Input SHA256 ${m.integrity.sha256_original.slice(0, 16)}…</div>
       </div>`;
+    if(diag){
+      const block=info.querySelector('.detail-diag')!;
+      block.querySelectorAll('li').forEach((li,i)=>li.append(
+        citation(c=>c.kind==='order_feature' && c.order===m.order && c.index===i)));
+      const limit=document.createElement('p');
+      limit.textContent=t({'zh-CN':diag.caveat_zh,en:diag.caveat_en});
+      limit.className='caveat';
+      block.append(limit,citation(c=>c.kind==='order_caveat' && c.order===m.order));
+    }
     if (!m.species) {
       const notice = document.createElement('p');
       notice.textContent = t({'zh-CN':'种级身份未确认。',en:'Species unresolved.'});
@@ -145,7 +155,7 @@ export function renderCollection(root: HTMLElement) {
     }
     if (po) info.querySelector('.score')!.textContent = `${po.correct}/${po.answered}`;
     info.querySelector('.creator')!.textContent = m.attribution.credit_text || m.attribution.creator;
-    for(const [route,name] of [['morphology',s('navMorphology')],['key',s('navKey')]]) {
+    for(const [route,name] of [['study',t({'zh-CN':'标本工作台',en:'Study specimen'})],['morphology',s('navMorphology')],['key',s('navKey')]]) {
       if (route==='key' && !adultKeyApplicable(m)) continue;
       const link=document.createElement('a');
       link.className='btn';

@@ -45,6 +45,22 @@ def main() -> int:
     quizzes = load("quizzes.json")
     manifest = load("manifest.json")
 
+    from pipeline.contributions import audit
+    from pipeline.exchange import verify_exchange
+    from pipeline.claims import bind_claims
+    audit()
+    GATES['review_snapshot'] = 'pass'
+    verify_exchange(PUB)
+    morph = load('morphology.json')
+    claims = morph.pop('claims')
+    if claims != bind_claims(morph, load('atlas.json')):
+        raise ValueError('teaching evidence mismatch')
+    for key in ('atlas','morphology','graph'):
+        folder = PUB / 'api/v1' if key=='graph' else DATA
+        jsonschema.validate(json.loads((folder/(key+'.json')).read_bytes()),
+                            json.loads((SCHEMA_DIR/(key+'.schema.json')).read_bytes()))
+    GATES['teaching_claims'] = GATES['knowledge_graph'] = 'pass'
+
     from pipeline.practice import build_practice
     practice = build_practice(media,load("atlas.json"),quizzes)
     if practice!=load("practice.json") or quizzes!=load("quizzes.json"):

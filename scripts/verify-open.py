@@ -1,0 +1,37 @@
+"""Verify an extracted public data release using only the Python standard library."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from pipeline.exchange import verify_exchange
+
+
+def verify(root):
+    path=root if (root/"api").is_dir() else root/"app/public"
+    counts=verify_exchange(path)
+    media=json.loads((path/"data/media.json").read_bytes())
+    manifest=json.loads((path/"data/manifest.json").read_bytes())
+    credits=json.loads((root/"ATTRIBUTIONS.json").read_bytes())
+    rows={x["media_id"]:x for x in credits["images"]}
+    if len(media)!=len(rows) or len(rows)!=len(credits["images"]) or manifest["version"]!=credits["version"]:
+        raise ValueError("attribution inventory mismatch")
+    for m in media:
+        row=rows[m["media_id"]]
+        if (row["license_code"]!=m["license"]["code"] or row["credit_text"]!=m["attribution"]["credit_text"]
+                or row["download_url"]!=m["source_download_url"] or row["sha256_download"]!=m["integrity"]["sha256_original"]
+                or row["creator"]!=m["attribution"]["creator"] or row["original_url"]!=m["source_original_url"]
+                or row["full_sha256"]!=m["files"]["full_sha256"] or row["thumb_sha256"]!=m["files"]["thumb_sha256"]
+                or row["license_url"]!=m["license"]["url"] or row["source_page_url"]!=m["source_page_url"]):
+            raise ValueError("credit mismatch "+m["media_id"])
+    print(manifest["version"],len(media),"media credits,",counts["nodes"],"nodes,",counts["edges"],"edges")
+    print("Graph, CSV, JSONL, credits and data checksums agree.")
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root",type=Path,nargs="?",default=ROOT)
+    args=parser.parse_args()
+    verify(args.root.resolve())

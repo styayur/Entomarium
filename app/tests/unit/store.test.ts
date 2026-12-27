@@ -1,3 +1,4 @@
+import { createHash, webcrypto } from 'node:crypto';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Minimal fixtures shaped like the release files.
@@ -52,10 +53,13 @@ const FILES: Record<string, unknown> = {
 
 beforeEach(() => {
   vi.resetModules();
+  vi.stubGlobal('crypto', webcrypto);
+  manifest.checksums=Object.fromEntries(Object.entries(FILES).filter(([name])=>name!=='manifest.json')
+    .map(([key,obj])=>[key,createHash('sha256').update(JSON.stringify(obj)).digest('hex')]));
   localStorage.clear();
   global.fetch = vi.fn(async (u: string) => {
     const key = u.split('/data/')[1];
-    if (key in FILES) return { ok: true, json: async () => FILES[key] } as any;
+    if (key in FILES) return new Response(JSON.stringify(FILES[key]));
     throw new Error('404 ' + u);
   }) as any;
 });
@@ -67,6 +71,14 @@ async function freshStore() {
 }
 
 describe('store', () => {
+  it('rejects a changed table before indexing it', async()=>{
+    Object.assign(manifest.checksums,{'media.json':'0'.repeat(64)});
+    await expect(freshStore()).rejects.toThrow('Content mismatch');
+  });
+  it('rejects missing checksums',async()=>{
+    Reflect.deleteProperty(manifest.checksums,'orders.json');
+    await expect(freshStore()).rejects.toThrow('Missing checksum');
+  });
   it('loads and indexes dataset', async () => {
     const store = await freshStore();
     expect(store.getDataset().media.length).toBe(2);

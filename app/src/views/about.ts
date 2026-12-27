@@ -26,6 +26,10 @@ export function renderAbout(root: HTMLElement) {
     ['易混淆组 confusable', String(man.counts.confusable_groups)],
     ['生成时间 built', man.generated_at],
   ]);
+  const api=document.createElement('a');
+  api.href=import.meta.env.BASE_URL+'api/v1/index.json';
+  api.textContent=m==='en'?'Open data · v1':'开放数据 · v1';
+  counts.append(api);
   grid.appendChild(counts);
 
   const lic = card('许可 License');
@@ -47,7 +51,7 @@ export function renderAbout(root: HTMLElement) {
   sci.innerHTML += `<p class="small">${ds.morphology.verification}</p>
     <div class="micro">参考著作 reference works</div>
     <ul class="refs">${ds.morphology.reference_works.map((r) => `<li>${r}</li>`).join('')}</ul>
-    <p class="faint small">${m === 'en' ? 'Community Chinese names are unverified; missing names fall back to the scientific name.' : '中文俗名为社区贡献、未经专家核验；缺失时保留学名。'}</p>`;
+    <p class="faint small">${m === 'en' ? 'Community names await review. The tree lists sourced Chinese names separately by region. Where unavailable, we use the scientific name.' : '社区名尚待核验。分类树另列注明出处与地区的中文用名，缺名时显示学名。'}</p>`;
   grid.appendChild(sci);
 
   const dev = card('设备 Device');

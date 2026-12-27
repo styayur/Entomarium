@@ -17,7 +17,7 @@ interface Account extends Entry {
 }
 interface Taxon {taxon_id:string; scientific_name:string}
 interface Relation extends Entry {from:Taxon;to:Taxon}
-interface Ecology {
+export interface Ecology {
   schema_version:1; sources:Record<string,Citation>; facts:Account[]; relationships:Relation[];
   habitats:Record<string,Text>; supplement:Omit<Supplement,'records'> & {records:Account[]};
   evidence: Record<string,{anchor:string|string[];status:string}>;
@@ -120,7 +120,8 @@ function subject(root:HTMLElement,db:Ecology,geo:Geography,id:string){
   if(node.status!=='aligned')left.append(el('p',tr('名称仍待核对。观察沿用来源鉴定。','Name under review. Records retain the source identification.'),'caveat'));
   if(photo) {
     left.append(createImageViewer(photo,{showFull:true}),credit(photo),
-      link(tr('形态观察','Inspect specimen')+' →','#/morphology?media='+encodeURIComponent(photo.media_id)));
+      link(tr('形态观察','Inspect specimen')+' →','#/morphology?media='+encodeURIComponent(photo.media_id)),' · ',
+      link(tr('标本工作台','Study specimen')+' →','#/study?media='+encodeURIComponent(photo.media_id)));
   }
   left.append(el('p',tr('照片仅用于认识该物种，不能证明文中行为、地点或阶段。','The photo illustrates the species. Behaviour, locality and stage require separate evidence.'),'muted'));
   const records=geo.observations.filter(r=>r.taxon_id===id);
