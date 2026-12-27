@@ -29,10 +29,8 @@ collected or transmitted. The realistic concerns are:
   GitHub Release so downloads can be independently verified.
 - **Licences are enforced at photo level**; NC/ND/SA and unlicensed assets are
   excluded. Re-importing data must re-run `scripts/acceptance.py`.
-- Dependabot keeps npm, pip and GitHub Actions dependencies patched.
+- Dependabot proposes npm, pip and GitHub Actions updates for review.
 
 ## Supported versions
 
-| Version | Supported |
-|---------|-----------|
-| 0.1.x   | ✅         |
+Security fixes target the [latest stable release](https://github.com/styayur/Entomarium/releases/latest). Include the affected version or commit and a minimal, redacted example.
