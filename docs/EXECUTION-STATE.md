@@ -1,4 +1,6 @@
-## Entomogenesis
+## Entomogenesis · CLOSED_WITH_ACCEPTED_EXCEPTION
+
+The owner accepted only the historical v0.2 public LCP exception. Both failed measurements remain archived.
 
 The [final construction report](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) records the tagged releases, measurements, historical performance exception and scope limits. The [construction log](CONSTRUCTION-REPORT.zh-CN.md) preserves the earlier checkpoints.
 

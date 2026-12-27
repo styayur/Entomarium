@@ -284,7 +284,13 @@ export function previewImport(text: string) {
 
 export function importLearning(text: string) { replace(backup(text)); }
 
+export function isUnseen(item:PracticeRef){
+  return !alreadyAnswered(item.id) && !item.mediaIds.some(id=>state.learning.mediaIds.includes(id))
+    && !item.observationIds.some(id=>state.learning.observationIds.includes(id));
+}
+
 export function clearLearning() {
+  try { localStorage.removeItem('ema.sessions'); } catch { /* storage unavailable */ }
   replace({ progress: emptyProgress(), favorites: [], learning: emptySchedule() });
 }
 

@@ -1,16 +1,16 @@
 {
-  "attributions": "e943523acfe3f13acb40af1b7729fc98be30dc569adf35c1795bdc47a31e7588",
+  "attributions": "540a85a67a555444d16ef213e5a747fc476413b649b1482cfafdd1ab4b413826",
   "original_evidence": "921fb677f6145e5029919d5e4da9438e3c17a21f2f80fcc40e691b43d5747ddf",
   "rights_register": "5b9d91e0a2c43f953903afb67f82f73fcaa664ad7f57ccd524d59d8fccf3de7c",
   "schema_version": 1,
   "sha256": {
-    "api/v1/graph.json": "4b6e795370a30614fa8c7416e638a669bcda9df4cdb6afb02482377bab7cb80b",
-    "api/v1/index.json": "973e020821d45d8eeff0f177de882b58b6a5330b5e3af9b0ac7098c8f44cf3d3",
-    "api/v1/licenses.json": "65c98f03b62844f447d046967615bfbd3b53daa157b0f3e40b219587f65ed0f1",
+    "api/v1/graph.json": "a0ceb842a07afea56d2c1617003b13466a10e7cbef0c63a2a5a599311709fca1",
+    "api/v1/index.json": "0e6b4028c9a796c004c964bddf55e66adadf93289f0270d73459f176eb2d48c5",
+    "api/v1/licenses.json": "7f2bb5ac5281bbf72956fed336123f5a634d46d6f3a675a2b1b123afd16beaa6",
     "data/atlas.json": "e0d2467d62b52db6a1d43b3653eecf35aa1accf94085ca383706141a4ad2b797",
     "data/ecology.json": "9f9c824293b1e32bdf9971d72cec41727da11461c4e8687521f07376a8e9e01c",
     "data/geography.json": "defb88379be88b214a0282a2bb1099c19aacbcd5c9ab84971582026af5b04dca",
-    "data/manifest.json": "b24f49935e0f688378f0bb19b72c38308fa3437fa74944d55081bc11bda4e296",
+    "data/manifest.json": "c51321fe2db539829da2dd4ba2e45a4df4a7ecbd39f3b887db73c3dcd597205c",
     "data/media.json": "d277ca93ef455ac5fce0929adb0ea54c358401b2d2bb65205aef3b951ae3a125",
     "data/morphology.json": "8bb108d5c11b27ade523b19c8c76148796ee11de31214d3056af8a99887712b4",
     "data/orders.json": "161ae1e553ecc91b6c0fd4fb1900f5463074e95d37696b31ef18b4ae9d1b0ba2",
@@ -19,5 +19,5 @@
     "data/taxa.json": "abb5cbee65ea048f89bfd3c6a0f3bd3d46303404fc57cbc20dd713684e93ce2d",
     "data/taxonomy.json": "43b386b7595ad50552c16f8efb8bab9106c5aff42aad1dab006d6deaacdecf39"
   },
-  "version": "0.6.0"
+  "version": "0.6.1"
 }

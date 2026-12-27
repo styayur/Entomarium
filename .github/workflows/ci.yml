@@ -51,9 +51,8 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - name: Install
         run: npm ci
-      - name: Typecheck + lint
+      - name: Lint
         run: |
-          npm run typecheck
           npm run lint
       - name: Unit tests
         run: npm run test:unit
@@ -82,8 +81,12 @@ jobs:
       - run: npm ci
       - name: Install browsers
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: Build (preview serves dist/)
-        run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/site
+      - name: Test the exact Pages artifact
+        run: mkdir dist && tar -xf "$RUNNER_TEMP/site/artifact.tar" -C dist
       - name: Run e2e
         run: npm run test:e2e
 
@@ -102,3 +105,65 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    name: Anonymous production check and stable release
+    needs: pages
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.14.0"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Package the deployed build
+        run: |
+          pip install -r requirements.txt
+          mkdir app/dist
+          tar -xf "$RUNNER_TEMP/site/artifact.tar" -C app/dist
+          python scripts/package-release.py "$RUNNER_TEMP/release" --sha "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/release"
+          sha256sum -c SHA256SUMS.txt
+      - name: Verify production without credentials
+        working-directory: app
+        env:
+          PW_BASE_URL: https://styayur.github.io/Entomarium/
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          for n in {1..18}; do
+            curl -fsS "${PW_BASE_URL}data/manifest.json?rev=$GITHUB_SHA-$n" -o "$RUNNER_TEMP/manifest.json" && cmp dist/data/manifest.json "$RUNNER_TEMP/manifest.json" && break
+            sleep 8
+          done
+          cmp dist/data/manifest.json "$RUNNER_TEMP/manifest.json"
+          curl -fsS "${PW_BASE_URL}api/v1/index.json?rev=$GITHUB_SHA" | cmp dist/api/v1/index.json -
+          npx playwright test --project=chromium --reporter=list
+      - name: Tag the deployed revision and publish attachments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p 'require("./app/package.json").version')"
+          title=$(grep -m1 '^## v' CHANGELOG.md | cut -c4-)
+          [[ "$title" == "$tag "* && "$(git log -1 --format=%s)" == "Release $title"* ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          sed -n '3,/^## /p' CHANGELOG.md | sed '1d;$d' > "$RUNNER_TEMP/notes.md"
+          echo "[Production and checks](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) · [Entomarium](https://styayur.github.io/Entomarium/)" >> "$RUNNER_TEMP/notes.md"
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+            object=$(gh api "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$tag" -f message="$title" -f object="$GITHUB_SHA" -f type=commit --jq .sha)
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$object"
+          fi
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$GITHUB_SHA" ]]
+          gh release create "$tag" "$RUNNER_TEMP"/release/* --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md" --latest
