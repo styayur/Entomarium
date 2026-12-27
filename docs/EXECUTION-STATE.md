@@ -1,6 +1,10 @@
-## Active construction
+## Entomogenesis · CLOSED_WITH_ACCEPTED_EXCEPTION
 
-See [the live construction log](CONSTRUCTION-REPORT.zh-CN.md). The following is the archived v0.1.0 record.
+The owner accepted only the historical v0.2 public LCP exception. Both failed measurements remain archived.
+
+The [final construction report](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) records the tagged releases, measurements, historical performance exception and scope limits. The [construction log](CONSTRUCTION-REPORT.zh-CN.md) preserves the earlier checkpoints.
+
+## Archived Specimen record
 
 # Entomarium — Execution State
 

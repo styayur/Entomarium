@@ -1,0 +1,37 @@
+773 images from 600 source observations
+Blattodea 44
+Coleoptera 43
+Dermaptera 37
+Diptera 53
+Embioptera 2
+Ephemeroptera 2
+Hemiptera 39
+Hymenoptera 79
+Lepidoptera 71
+Mantodea 42
+Mecoptera 1
+Megaloptera 2
+Neuroptera 40
+Odonata 53
+Orthoptera 38
+Phasmatodea 44
+Plecoptera 1
+Psocodea 1
+Raphidioptera 2
+Siphonaptera 1
+Strepsiptera 1
+Thysanoptera 1
+Trichoptera 1
+Zygentoma 2
+Source identification Cephrenes augiades aligned
+spot.777984524.club Clubbed antenna auxiliary
+NC State · ENT 425 · Antennae https://genent.cals.ncsu.edu/bug-bytes/head/antennae/
+NC State Extension · Extension Gardener Handbook, ch. 4, Insects https://content.ces.ncsu.edu/extension-gardener-handbook/4-insects
+spot.777984524.compound Compound eye auxiliary
+NC State Extension · Extension Gardener Handbook, ch. 4, Insects https://content.ces.ncsu.edu/extension-gardener-handbook/4-insects
+NC State · ENT 425 · Head https://genent.cals.ncsu.edu/bug-bytes/head/
+NC State · ENT 425 · Order Odonata https://genent.cals.ncsu.edu/insect-identification/order-odonata/
+spot.777984524.forewing Forewing auxiliary
+NC State · ENT 425 · Thorax https://genent.cals.ncsu.edu/bug-bytes/thorax/
+NC State · ENT 425 · Wings https://genent.cals.ncsu.edu/bug-bytes/thorax/wings-2/
+iNaturalist observation by @themaskedlapwing · CC0

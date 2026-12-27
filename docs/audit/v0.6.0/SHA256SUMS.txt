@@ -1,0 +1,4 @@
+175fc8aace0a77758d7071692b1eed8865243a06d6004307f18627bb62f113a0  entomarium-v0.6.0-acceptance.json
+62a70b5b382592d5ed60e865d746fc92e9de7ec3cabb3b3971f98b42621e5ad0  entomarium-v0.6.0-dist.tar.gz
+cca20f8a2a83ce52c39011f7386d9983a52a9ca546cd5639341d3ca42b61878b  entomarium-v0.6.0-licenses.tar.gz
+84f57840b1ef2c42507af0d5482f9084bc80fca94ce77192af409476a50d49f5  entomarium-v0.6.0-open-data.tar.gz

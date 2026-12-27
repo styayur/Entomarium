@@ -1,0 +1,18 @@
+.session-grid:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,5vw,68px);align-items:start}
+.session input:not([type=checkbox]),.session select{background:var(--paper);color:var(--fg);font:inherit;width:100%;min-width:0;border:1px solid var(--line);padding:.65rem;border-radius:4px;display:block;margin:.4rem 0}
+.session input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--accent);margin-right:.65rem}
+.scope,.settings{min-width:0}
+.scope-tree{max-height:46vh;overflow:auto;border-block:1px solid var(--line);padding:.6rem 0}
+.scope-tree div:not(.scope-line){margin-left:1rem}
+.scope-line:not([hidden]){display:flex;align-items:center;min-height:36px;overflow-wrap:anywhere}
+.scope-line label{cursor:pointer;padding:.3rem 0}
+.scope-toggle{background:transparent;color:var(--accent);border:0;width:36px;min-height:36px;cursor:pointer}
+.scope b,.scope .btn,.session-history .btn{margin:.25rem .45rem .25rem 0}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:center}
+.wide,.session-start{grid-column:1/-1}
+.session-start{min-height:46px}
+.session-history{padding-block:1rem}
+.session-history summary{cursor:pointer;color:var(--accent);margin-top:1rem}
+.session .learn-controls{max-width:48rem;overflow-wrap:anywhere}
+.session .viewer-stage{height:clamp(220px,45vh,510px)}
+@media(max-width:740px){.session-grid:not([hidden]){grid-template-columns:1fr}.scope-tree{max-height:28vh}.scope-tree div:not(.scope-line){margin-left:.5rem}}

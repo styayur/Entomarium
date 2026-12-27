@@ -1,7 +1,8 @@
-# Entomarium · Entomogenesis
+# Entomarium · Assurance
 
-**v0.6.0 Entomogenesis** The current publication state and the reproducible
-baseline are tracked in [the construction report](docs/CONSTRUCTION-REPORT.zh-CN.md).
+[Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Session presets and recent scores stay local and are separate from the portable learning backup.
+
+**v0.6.0 Entomogenesis** See the [final report and evidence](docs/ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) for the full release matrix, coverage, verification steps and performance exception. The [construction log](docs/CONSTRUCTION-REPORT.zh-CN.md) preserves the original measurements.
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
 [licensing policy](docs/DATA-LICENSE-POLICY.md) and [acceptance matrix](docs/ACCEPTANCE-MATRIX.md).
 

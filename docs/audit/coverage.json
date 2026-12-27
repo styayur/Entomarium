@@ -1,0 +1,829 @@
+[
+  {
+    "version": "0.1.0",
+    "commit": "6d523211dcc692c093a97d798666dba9be732870",
+    "tag": "v0.1.0",
+    "tag_object": "4a888e66b96dd96b1f5b29f42c98a6318ff5c509",
+    "manifest_checksums": 4,
+    "orders": 12,
+    "families": 104,
+    "genera": 240,
+    "species": 270,
+    "non_species_images": 1,
+    "photo_ids": 389,
+    "input_sha256": 389,
+    "full_sha256": 389,
+    "phash": 389,
+    "checked_webp": 778,
+    "observations": 389,
+    "photos_per_species": {
+      "1": 158,
+      "2": 107,
+      "3": 4,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 158,
+      "2": 107,
+      "3": 4,
+      "4": 1
+    },
+    "removed_since_previous": [],
+    "photo_licences": {
+      "cc-by": 318,
+      "cc0": 71
+    },
+    "source_confidence": {
+      "research_grade": 389
+    },
+    "life_stage": {
+      "images": {
+        "unknown": 389
+      },
+      "observations_with_value": 0
+    },
+    "sex": {
+      "images": {
+        "unknown": 389
+      },
+      "observations_with_value": 0
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 47,
+    "legacy_quizzes": {
+      "comparison": 40,
+      "morphology": 12,
+      "taxonomy": 239
+    },
+    "legacy_quiz_split": {
+      "test": 96,
+      "train": 195
+    },
+    "comparison_groups": 12
+  },
+  {
+    "version": "0.2.0",
+    "commit": "80c9a677b3ec903f19f0dfa31f5f3499f536fff2",
+    "tag": "v0.2.0",
+    "tag_object": "9f3009785a4cad694e805dee9c01a5035d471641",
+    "manifest_checksums": 6,
+    "orders": 12,
+    "families": 108,
+    "genera": 264,
+    "species": 303,
+    "non_species_images": 8,
+    "photo_ids": 652,
+    "input_sha256": 652,
+    "full_sha256": 652,
+    "phash": 652,
+    "checked_webp": 1304,
+    "observations": 487,
+    "photos_per_species": {
+      "1": 97,
+      "2": 72,
+      "3": 133,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 168,
+      "2": 94,
+      "3": 40,
+      "4": 1
+    },
+    "removed_since_previous": [
+      "med:776108687"
+    ],
+    "photo_licences": {
+      "cc-by": 528,
+      "cc0": 124
+    },
+    "source_confidence": {
+      "order_only": 7,
+      "research_grade": 644,
+      "species_unconfirmed": 1
+    },
+    "life_stage": {
+      "images": {
+        "adult": 176,
+        "egg": 1,
+        "larva": 4,
+        "nymph": 17,
+        "unknown": 454
+      },
+      "observations_with_value": 132
+    },
+    "sex": {
+      "images": {
+        "female": 53,
+        "male": 43,
+        "unknown": 556
+      },
+      "observations_with_value": 63
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 43,
+    "legacy_quizzes": {
+      "comparison": 33,
+      "morphology": 12,
+      "taxonomy": 198
+    },
+    "legacy_quiz_split": {
+      "test": 72,
+      "train": 171
+    },
+    "comparison_groups": 12,
+    "observation_licences": {
+      "cc-by": 297,
+      "cc-by-nc": 65,
+      "cc-by-sa": 3,
+      "cc0": 115,
+      "unknown": 7
+    },
+    "withdrawal_history": [
+      "med:776108687"
+    ],
+    "excluded_candidates": 144,
+    "withheld_names": 0,
+    "name_grades": {
+      "authority": 14,
+      "literature": 4,
+      "regional": 5
+    },
+    "species_with_zh_evidence": 18,
+    "community_names": {
+      "en": 207,
+      "zh-CN": 112
+    },
+    "traits": 87,
+    "sources_in_atlas": 28,
+    "annotated_traits": 37,
+    "annotated_media": 151,
+    "hotspots": 210,
+    "key_orders": 12,
+    "key_eligible_images": 512
+  },
+  {
+    "version": "0.3.0",
+    "commit": "0fc3ff145e7533acb854c1e8a349f6779df65de4",
+    "tag": "v0.3.0",
+    "tag_object": "0229e91814b2ea46df6719f1be5d0b7053241d74",
+    "manifest_checksums": 7,
+    "orders": 12,
+    "families": 108,
+    "genera": 264,
+    "species": 303,
+    "non_species_images": 8,
+    "photo_ids": 749,
+    "input_sha256": 749,
+    "full_sha256": 749,
+    "phash": 749,
+    "checked_webp": 1498,
+    "observations": 583,
+    "photos_per_species": {
+      "2": 169,
+      "3": 133,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 72,
+      "2": 190,
+      "3": 40,
+      "4": 1
+    },
+    "removed_since_previous": [],
+    "photo_licences": {
+      "cc-by": 595,
+      "cc0": 154
+    },
+    "source_confidence": {
+      "order_only": 7,
+      "research_grade": 741,
+      "species_unconfirmed": 1
+    },
+    "life_stage": {
+      "images": {
+        "adult": 254,
+        "egg": 1,
+        "larva": 4,
+        "nymph": 17,
+        "unknown": 473
+      },
+      "observations_with_value": 209
+    },
+    "sex": {
+      "images": {
+        "female": 76,
+        "male": 54,
+        "unknown": 619
+      },
+      "observations_with_value": 96
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 43,
+    "legacy_quizzes": {
+      "comparison": 33,
+      "morphology": 12,
+      "taxonomy": 198
+    },
+    "legacy_quiz_split": {
+      "test": 72,
+      "train": 171
+    },
+    "comparison_groups": 12,
+    "observation_licences": {
+      "cc-by": 357,
+      "cc-by-nc": 65,
+      "cc-by-sa": 3,
+      "cc0": 151,
+      "unknown": 7
+    },
+    "withdrawal_history": [
+      "med:776108687"
+    ],
+    "excluded_candidates": 202,
+    "withheld_names": 0,
+    "name_grades": {
+      "authority": 14,
+      "literature": 4,
+      "regional": 5
+    },
+    "species_with_zh_evidence": 18,
+    "community_names": {
+      "en": 207,
+      "zh-CN": 112
+    },
+    "traits": 126,
+    "sources_in_atlas": 60,
+    "annotated_traits": 60,
+    "annotated_media": 188,
+    "hotspots": 275,
+    "key_orders": 12,
+    "key_eligible_images": 512,
+    "tree_nodes": 724,
+    "species_status": {
+      "aligned": 262,
+      "conflicting": 2,
+      "review": 58
+    },
+    "imaged_species_status": {
+      "aligned": 248,
+      "review": 55
+    },
+    "family_keys": 7,
+    "synonym_records": 989,
+    "synonym_targets": 192
+  },
+  {
+    "version": "0.4.0",
+    "commit": "a62c583d71ea2b7c6aab5a84835843c5c1493a5a",
+    "tag": "v0.4.0",
+    "tag_object": "f419dfdec83a6244e073ef0f4922035867c7b876",
+    "manifest_checksums": 8,
+    "orders": 24,
+    "families": 120,
+    "genera": 276,
+    "species": 315,
+    "non_species_images": 8,
+    "photo_ids": 773,
+    "input_sha256": 773,
+    "full_sha256": 773,
+    "phash": 773,
+    "checked_webp": 1546,
+    "observations": 600,
+    "photos_per_species": {
+      "2": 181,
+      "3": 133,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 79,
+      "2": 195,
+      "3": 40,
+      "4": 1
+    },
+    "removed_since_previous": [
+      "med:777939133"
+    ],
+    "photo_licences": {
+      "cc-by": 611,
+      "cc0": 162
+    },
+    "source_confidence": {
+      "order_only": 7,
+      "research_grade": 765,
+      "species_unconfirmed": 1
+    },
+    "life_stage": {
+      "images": {
+        "adult": 278,
+        "egg": 1,
+        "larva": 4,
+        "nymph": 17,
+        "unknown": 473
+      },
+      "observations_with_value": 226
+    },
+    "sex": {
+      "images": {
+        "female": 82,
+        "male": 61,
+        "unknown": 630
+      },
+      "observations_with_value": 105
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 43,
+    "legacy_quizzes": {
+      "comparison": 33,
+      "morphology": 12,
+      "taxonomy": 198
+    },
+    "legacy_quiz_split": {
+      "test": 69,
+      "train": 174
+    },
+    "comparison_groups": 12,
+    "observation_licences": {
+      "cc-by": 369,
+      "cc-by-nc": 65,
+      "cc-by-sa": 3,
+      "cc0": 156,
+      "unknown": 7
+    },
+    "withdrawal_history": [
+      "med:776108687",
+      "med:777939133"
+    ],
+    "excluded_candidates": 202,
+    "withheld_names": 6,
+    "name_grades": {
+      "authority": 14,
+      "literature": 4,
+      "regional": 5
+    },
+    "species_with_zh_evidence": 18,
+    "community_names": {
+      "en": 215,
+      "zh-CN": 114
+    },
+    "traits": 126,
+    "sources_in_atlas": 60,
+    "annotated_traits": 60,
+    "annotated_media": 188,
+    "hotspots": 275,
+    "key_orders": 12,
+    "key_eligible_images": 512,
+    "tree_nodes": 772,
+    "species_status": {
+      "aligned": 274,
+      "conflicting": 2,
+      "review": 58
+    },
+    "imaged_species_status": {
+      "aligned": 260,
+      "review": 55
+    },
+    "family_keys": 7,
+    "synonym_records": 1044,
+    "synonym_targets": 200,
+    "practice_modes": {
+      "blind": 35,
+      "differential": 12,
+      "discovery": 219,
+      "reasoning": 35,
+      "recognition": 148
+    },
+    "practice_split": {
+      "test": 134,
+      "train": 315
+    },
+    "shared_photo_answer_by_legacy_mode": {
+      "taxonomy": 116,
+      "comparison": 6
+    },
+    "shared_photo_answer_keys": 122,
+    "distinct_practice_photo_answer_keys": 379,
+    "combined_observations_by_split": {
+      "train": 182,
+      "test": 73
+    }
+  },
+  {
+    "version": "0.5.0",
+    "commit": "c722dc155c5080d34ae91f93d919ba71647c6014",
+    "tag": "v0.5.0",
+    "tag_object": "ce1c43663e57e21a502f2c90b5d4583964215ab6",
+    "manifest_checksums": 10,
+    "orders": 24,
+    "families": 120,
+    "genera": 276,
+    "species": 315,
+    "non_species_images": 8,
+    "photo_ids": 773,
+    "input_sha256": 773,
+    "full_sha256": 773,
+    "phash": 773,
+    "checked_webp": 1546,
+    "observations": 600,
+    "photos_per_species": {
+      "2": 181,
+      "3": 133,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 79,
+      "2": 195,
+      "3": 40,
+      "4": 1
+    },
+    "removed_since_previous": [],
+    "photo_licences": {
+      "cc-by": 611,
+      "cc0": 162
+    },
+    "source_confidence": {
+      "order_only": 7,
+      "research_grade": 765,
+      "species_unconfirmed": 1
+    },
+    "life_stage": {
+      "images": {
+        "adult": 278,
+        "egg": 1,
+        "larva": 4,
+        "nymph": 17,
+        "unknown": 473
+      },
+      "observations_with_value": 226
+    },
+    "sex": {
+      "images": {
+        "female": 82,
+        "male": 61,
+        "unknown": 630
+      },
+      "observations_with_value": 105
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 43,
+    "legacy_quizzes": {
+      "comparison": 33,
+      "morphology": 12,
+      "taxonomy": 198
+    },
+    "legacy_quiz_split": {
+      "test": 69,
+      "train": 174
+    },
+    "comparison_groups": 12,
+    "observation_licences": {
+      "cc-by": 369,
+      "cc-by-nc": 65,
+      "cc-by-sa": 3,
+      "cc0": 156,
+      "unknown": 7
+    },
+    "withdrawal_history": [
+      "med:776108687",
+      "med:777939133"
+    ],
+    "excluded_candidates": 202,
+    "withheld_names": 6,
+    "name_grades": {
+      "authority": 14,
+      "literature": 4,
+      "regional": 5
+    },
+    "species_with_zh_evidence": 18,
+    "community_names": {
+      "en": 215,
+      "zh-CN": 114
+    },
+    "traits": 126,
+    "sources_in_atlas": 60,
+    "annotated_traits": 60,
+    "annotated_media": 188,
+    "hotspots": 275,
+    "key_orders": 12,
+    "key_eligible_images": 512,
+    "tree_nodes": 772,
+    "species_status": {
+      "aligned": 274,
+      "conflicting": 2,
+      "review": 58
+    },
+    "imaged_species_status": {
+      "aligned": 260,
+      "review": 55
+    },
+    "family_keys": 7,
+    "synonym_records": 1044,
+    "synonym_targets": 200,
+    "practice_modes": {
+      "blind": 35,
+      "differential": 12,
+      "discovery": 219,
+      "reasoning": 35,
+      "recognition": 148
+    },
+    "practice_split": {
+      "test": 134,
+      "train": 315
+    },
+    "shared_photo_answer_by_legacy_mode": {
+      "taxonomy": 116,
+      "comparison": 6
+    },
+    "shared_photo_answer_keys": 122,
+    "distinct_practice_photo_answer_keys": 379,
+    "combined_observations_by_split": {
+      "train": 182,
+      "test": 73
+    },
+    "ecology_species": 80,
+    "ecology_facts": 178,
+    "ecology_evidence": 240,
+    "ecology_relationships": 8,
+    "ecology_topics": {
+      "activity": 20,
+      "communication": 5,
+      "defence": 1,
+      "diet": 15,
+      "distribution": 15,
+      "habitat": 27,
+      "host": 11,
+      "life_cycle": 14,
+      "migration": 4,
+      "mimicry": 1,
+      "morphology_function": 11,
+      "mutualism": 1,
+      "nesting": 8,
+      "oviposition": 2,
+      "parasitism": 1,
+      "parental_care": 2,
+      "pollination": 2,
+      "predation": 15,
+      "provisioning": 1,
+      "seasonality": 22
+    },
+    "ecology_held": 53,
+    "habitats": 9,
+    "field_modes": {
+      "habitat": 6,
+      "life_cycle": 8,
+      "morphology_function": 6,
+      "relationship": 7
+    },
+    "range_categories": {
+      "introduced": 9,
+      "invasive": 2,
+      "literature": 1,
+      "native": 10
+    },
+    "continents": {
+      "97389": 42,
+      "97391": 46,
+      "97392": 8,
+      "97393": 132,
+      "97394": 48,
+      "97395": 35,
+      "unknown": 3
+    },
+    "months": {
+      "1": 12,
+      "10": 15,
+      "11": 31,
+      "12": 172,
+      "2": 6,
+      "3": 5,
+      "4": 10,
+      "5": 13,
+      "6": 8,
+      "7": 14,
+      "8": 12,
+      "9": 16
+    },
+    "geography_counts": {
+      "total": 600,
+      "published": 314,
+      "withheld": 286,
+      "continent": 311,
+      "month": 314
+    },
+    "geography_species": 202,
+    "geography_also_in_ecology": 30,
+    "geography_licences": {
+      "cc-by": 215,
+      "cc0": 99
+    }
+  },
+  {
+    "version": "0.6.0",
+    "commit": "696c0de3ded5626991edc9b77ccb93803ba06187",
+    "tag": "v0.6.0",
+    "tag_object": "174c87627824fe9ddf06fccc9941f10044ae4291",
+    "manifest_checksums": 10,
+    "orders": 24,
+    "families": 120,
+    "genera": 276,
+    "species": 315,
+    "non_species_images": 8,
+    "photo_ids": 773,
+    "input_sha256": 773,
+    "full_sha256": 773,
+    "phash": 773,
+    "checked_webp": 1546,
+    "observations": 600,
+    "photos_per_species": {
+      "2": 181,
+      "3": 133,
+      "4": 1
+    },
+    "observations_per_species": {
+      "1": 79,
+      "2": 195,
+      "3": 40,
+      "4": 1
+    },
+    "removed_since_previous": [],
+    "photo_licences": {
+      "cc-by": 611,
+      "cc0": 162
+    },
+    "source_confidence": {
+      "order_only": 7,
+      "research_grade": 765,
+      "species_unconfirmed": 1
+    },
+    "life_stage": {
+      "images": {
+        "adult": 278,
+        "egg": 1,
+        "larva": 4,
+        "nymph": 17,
+        "unknown": 473
+      },
+      "observations_with_value": 226
+    },
+    "sex": {
+      "images": {
+        "female": 82,
+        "male": 61,
+        "unknown": 630
+      },
+      "observations_with_value": 105
+    },
+    "legacy_terms": 28,
+    "legacy_diagnostic_lines": 43,
+    "legacy_quizzes": {
+      "comparison": 33,
+      "morphology": 12,
+      "taxonomy": 198
+    },
+    "legacy_quiz_split": {
+      "test": 69,
+      "train": 174
+    },
+    "comparison_groups": 12,
+    "observation_licences": {
+      "cc-by": 369,
+      "cc-by-nc": 65,
+      "cc-by-sa": 3,
+      "cc0": 156,
+      "unknown": 7
+    },
+    "withdrawal_history": [
+      "med:776108687",
+      "med:777939133"
+    ],
+    "excluded_candidates": 202,
+    "withheld_names": 6,
+    "name_grades": {
+      "authority": 14,
+      "literature": 4,
+      "regional": 5
+    },
+    "species_with_zh_evidence": 18,
+    "community_names": {
+      "en": 215,
+      "zh-CN": 114
+    },
+    "traits": 126,
+    "sources_in_atlas": 60,
+    "annotated_traits": 60,
+    "annotated_media": 188,
+    "hotspots": 275,
+    "key_orders": 12,
+    "key_eligible_images": 512,
+    "tree_nodes": 772,
+    "species_status": {
+      "aligned": 274,
+      "conflicting": 2,
+      "review": 58
+    },
+    "imaged_species_status": {
+      "aligned": 260,
+      "review": 55
+    },
+    "family_keys": 7,
+    "synonym_records": 1044,
+    "synonym_targets": 200,
+    "practice_modes": {
+      "blind": 35,
+      "differential": 12,
+      "discovery": 219,
+      "reasoning": 35,
+      "recognition": 148
+    },
+    "practice_split": {
+      "test": 134,
+      "train": 315
+    },
+    "shared_photo_answer_by_legacy_mode": {
+      "taxonomy": 116,
+      "comparison": 6
+    },
+    "shared_photo_answer_keys": 122,
+    "distinct_practice_photo_answer_keys": 379,
+    "combined_observations_by_split": {
+      "train": 182,
+      "test": 73
+    },
+    "ecology_species": 80,
+    "ecology_facts": 178,
+    "ecology_evidence": 240,
+    "ecology_relationships": 8,
+    "ecology_topics": {
+      "activity": 20,
+      "communication": 5,
+      "defence": 1,
+      "diet": 15,
+      "distribution": 15,
+      "habitat": 27,
+      "host": 11,
+      "life_cycle": 14,
+      "migration": 4,
+      "mimicry": 1,
+      "morphology_function": 11,
+      "mutualism": 1,
+      "nesting": 8,
+      "oviposition": 2,
+      "parasitism": 1,
+      "parental_care": 2,
+      "pollination": 2,
+      "predation": 15,
+      "provisioning": 1,
+      "seasonality": 22
+    },
+    "ecology_held": 53,
+    "habitats": 9,
+    "field_modes": {
+      "habitat": 6,
+      "life_cycle": 8,
+      "morphology_function": 6,
+      "relationship": 7
+    },
+    "range_categories": {
+      "introduced": 9,
+      "invasive": 2,
+      "literature": 1,
+      "native": 10
+    },
+    "continents": {
+      "97389": 42,
+      "97391": 46,
+      "97392": 8,
+      "97393": 132,
+      "97394": 48,
+      "97395": 35,
+      "unknown": 3
+    },
+    "months": {
+      "1": 12,
+      "10": 15,
+      "11": 31,
+      "12": 172,
+      "2": 6,
+      "3": 5,
+      "4": 10,
+      "5": 13,
+      "6": 8,
+      "7": 14,
+      "8": 12,
+      "9": 16
+    },
+    "geography_counts": {
+      "total": 600,
+      "published": 314,
+      "withheld": 286,
+      "continent": 311,
+      "month": 314
+    },
+    "geography_species": 202,
+    "geography_also_in_ecology": 30,
+    "geography_licences": {
+      "cc-by": 215,
+      "cc0": 99
+    }
+  }
+]

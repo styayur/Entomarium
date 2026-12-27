@@ -1,0 +1,89 @@
+{
+  "main": "696c0de3ded5626991edc9b77ccb93803ba06187",
+  "latest": "v0.6.0",
+  "deployment": 8874300332,
+  "status": "success",
+  "releases": [
+    {
+      "tag": "v0.2.0",
+      "sha": "80c9a677b3ec903f19f0dfa31f5f3499f536fff2",
+      "tag_object": "9f3009785a4cad694e805dee9c01a5035d471641",
+      "published_at": "2026-12-26T16:52:04Z",
+      "release": "https://github.com/styayur/Entomarium/releases/tag/v0.2.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": {
+        "entomarium-v0.2.0-acceptance.json": "sha256:5e44e5197d0a83d74cb54f3abaeb624ac29bd5718878acedf6953475d8b2ed0b",
+        "entomarium-v0.2.0-dist.tar.gz": "sha256:6096c7de0651b9127b112d861c29356b58deacff8fe606efc47a8d1a05cc1101",
+        "entomarium-v0.2.0-licenses.tar.gz": "sha256:49389a859ae916007b5252d49cca7cc1a89fcecfa10c5c05e63480f43c6630a7",
+        "entomarium-v0.2.0-open-data.tar.gz": "sha256:3f88de783d8be59360d3ded9425db31453a1e7fe54aeea2da67f9544d359f087",
+        "SHA256SUMS.txt": "sha256:903f7c3fbab65cccb9764c2dcc4b03a35b7b643d2c35c2acd207867fbc37dba1"
+      }
+    },
+    {
+      "tag": "v0.3.0",
+      "sha": "0fc3ff145e7533acb854c1e8a349f6779df65de4",
+      "tag_object": "0229e91814b2ea46df6719f1be5d0b7053241d74",
+      "published_at": "2026-12-26T17:24:23Z",
+      "release": "https://github.com/styayur/Entomarium/releases/tag/v0.3.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": {
+        "entomarium-v0.3.0-acceptance.json": "sha256:9077aae1556402eff5ad46ac53010dcae14b6e04a42d0dfce64f636dc4e5c253",
+        "entomarium-v0.3.0-dist.tar.gz": "sha256:9755d125cf0cac6ff7bd8094abb8cbec351ff1f6b104dae5eb270666b86b18c7",
+        "entomarium-v0.3.0-licenses.tar.gz": "sha256:b8a664c9329d468f8d216795f32ea03e9b3a25dc72835c1652a03a2a041c507a",
+        "entomarium-v0.3.0-open-data.tar.gz": "sha256:3bfb397a4be188a8015f9109d7198f209bec477491116dec275770192749bf4e",
+        "SHA256SUMS.txt": "sha256:843f7d9ae5d20ba2a42b312529cbbd582a590e4ec8b1e333017935fca593cb93"
+      }
+    },
+    {
+      "tag": "v0.4.0",
+      "sha": "a62c583d71ea2b7c6aab5a84835843c5c1493a5a",
+      "tag_object": "f419dfdec83a6244e073ef0f4922035867c7b876",
+      "published_at": "2026-12-27T02:55:26Z",
+      "release": "https://github.com/styayur/Entomarium/releases/tag/v0.4.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": {
+        "entomarium-v0.4.0-acceptance.json": "sha256:f71bc6c045c75c1e630d96777e6af8b46169115aa58658b6477bb6276d8bf8d2",
+        "entomarium-v0.4.0-dist.tar.gz": "sha256:b3edebb990cf1f5b8477675029bc99294932ad3acc0a194ffaad1cb4ce28005e",
+        "entomarium-v0.4.0-licenses.tar.gz": "sha256:1762f2c3d679b2872b0b9757efe8d4058f18826fd662e0e9efa08108486f471c",
+        "entomarium-v0.4.0-open-data.tar.gz": "sha256:66ad0e8a44920c18260ffdb1ad94059b35fa708ae83f2885deab03d14684f54c",
+        "SHA256SUMS.txt": "sha256:6b2785a18fb3e02cfa8fb3f30a3ac0abcefec4f91227f4d1fe699b4595ac7a32"
+      }
+    },
+    {
+      "tag": "v0.5.0",
+      "sha": "c722dc155c5080d34ae91f93d919ba71647c6014",
+      "tag_object": "ce1c43663e57e21a502f2c90b5d4583964215ab6",
+      "published_at": "2026-12-27T03:25:05Z",
+      "release": "https://github.com/styayur/Entomarium/releases/tag/v0.5.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": {
+        "entomarium-v0.5.0-acceptance.json": "sha256:3c5fe541e9d46d23f271a8d4b3d4827aae26d98b3e6439be8306cb5e2cbd2a7e",
+        "entomarium-v0.5.0-dist.tar.gz": "sha256:b54eeb352588cb532610834cc18b765991bbb2b17102faa53d382bf454b80f78",
+        "entomarium-v0.5.0-licenses.tar.gz": "sha256:3f78ccd5ecddc5a4fc6b7638f51637c9424f254287fba9ca9f845ddc009424f7",
+        "entomarium-v0.5.0-open-data.tar.gz": "sha256:71b9bb4f86d4d48dd1b0ed1c5563106e887eddc571991a9b56740236cb305cbc",
+        "SHA256SUMS.txt": "sha256:fffbb11c81e4060c06b0b2aab2f7e48a111a025b33f971c3dd7a52a2d3926290"
+      }
+    },
+    {
+      "tag": "v0.6.0",
+      "sha": "696c0de3ded5626991edc9b77ccb93803ba06187",
+      "tag_object": "174c87627824fe9ddf06fccc9941f10044ae4291",
+      "published_at": "2026-12-27T03:50:02Z",
+      "release": "https://github.com/styayur/Entomarium/releases/tag/v0.6.0",
+      "draft": false,
+      "prerelease": false,
+      "assets": {
+        "entomarium-v0.6.0-acceptance.json": "sha256:175fc8aace0a77758d7071692b1eed8865243a06d6004307f18627bb62f113a0",
+        "entomarium-v0.6.0-dist.tar.gz": "sha256:62a70b5b382592d5ed60e865d746fc92e9de7ec3cabb3b3971f98b42621e5ad0",
+        "entomarium-v0.6.0-licenses.tar.gz": "sha256:cca20f8a2a83ce52c39011f7386d9983a52a9ca546cd5639341d3ca42b61878b",
+        "entomarium-v0.6.0-open-data.tar.gz": "sha256:84f57840b1ef2c42507af0d5482f9084bc80fca94ce77192af409476a50d49f5",
+        "SHA256SUMS.txt": "sha256:a7377ddfe5de0178e015597ad722a23b1868f81ec243c1a913e3431283a87fb1"
+      }
+    }
+  ],
+  "verified": "2026-12-27T03:55:25.829501+00:00"
+}

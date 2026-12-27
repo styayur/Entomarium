@@ -1,0 +1,2 @@
+0.6.0 773 media credits, 4775 nodes, 9401 edges
+Graph, CSV, JSONL, credits and data checksums agree.

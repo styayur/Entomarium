@@ -26,7 +26,7 @@ test('an incorrect order is reviewed and a new observation cannot reuse the phot
   expect(transfer.source_record_id).not.toEqual(first.source_record_id);
   const bank=await (await page.request.get('./data/practice.json')).json() as {items:{split:string;mediaIds:string[]}[]};
   expect(bank.items.some(q=>q.split==='test'&&q.mediaIds.includes(transfer.media_id))).toBeTruthy();
-  await page.locator('.learn-head a').click();
+  await page.locator('.learn-head a[href="#/progress"]').click();
   await expect(page.locator('[data-total="attempts"]')).toHaveText('1 / 2');
 });
 

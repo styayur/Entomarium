@@ -1,0 +1,29 @@
+{
+  "from_public_archives": true,
+  "from_nodes": 4624,
+  "from_edges": 8850,
+  "to_nodes": 4775,
+  "to_edges": 9401,
+  "forward": {
+    "schema_version": 1,
+    "base_version": "0.5.0",
+    "version": "0.6.0",
+    "base_sha256": "329a4e16c018e9bd6086918836ef537ce7f9ec7b40553f8d27be0eb5f38e13b2",
+    "sha256": "4b6e795370a30614fa8c7416e638a669bcda9df4cdb6afb02482377bab7cb80b",
+    "remove_nodes": 0,
+    "upsert_nodes": 328,
+    "remove_edges": 0,
+    "add_edges": 551
+  },
+  "reverse": {
+    "schema_version": 1,
+    "base_version": "0.6.0",
+    "version": "0.5.0",
+    "base_sha256": "4b6e795370a30614fa8c7416e638a669bcda9df4cdb6afb02482377bab7cb80b",
+    "sha256": "329a4e16c018e9bd6086918836ef537ce7f9ec7b40553f8d27be0eb5f38e13b2",
+    "remove_nodes": 151,
+    "upsert_nodes": 177,
+    "remove_edges": 551,
+    "add_edges": 0
+  }
+}

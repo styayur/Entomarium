@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.1 Assurance
+
+Create scoped sessions with saved selections, photo and lineage questions, marked anatomy, cited field exercises and local review. Close the previous cycle with the accepted v0.2 LCP exception.
+
 ## 0.6.0 · Entomogenesis
 
 - Study one photograph across classification, anatomy, identification, comparisons, ecology and training. The workbench keeps evidence and licence links beside observations.

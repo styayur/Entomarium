@@ -64,6 +64,7 @@ export function renderProgress(root: HTMLElement) {
   path('review', label('错题与回顾', 'Review'), label(summary.wrong + ' 道错题，' + summary.due + ' 道到期',
     summary.wrong + ' missed · ' + summary.due + ' due'));
   path('transfer', label('新图验证', 'Try unseen photos'), label('首次验证答对 ', 'First attempts correct ') + tally(summary.transfer));
+  path('custom', label('自定义练习', 'Custom practice'), label('限定范围、错题或薄弱点', 'Choose scope, missed items or weak topics'));
   next.append(actions);
   const notes = [label('回顾只统计自适应练习。离线时可练题目取决于已缓存的照片。',
     'Review counts cover adaptive practice. Offline availability depends on saved photos.')];
@@ -98,6 +99,8 @@ export function renderProgress(root: HTMLElement) {
   const terms = new Map(ds.atlas.traits.map(v => [v.id, t(v.name)]));
   const pairs = new Map(ds.morphology.pairs.map(v => [v.id, label(v.zh, v.en)]));
   const modes = new Map([
+    ['identify',label('分级辨识','Identification by rank')],['taxonomy',label('分类学','Taxonomy')],
+    ['morphology',label('形态学','Morphology')],['ecology',label('生态学','Ecology')],
     ['recognition', label('标本辨识', 'Specimen recognition')],
     ['reasoning', label('形态推理', 'Morphological reasoning')],
     ['differential', label('差异辨识', 'Differential identification')],

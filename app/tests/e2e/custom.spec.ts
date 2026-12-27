@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+
+test('a single species scope survives saving, shortage and missed-item review',async({page})=>{
+  await page.goto('./#/practice?kind=custom');
+  await page.locator('[data-lang=en]').click();
+  await page.getByRole('button',{name:'Clear',exact:true}).click();
+  await page.locator('.scope input[type=search]').fill('Vanessa cardui');
+  await page.locator('[data-taxon="inat:48548"]').check();
+  await expect(page.locator('.scope b')).toHaveText(/^1 \//);
+  expect(await page.locator('[data-taxon="inat:47157"]').evaluate(n=>(n as HTMLInputElement).indeterminate)).toBe(true);
+  await page.selectOption('[name=topic]','taxonomy');
+  await page.selectOption('[name=rank]','family');
+  await page.selectOption('[name=format]','choice');
+  await page.locator('.session-start').click();
+  await expect(page.locator('.session [role=status]')).toContainText('Only 0');
+  await page.selectOption('[name=format]','typed');
+  await page.getByPlaceholder('Preset name').fill('Painted lady');
+  await page.getByText('Save preset').click();
+  await page.reload();
+  await page.getByRole('button',{name:'Painted lady'}).click();
+  await page.locator('.session-start').click();
+  await expect(page.locator('.learn-prompt')).toContainText('Vanessa cardui');
+  await expect(page.locator('.session [role=status]')).toContainText('Only 1');
+  await page.locator('.learn-options input').fill('Unknown');
+  await page.locator('.learn-options button').click();
+  await expect(page.locator('.learn-feedback')).toContainText('Nymphalidae');
+  await page.locator('.learn-next').click();
+  await page.selectOption('[name=review]','errors');
+  await page.locator('.session-start').click();
+  await page.locator('.learn-options input').fill('nymphalidae');
+  await page.locator('.learn-options button').click();
+  await expect(page.locator('[data-correct=true]')).toBeVisible();
+  await page.locator('.learn-next').click();
+  await page.locator('.session-start').click();
+  await expect(page.locator('.session [role=status]')).toContainText('Only 0');
+});

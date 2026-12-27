@@ -1,3 +1,4 @@
+import { customPractice } from './custom';
 import { t, orderLabel } from '../core/i18n';
 import { getDataset, getMedia } from '../core/store';
 import type { LocalizedText, Media } from '../core/types';
@@ -41,6 +42,8 @@ export function renderPractice(root: HTMLElement){
   const mode=Object.hasOwn(modes,requested)?requested:kind==='train'&&!fixed?'recognition':'';
   const head=el('div','','learn-head');
   head.append(el('h2',tr('辨识练习','Practice'),'section-title'),link(tr('学习进度','Progress')+' →','#/progress'));
+  head.append(link(tr('自定义练习','Custom practice')+' →','#/practice?kind=custom','btn btn--primary'));
+  if(params.get('kind')==='custom'){customPractice(root);return;}
   const tabs=el('nav','','learn-tabs');
   tabs.setAttribute('aria-label',tr('练习模式','Exercise mode'));
   for(const [id,label] of Object.entries(modes)){
