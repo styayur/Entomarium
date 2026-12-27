@@ -3,7 +3,7 @@
   "doi": "10.48580/dgyy9",
   "citation": "Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "retrieved": "2026-12-27T15:44:10+00:00",
+  "retrieved": "2026-12-27T15:58:15+00:00",
   "source": "https://api.gbif.org/v2/species/match",
   "dataset": "7ddf754f-d193-4cc9-b351-99906754a03b",
   "synonyms": "https://api.checklistbank.org/dataset/316165/taxon/{key}/synonyms",
@@ -19,7 +19,7 @@
   "synonym_retrieved": "2026-12-26T17:25:37.120+00:00",
   "checked_keys": 273,
   "sha256": {
-    "col-match.jsonl": "cb02aead626ca3ab3baeedf85b945fc6e372892906d275a4faf9c692e730b5f7",
+    "col-match.jsonl": "facf30d752a995b155850f85ef9fad113423642c87f049e025aad07eee130384",
     "col-synonyms.json": "7b2df5d6ab81b8dcead8b05b630a8686d299d44edbe5710de55900ce3061b0ec",
     "family-key.json": "cfb5e75c0feb747c082a0c7974a5738142ff3c92479b2be19ad483cbb1bc78c2",
     "col-evidence-v0.4.json": "cdac3e2ea7651baab2d142452ad67bec65514d7ad4572817f6a7345dd4cea081",
@@ -27,7 +27,7 @@
     "order_ids.json": "27383ed46802b35aada8c4ce9e341da2ea6c1227c0993c19d32f330dfb2b9e30",
     "genus-key.json": "f878eef2457e62b95ef9e12b41cf99a0c8b4487437e5441cb56018ca6601de44",
     "col-evidence-v0.7.json": "c943428e46a838d028bedb57dc1a2fc19ec044792253b976961cba7f12152567",
-    "col-evidence-naturalis.json": "6b579777788fbb465bae5b58f0671af57028807c00d35ae1aa173615d3e66a96"
+    "col-evidence-naturalis.json": "7c439bd2f5409ee45a36ebc2e1c18bd29423fb5f0ea8e383a989d32c07359d7f"
   },
   "updates": [
     {
@@ -54,8 +54,8 @@
     },
     {
       "version": "0.10.0",
-      "retrieved": "2026-12-27T15:44:10+00:00",
-      "matched_species": 532,
+      "retrieved": "2026-12-27T15:58:15+00:00",
+      "matched_species": 682,
       "checked_keys": 0,
       "evidence": "col-evidence-naturalis.json"
     }

@@ -59,6 +59,20 @@ class BatchTests(unittest.TestCase):
         selected=next(item for item in ledger if item['decision']=='collection')
         with self.assertRaises(ValueError):
             admit.prepare([{**selected,'sha256':'0'*64}])
+        for key in ('observation','taxon','full','thumb','review'):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                admit.prepare([{**selected,key:None}])
+
+    def test_duplicate_rejected_before_derivation(self):
+        pixels=np.full((720,920,3),127,dtype=np.uint8)
+        data=imagecodecs.jpeg8_encode(pixels)
+        p=dict(photo=1,observation=2,rank='species',grade='research',disagreements=0,
+               license='cc0',observation_license='cc0',observer='observer',credit='no rights reserved')
+        with tempfile.TemporaryDirectory() as tmp,patch.object(quality,'to_webp_bytes') as webp:
+            with self.assertRaisesRegex(ValueError,'near_duplicate'):
+                harvest.encode(p,data,'timestamp',Path(tmp),exclude_hashes=[quality.phash(quality.decode(data))])
+            webp.assert_not_called()
+            self.assertEqual(list(Path(tmp).iterdir()),[])
 
     def test_sensitive_records_fail_closed(self):
         for data in [{'geoprivacy':'obscured'}, {'mappable':False}, {'taxon':{}}]:

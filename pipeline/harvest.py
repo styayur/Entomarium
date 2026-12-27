@@ -272,8 +272,7 @@ def process(db, client, budget, max_per_species=3):
                     raw = download(db, client, p)
                     sha = quality.sha256_bytes(raw)
                     intake.require(sha not in originals, 'duplicate_sha256')
-                    m = encode(p, raw, now(), REVIEW)
-                    intake.require(quality.is_near_duplicate(m['phash'], hashes) is None, 'near_duplicate')
+                    m = encode(p, raw, now(), REVIEW, exclude_hashes=hashes)
                     p.update(checked=t['checked'], sha256_large=sha)
                     url, = db.execute('SELECT source FROM jobs WHERE pid=?', (pid,)).fetchone()
                     save(REVIEW / f'candidate-{pid}.json', dict(photo=p, media=m, taxon=t, match=match,

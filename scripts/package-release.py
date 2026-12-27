@@ -26,6 +26,21 @@ def archive(dest, inputs, epoch):
                     tar.addfile(info, f)
 
 
+def data_inputs(public):
+    data = [("data/"+p.name,p) for p in (public/"data").glob("*.json")]
+    data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
+    data += [('api/v1/'+p.name,p) for p in (public/'api/v1').iterdir()]
+    data += [(p,ROOT/p) for p in ('pipeline/__init__.py','pipeline/graph.py','pipeline/exchange.py',
+                                    'scripts/verify-open.py','examples/study.py','docs/OPEN-DATA.zh-CN.md',
+                                    'CHANGELOG.md')]
+    return data
+
+
+def credits():
+    return [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json",
+                                          "THIRD-PARTY-NOTICES.md","DATA-SOURCES.md","docs/DATA-LICENSE-POLICY.md")]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out",type=Path)
@@ -55,18 +70,10 @@ def main():
     subprocess.run([sys.executable,"scripts/verify-release.py"],cwd=ROOT,check=True)
     subprocess.run([sys.executable,"scripts/acceptance.py","--data",str(DIST/"data"),"--assets",str(DIST),
                     "--label",args.sha,"--out",str(out/(prefix+"acceptance.json"))],cwd=ROOT,check=True)
-    credits = [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json",
-                                              "THIRD-PARTY-NOTICES.md","DATA-SOURCES.md","docs/DATA-LICENSE-POLICY.md")]
-    archive(out/(prefix+"licenses.tar.gz"),credits,epoch)
-    data = [("data/"+p.name,p) for p in (DIST/"data").glob("*.json")]
-    data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
-    data += [('api/v1/'+p.name,p) for p in (DIST/'api/v1').iterdir()]
-    data += [(p,ROOT/p) for p in ('pipeline/__init__.py','pipeline/graph.py','pipeline/exchange.py',
-                                    'scripts/verify-open.py','examples/study.py','docs/OPEN-DATA.zh-CN.md',
-                                    'CHANGELOG.md')]
-    archive(out/(prefix+"open-data.tar.gz"),data+credits,epoch)
+    archive(out/(prefix+"licenses.tar.gz"),credits(),epoch)
+    archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch)
     dist = [("dist/"+p.relative_to(DIST).as_posix(),p) for p in DIST.rglob("*") if p.is_file()]
-    archive(out/(prefix+"dist.tar.gz"),dist+credits,epoch)
+    archive(out/(prefix+"dist.tar.gz"),dist+credits(),epoch)
     files = sorted(out.iterdir())
     (out/"SHA256SUMS.txt").write_text("".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files),encoding="ascii",newline="\n")

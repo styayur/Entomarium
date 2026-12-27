@@ -2,6 +2,19 @@
 
 ## Naturalis development
 
+For collection-scale intake, start with a clean worktree and an up-to-date public build.
+
+1. Run `python -m pipeline.harvest --pages 1 2 3` once. The queue in `data/cache/harvest/jobs.sqlite` preserves page receipts, minimal candidate records, attempts, events and reasons. Use one running intake process. A rate-limit response stops both network workers. Respect the server's retry window.
+2. Run `python -I -S -B scripts/naturalis-audit.py --coverage data/cache/harvest/coverage.json`. The descriptive inventory includes unresolved names. Only distinct, checked accepted species usages contribute to the release species count. Stage gaps supported by published cycles have a separate field.
+3. Run `python -m pipeline.harvest --budget 100 --depth 1`. Repeat to advance the queue. Increase depth to seek independent observations, keeping the existing taxon and authority when both remain identical. Depth includes observations awaiting review. A second view of a single record cannot raise this count.
+4. Compare the source record, original and renditions before granting independent approval. The `agent_thumbnail` ledger records a preliminary collection decision only. Keep photos with uncertain subjects, derivative works or conflicting evidence on hold. For offline replay, use `python -m pipeline.admit docs/audit/naturalis/visual-4.json` and then add `--write` to apply a verified delta. A fresh clone can validate published files without raw downloads. Reprocessing unpublished candidates requires the private cache.
+5. Rebuild with `python -m pipeline.build`. Run `python -m pipeline.rescreen` separately to stage fresh location evidence. Review the minimal projection, proof, annotation changes and privacy holds in `data/cache/rescreen` before applying them. A new annotation difference stops the run unless an exact reviewed diff is supplied with `--reviewed`. Never publish raw responses, precise locations, database files or rejected photographs.
+6. Rebuild and regenerate notices with `python scripts/gen-notices.py`. Verify the resulting files and review the changed hashes before updating the corpus lock. Use `node scripts/identification-benchmark.mjs` for the split check. Only a frozen RC uses `--rc` for scoring. An absent stage never silently becomes an adult. Explanations require an independent reading of the cited material.
+
+The development command `python scripts/snapshot-open.py data/cache/snapshot` takes a clean commit and a new output directory. It creates and verifies a local data archive without photographs. It has no release or deployment privileges.
+
+### Single-page discovery
+
 Run `python -m pipeline.expansion --limit 1 --page 1` to stage at most one new species per configured order for that page. The per-order checkpoints live under data/cache/expansion. Inspect failed requests and resume with the same arguments. Stop on rate limiting. The restricted projection deliberately excludes locations. Retain only CC0 or CC BY at both levels for new intake. The review queue confers no display rights. A reviewed addition must carry its own receipt, the dated checklist match, hashes of both renditions, and a geography hold until independent screening. Keep reviewer roles explicit.
 
 The reviewed view selector and transfer set are bundled from data/review. Include them in withdrawal impact checks and renew the snapshot lock only after inspecting changes. A hidden character never excludes a group. Seasonal frequency in one study population cannot identify the generation of an individual. Chinese glossary translations are editorial teaching labels unless supported independently. Never infer an official Chinese name from a scientific name or a geographic label.
