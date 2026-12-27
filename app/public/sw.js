@@ -1,5 +1,5 @@
 /* One atomic shell per build. Never evict another Pages project's cache. */
-const VERSION = 'entomarium-v0.5.0-__BUNDLE__';
+const VERSION = 'entomarium-v0.6.0-__BUNDLE__';
 const SCOPE = self.registration.scope;
 const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice','ecology','geography'];
 const absolute = path => new URL(path, SCOPE).href;
@@ -10,16 +10,17 @@ self.addEventListener('install', event => {
     const bundles = Array.from(html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g), m=>absolute(m[1]));
     if (!bundles.length || bundles.some(url=>!url.startsWith(SCOPE))) throw Error('Incomplete shell');
     const required = ['index.html', 'manifest.webmanifest', 'assets/favicon.svg',
-      ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
+      'api/v1/graph.json', ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
     await cache.addAll(required.map(p => new Request(absolute(p),{cache:'reload'})));
     const manifest = await (await cache.match(absolute('data/manifest.json'))).json();
     if (!VERSION.startsWith('entomarium-v'+manifest.version+'-')) throw Error('Wrong data version');
-    for (const name of DATA.slice(1)) {
-      const file = name + '.json';
-      const bytes = await (await cache.match(absolute('data/'+file))).arrayBuffer();
+    const requiredHashes = DATA.slice(1).map(name=>['data/'+name+'.json',manifest.checksums[name+'.json']]);
+    requiredHashes.push(['api/v1/graph.json',manifest.api.checksums['graph.json']]);
+    for (const [file,expected] of requiredHashes) {
+      const bytes = await (await cache.match(absolute(file))).arrayBuffer();
       const hash = await crypto.subtle.digest('SHA-256', bytes);
       const hex = Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join('');
-      if (hex !== manifest.checksums[file]) throw Error('Data changed during install: '+file);
+      if (hex !== expected) throw Error('Data changed during install: '+file);
     }
     const rows = async name => (await cache.match(absolute('data/'+name+'.json'))).json();
     const [photos,atlas,quizzes] = await Promise.all(['media','atlas','quizzes'].map(rows));

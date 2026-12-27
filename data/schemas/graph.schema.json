@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entomarium knowledge graph",
+  "description": "A versioned index of approved public records. Check node IDs, typed edge endpoints, evidence and deterministic ordering with pipeline.graph.validate_graph.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "version",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "kind": {
+          "enum": [
+            "ConfusionGroup",
+            "DiagnosticRule",
+            "Ecology",
+            "Evidence",
+            "Habitat",
+            "LearningItem",
+            "License",
+            "Media",
+            "Morphology",
+            "Observation",
+            "Specimen",
+            "Taxon"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "atlas.json",
+            "ecology.json",
+            "geography.json",
+            "media.json",
+            "morphology.json",
+            "practice.json",
+            "quizzes.json",
+            "taxa.json",
+            "taxonomy.json"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "adult_order",
+            "aligned",
+            "authority",
+            "auxiliary",
+            "conflicting",
+            "cross_checked",
+            "curated-teaching",
+            "index",
+            "license_terms",
+            "literature",
+            "moderate",
+            "name_and_lineage",
+            "order_only",
+            "photo_checked",
+            "published",
+            "recorded",
+            "regional",
+            "research_grade",
+            "review",
+            "source",
+            "source_checked",
+            "source_only",
+            "source_report",
+            "species_unconfirmed",
+            "supporting",
+            "teaching",
+            "textbook",
+            "visual_checked"
+          ]
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the canonical source record or derived projection."
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "source",
+        "confidence",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "relation": {
+          "enum": [
+            "about",
+            "annotated_by",
+            "candidate",
+            "cites",
+            "classified_as",
+            "compares",
+            "counterpart",
+            "depicts",
+            "describes",
+            "example",
+            "habitat",
+            "illustration",
+            "licensed_under",
+            "observed_in",
+            "parent",
+            "scope",
+            "shows",
+            "uses_account",
+            "uses_media",
+            "uses_rule",
+            "uses_trait"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        }
+      },
+      "required": [
+        "source",
+        "relation",
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

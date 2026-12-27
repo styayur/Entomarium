@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 · Entomogenesis
+
+- Study one photograph across classification, anatomy, identification, comparisons, ecology and training. The workbench keeps evidence and licence links beside observations.
+- Publish a versioned static API and a portable open-data archive with a graph, JSONL, CSV, schemas, credits and a standard-library verifier. Version 1 has 4,775 nodes and 9,401 directed edges.
+- Bind 95 bilingual teaching statements to 56 sources. Revise 36 statements and refresh 166 legacy explanations without changing any answer or photo. Keep separate source determinations and checklist states.
+- Verify table bytes before use. Keep held-out observations out of direct training links. Test the graph offline and on narrow screens.
+- Add specimen, scientific correction and rights review paths, a snapshot regression check and withdrawal tracing. Update build and test dependencies and pin CI to Node 26.14.0.
+
 ## 0.5.0 · Ecology
 
 - Explore habitats, seasonal and range evidence, life stages and documented interactions for 80 species.

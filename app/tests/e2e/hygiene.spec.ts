@@ -16,7 +16,7 @@ test('no console errors, failed requests, or 4xx/5xx same-origin responses acros
 
   await page.goto('./');
   await expect(page.locator('.quizcard').first()).toBeVisible({ timeout: 15_000 });
-  for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'tree', 'family', 'practice', 'progress', 'collection', 'ecology', 'about', 'home']) {
+  for (const r of ['taxonomy', 'morphology', 'comparison', 'key', 'tree', 'family', 'practice', 'progress', 'collection', 'ecology', 'study', 'about', 'home']) {
     await page.evaluate((h) => { location.hash = '#/' + h; }, r);
     await page.waitForTimeout(300);
     // Finish decoding each visible specimen before navigating away. Cancelling

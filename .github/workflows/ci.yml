@@ -28,11 +28,12 @@ jobs:
       - name: Verify committed release dataset against every gate
         run: |
           python scripts/verify-release.py
+          python -I -S -B scripts/verify-open.py
           python scripts/acceptance.py --out "$RUNNER_TEMP/acceptance.json"
           python -m unittest discover -s tests
           python -m pipeline.build
           python scripts/gen-notices.py
-          git diff --exit-code -- data app/public/data ATTRIBUTIONS.json THIRD-PARTY-NOTICES.md DATA-SOURCES.md
+          git diff --exit-code -- data app/public/data app/public/api ATTRIBUTIONS.json THIRD-PARTY-NOTICES.md DATA-SOURCES.md
 
   # ---- App build, lint, unit tests, production bundle ----
   app:
@@ -45,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "26.14.0"
           cache: npm
           cache-dependency-path: app/package-lock.json
       - name: Install
@@ -75,7 +76,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "26.14.0"
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci

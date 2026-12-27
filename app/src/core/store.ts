@@ -19,18 +19,28 @@ let cachedImages: Set<string> | undefined;
 let dataset: Dataset | null = null;
 let indices: Indices | null = null;
 
-async function fetchJSON<T>(name: string, cacheKey: string): Promise<T> {
+async function fetchJSON<T>(name: string, cacheKey: string, checksum?: string): Promise<T> {
+  let bytes:ArrayBuffer;
+  let retrieved=false;
   try {
     const r = await fetch(url(name), { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));
-    const data = await r.json() as T;
-    idbSet(cacheKey, data);
-    return data;
+    bytes = await r.arrayBuffer();
+    retrieved=true;
   } catch {
-    const cached = await idbGet<T>(cacheKey);
-    if (cached) return cached;
-    throw new Error(`failed to load ${name}`);
+    const cached = await idbGet<ArrayBuffer>(cacheKey);
+    if (!(cached instanceof ArrayBuffer)) throw Error('Data unavailable: '+name);
+    bytes=cached;
   }
+  if (name!=='manifest.json') {
+    if(!checksum)throw Error('Missing checksum: '+name);
+    const digest = await crypto.subtle.digest('SHA-256',bytes);
+    if (Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')!==checksum)
+      throw Error('Content mismatch: '+name);
+  }
+  const data=JSON.parse(new TextDecoder().decode(bytes)) as T;
+  if(retrieved)void idbSet(cacheKey,bytes);
+  return data;
 }
 
 export async function load(): Promise<Dataset> {
@@ -39,7 +49,7 @@ export async function load(): Promise<Dataset> {
   if (manifest.version !== import.meta.env.VITE_RELEASE_VERSION) {
     throw Error('正在切换数据版本，请稍候再刷新。 / Updating the collection. Reload shortly.');
   }
-  const get = <T>(name: string) => fetchJSON<T>(name, manifest.version + ':' + manifest.checksums[name] + ':' + name);
+  const get = <T>(name: string) => fetchJSON<T>(name, manifest.version + ':' + manifest.checksums[name] + ':' + name, manifest.checksums[name]);
   const [taxa, media, quizzes, orders, morphology, atlas, taxonomy] = await Promise.all([
     get<Taxon[]>('taxa.json'),
     get<Media[]>('media.json'),

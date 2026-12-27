@@ -8,8 +8,8 @@ import { credit } from './morphology';
 interface Exercise extends PracticeRef { answer:string; options:string[]; spot?:string }
 interface Side {media_id:string; trait_id:string; visible:LocalizedText; prompt:LocalizedText}
 interface Pair {group:string; left:Side; right:Side; limit:LocalizedText}
-interface Bank {schema_version:1; items:Exercise[]; pairs:Pair[]}
-let loaded: Promise<Bank> | undefined;
+export interface Bank {schema_version:1; items:Exercise[]; pairs:Pair[]}
+import { verifiedData } from '../core/verified';
 const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,text='',cls=''){
   const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;
@@ -29,18 +29,6 @@ function shuffle<T>(values:T[]){
   }
   return list;
 }
-async function bank(){
-  const response=await fetch(import.meta.env.BASE_URL+'data/practice.json');
-  if(!response.ok) throw Error('Practice unavailable');
-  const raw=await response.arrayBuffer();
-  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',raw));
-  const hex=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex!==getDataset().manifest.checksums['practice.json']) throw Error('Content mismatch');
-  const data:Bank=JSON.parse(new TextDecoder().decode(raw));
-  if(data.schema_version!==1) throw Error('Unsupported bank');
-  return data;
-}
-
 export function renderPractice(root: HTMLElement){
   const params=new URLSearchParams(location.hash.split('?')[1]);
   const kind: PracticeKind=params.get('kind')==='transfer'?'transfer':params.get('kind')==='review'?'review':'train';
@@ -66,9 +54,9 @@ export function renderPractice(root: HTMLElement){
   }
   const frame=el('section',tr('正在读取题目…','Loading exercises…'),'learn-stage');
   root.append(head,tabs,frame);
-  (loaded??=bank()).then(data=>{
+  verifiedData<Bank>('practice').then(data=>{
     if(!frame.isConnected)return;
-    const items=data.items.filter(q=>(!mode||q.mode===mode) && (!fixed||q.mediaIds.includes(fixed)) && q.mediaIds.every(id=>!!getMedia(id)));
+    const items=data.items.filter(q=>(!mode||q.mode===mode) && (!fixed||(q.split==='train' && q.mediaIds.includes(fixed))) && q.mediaIds.every(id=>!!getMedia(id)));
     const linked = shuffle(items.filter(i=>i.mode==='discovery'));
     let index=0;
     function next(previous?:string){
@@ -84,7 +72,7 @@ export function renderPractice(root: HTMLElement){
       if(previous) frame.querySelector('h3')?.focus();
     }
     next();
-  }).catch(()=>{loaded=undefined;frame.textContent=tr('无法核验题库，请联网刷新。','Could not verify exercises. Reconnect and reload.');});
+  }).catch(()=>{frame.textContent=tr('无法核验题库，请联网刷新。','Could not verify exercises. Reconnect and reload.');});
 }
 
 function present(frame:HTMLElement,bank:Bank,q:Exercise,title:string,next:()=>void) {
@@ -156,6 +144,7 @@ function present(frame:HTMLElement,bank:Bank,q:Exercise,title:string,next:()=>vo
       const detail=el('div','','learn-reason');
       detail.append(el('b',order(m.order)+' · '+t(trait(tid).name)),el('p',why),
         link(tr('工作台','Workbench')+' →','#/morphology?media='+encodeURIComponent(m.media_id)+'&trait='+encodeURIComponent(tid)),
+        ' · ',link(tr('关联证据','Linked evidence'),'#/study?media='+encodeURIComponent(m.media_id)),
         ' · ',link(tr('分类位置','In tree'),'#/tree?taxon='+encodeURIComponent(m.taxon_id)),credit(m));
       output.append(detail);cite(tid);
     }

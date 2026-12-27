@@ -43,6 +43,10 @@ def main():
             raise SystemExit(f"Stale data {p}")
     if f"entomarium-v{version}-" not in (DIST/"sw.js").read_text(encoding="utf8"):
         raise SystemExit("Stale worker")
+    for p in (ROOT/'app/public/api/v1').iterdir():
+        if p.read_bytes() != (DIST/'api/v1'/p.name).read_bytes():
+            raise SystemExit(f"Stale exchange {p}")
+    subprocess.run([sys.executable,'-I','-S','-B','scripts/verify-open.py'],cwd=ROOT,check=True)
     out = args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
     prefix = f"entomarium-v{version}-"
@@ -55,6 +59,10 @@ def main():
     archive(out/(prefix+"licenses.tar.gz"),credits,epoch)
     data = [("data/"+p.name,p) for p in (DIST/"data").glob("*.json")]
     data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
+    data += [('api/v1/'+p.name,p) for p in (DIST/'api/v1').iterdir()]
+    data += [(p,ROOT/p) for p in ('pipeline/__init__.py','pipeline/graph.py','pipeline/exchange.py',
+                                    'scripts/verify-open.py','examples/study.py','docs/OPEN-DATA.zh-CN.md',
+                                    'CHANGELOG.md')]
     archive(out/(prefix+"open-data.tar.gz"),data+credits,epoch)
     dist = [("dist/"+p.relative_to(DIST).as_posix(),p) for p in DIST.rglob("*") if p.is_file()]
     archive(out/(prefix+"dist.tar.gz"),dist+credits,epoch)

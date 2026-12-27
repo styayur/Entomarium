@@ -133,7 +133,7 @@ export function renderQuizCard(q: QuizItem, cb: QuizCallbacks = {}): HTMLElement
     nextBtn.textContent = s('next'); nextBtn.addEventListener('click', () => callbacks.onNext?.());
     actions.appendChild(nextBtn);
     if (primary) {
-      for (const [route, label] of [['morphology',s('navMorphology')],['key',s('navKey')]]) {
+      for (const [route, label] of [['study',t({'zh-CN':'标本工作台',en:'Study specimen'})],['morphology',s('navMorphology')],['key',s('navKey')]]) {
         const a = document.createElement('a');
         a.className = 'btn';
         a.href = '#/'+route+'?media='+encodeURIComponent(primary.media_id);

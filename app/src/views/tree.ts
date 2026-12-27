@@ -467,7 +467,8 @@ export function renderTree(root: HTMLElement) {
         a.append(img, el('span', '', label + ' ↗'));
         frame.append(a);
         const row = el('p');
-        row.append(link('#' + (m.source_photo_id || m.media_id), m.source_page_url), ' · ',
+        row.append(link(tr('标本工作台','Study specimen'),'#/study?media='+encodeURIComponent(m.media_id)), ' · ',
+          link('#' + (m.source_photo_id || m.media_id), m.source_page_url), ' · ',
           m.attribution.credit_text || m.attribution.creator, ' · ', m.license.url ?
             link(m.license.name + ' ' + m.license.version, m.license.url) : m.license.name);
         credit.append(row);

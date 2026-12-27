@@ -1,0 +1,130 @@
+.study-net {
+  display: grid;
+  grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
+  gap: clamp(20px, 4vw, 48px);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.study-net :is(.net-context, .net-browse, .net-links li, .net-links a > span) {
+  min-width: 0;
+}
+.study-net .net-kind, .study-net .net-relation, .study-net small,
+.study-net .net-pager, .study-net .net-data {
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+.study-net .net-title {
+  margin: 6px 0 12px;
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+  scroll-margin-block-start: 152px;
+}
+.study-net .net-note > p + p { margin-top: 6px; color: var(--ink-soft); }
+.study-net .net-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-weight: 600;
+}
+.study-net .net-actions a, .study-net .net-context > a,
+.study-net .net-sources a {
+  display: inline-block;
+  padding-block: 9px;
+  min-height: 40px;
+  max-width: 100%;
+}
+.study-net .net-sources {
+  display: grid;
+  line-height: 1.5;
+}
+.study-net .net-sources:not(:empty) {
+  margin-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+.study-net .net-data summary {
+  cursor: pointer;
+  padding-block: 8px;
+  font-family: var(--font-mono);
+}
+.study-net .net-data code {
+  display: block;
+  padding-bottom: 8px;
+  user-select: all;
+  white-space: normal;
+}
+.study-net .net-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 39%);
+  gap: 8px;
+}
+.study-net :is(input, select, button) {
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+}
+.study-net button { min-width: 42px; cursor: pointer; font-size: 1rem; }
+.study-net button:disabled { opacity: .5; cursor: default; }
+.study-net :is(button:not(:disabled), .net-links a):hover {
+  background: var(--accent-wash);
+  text-decoration: none;
+}
+.study-net .net-pager {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-block: 10px;
+}
+.study-net .net-pager > span { margin-right: auto; }
+.study-net .net-clear {
+  padding: 5px;
+  font-size: var(--fs-xs);
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+.study-net .net-links {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.study-net .net-links a {
+  display: grid;
+  grid-template-columns: minmax(88px, 31%) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 5px;
+  min-height: 46px;
+  border-top: 1px solid var(--line-soft);
+}
+.study-net .net-value {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.study-net .net-links a:focus-visible .net-value { display: block; }
+.study-net small {
+  display: block;
+  font: 12px/1.5 var(--font-mono);
+  margin-top: 3px;
+}
+@container (max-width: 690px) {
+  .study-net :is(.net-context, .net-browse) { grid-column: 1 / -1; }
+  .study-net :is(input, select) { font-size: 1rem; }
+}
+@container (max-width: 390px) {
+  .study-net .net-controls { grid-template-columns: 1fr; }
+  .study-net .net-links a { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 760px) {
+  .study-net { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .study-net :is(button, input, select, .net-context a, .net-data summary) { min-height: 44px; }
+}
