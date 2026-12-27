@@ -116,6 +116,7 @@ export interface TaxonomyNode {
   synonyms: string[]; status: 'source'|'aligned'|'review'|'conflicting'; accepted?: string;
   authority?: string; reference?: string; notes: string[]; count: number;
 }
+interface GenusArm {genus:string;species:string;media_id:string;features:LocalizedText}
 export interface FamilyArm {family:string; media_id:string; features:LocalizedText; image_sha256:string}
 export interface FamilyKey {
   id:string; order:string; left:FamilyArm; right:FamilyArm; limit:LocalizedText;
@@ -123,6 +124,8 @@ export interface FamilyKey {
 }
 export interface Taxonomy {
   schema_version:1; nodes:TaxonomyNode[]; families:FamilyKey[];
+  recordViews?:string[];
+  genera?: {family:string;left:GenusArm;right:GenusArm;limit:LocalizedText;sources:FamilyKey['sources']}[];
   source:{history?:{id:string;source:string;display:string}[]; changes?:string; release:string; citation:string; license:string; retrieved:string; doi:string};
 }
 export interface Dataset {

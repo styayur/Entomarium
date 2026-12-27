@@ -1,23 +1,23 @@
 {
-  "attributions": "540a85a67a555444d16ef213e5a747fc476413b649b1482cfafdd1ab4b413826",
-  "original_evidence": "921fb677f6145e5029919d5e4da9438e3c17a21f2f80fcc40e691b43d5747ddf",
+  "attributions": "0bc7cf42e0737ab8c462b9ac681546c3b06b2d06f748850e882e770ae6bdd8b5",
+  "original_evidence": "743ad46c57c140520a0f0a7b23e8b1daa827eccfc51aa942971dbcdd97e3baff",
   "rights_register": "5b9d91e0a2c43f953903afb67f82f73fcaa664ad7f57ccd524d59d8fccf3de7c",
   "schema_version": 1,
   "sha256": {
-    "api/v1/graph.json": "a0ceb842a07afea56d2c1617003b13466a10e7cbef0c63a2a5a599311709fca1",
-    "api/v1/index.json": "0e6b4028c9a796c004c964bddf55e66adadf93289f0270d73459f176eb2d48c5",
-    "api/v1/licenses.json": "7f2bb5ac5281bbf72956fed336123f5a634d46d6f3a675a2b1b123afd16beaa6",
-    "data/atlas.json": "e0d2467d62b52db6a1d43b3653eecf35aa1accf94085ca383706141a4ad2b797",
+    "api/v1/graph.json": "ca9528ece76cbe5e5d1dea5ac53e9b5e87488a2428130bc80da8c0ed5f9b4c8c",
+    "api/v1/index.json": "0129aef87d9e3b7c9f2ab0d28ca14825093dcc80eff5218fc8779430682c9459",
+    "api/v1/licenses.json": "6a5335df8e550e77debf586689796c15cbe2c034938f27c245c3b0dbd498b37e",
+    "data/atlas.json": "d11f90c878e6db6b2fb67d83657a13e5bd94a5308575879506ba820ee64bc460",
     "data/ecology.json": "9f9c824293b1e32bdf9971d72cec41727da11461c4e8687521f07376a8e9e01c",
-    "data/geography.json": "defb88379be88b214a0282a2bb1099c19aacbcd5c9ab84971582026af5b04dca",
-    "data/manifest.json": "c51321fe2db539829da2dd4ba2e45a4df4a7ecbd39f3b887db73c3dcd597205c",
-    "data/media.json": "d277ca93ef455ac5fce0929adb0ea54c358401b2d2bb65205aef3b951ae3a125",
+    "data/geography.json": "0a22ec592349dfbf4c38088e68a0bd5ecee7c62a189c7e7df55ef97ada279238",
+    "data/manifest.json": "7b440ac5ee141b8c1e8df38d8bd9d46f78f69aecde7e1902be25b70abcc07bea",
+    "data/media.json": "360eea1eb34a3358ddd1c28760f43022933334aac61c0a165a4b2416579a1ede",
     "data/morphology.json": "8bb108d5c11b27ade523b19c8c76148796ee11de31214d3056af8a99887712b4",
-    "data/orders.json": "161ae1e553ecc91b6c0fd4fb1900f5463074e95d37696b31ef18b4ae9d1b0ba2",
+    "data/orders.json": "73396b25df5b769f8b3cbd9daee4b85575a14217f96667b7942b29ec7c203d65",
     "data/practice.json": "6a403feb99227774dfc34b70f49cc779ea741a669bd77dcedd39e563cce9b1f8",
     "data/quizzes.json": "005268e17a8287a74f0de9920c58c7700459f54f1cd1a1fef48176de447998bf",
-    "data/taxa.json": "abb5cbee65ea048f89bfd3c6a0f3bd3d46303404fc57cbc20dd713684e93ce2d",
-    "data/taxonomy.json": "43b386b7595ad50552c16f8efb8bab9106c5aff42aad1dab006d6deaacdecf39"
+    "data/taxa.json": "26339a4d6e697130fec74b3c1c323349d78ea2f1e1816e0f41e17f6fa48b70b8",
+    "data/taxonomy.json": "cca7200f5fca9f60e4225434d8627fa4ce47ee98655c699c285ebe6e2b343606"
   },
-  "version": "0.6.1"
+  "version": "0.7.0"
 }

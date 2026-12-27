@@ -58,7 +58,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   const top = document.createElement('header'); top.className = 'topbar';
   const tw = document.createElement('div'); tw.className = 'wrap';
   const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
-  brand.innerHTML = `<b>Entomarium</b><span>Assurance</span>`;
+  brand.innerHTML = `<b>Entomarium</b><span>Biodiversity</span>`;
   brand.addEventListener('click', () => go('home'));
   tw.appendChild(brand);
 

@@ -14,8 +14,36 @@ export function renderFamily(root:HTMLElement) {
   const menu=el('nav','','family-menu');
   menu.setAttribute('aria-label',tr('选择目','Choose an order'));
   root.append(title,el('p',tr('先确定目，再比较两种代表型。其他科或形态例外不在本表范围内。','Start with a known order. Compare two adult forms only. Other families and exceptional forms lie outside this key.'),'lede'),menu);
+  const genus=new URLSearchParams(location.hash.split('?')[1]).get('genus');
+  for(const pair of taxonomy.genera||[]){
+    const a=el('a',tr('属级对照','Genus pair')+' · '+pair.family);
+    a.href='#/family?genus='+pair.family;root.append(a);
+    if(genus!==pair.family)continue;
+    title.textContent=tr('属级代表型检索','Genus reference key');
+    root.querySelector('.lede')!.textContent=tr('在已知科内，比较两张图的特征。','Within the known family, compare the two photographed forms.');
+    const panel=el('div','','family-choice'),out=el('section','','family-outcome');
+    out.setAttribute('role','status');out.tabIndex=-1;
+    for(const arm of [pair.left,pair.right]){
+      const m=getMedia(arm.media_id),pane=el('section');
+      if(m){
+        pane.append(createImageViewer(m,{showFull:true}),credit(m));
+        const pick=el('button',tr('符合此型','Matches this form'),'btn');
+        pick.onclick=()=>{
+          const link=el('a',arm.genus+' · '+arm.species+' →');
+          link.href='#/study?media='+encodeURIComponent(arm.media_id);
+          out.replaceChildren(link,el('p',t(pair.limit)));out.focus();
+        };
+        pane.append(el('p',t(arm.features)),pick);
+      }else pane.append(el('p',tr('照片未缓存','View unavailable offline')));
+      panel.append(pane);
+    }
+    const unsure=el('button',tr('无法判断，保留科级','Uncertain · retain family'),'btn');
+    unsure.onclick=()=>{out.replaceChildren(el('strong',pair.family));out.focus();};
+    root.append(el('p',t(pair.limit),'family-limit'),panel,unsure,out);
+    for(const ref of pair.sources){const a=el('a',ref.title);a.href=ref.url;root.append(el('br'),a);}
+  }
   const selected=new URLSearchParams(location.hash.split('?')[1]).get('order');
-  const key=selected ? taxonomy.families.find(f=>f.order===selected) : taxonomy.families[0];
+  const key=genus ? undefined : selected ? taxonomy.families.find(f=>f.order===selected) : taxonomy.families[0];
   for(const f of taxonomy.families) {
     const a=el('a',orderLabel(f.order,orders.find(o=>o.name===f.order)!.zh),'chip');
     a.href='#/family?order='+encodeURIComponent(f.order);
@@ -24,6 +52,7 @@ export function renderFamily(root:HTMLElement) {
   }
   const back=el('a','← '+s('navKey'),'btn');
   back.href='#/key';
+  if(genus){root.append(back);return;}
   if(!key) {
     root.append(el('p',tr('该目没有经过核验的科级分支。','No verified family branch for this order.'),'family-limit'),back);
     return;

@@ -9,7 +9,7 @@ from .release_checks import require, unique
 
 ROOT = DATA / "taxonomy"
 RANKS = ("class", "order", "family", "genus", "complex", "species")
-ORDERS = {"Lepidoptera","Coleoptera","Hymenoptera","Diptera","Hemiptera","Orthoptera","Odonata"}
+ORDERS = {"Lepidoptera","Coleoptera","Hymenoptera","Diptera","Hemiptera","Orthoptera","Odonata","Neuroptera"}
 
 
 def read(name):
@@ -58,6 +58,19 @@ def validate_tree(tree, media):
             key = nodes[key]["parent"]
     require(seen == nodes.keys() and all(n["count"] == counts[n["id"]] for n in nodes.values()), "tree coverage")
     photos = unique(media, "media_id")
+    for pair in tree.get("genera", []):
+        require(len(pair["sources"]) >= 2 and all(s["url"].startswith("https://") for s in pair["sources"]),
+                "missing genus sources")
+        require(pair["left"]["genus"] != pair["right"]["genus"], "identical branches")
+        for side in ("left", "right"):
+            arm = pair[side]
+            m = photos[arm["media_id"]]
+            species = nodes[m["taxon_id"]]
+            require(species["rank"] == "species" and nodes[species["parent"]]["name"] == arm["genus"]
+                    and species["name"] == arm["species"] and m["family"] == pair["family"]
+                    and m["adult_key"] and m["files"]["full_sha256"] == arm["image_sha256"]
+                    and all(arm["features"][lang] and pair["limit"][lang] for lang in ("en","zh-CN")),
+                    "genus plate evidence mismatch")
     keys = unique(tree["families"], "order")
     require(set(keys) == ORDERS,"incomplete family keys")
     for order,k in keys.items():
@@ -127,7 +140,18 @@ def build_tree(taxa, media):
         while key:
             nodes[key]["count"] += 1
             key=nodes[key]["parent"]
-    result = {"schema_version":1,"source":source,"nodes":list(nodes.values()), "families":read("family-key.json")}
+    result = {"schema_version":1,"source":source,"nodes":list(nodes.values()), "families":read("family-key.json"), "genera":read("genus-key.json")}
+    result["recordViews"] = []
+    for entry in json.loads((DATA/"intake/biodiversity-v0.7.json").read_bytes()):
+        if entry.get("usage") != "source_lineage":
+            continue
+        photo = next(m for m in media if m["source_photo_id"] == str(entry["photo"]))
+        require(photo["files"]["full_sha256"] == entry["full_sha256"] and photo["life_stage"] == "adult"
+                and photo["identification_confidence"] == "research_grade"
+                and photo["taxon_id"] == "inat:" + str(entry["taxon"])
+                and photo["source_record_id"] == str(entry["observation"])
+                and not photo["adult_key"], "invalid record-only view")
+        result["recordViews"].append(photo["media_id"])
     validate_tree(result,media)
     return result
 

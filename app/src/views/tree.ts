@@ -398,6 +398,10 @@ export function renderTree(root: HTMLElement) {
     if (order && taxonomy.families.some(k => k.order === order.name)) {
       links.append(link(tr('科级检索', 'Family key') + ' →', '#/family?order=' + encodeURIComponent(order.name), 'tree-family'));
     }
+    for (const pair of taxonomy.genera || []) {
+      if(branch.some(n=>n.rank==='family'&&n.name===pair.family))
+        links.append(link(tr('属级对照','Genus pair')+' →','#/family?genus='+pair.family,'tree-family'));
+    }
     const signal = atlas.key.find(q => q.order === order?.name);
     if (signal) links.append(link(tr('查看目级形态', 'Order morphology') + ' →',
       '#/morphology?trait=' + encodeURIComponent(signal.trait_id), 'tree-morph'));

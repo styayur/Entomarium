@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0 Biodiversity
+
+Adds licence-aware source discovery, a Zoraptera record, more specimen views and life stages, and extended comparative keys and morphology.
+
 ## v0.6.1 Assurance
 
 Create scoped sessions with saved selections, photo and lineage questions, marked anatomy, cited field exercises and local review. Close the previous cycle with the accepted v0.2 LCP exception.

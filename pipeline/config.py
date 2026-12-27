@@ -22,8 +22,8 @@ for _d in (CACHE, DERIVED, RAW, RELEASE_TAXA, RELEASE_MEDIA, RELEASE_QUIZ, MANIF
            APP_ASSETS / "thumbs", APP_ASSETS / "full"):
     _d.mkdir(parents=True, exist_ok=True)
 
-VERSION = "0.6.1"
-USER_AGENT = "Entomarium/0.6 (data pipeline; https://github.com/styayur/Entomarium)"
+VERSION = "0.7.0"
+USER_AGENT = f"Entomarium/{VERSION} (data pipeline; https://github.com/styayur/Entomarium)"
 INAT_BASE = "https://api.inaturalist.org/v1"
 INAT_PHOTO_BASE = "https://inaturalist-open-data.s3.amazonaws.com/photos"
 
@@ -76,6 +76,7 @@ TARGET_ORDERS: dict[str, dict] = {
     "Zygentoma":    {"id": 48301, "zh": "衣鱼目"},
     "Thysanoptera": {"id": 83201, "zh": "缨翅目"},
     "Raphidioptera": {"id": 47794, "zh": "蛇蛉目"},
+    "Zoraptera":    {"id": 83200, "zh": "缺翅目"},
     "Embioptera":   {"id": 56834, "zh": "纺足目"},
     "Siphonaptera": {"id": 83204, "zh": "蚤目"},
     "Strepsiptera": {"id": 83202, "zh": "捻翅目"},
