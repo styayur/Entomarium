@@ -114,6 +114,7 @@ export function renderStudy(root:HTMLElement){
         context.append(link(tr('科级代表型','Family examples')+' →','#/family?order='+enc(m.order)));
       }
     }
+    context.append(link(tr('演化位置','Phylogenetic position')+' →','#/phylogeny?A='+enc(m.order)+'&branch='+enc(m.order)));
     const tasks=el('article');
     tasks.append(el('h3',tr('比较与练习','Compare & practise')),train);
     const other=m.pair&&m.pair_side&&media.find(x=>x.pair===m.pair&&x.pair_side&&x.pair_side!==m.pair_side);

@@ -1,5 +1,5 @@
 /* One atomic shell per build. Never evict another Pages project's cache. */
-const VERSION = 'entomarium-v0.8.0-__BUNDLE__';
+const VERSION = 'entomarium-v0.9.0-__BUNDLE__';
 const SCOPE = self.registration.scope;
 const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice','ecology','geography'];
 const absolute = path => new URL(path, SCOPE).href;
@@ -10,12 +10,12 @@ self.addEventListener('install', event => {
     const bundles = Array.from(html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g), m=>absolute(m[1]));
     if (!bundles.length || bundles.some(url=>!url.startsWith(SCOPE))) throw Error('Incomplete shell');
     const required = ['index.html', 'manifest.webmanifest', 'assets/favicon.svg',
-      'api/v1/graph.json', ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
+      'api/v1/graph.json','api/v1/phylogeny.json', ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
     await cache.addAll(required.map(p => new Request(absolute(p),{cache:'reload'})));
     const manifest = await (await cache.match(absolute('data/manifest.json'))).json();
     if (!VERSION.startsWith('entomarium-v'+manifest.version+'-')) throw Error('Wrong data version');
     const requiredHashes = DATA.slice(1).map(name=>['data/'+name+'.json',manifest.checksums[name+'.json']]);
-    requiredHashes.push(['api/v1/graph.json',manifest.api.checksums['graph.json']]);
+    for (const file of ['graph.json','phylogeny.json']) requiredHashes.push(['api/v1/'+file,manifest.api.checksums[file]]);
     for (const [file,expected] of requiredHashes) {
       const bytes = await (await cache.match(absolute(file))).arrayBuffer();
       const hash = await crypto.subtle.digest('SHA-256', bytes);

@@ -141,6 +141,7 @@ def build_tree(taxa, media):
             nodes[key]["count"] += 1
             key=nodes[key]["parent"]
     result = {"schema_version":1,"source":source,"nodes":list(nodes.values()), "families":read("family-key.json"), "genera":read("genus-key.json")}
+    result["phylogeny"] = read("phylogeny.json")
     result["recordViews"] = []
     for entry in json.loads((DATA/"intake/biodiversity-v0.7.json").read_bytes()):
         if entry.get("usage") != "source_lineage":

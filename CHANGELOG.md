@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.0 Phylogeny
+
+Explore a cited order-level phylogeny, compare ancestors under competing topologies, inspect homology and convergence, and practise within evolutionary branches. Adds a phylogeny API resource and evidence links.
+
 ## v0.8.0 Ontogeny
 
 Explore nine cited species life cycles, compare stages across independent observations, and practise stage identification, sequence and metamorphosis.

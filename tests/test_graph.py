@@ -54,6 +54,19 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(len(self.nodes), len(self.graph["nodes"]))
         self.assertEqual(len(self.edges), len(self.graph["edges"]))
 
+    def test_competing_phylogenies_are_complete_and_do_not_change_taxonomic_parentage(self):
+        model = self.data["taxonomy"]["phylogeny"]
+        self.assertEqual(len(model["hypotheses"]), 3)
+        for child in ("Pterygota", "Coleoptera", "UnknownOrder"):
+            data = deepcopy(self.data)
+            data["taxonomy"]["phylogeny"]["hypotheses"][1]["children"][0] = child
+            with self.assertRaises(ValueError):
+                build_graph(data, self.version)
+        for row in model["nodes"]:
+            key = "evidence:clade:"+row["id"]
+            self.assertTrue(any(a == key and rel == "cites" for a,rel,_ in self.edges))
+            self.assertFalse(any(a == key and rel == "parent" for a,rel,_ in self.edges))
+
     def test_observation_and_photo_rights_remain_separate(self):
         geo = {str(o["observation"]): o for o in self.data["geography"]["observations"]}
         licenses = {a: b for a, r, b in self.edges if r == "licensed_under"}

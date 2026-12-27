@@ -1,3 +1,7 @@
+## Road to Phylogeny
+
+[Version scope and evidence](PHYLOGENY.zh-CN.md) · [Published releases](https://github.com/styayur/Entomarium/releases). Main CI tests the Pages artifact and checks public production before tagging a release merge.
+
 ## Entomogenesis · CLOSED_WITH_ACCEPTED_EXCEPTION
 
 The owner accepted only the historical v0.2 public LCP exception. Both failed measurements remain archived.

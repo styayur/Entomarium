@@ -123,6 +123,7 @@ export interface FamilyKey {
   confidence:'moderate'; sources:{url:string;title:string}[];
 }
 export interface Taxonomy {
+  phylogeny:import('./phylogeny').Phylogeny;
   schema_version:1; nodes:TaxonomyNode[]; families:FamilyKey[];
   recordViews?:string[];
   genera?: {family:string;left:GenusArm;right:GenusArm;limit:LocalizedText;sources:FamilyKey['sources']}[];

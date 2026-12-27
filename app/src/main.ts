@@ -1,4 +1,5 @@
 import './styles/tokens.css';
+import { renderPhylogeny } from './views/phylogeny';
 import { renderOntogeny } from './views/ontogeny';
 import { renderStudy } from './views/study';
 import { renderEcology } from './views/ecology';
@@ -24,7 +25,7 @@ import { renderAbout } from './views/about';
 import { closeModal } from './core/ui';
 import { registerSW } from './core/sw';
 
-const ROUTES = ['home','ontogeny','study','ecology', 'practice','progress','tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
+const ROUTES = ['home','phylogeny','ontogeny','study','ecology', 'practice','progress','tree', 'family', 'taxonomy', 'morphology', 'comparison', 'key', 'collection', 'about'] as const;
 type Route = (typeof ROUTES)[number];
 const NAV: { route: Route; key: string }[] = [
   { route: 'practice', key: 'navPractice' },
@@ -59,7 +60,7 @@ function buildShell(): { nav: HTMLElement; main: HTMLElement; langSeg: HTMLEleme
   const top = document.createElement('header'); top.className = 'topbar';
   const tw = document.createElement('div'); tw.className = 'wrap';
   const brand = document.createElement('button'); brand.className = 'brand'; brand.style.border = '0'; brand.style.background = 'transparent'; brand.style.cursor = 'pointer';
-  brand.innerHTML = `<b>Entomarium</b><span>Ontogeny</span>`;
+  brand.innerHTML = `<b>Entomarium</b><span>Phylogeny</span>`;
   brand.addEventListener('click', () => go('home'));
   tw.appendChild(brand);
 
@@ -118,6 +119,7 @@ function render() {
   shellParts.main.innerHTML = '';
   try {
     switch (currentRoute) {
+      case 'phylogeny': renderPhylogeny(shellParts.main); break;
       case 'ontogeny': renderOntogeny(shellParts.main); break;
       case 'home': renderHome(shellParts.main, (r) => go(r as Route)); break;
       case 'taxonomy': renderTaxonomy(shellParts.main); break;

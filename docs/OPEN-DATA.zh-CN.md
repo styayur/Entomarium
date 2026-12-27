@@ -1,6 +1,14 @@
-# Entomogenesis 开放数据说明
+# Phylogeny 开放数据说明
 
-[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.6.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
+[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.9.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
+
+## 发育与系统发育增量
+
+`ecology.json.ontogeny` 中的 cycles 按来源种级 ID 关联。stages 为文献顺序，views 是独立观察，sha256 绑定原发布的全尺寸 WebP。notes 引用 sources 的具体章节。无图阶段仍可有文献记录。
+
+`api/v1/phylogeny.json` 与 `taxonomy.json` 的 phylogeny 字段同源，另带发行 version，下载后按 index.json 的 resources 校验。root 为取样树根。nodes 指定内部节点、children、双语说明、证据等级和来源键。末端字符串关联目级 name。选择 hypotheses 条目时仅替换 Pterygota 的 children，从 root 递归读取可达节点，其他假说节点不可混入。按根至叶路径的最长公共前缀取最近共同节点。分支长度无时间含义。comparisons 中的 traits 指向 atlas 术语，answer 是从零开始的选项位置。
+
+图谱沿用 Evidence 类型，evidence:clade:、evidence:comparison:、evidence:paper: 三类 ID 分别表示教学分支、比较和文献。about 关联取样目，uses_trait 关联结构，cites 关联出处。parent 仍仅表示分类隶属。历史版可缺少这些扩展字段和资源。
 
 ## 读取与验证
 

@@ -38,7 +38,7 @@ const STRINGS: Record<string, LocalizedText> = {
   tagline: { 'zh-CN': '开放昆虫分类标本馆', en: 'Open Insect Taxonomy Collection' },
   navPractice: { 'zh-CN': '练习', en: 'Train' },
   navEcology: { 'zh-CN': '生态', en: 'Ecology' },
-  navTree: { 'zh-CN': '谱系', en: 'Tree' },
+  navTree: { 'zh-CN': '分类树', en: 'Taxon tree' },
   navTaxonomy: { 'zh-CN': '分类', en: 'Taxonomy' },
   navMorphology: { 'zh-CN': '形态', en: 'Morphology' },
   navComparison: { 'zh-CN': '对比', en: 'Compare' },

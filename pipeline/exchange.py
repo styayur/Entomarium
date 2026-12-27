@@ -56,6 +56,8 @@ def exports(tables,version):
     files = {"nodes.jsonl":b"".join(encode(n) for n in graph["nodes"]),
              "edges.csv":output.getvalue().encode("utf8"),"graph.json":encode(graph),
              "licenses.json":encode(rights(tables,version))}
+    if "phylogeny" in tables["taxonomy"]:
+        files["phylogeny.json"]=encode(dict(tables["taxonomy"]["phylogeny"],version=version))
     counts={"nodes":len(graph["nodes"]),"edges":len(graph["edges"]),
             "kinds":dict(Counter(n["kind"] for n in graph["nodes"]))}
     files["index.json"]=encode({"schema_version":1,"version":version,

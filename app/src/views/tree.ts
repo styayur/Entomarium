@@ -144,6 +144,7 @@ export function renderTree(root: HTMLElement) {
   const summary = ['order', 'family', 'genus'].map(rank =>
     sorted.filter(n => n.rank === rank).length + ' ' + rankName(rank)).join('   ·   ');
   header.append(el('h2', 'section-title', tr('分类树', 'Taxonomic tree')), el('p', 'tree-totals', summary));
+  header.append(link(tr('系统发育树','Phylogeny')+' →','#/phylogeny'));
   const filter = el('div', 'tree-filter');
   const input = el('input', 'tree-search');
   input.type = 'search';
