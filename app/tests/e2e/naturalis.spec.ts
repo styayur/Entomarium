@@ -32,3 +32,13 @@ test('collection resolves a recorded synonym and links the correct specimen',asy
   await page.locator('.coll-toolbar input').fill('Pamphila augiades');
   await expect(page.locator('.tile img').first()).toHaveAttribute('alt','Cephrenes augiades');
 });
+
+test('view selector follows a real wing mark and a partly obscured ventral view',async({page})=>{
+  await page.goto('./#/morphology');
+  await page.locator('.wb-views').selectOption('med:777971136|vein');
+  await expect(page).toHaveURL(/trait=vein/);
+  await expect(page.locator('.wb-detail h4')).toBeVisible();
+  await page.locator('.wb-views').selectOption('med:770239543|');
+  await expect(page.locator('.wb-photo img').first()).toHaveAttribute('src',/770239543/);
+  await expect(page.locator('.workbench a[href*="#/key?"]')).toHaveCount(0);
+});

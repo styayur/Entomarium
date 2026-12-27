@@ -1,0 +1,123 @@
+{
+  "status": "BLOCKED",
+  "base": "ceebd580b13b396742fae366a9c69842ca84b0d9",
+  "branch": "road/naturalis",
+  "pr": "https://github.com/styayur/Entomarium/pull/23",
+  "internalVersion": "0.10.0",
+  "datasetManifestSHA256": "d7c001ac38dfdd289c5f9d7f322c91876ce8e7539d8fd277f8422c29a0196283",
+  "gates": {
+    "json_schema": "pass",
+    "license_compliance": "pass",
+    "provenance_complete": "pass",
+    "hierarchy_consistency": "pass",
+    "no_restricted_in_release": "pass",
+    "referential_integrity": "pass",
+    "answer_consistency": "pass",
+    "train_test_disjoint": "pass",
+    "no_exact_duplicates": "pass",
+    "media_files_present": "pass",
+    "min_orders(12)": "pass",
+    "min_species(120)": "pass",
+    "min_images(240)": "pass",
+    "min_quizzes(120)": "pass",
+    "min_confusable(12)": "pass",
+    "ecology_evidence": "pass",
+    "geography_privacy": "pass",
+    "practice_evidence": "pass",
+    "taxonomy_graph": "pass",
+    "family_evidence": "pass",
+    "atlas_evidence": "pass",
+    "asset_digests": "pass",
+    "unique_answers": "pass",
+    "teaching_claims": "pass",
+    "knowledge_graph": "pass"
+  },
+  "licenses": {
+    "cc0": 182,
+    "cc-by": 675
+  },
+  "counts": {
+    "ecology_species": 80,
+    "ecology_facts": 178,
+    "relationships": 8,
+    "habitats": 9,
+    "field_items": 27,
+    "field_modes": 4,
+    "field_records": 27,
+    "ecology_sources": 95,
+    "life_cycles": 9,
+    "stage_views": 22,
+    "published_observations": 314,
+    "orders": 25,
+    "species": 358,
+    "species_taxa": 358,
+    "families": 134,
+    "genera": 314,
+    "practice_items": 449,
+    "practice_modes": 5,
+    "family_keys": 8,
+    "nodes": 842,
+    "synonyms": 1044,
+    "traits": 159,
+    "hotspots": 275,
+    "annotated_media": 188,
+    "media": 857,
+    "quizzes": 243,
+    "quizzes_train": 174,
+    "quizzes_test": 69,
+    "confusable_groups": 12,
+    "media_in_quizzes": 231
+  },
+  "observations": 684,
+  "stageRecords": {
+    "photos": 360,
+    "observations": 286,
+    "species": 214,
+    "multipleStages": 17,
+    "lifeHistories": 9
+  },
+  "targets": {
+    "species": 1000,
+    "media": 3000,
+    "traits": 350
+  },
+  "dataAudit": {
+    "checks_total": 71,
+    "checks_passed": 71,
+    "overall": "PASS"
+  },
+  "e2e": {
+    "startTime": "2026-12-27T13:59:54.960Z",
+    "duration": 92912.97,
+    "expected": 174,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshots": 9,
+  "python": 126,
+  "unit": 33,
+  "externalExpertReview": false,
+  "independentSubjectsTracked": 0,
+  "security": "open GHSA-rr9w-vmjp-9cg9",
+  "release": {
+    "merged": false,
+    "tag": false,
+    "latest": false,
+    "deployed": false,
+    "anonymousAssetVerification": false,
+    "productionRetest": false
+  },
+  "remaining": [
+    "review outstanding source annotation changes",
+    "expand vetted coverage and geographic evidence",
+    "complete independent scientific review and hardening",
+    "resolve dependency finding",
+    "full RC and production verification"
+  ],
+  "shortfall": {
+    "species": 642,
+    "media": 2143,
+    "traits": 191
+  }
+}

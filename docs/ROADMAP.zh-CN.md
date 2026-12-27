@@ -1,4 +1,8 @@
-# 从形态到昆虫发生学
+# Road to Naturalis
+
+[研发状态与基线](NATURALIS.zh-CN.md)从 v0.9.0 起算。Expansion、Diagnosis、Metamorphosis、Biogeography 和 Cognition 均为内部里程碑。v0.15.0 进入候选阶段后集中执行生产前验收。以真实审核、可复现数据和教学可用性决定发行状态。
+
+## 历史路线 · 从形态到昆虫发生学
 
 以 v0.1.0 的 annotated tag 对应提交 6d523211dcc692c093a97d798666dba9be732870 为数据及功能基线。主分支 36d42e8 另含首发报告。后续每版从上个正式版的主分支出发，逐版独立验收。当前状态见 [施工报告](CONSTRUCTION-REPORT.zh-CN.md)。
 

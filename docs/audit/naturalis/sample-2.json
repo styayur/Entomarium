@@ -1,0 +1,95 @@
+{
+  "seed": "ceebd580b13b396742fae366a9c69842ca84b0d9",
+  "samples": {
+    "cc0/key": {
+      "population": 73,
+      "id": "med:775631251",
+      "order": "Dermaptera",
+      "species": "Cosmiella eridana",
+      "credit": "iNaturalist observation by @stephankleinfelder",
+      "url": "https://www.inaturalist.org/observations/420739994",
+      "stage": "adult",
+      "full": "fb5a52b2c23e7bf78f451c7d3538aedbc70f78306ef7baa11837f0e14c6f6125",
+      "note": "Paired forceps and dorsal body visible."
+    },
+    "cc0/hotspot": {
+      "population": 27,
+      "id": "med:777946518",
+      "order": "Diptera",
+      "species": "Episyrphus balteatus",
+      "credit": "iNaturalist observation by @hhkaaks",
+      "url": "https://www.inaturalist.org/observations/421864554",
+      "stage": "adult",
+      "full": "c85b769d580903075b0b56a98c65817c076ec1c863888ed7674d73ef6673db4f",
+      "note": "Compound eye and transparent wing visible at both marks."
+    },
+    "cc-by/hotspot": {
+      "population": 161,
+      "id": "med:777336690",
+      "order": "Mantodea",
+      "species": "Orthodera novaezealandiae",
+      "credit": "marius",
+      "url": "https://www.inaturalist.org/observations/421566899",
+      "stage": null,
+      "full": "1792168e4f3b5d29e9723c766bc53ac10b2e6582f2ada48972075a26d5711356",
+      "note": "Head centred on the mark. Stage unknown. Correctly excluded from adult key."
+    },
+    "cc-by/key": {
+      "population": 273,
+      "id": "med:777870344",
+      "order": "Hymenoptera",
+      "species": "Lissopimpla excelsa",
+      "credit": "Elspeth Swan",
+      "url": "https://www.inaturalist.org/observations/421829462",
+      "stage": null,
+      "full": "38fbea75196a1ecfd07cc65a98c708186c792d51e8bc73cc2cdf080d621e0de6",
+      "note": "Wings and slender waist visible."
+    },
+    "cc-by/collection": {
+      "id": "med:301377012",
+      "order": "Dermaptera",
+      "species": "Chelisoches morio",
+      "credit": "Dominik Maximilián Ramík",
+      "url": "https://www.inaturalist.org/observations/173536476",
+      "stage": null,
+      "full": "d6e889b87428c0fca904e5a1a0c602244f5c8f74ef6d07f9e78625f6d4f6311d",
+      "note": "Dark elongated insect. Paired forceps visible. Retain collection-only scope.",
+      "population": 100
+    },
+    "cc0/stage": {
+      "population": 55,
+      "id": "med:3347095",
+      "order": "Lepidoptera",
+      "species": "Vanessa cardui",
+      "credit": "iNaturalist observation by @joan_carles",
+      "url": "https://www.inaturalist.org/observations/2922882",
+      "stage": "larva",
+      "full": "c5c2e741930ed75e19dab4d5a154ae5097aae45fe1341b006c888dc0bad7bb15",
+      "note": "Spiny larval body consistent with larva annotation."
+    },
+    "cc-by/stage": {
+      "id": "med:292469137",
+      "order": "Megaloptera",
+      "species": "Chauliodes rastricornis",
+      "credit": "Tessa Kathleen",
+      "url": "https://www.inaturalist.org/observations/168737803",
+      "stage": "adult",
+      "full": "cd5b3a842afe29b0372a284c35ddf689c00620772bdd6011de0a7b5b991ba665",
+      "note": "Developed paired wings visible. Adult source annotation consistent with thumbnail.",
+      "population": 141
+    },
+    "cc0/collection": {
+      "population": 27,
+      "id": "med:777890077",
+      "order": "Hymenoptera",
+      "species": "Oecophylla smaragdina",
+      "credit": "iNaturalist observation by @sturuss",
+      "url": "https://www.inaturalist.org/observations/421838504",
+      "stage": null,
+      "full": "9e437b1cae0b00c0cb3ca2df262828537303890becdb841e2937736536102138",
+      "note": "Tiny distant subjects on leaf. Retain key exclusion."
+    }
+  },
+  "method": "Minimum SHA256(seed + media_id) per license x first matching use of hotspot, adult_key, life_stage, collection. Agent thumbnail inspection. No species redetermination or expert review.",
+  "manifestSHA256": "d7c001ac38dfdd289c5f9d7f322c91876ce8e7539d8fd277f8422c29a0196283"
+}

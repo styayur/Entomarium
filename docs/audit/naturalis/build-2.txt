@@ -1,0 +1,31 @@
+== BUILD REPORT ==
+orders=25 species=358 media=857 quizzes=243 (train/test=174/69) confusable_groups=12
+licenses={'cc0': 182, 'cc-by': 675}
+assets: full=81685KB thumbs=16271KB
+-- gates --
+  [OK] json_schema: pass
+  [OK] license_compliance: pass
+  [OK] provenance_complete: pass
+  [OK] hierarchy_consistency: pass
+  [OK] no_restricted_in_release: pass
+  [OK] referential_integrity: pass
+  [OK] answer_consistency: pass
+  [OK] train_test_disjoint: pass
+  [OK] no_exact_duplicates: pass
+  [OK] media_files_present: pass
+  [OK] min_orders(12): pass
+  [OK] min_species(120): pass
+  [OK] min_images(240): pass
+  [OK] min_quizzes(120): pass
+  [OK] min_confusable(12): pass
+  [OK] ecology_evidence: pass
+  [OK] geography_privacy: pass
+  [OK] practice_evidence: pass
+  [OK] taxonomy_graph: pass
+  [OK] family_evidence: pass
+  [OK] atlas_evidence: pass
+  [OK] asset_digests: pass
+  [OK] unique_answers: pass
+  [OK] teaching_claims: pass
+  [OK] knowledge_graph: pass
+HARD-GATE: PASS

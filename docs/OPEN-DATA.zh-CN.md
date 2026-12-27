@@ -1,4 +1,20 @@
-# Phylogeny 开放数据说明
+# 开放数据说明
+
+## Naturalis 研发分支
+
+从内部快照 0.10.0 开始，api/v1/index.json 增列 occurrences.jsonld。校验 resources 中的字节数与 SHA-256 后，读取 @graph。使用 [Darwin Core 术语](https://dwc.tdwg.org/terms/)和 [JSON-LD 1.1](https://www.w3.org/TR/json-ld/) 本地上下文，无远程依赖。每个通过筛查的观察只输出一次。兼容层未声明为完整 DwC-A。
+
+|字段|含义和边界|
+|---|---|
+|@id、occurrenceID|同一 iNaturalist 观察链接，多张照片共用|
+|basisOfRecord、scientificName、taxonID|人类观察，来源学名和来源分类单元 URL。COL 对照见 taxonomy.json|
+|recordedBy、license|记录者与观察许可。照片许可和署名另查 licenses.json|
+|month、continent|可公开时提供。月份为 1 至 12，洲名来自已审核地理表。无精确坐标|
+|lifeStage、sex|观察注释，缺项即未知。图中可能有多个个体|
+
+在浏览器中使用 #/ontogeny?observations=inat%3A292160 打开单种档案。按 taxon_id 与 source_record_id 分组。页面只使用具有合法来源注释、种级分类与研究级鉴定的记录。阶段顺序沿用文献组，不从观察日期拼接。
+
+## Phylogeny 正式版
 
 [在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.9.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
 

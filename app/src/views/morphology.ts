@@ -1,3 +1,4 @@
+import viewpoints from '../../../data/review/viewpoints.json';
 import { citation } from '../components/citation';
 import { adultKeyApplicable } from '../core/key';
 import type { AtlasTrait, Hotspot, Media } from '../core/types';
@@ -273,6 +274,23 @@ export function renderMorphology(root: HTMLElement, onStudy?: (m:Media)=>void) {
     lookup.open();
   });
   top.append(el('h2', 'section-title', onStudy ? text('标本工作台','Specimen study') : s('navMorphology')), terms, compare);
+  const views=el('select','select wb-views');
+  const prompt=text('按视角或结构观察','Explore views and structures');
+  views.setAttribute('aria-label',prompt);
+  views.add(new Option(prompt,''));
+  for(const row of viewpoints){
+    const media=getMedia(row.media_id);
+    if(media?.files.full_sha256!==row.full_sha256)continue;
+    if(row.trait_id&&!marks.get(row.media_id)?.some(h=>h.trait_id===row.trait_id))continue;
+    views.add(new Option(t(row.label),row.media_id+'|'+row.trait_id));
+  }
+  views.onchange=()=>{
+    if(!views.value)return;
+    const [mid,trait]=views.value.split('|');
+    primary.show(getMedia(mid)!,trait,'stage');
+    views.selectedIndex=0;
+  };
+  if(views.options.length>1)top.append(views);
   bench.append(top, panes, legend(), lookup.dialog);
   function notice(zh: string, en: string) {
     const note = el('p', 'wb-notice', text(zh, en));

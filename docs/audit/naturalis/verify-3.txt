@@ -1,0 +1,28 @@
+== VERIFY-RELEASE (offline) ==
+media=857 taxa=390 quizzes=243 orders=25 species=358 confusable_groups=12
+  [OK] review_snapshot: pass
+  [OK] teaching_claims: pass
+  [OK] knowledge_graph: pass
+  [OK] practice_evidence: pass
+  [OK] taxonomy_graph: pass
+  [OK] ecology_evidence: pass
+  [OK] geography_privacy: pass
+  [OK] verified_assets_and_evidence: pass
+  [OK] legacy_input_digests: pass
+  [OK] observation_credits: pass
+  [OK] attribution_matches: pass
+  [OK] manifest: pass
+  [OK] json_schema: pass
+  [OK] license_compliance: pass
+  [OK] provenance_complete: pass
+  [OK] media_files_present: pass
+  [OK] referential_integrity: pass
+  [OK] train_test_disjoint: pass
+  [OK] no_exact_duplicates: pass
+  [OK] min_orders(12): pass
+  [OK] min_species(120): pass
+  [OK] min_images(240): pass
+  [OK] min_quizzes(120): pass
+  [OK] min_confusable(12): pass
+manifest version: 0.10.0 | manifest gate_status: 25/25 pass
+HARD-GATE: PASS

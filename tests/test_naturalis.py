@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
+from pipeline.contributions import impact
 from pipeline.exchange import load_tables, occurrences
 from pipeline.expansion import priority
 from pipeline.intake import ORDERS
@@ -46,6 +47,23 @@ class Naturalis(unittest.TestCase):
             self.assertEqual(hit["taxon"], row["taxon"])
             self.assertEqual(hit["usage"]["canonicalName"], m["species"])
             self.assertEqual(hit["classification"]["family"], m["family"])
+
+    def test_withdrawal_reaches_bundled_examples(self):
+        self.assertIn("bundle/viewpoints.json", impact("med:777971136")["public_references"])
+        self.assertIn("bundle/transfer-v1.json", impact("med:777974676")["public_references"])
+        self.assertIn("api/v1/occurrences.jsonld", impact("med:777984524")["public_references"])
+
+    def test_viewpoints(self):
+        media = {m["media_id"]: m for m in self.tables["media"]}
+        views = json.loads(Path("data/review/viewpoints.json").read_bytes())
+        for row in views:
+            m = media[row["media_id"]]
+            self.assertEqual(row["full_sha256"], m["files"]["full_sha256"])
+            if not row["trait_id"]:
+                self.assertFalse(m["adult_key"])
+                continue
+            self.assertTrue(any(h["media_id"] == row["media_id"] and h["trait_id"] == row["trait_id"]
+                                and h["full_sha256"] == row["full_sha256"] for h in self.tables["atlas"]["hotspots"]))
 
     def test_frozen_transfer(self):
         frozen = json.loads(Path("data/review/transfer-v1.json").read_bytes())

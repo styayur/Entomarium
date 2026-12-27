@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": "iNaturalist",
   "snapshot": "2026-12-26T17:53:59+00:00",
-  "geography_sha256": "c896333c8f3419aa56b45fd9fca6e3c6a4f2f971c1bb8f63352e0fe43d076574",
-  "intake_sha256": "870053ae1d7ea29eef5e753743ef7601bab9a37bb7df527eb748d61562f2e8de",
+  "geography_sha256": "ef8d64d12ac1181818c6e7cd1d3181dbecfbbec14a45a40ec374aba5e702e72d",
+  "intake_sha256": "b7ea5c3f8ade7f7614422c8160c577aa16afdd2c78dd6a141227cf57536d1e10",
   "catalogue": {
     "source": "https://www.inaturalist.org/places/inaturalist-places.csv.zip",
     "checked": "2026-12-26T17:38:46+00:00",
@@ -1295,6 +1295,48 @@
       "pending_screening"
     ],
     "265979893": [
+      "pending_screening"
+    ],
+    "259851039": [
+      "pending_screening"
+    ],
+    "168737803": [
+      "pending_screening"
+    ],
+    "183610232": [
+      "pending_screening"
+    ],
+    "9510516": [
+      "pending_screening"
+    ],
+    "5937": [
+      "pending_screening"
+    ],
+    "223053889": [
+      "pending_screening"
+    ],
+    "198955498": [
+      "pending_screening"
+    ],
+    "173536476": [
+      "pending_screening"
+    ],
+    "175692102": [
+      "pending_screening"
+    ],
+    "290799178": [
+      "pending_screening"
+    ],
+    "7907042": [
+      "pending_screening"
+    ],
+    "199148346": [
+      "pending_screening"
+    ],
+    "128924202": [
+      "pending_screening"
+    ],
+    "329291028": [
       "pending_screening"
     ]
   },

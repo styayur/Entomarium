@@ -8,7 +8,7 @@ const [url, file] = process.argv.slice(2);
 if (!url || !file) throw Error('node measure.mjs <preview or production URL> <report.json>');
 const browser = await chromium.launch();
 const report = { lab: true, url, browser: browser.version(), os: platform() + ' ' + release(),
-  cpu: cpus()[0].model, viewport: { width: 1280, height: 800 }, network: 'unthrottled',
+  cpu: cpus()[0].model, viewport: process.env.MEASURE_MOBILE === '1' ? { width: 390, height: 844 } : { width: 1280, height: 800 }, network: 'unthrottled',
   samples: [] };
 try {
   for (let run=0; run<3; run++) {

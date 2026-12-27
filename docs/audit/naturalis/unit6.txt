@@ -1,0 +1,11 @@
+> entomarium-app@0.10.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.2 <QA>/app
+
+
+ Test Files  4 passed (4)
+      Tests  33 passed (33)
+   Start at  21:59:49
+   Duration  828ms (environment 90%, tests 5%, transform 1%, import 1%, worker 1%, setup 1%)

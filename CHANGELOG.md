@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Road to Naturalis
+
+Internal dataset 0.10.0 adds 29 photographed species, 15 descriptive terms, Darwin Core observation export, reviewed photo viewpoints and portable session records. Five distinct test observations support a limited transfer exercise. The source snapshot, visual review and acceptance history are recorded in [the development report](docs/NATURALIS.zh-CN.md).
+
 ## v0.9.0 Phylogeny
 
 Explore a cited order-level phylogeny, compare ancestors under competing topologies, inspect homology and convergence, and practise within evolutionary branches. Adds a phylogeny API resource and evidence links.

@@ -1,0 +1,122 @@
+{
+  "lab": true,
+  "url": "http://127.0.0.1:5597/Entomarium/",
+  "browser": "161.0.8219.4",
+  "os": "win32 10.0.26300",
+  "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "network": "unthrottled",
+  "samples": [
+    {
+      "version": "Entomarium · v0.10.0 — Naturalis · dev",
+      "navigationLoad": 56.19999998807907,
+      "transfer": 863926,
+      "jsDecoded": 186034,
+      "ready": 210.80000001192093,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 27.599999964237213,
+          "tiles": 13
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 33.19999998807907,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 33.700000047683716,
+          "tiles": 60
+        }
+      ],
+      "lcp": 212,
+      "cls": 0,
+      "maxInteraction": 16,
+      "heap": 18200000,
+      "offlineBytes": 6756758,
+      "browse": {
+        "elapsed": 954.5,
+        "tiles": 843,
+        "loaded": 51,
+        "heap": 18200000,
+        "batches": 14
+      }
+    },
+    {
+      "version": "Entomarium · v0.10.0 — Naturalis · dev",
+      "navigationLoad": 45.39999997615814,
+      "transfer": 631304,
+      "jsDecoded": 186034,
+      "ready": 212.19999998807907,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 22,
+          "tiles": 13
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 33.5,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 34.40000003576279,
+          "tiles": 60
+        }
+      ],
+      "lcp": 216,
+      "cls": 0,
+      "maxInteraction": 24,
+      "heap": 19300000,
+      "offlineBytes": 6756758,
+      "browse": {
+        "elapsed": 909.4000000357628,
+        "tiles": 843,
+        "loaded": 51,
+        "heap": 19300000,
+        "batches": 14
+      }
+    },
+    {
+      "version": "Entomarium · v0.10.0 — Naturalis · dev",
+      "navigationLoad": 79.29999995231628,
+      "transfer": 593098,
+      "jsDecoded": 186034,
+      "ready": 249.69999998807907,
+      "search": [
+        {
+          "q": "Apis",
+          "ms": 23.30000001192093,
+          "tiles": 13
+        },
+        {
+          "q": "Lepidoptera",
+          "ms": 34.60000002384186,
+          "tiles": 60
+        },
+        {
+          "q": "",
+          "ms": 32.19999998807907,
+          "tiles": 60
+        }
+      ],
+      "lcp": 244,
+      "cls": 0,
+      "maxInteraction": 24,
+      "heap": 18200000,
+      "offlineBytes": 6756758,
+      "browse": {
+        "elapsed": 902.8000000119209,
+        "tiles": 843,
+        "loaded": 51,
+        "heap": 18200000,
+        "batches": 14
+      }
+    }
+  ]
+}

@@ -19,6 +19,21 @@
       "title": "UF/IFAS · Popillia japonica",
       "url": "https://ask.ifas.ufl.edu/publication/IN630",
       "section": "Life cycle, larval instars and pupation"
+    },
+    "harmoniaSeason": {
+      "title": "Seasonal variation in elytral colour polymorphism in Harmonia axyridis (the ladybird beetle): the role of non-random mating",
+      "url": "https://www.nature.com/articles/hdy1992129",
+      "section": "Abstract · local population, mark–recapture results"
+    },
+    "harmoniaPlasticity": {
+      "title": "Melanic through nature or nurture: genetic polymorphism and phenotypic plasticity in Harmonia axyridis",
+      "url": "https://doi.org/10.1111/j.1420-9101.2010.02043.x",
+      "section": "Results and discussion · f. succinea, elytral pattern"
+    },
+    "harmoniaPupa": {
+      "title": "Aspartate-β-alanine-NBAD pathway regulates pupal melanin pigmentation plasticity of ladybird Harmonia axyridis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33063466/",
+      "section": "Abstract · temperature and pupal pigmentation"
     }
   },
   "silverfish": {
@@ -130,6 +145,36 @@
         "summary": {
           "zh-CN": "依次经历四个幼虫龄期，第四龄结束后化蛹。",
           "en": "Four larval instars precede pupation."
+        }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "harmoniaSeason"
+        ],
+        "summary": {
+          "zh-CN": "一项野外标记重捕研究中，非黑化型在当地种群中的比例从春季到夏季升高。群体比例的变化不能说明同一个体随季节变色。",
+          "en": "In one marked population the share of non-melanic adults rose from spring to summer. This population trend does not demonstrate that an individual changes colour with the seasons."
+        }
+      },
+      {
+        "stage": "adult",
+        "sources": [
+          "harmoniaPlasticity"
+        ],
+        "summary": {
+          "zh-CN": "在 succinea 型中，发育期较冷可使成虫鞘翅的黑色区域增大。不能仅凭斑纹确定季节或产地。",
+          "en": "In the succinea form, cooler development can increase the dark area of adult wing covers. Markings alone cannot establish season or origin."
+        }
+      },
+      {
+        "stage": "pupa",
+        "sources": [
+          "harmoniaPupa"
+        ],
+        "summary": {
+          "zh-CN": "蛹的斑纹也存在个体差异。研究发现发育温度能影响蛹的黑色斑块面积。这里的照片没有对应的温度记录。",
+          "en": "Pupal markings also vary. A study linked developmental temperature to the extent of dark patches on pupae. These collection photos have no matching temperature series."
         }
       }
     ],

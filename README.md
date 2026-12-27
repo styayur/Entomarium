@@ -1,8 +1,14 @@
-# Entomarium · Phylogeny
+# Entomarium · Road to Naturalis
+
+[中文施工记录与证据](docs/NATURALIS.zh-CN.md) · [Scientific data policy](docs/SCIENTIFIC-DATA-POLICY.md)
+
+**研发分支 · 内部快照 0.10.0**。正式站仍为 Phylogeny。新增多入口检索、七种视角与结构入口、独立虫态观察、大洲样本检索和五道冻结迁移题。358 个物种具有影像，857 张图来自 684 条独立观察。214 种有可用虫态注释，其中 17 种有不止一个虫态。9 份文献生活史独立计数。所有结果限于教学，不作为专业鉴定结论。
+
+**Development snapshot 0.10.0**. The live links below still describe Phylogeny. This branch adds free character selection, reviewed photographic views, 214 species with independent stage records, regional sample exploration and a five-item frozen transfer set. Only 17 species have more than one annotated stage. Published sequences remain separate. See the [development record](docs/NATURALIS.zh-CN.md) before using the data.
 
 [Explore the evolutionary tree](https://styayur.github.io/Entomarium/#/phylogeny) or open the [taxonomic catalogue](https://styayur.github.io/Entomarium/#/tree). Compare two orders, switch among three early winged-insect hypotheses and follow references or a clade into practice. [Phylogeny API](https://styayur.github.io/Entomarium/api/v1/phylogeny.json) · [版本与科学边界](docs/PHYLOGENY.zh-CN.md)
 
-[Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Session presets and recent scores stay local and are separate from the portable learning backup.
+[Custom practice](https://styayur.github.io/Entomarium/#/practice?kind=custom) uses only the selected descendants. Save scopes in this browser, repeat errors and revisit concepts below 75% accuracy. Development builds include saved presets and recent scores in the portable backup. Importing an older backup leaves these two fields unchanged.
 
 **v0.6.0 Entomogenesis** See the [final report and evidence](docs/ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) for the full release matrix, coverage, verification steps and performance exception. The [construction log](docs/CONSTRUCTION-REPORT.zh-CN.md) preserves the original measurements.
 See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DATA-POLICY.md),
@@ -10,7 +16,7 @@ See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DA
 
 Open [Specimen study](https://styayur.github.io/Entomarium/#/study) to keep one photograph in view while following its classification, marks, evidence, licence and related exercises. Compare another photograph or investigate the field account. Start with the [versioned public API](https://styayur.github.io/Entomarium/api/v1/index.json), the [data dictionary and offline examples](docs/OPEN-DATA.zh-CN.md) or the [review workflow](docs/CONTRIBUTIONS.zh-CN.md).
 
-The current collection covers 25 orders, 122 families, 289 genera and 329 photographed species. Its 828 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Reviewed accounts cover 80 species.
+The development collection covers 25 orders, 134 families, 314 genera and 358 photographed species. Its 857 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Reviewed accounts cover 80 species.
 
 See the [Biodiversity intake](docs/BIODIVERSITY.zh-CN.md) for licence screening and collection updates.
 
