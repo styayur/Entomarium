@@ -32,6 +32,10 @@ export function ontologyBrowser(show:(id:string)=>void){
         const heading=document.createElement('h4');
         heading.textContent=label(n)+' · '+(n.code??n['@type']);
         detail.replaceChildren(heading,n.definition??'');
+        const criteria=[n.order,n.stage,n.sex==='male'?tr('仅雄性','Males only'):n.sex,n.status].filter(Boolean);
+        if(criteria.length){
+          const p=document.createElement('p');p.textContent=criteria.join(' · ');detail.append(p);
+        }
         if(n.statement)detail.append(tr(n.statement.zh??'',n.statement.en??''));
         for(const note of [n.scope,n.limit])if(note){
           const p=document.createElement('p');p.textContent=note;detail.append(p);

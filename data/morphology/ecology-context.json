@@ -1,0 +1,12 @@
+[
+  ["Ephemeroptera","nymph","habitat","许多若虫生活在清洁的流动淡水里，部分种类会掘穴。","Many nymphs live in clean running freshwater. Some burrow into the substrate."],
+  ["Plecoptera","nymph","habitat","若虫常在水流快、溶氧充足的溪流石下活动。","Nymphs often shelter under stones in well-aerated streams with a strong current."],
+  ["Plecoptera","nymph","predation","石蝇科和绿石蝇科的若虫可捕食蜉蝣若虫等水生昆虫，并非所有襀翅目都如此。","Perlidae and Chloroperlidae nymphs may prey on mayfly nymphs. This feeding mode does not extend to the entire order."],
+  ["Trichoptera","larva","habitat","幼虫通常生活在水中，部分种类在清凉的淡水环境较常见。","Larvae typically live in water. Some are abundant in cool freshwater habitats."],
+  ["Trichoptera","adult","activity","许多成虫夜间活动，有时趋光，白天可在溪岸植被中隐蔽。","Many adults are active after dark and visit lights. Streamside vegetation may shelter them during the day."],
+  ["Megaloptera","larva","predation","幼虫在石块或水下植被间捕食小型水生动物。","Larvae take small aquatic prey among stones and submerged vegetation."],
+  ["Embioptera","unspecified","shelter","前跗节的丝腺分泌丝线，可在树皮或叶下形成通道。","Silk from glands in the front tarsi forms galleries beneath bark or leaves."],
+  ["Thysanoptera","unspecified","diet","很多种类取食植物组织，也有种类捕食螨和小型昆虫。","Many species feed on plant tissues. Others prey on mites or small insects."],
+  ["Psocodea","unspecified","diet","自由生活的树皮啮虫可取食地衣、藻类和真菌，此处不涉及寄生类群。","Free-living barklice may graze on lichens, algae and fungi. This account excludes parasitic forms."],
+  ["Zygentoma","unspecified","diet","衣鱼能取食植物碎屑，部分种类也会取食富含淀粉的材料。","Silverfish may consume plant debris. Some also feed on starch-rich materials."]
+]

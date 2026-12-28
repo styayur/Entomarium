@@ -5,13 +5,14 @@ import {applicable,compareStates,type Stage} from './ontology.ts';
 
 export type Observation={feature:string;quality?:'confirmed'|'uncertain'|'hidden'|'conflicting'};
 type Citation={title:string;url:string};
-type Rule={order:string;stage:Stage;feature:string;sources:Citation[];variable:boolean;sex?:string};
+type Rule={order:string;stage:Stage;feature:string;sources:Citation[];variable:boolean;sex?:string;scope?:string;
+  conditions?:{en:string;'zh-CN':string}};
 const axis=(feature:string)=>feature.split(':')[0];
 const structural=(f:string)=>!['habit','immatureHabit'].includes(axis(f));
 const immature:Stage[]=['larva','nymph','egg','pupa','subimago'];
 const stages:Stage[]=['adult',...immature,'immature','unknown'];
 const wingAxes=new Set(['wing','pairs','surface','veins','coupling','stigma','covers','triangularWing',
-  'foldedFan','fringe','narrowWings','roof','fewVeins','fan','spurious_vein','nodus']);
+  'foldedFan','fringe','narrowWings','roof','fewVeins','fan','spurious_vein','nodus','haltere','broad_base']);
 export function stageRelation(stage:Stage,record?:string|null){
   const observed=record==='teneral'?'adult':record as Stage;
   if(stage==='unknown'||!observed||observed==='unknown'||!stages.includes(observed))return 'unknown';
@@ -31,7 +32,7 @@ export function compileKey(atlas:Atlas,morphology:MorphologyPayload){
     for(const c of [...form.cells,...form.immature]){
       const stage=immatureAxes.has(c.axis)?form.order==='Odonata'?'nymph':'larva':'adult';
       rules.push({order:form.order,stage,feature:c.axis+':'+c.value,
-        sources:c.claim.sources,variable:c.evidence==='variable'});
+        sources:c.claim.sources,variable:c.evidence==='variable',conditions:c.claim.scope});
     }
   }
   for(const [order,stage,...features] of keys.references){
@@ -44,9 +45,11 @@ export function compileKey(atlas:Atlas,morphology:MorphologyPayload){
   for(const [order,traits] of Object.entries(keys.traits))for(const id of traits){
     const t=atlas.traits.find(x=>x.id===id);
     if(!t||t.verification!=='source-checked')throw Error('Unreviewed trait '+id);
-    labels.set(id,[t.name['zh-CN'],t.name.en]);
-    rules.push({order,stage:'adult',feature:id,sources:t.sources.map(ref=>atlas.sources[ref]),variable:false});
+    labels.set(id,keys.observables[id as keyof typeof keys.observables]);
+    rules.push({order,stage:'adult',feature:id,sources:t.sources.map(ref=>atlas.sources[ref]),variable:false,scope:t.scope.en});
   }
+  for(const {order,features,scope,url} of keys.scoped)for(const feature of features)
+    rules.push({order,stage:'adult',feature,scope,sources:[{title:'NC State · ENT 425 · '+scope,url}],variable:false});
   for(const r of rules)if(!labels.has(r.feature)||!r.sources.length||r.sources.some(s=>!s?.url.startsWith('https://')))
     throw Error('Unbound reference '+r.feature);
   const signatures=[...keys.diagnoses.map(([order,...features])=>({order,features,family:null})),
@@ -74,7 +77,14 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
     if(!facts.has(a)||o.quality!=='uncertain')facts.set(a,o);
   }
   const confirmed=(a:string)=>facts.has(a)&&facts.get(a)?.quality!=='uncertain';
+  if(confirmed('twoTarsi')&&confirmed('fourTarsi')){conflicts.add('twoTarsi');conflicts.add('fourTarsi');}
   for(const a of wingAxes)if(confirmed('taper')&&confirmed(a)){conflicts.add(a);conflicts.add('taper');}
+  if(confirmed('haltere')&&confirmed('pairs')&&facts.get('pairs')?.feature==='pairs:two'){
+    conflicts.add('haltere');conflicts.add('pairs');
+  }
+  const haltere=confirmed('haltere')?'haltere':confirmed('pairs')&&facts.get('pairs')?.feature==='pairs:one'?'pairs':null;
+  for(const a of ['broad_base','coupling','triangularWing','foldedFan','fan','fewVeins','narrowWings'])
+    if(haltere&&confirmed(a)){conflicts.add(haltere);conflicts.add(a);}
   for(const a of conflicts)facts.delete(a);
   const hypotheses:Stage[]=stage==='unknown'?['adult',...immature]:stage==='immature'?immature:[stage];
   const scoped=key.rules.filter(r=>hypotheses.some(s=>applicable({stages:[r.stage],sex:r.sex},{stage:s,sex,lineage:[]})));
@@ -93,7 +103,7 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
           matches.push(hit);
           const frequency=rows.filter(r=>r.feature===hit.feature).length;
           if(structural(hit.feature))score+=(obs.quality==='uncertain'||hit.variable ? .5:1)/frequency;
-        }else if(characters[a]?.exclusive&&states.length===1&&!states[0].variable&&obs.quality!=='uncertain'){
+        }else if(characters[a]?.exclusive&&states.length===1&&!states[0].variable&&!states[0].scope&&obs.quality!=='uncertain'){
           const state=(x:string)=>({kind:'observed' as const,values:[x]});
           if(compareStates(state(obs.feature),state(states[0].feature))==='conflicting')tensions.push(states[0]);
         }
@@ -106,6 +116,8 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
   const supported=results.filter(r=>r.score>0).sort((a,b)=>b.score-a.score);
   const valid=!invalid&&!outside.length&&!conflicts.size;
   const complete=stage==='adult'&&valid?key.signatures.filter(sig=>{
+    if(sig.family==='Acrididae'&&(confirmed('fourTarsi')||confirmed('twoTarsi')))return false;
+    if(sig.order==='Blattodea'&&facts.get('antenna')?.feature==='antenna:beaded')return false;
     const row=supported.find(r=>r.order===sig.order);
     return row&&!row.tensions.length&&sig.features.every(f=>row.matches.some(m=>m.feature===f)
       &&facts.get(axis(f))?.quality!=='uncertain');
@@ -119,7 +131,7 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
   const pool=supported.length?supported:results;
   const next=[...new Set(pool.flatMap(r=>r.cells.map(c=>axis(c.feature))))]
     .filter(a=>!skipped.has(a)&&structural(a)).map(a=>{
-      const values=pool.map(r=>r.cells.filter(c=>axis(c.feature)===a&&!c.variable));
+      const values=pool.map(r=>r.cells.filter(c=>axis(c.feature)===a&&!c.variable&&!c.scope));
       let splits=0;
       if(characters[a]?.exclusive)values.forEach((v,i)=>{
         if(v.length===1)splits+=values.slice(i+1).filter(w=>w.length===1&&v[0].feature!==w[0].feature).length;

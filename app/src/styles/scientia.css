@@ -32,3 +32,6 @@
 .ontology-panel a {display:block}
 .scientia section details {border-inline-start:2px solid var(--line);padding-inline:.7rem}
 .scientia [role=status] {font-weight:600}
+.scientia table {table-layout:fixed;width:100%;border-collapse:collapse;font-size:.94rem}
+.scientia :is(td,th) {text-align:start;vertical-align:top;padding:.5rem;border-bottom:1px solid var(--line)}
+.scientia .shared-state {background:var(--paper-sunken)}

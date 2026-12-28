@@ -129,7 +129,7 @@ def compile_graph(folder: Path):
             require(nodes[claim]['status'] == 'source_checked' and nodes[claim]['citations'], claim)
             key = f'ent:reference/{stage}/{order}/{feature}'
             add(key, 'ReferenceForm', order=order, confidence='teaching', citations=nodes[claim]['citations'],
-                status='variable' if variable else 'typical')
+                scope=nodes[claim]['scope'], status='variable' if variable else 'typical')
             edge(key, 'has-character', 'ent:axis/' + feature.split(':')[0])
             edge(key, 'has-state', 'ent:state/' + feature)
             scope = stage if stage == 'adult' else 'nymph' if order == 'Odonata' else 'larva'
@@ -139,8 +139,7 @@ def compile_graph(folder: Path):
     extra = dict(keys['additionalCharacters'])
     for traits in keys['traits'].values():
         for trait in traits:
-            node = nodes[ids[trait]]
-            extra[trait] = [node['zh'], node['label']]
+            extra[trait] = keys['observables'][trait]
     for feature, (zh, label) in extra.items():
         add('ent:axis/' + feature, 'Character', label=label, zh=zh, exclusive=False)
         add('ent:state/' + feature, 'State', definition='Observed presence only')
@@ -161,12 +160,37 @@ def compile_graph(folder: Path):
             edge(key, 'applicable-to', 'ent:state/stage:' + stage)
             edge(key, 'applicable-to', orders[order])
             if feature in keys['traits'].get(order, []):
+                trait = nodes[ids[feature]]
+                nodes[key].update(scope=trait['scope'], limit=trait['limit'], status='scoped')
+                edge(key, 'about', ids[feature])
                 for src in nodes[ids[feature]]['supported-by']:
                     edge(key, 'supported-by', src)
             else:
                 if citation not in nodes:
                     add(citation, 'Evidence', title='NC State · ENT 425 · ' + order, url=prefix + order.lower() + '/')
                 edge(key, 'supported-by', citation)
+    for rule in keys['scoped']:
+        order, family = rule['order'], rule['scope']
+        citation = 'ent:ref/ncsu-' + family
+        add(citation, 'Evidence', title='NC State · ENT 425 · ' + family, url=rule['url'])
+        for feature in rule['features']:
+            key = f'ent:reference/adult/{order}/{family}/{feature}'
+            add(key, 'ReferenceForm', order=order, confidence='teaching', status='scoped',
+                scope=family, version=keys['version'])
+            edge(key, 'has-character', 'ent:axis/' + feature.split(':')[0])
+            edge(key, 'has-state', 'ent:state/' + feature)
+            edge(key, 'applicable-to', 'ent:state/stage:adult')
+            edge(key, 'applicable-to', orders[order])
+            edge(key, 'supported-by', citation)
+    for order, stage, topic, zh, en in json.loads((OUTPUT.parent/'ecology-context.json').read_bytes()):
+        key = f'ent:order-ecology/{order}/{stage}/{topic}'
+        add(key, 'Ecology', label=order + ' · ' + topic, stage=stage, statement={'zh':zh,'en':en},
+            scope='Order-level examples only. No inference about a particular species or specimen.',
+            confidence='literature', order=order)
+        edge(key, 'about', orders[order])
+        edge(key, 'supported-by', 'ent:ref/ncsu-' + order)
+        if stage != 'unspecified':
+            edge(key,'applicable-to','ent:state/stage:'+stage)
     ecology = read('ecology')
     for ref, data in ecology['sources'].items():
         add('ent:ecology-source/' + ref, 'Evidence', url=data['url'], title=data['title'])

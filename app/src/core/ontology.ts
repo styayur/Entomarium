@@ -4,6 +4,7 @@ export const relations=['is-a','part-of','located-in','homologous-to','has-chara
 type Relation=typeof relations[number];
 export type Concept={'@id':string;'@type':string;label?:string;zh?:string;code?:string;trait?:string;
   definition?:string;title?:string;url?:string;media?:string;version?:string;scope?:string;limit?:string;
+  status?:string;sex?:string;stage?:string;order?:string;
   statement?:{en?:string;zh?:string};citations?:{url:string;title:string}[]} & Partial<Record<Relation,string[]>>;
 
 export function indexGraph(entries:Concept[]){

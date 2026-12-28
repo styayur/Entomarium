@@ -18,6 +18,10 @@ it('resolves declared stages without inferring adulthood from missing annotation
   expect(adult('antenna:long','taper','threeEqual').decision).toBe('Zygentoma');
   expect(adult('antenna:long','taper','threeEqual','pairs:two').decision).toBeNull();
   expect(adult('neck:long','wing:membrane','veins:net').decision).toBeNull();
+  expect(adult('pairs:one','wing:membrane','coupling:hooks').decision).toBeNull();
+  expect(adult('pairs:one','wing:membrane','broad_base').decision).toBeNull();
+  expect(adult('hindleg:jump','wing:leather','foreleg_tympanum').family).toBeNull();
+  expect(adult('hindleg:jump','wing:leather','abdominal_tympanum','fourTarsi').family).toBeNull();
   expect(identify(key,'adult',[{feature:'wing',quality:'hidden'}]).next?.axis).not.toBe('wing');
 });
 it('rejects excessive declared dimensions before decode',()=>{
@@ -58,4 +62,30 @@ it('separates stage hypotheses, requires diagnostic conjunctions and abstains on
   }
   expect(identify(key,'nymph',[{feature:'gills'}]).supported[0].order).toBe('Ephemeroptera');
   expect(adult('eyes:large','antenna:short').decision).toBeNull();
-  expect(adult('wing:covers','mouth:chew').decision).toBe('Coleopt
+  expect(adult('wing:covers','mouth:chew').decision).toBe('Coleoptera');
+  expect(adult('wing:covers','mouth:chew','wing:membrane').decision).toBeNull();
+  expect(adult('wing:covers','wing:covers').decision).toBeNull();
+  expect(adult('wing:membrane').excluded).toEqual([]);
+  expect(adult('wing:membrane','pairs:one','spurious_vein').family).toBe('Syrphidae');
+  expect(adult('body:waist','elbow','petiole').family).toBe('Formicidae');
+  expect(adult('wing:covers').next?.axis).toBe('mouth');
+});
+it('does not promote a photograph, background or locality into an identification',()=>{
+  const m=read('public/data/media.json')[0],r=adult();
+  const candidate={media:m,similarity:1};
+  const hits=fuse(r,[candidate,candidate],new Set([m.taxon_id]));
+  expect(hits).toHaveLength(1);
+  expect(hits[0].documented).toBe(true);
+  expect(r.decision).toBeNull();
+  expect(fuse(adult('wing:covers','mouth:chew'),[candidate])[0].conflict).toBe(true);
+});
+it('checks the immutable search index, vector bounds and low contrast refusal',()=>{
+  const data=readFileSync('public/visual.bin'),meta=read('../data/morphology/visual-index.json');
+  expect(data.length).toBe(dimensions*meta.keys.length);
+  expect(new Set(meta.keys).size).toBe(meta.keys.length);
+  expect(createHash('sha256').update(data).digest('hex')).toBe(meta.sha256);
+  expect(describe(new Uint8Array(64*64*3))).toBeNull();
+  const v=data.subarray(0,dimensions);
+  expect(similarity(v,v)).toBeCloseTo(1);
+  expect(()=>similarity(v,new Uint8Array(2))).toThrow();
+});

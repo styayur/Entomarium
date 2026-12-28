@@ -6,11 +6,48 @@
   "freeze": "f87cb39",
   "releaseAuthorizedByGates": false,
   "collectionAudit": "collection.json",
-  "coverage": {"multiObservation":851,"multiView":457,"markedSpecies":358},
-  "supplementaryPlates": {"commons":7,"knownINatCrossPosts":2,"observationCredit":0},
-  "ontology": {"obo":940,"teachingMapped":215,"referenceForms":107,"ecology":302},
-  "vision": {"method":"RGB and gradient histograms","indexed":2979,"bytes":571968,"weights":null},
-  "blind": {"locked":true,"observations":61,"single":49,"qualityControls":12,"scored":false},
+  "coverage": {
+    "multiObservation": 851,
+    "multiView": 457,
+    "markedSpecies": 358
+  },
+  "supplementaryPlates": {
+    "commons": 7,
+    "knownINatCrossPosts": 2,
+    "nhm": 6,
+    "specimens": 4,
+    "observationCredit": 0
+  },
+  "ontology": {
+    "obo": 940,
+    "teachingMapped": 215,
+    "referenceForms": 116,
+    "ecology": 312
+  },
+  "vision": {
+    "method": "RGB and gradient histograms",
+    "indexed": 2979,
+    "bytes": 571968,
+    "weights": null
+  },
+  "blind": {
+    "locked": true,
+    "observations": 61,
+    "single": 49,
+    "qualityControls": 12,
+    "scored": false,
+    "referenceOnly": [
+      "S005",
+      "S045",
+      "S057"
+    ],
+    "coarseContext": 40
+  },
   "scientificReview": "AI-only. See review-1 through review-4. Direct inspection of thumbnail views, no species reassignment.",
-  "next": ["verify independent specimen origins","compare retrieval on gallery data","exercise paired anatomy comparisons","freeze software and test RC"]
+  "next": [
+    "run frozen historical and independent suites",
+    "verify the development branch without deploying",
+    "audit the resulting gate decisions"
+  ],
+  "phase": "evaluation freeze"
 }

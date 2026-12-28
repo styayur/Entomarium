@@ -20,6 +20,16 @@ assert.equal(sha(context),'1280fc3e13b5fec1064de3f679b1418d1c505b0f833d001d2f12f
 assert.equal(sha(suite),'40a8b63e234c7d5f3569845ba0640853c5c03dd1aabd1e56ee63d110c0102e3a');
 assert.equal(sha(blind),'49eecf36ea316720be201818174c6f7db57795ec1968b51ca01dabc0aad587c3');
 const {cases}=JSON.parse(suite), annotations=JSON.parse(blind);
+const queryRoot='data/review/scientia-queries/';
+const credits=read(queryRoot+'ATTRIBUTIONS.json');
+const privateIds=new Set(['S005','S045','S057']);
+assert.deepEqual(readdirSync(file(queryRoot)).sort(),['ATTRIBUTIONS.json',...cases.filter(r=>!privateIds.has(r.case)).map(r=>r.case+'.webp')].sort());
+assert.equal(credits.length,cases.length-privateIds.size);
+for(const r of cases.filter(r=>!privateIds.has(r.case))){
+  const c=credits.find(x=>x.file===r.case+'.webp');
+  assert.equal(c.author,r.credit);assert.equal(c.sha256,r.thumb);
+  assert.equal(c.source,r.source);assert.equal(sha(bytes(queryRoot+c.file)),r.thumb);
+}
 const key=compileKey(gallery('atlas'),gallery('morphology'));
 assert.deepEqual(cases.map(r=>r.case),annotations.map(r=>r.case));
 assert.deepEqual(Object.keys(JSON.parse(context).records).sort(),cases.map(r=>r.case));
@@ -108,6 +118,9 @@ for(const rule of key.rules){
   const form=[...graph.nodes.values()].find(n=>n['@type']==='ReferenceForm'&&n.order===rule.order&&
     n['has-state'].includes('ent:state/'+rule.feature)&&n['applicable-to'].includes('ent:state/stage:'+rule.stage));
   assert(form?.['supported-by']?.length,rule.feature);
+  if(rule.conditions)assert.equal(form.scope,rule.conditions.en);
+  if(rule.scope)assert.equal(form.scope,rule.scope);
+  if(rule.sex)assert.equal(form.sex,rule.sex);
 }
 for(const node of graph.nodes.values()){
   if(node['@type']==='Image')assert.equal(ids.get(node.media).files.full_sha256,node.sha256);

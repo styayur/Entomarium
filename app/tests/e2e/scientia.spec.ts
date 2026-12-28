@@ -4,7 +4,7 @@ test('inspect every adult contrast and follow paired evidence',async({page},info
   await page.goto('./#/key');
   const panel=page.locator('details.scientia');
   await panel.locator(':scope > summary').click();
-  await panel.getByText('Compare adult structures',{exact:true}).click();
+  await panel.getByText('Compare adult structures').click();
   const choices=panel.getByLabel('Comparison pair');
   await expect(choices.locator('option')).toHaveCount(16);
   for(let index=15;index>=0;index--){
@@ -14,8 +14,7 @@ test('inspect every adult contrast and follow paired evidence',async({page},info
   }
   await panel.locator('figure img').evaluateAll(async imgs=>Promise.all(imgs.map(i=>(i as HTMLImageElement).decode())));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
-  await panel.locator('table').scrollIntoViewIfNeeded();
-  await page.screenshot({path:info.outputPath('pair.png')});
+  await panel.locator('table').screenshot({path:info.outputPath('pair.png')});
   await panel.getByText('Open marked details side by side').click();
   await expect(page).toHaveURL(/withTrait=hemelytra/);
 });
@@ -54,4 +53,24 @@ test('local photo, scoped identification and reversible refusal',async({page},in
   await expect(panel.locator('[role=status]').last()).toContainText('paused');
   await panel.getByRole('button',{name:/Clear observations/}).click();
   await expect(panel.locator('canvas')).toBeHidden();
-  aw
+  await expect(panel.locator('.matrix-history button')).toHaveCount(0);
+});
+test('anatomy traversal and attributed, zoomable Commons plates',async({page},info)=>{
+  await page.goto('./#/morphology');
+  const graph=page.locator('.ontology-panel');
+  await graph.locator('summary').click();
+  await graph.locator('input').fill('AISM:0000059');
+  await expect(graph.locator('h4')).toContainText('pronotum',{ignoreCase:true});
+  await expect(graph).toContainText('related-term');
+  await graph.locator('summary').click();
+  const plates=page.locator('.plates');
+  await plates.locator('summary').click();
+  const detail=plates.locator('.plate-detail').first();
+  await detail.click();
+  await expect(detail).toHaveAttribute('aria-pressed','true');
+  await expect(plates.getByText('CC BY 4.0')).toHaveCount(13);
+  await expect(plates.getByText('NHMUK015054527')).toHaveCount(3);
+  await detail.locator('img').evaluate((img:HTMLImageElement)=>img.decode());
+  await page.evaluate(()=>scrollTo(0,0));
+  await page.screenshot({path:info.outputPath('plates.png'),fullPage:true});
+});

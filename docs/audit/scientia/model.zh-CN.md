@@ -1,0 +1,41 @@
+# Scientia 图像检索模型卡
+
+## 功能边界
+
+引擎在本地寻找可供比对的图像，先按观察号去重，再按目、科、属或种聚合。纯图像模式不作分类判断。评分是特征相似度，未经概率校准。没有训练、微调、权重文件或云端照片转发。图像输入限定为静态 JPEG、PNG 和 WebP，文件上限 16 MB，像素上限 3200 万。跨标签页、浏览器扩展和操作系统的行为超出应用的隐私保证。
+
+- 在 64 × 64 的 RGB 采样网格上统计 64 个颜色箱，中央区域权重为 3。另按 4 × 4 区块统计 8 个无向梯度方向，以幅值累加。分别归一化、开方并量化成 192 个无符号字节，以余弦相似度穷举检索。全局梯度过低时停止。这个阈值只覆盖低对比度的一类情形。
+- 仅纳入接受名对齐、研究级、非痕迹的图像。每一行对应 visual-index.json 的同位置媒体 ID。首次检索时加载 visual.bin 并核对 SHA-256。馆藏索引包含 2,979 行，共 571,968 字节。图库原图和派生图像遵守各自 CC0 或 CC BY 4.0 条款，见根目录 ATTRIBUTIONS.json。原始程序沿用项目代码许可。
+- 形态特征仅在有文献、适用虫态和可见结构时支持候选。冲突降低排序，地域或生境有记录时轻微加分，缺失不减分。目、科判断单独检查成虫诊断组合和冲突。未确认单一主体、同文件记录冲突时暂停判断。图库图像的低层特征会受到背景、取景、尺度、标本板和姿态影响。颜色相似不保证亲缘关系。精确摘要只能检出同文件，不能检出所有翻拍。
+- 浏览器和离线复算均用 CPU。前者通过浏览器解码并最长边缩至 1024，后者使用经核验的馆藏缩略图。两种像素流可能有差异。未使用 GPU 推理，未发布 GPU 性能。没有校准集，故不报告 Brier、ECE、风险覆盖曲线。
+
+## 非盲开发对照
+
+运行 `node scripts/scientia-retrieval.mjs`。每个至少有两次观察的入索引物种选择索引首图，排除同观察全部照片，得到 814 次查询。并列跨越 K 时算作未命中。结果见 [retrieval.json](retrieval.json)。
+
+| 描述子 | 目 Top‑1 / 3 / 5 | 科 Top‑1 / 3 / 5 | 种 Top‑1 / 3 / 5 |
+|---|---:|---:|---:|
+| 颜色 | 94 / 220 / 326 | 44 / 88 / 121 | 6 / 18 / 27 |
+| 梯度 | 73 / 181 / 278 | 23 / 46 / 74 | 3 / 6 / 9 |
+| 联合 | 99 / 238 / 348 | 45 / 90 / 130 | 11 / 18 / 27 |
+
+联合描述子在目和科的三个截点上均领先。种级首位仅命中 11 次，无法支撑自动种级作答。该实验使用同一馆藏分布及已知类别，只用于选择描述子。它无法测量未知类别拒答或独立野外照片泛化。
+
+## 查阅过的候选模型
+
+下表区分权重声明、代码及训练资料。仅做文档、实现和部署条件审查。没有在本站运行这些权重，也未用其论文数字补填实验结果。
+
+| 候选 | 许可与训练信息 | 适用条件与风险 |
+|---|---|---|
+| [BioCLIP](https://huggingface.co/imageomics/bioclip) | 模型卡 MIT，[代码 MIT](https://github.com/Imageomics/bioclip/blob/main/LICENSE)。TreeOfLife‑10M 包括 iNat21、BIOSCAN 与 EOL | ViT‑B/16 可构造分类名零样本提示或少样本原型。自然观察与标本图域偏差、既有 iNaturalist 转载重合尚未排除。 |
+| [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) | 模型卡 MIT，[代码 MIT](https://github.com/Imageomics/bioclip-2/blob/main/LICENSE)。TreeOfLife‑200M 及上游 LAION 初始化 | ViT‑L/14 有较大的计算和传输需求。需核查训练子集和上游语料重复，不能由模型许可推及训练图像。 |
+| [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) | 通用检查点 Apache‑2.0，[上游代码](https://github.com/facebookresearch/dinov2)列明单独授权的变体。训练资料 LVD‑142M 未逐图核实 | 可比较局部 patch 表征，缺少原生文本分类器。无需传照片的 CPU 推理需本地模型和解码器，尚无本站内存与速度数据。 |
+| [CLIP ViT‑B/32](https://github.com/openai/CLIP/blob/main/model-card.md) | [代码 MIT](https://github.com/openai/CLIP/blob/main/LICENSE)，公开图文对和抓取语料未提供完整逐图清单。未取得针对候选转换权重的单独许可核验 | 开放词汇检索需实测细粒度种名和中文提示偏差。暂不再分发权重。 |
+
+[ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) 和 [Transformers.js](https://huggingface.co/docs/transformers.js/) 可作为独立的按需试验层。部署前需固定转换文件摘要、测试 WASM 回退与 WebGPU 算子支持，分别测量冷启动、稳态、量化误差与内存。当前小型索引无额外运行时下载。私人输入不纳入训练。
+
+## 数据与标准
+
+以 [OBO Foundry](https://obofoundry.org/) 版本和术语 ID 做追溯。AISM 与 COLAO 提供适用的昆虫解剖实体。未将 [HAO](https://obofoundry.org/ontology/hao.html) 的膜翅目专用约束泛化到全纲。[PATO](https://obofoundry.org/ontology/pato.html) 可用于质量描述，[Uberon](https://obofoundry.org/ontology/uberon.html) 用于跨类群比较，[BCO](https://obofoundry.org/ontology/bco.html) 用于区分采样与观察，未强制对齐近义词。现用 [JSON-LD](https://www.w3.org/TR/json-ld11/) 表达有方向关系，只在同种谓词内遍历祖先。相关术语未声明 OWL 等价或 SKOS 精确映射。当前执行本地约束检查，未声称通过 [SHACL](https://www.w3.org/TR/shacl/) 全量推理。与 [Darwin Core](https://dwc.tdwg.org/terms/) 交换时区分馆藏号、采集事件与图像标识。
+
+[GBIF 图像指引](https://www.gbif.org/faq?question=can-i-use-the-images-i-find-via-gbif-org)要求回看提供方。伦敦自然史博物馆标本元数据 CC0 与图片 CC BY 分别检查，保留匹配警告、机构和编号。大学标本图中的精确地点或人员标签不向本项目复制发布。对 [Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) 逐件核验署名和文件页，不增加观察数。Catalogue of Life 只用于名称与谱系核对。[Smithsonian](https://www.si.edu/openaccess/faq) 仅考虑明确标出 CC0 的资产。[BOLD](https://boldsystems.org/about/citation/) 的引用说明不足以单独授权复制图片。[BHL](https://about.biodiversitylibrary.org/help/copyright-and-reuse/) 需逐卷逐项审查，[EOL](https://eol.org/docs/what-is-eol/copyright-and-linking-policy) 需回查提供者许可及转贴关系。未经逐项审查的论文图版、模型预测和语言模型生成文字均不作观察证据。

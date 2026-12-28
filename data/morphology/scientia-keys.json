@@ -4,6 +4,22 @@
   "region":"No regional key applied. Source coverage is incomplete.",
   "license":"Original project encoding of published observations and anatomical facts, CC BY 4.0. No third-party key text.",
   "source":"https://genent.cals.ncsu.edu/insect-identification/order-",
+  "observables":{
+    "eye_gap":["背视复眼宽距分离","Compound eyes widely separated in dorsal view"],
+    "tail_club":["腹部末端数节骤宽成棒状","Several terminal abdominal segments abruptly widened"],
+    "broad_base":["后翅基部比前翅明显宽","Hindwing base distinctly broader than forewing base"],
+    "nodus":["前缘中部可见加固的翅结","Reinforced nodus midway along leading edge"],
+    "haltere":["飞行翅后可见棒状平衡器官","Knobbed stabilizer behind the flight wing"],
+    "elbow":["触角长基节与其余节呈明显肘弯","Long basal antennal segment forms a distinct elbow"],
+    "petiole":["胸部后方的细腰上有明显结节或鳞片状突起","Distinct node or scale on narrow waist behind thorax"],
+    "mystax":["口器上方有突出的一簇长刚毛","Projecting tuft of long bristles above mouthparts"],
+    "vertex_hollow":["正视头顶低于两侧复眼内缘，形成凹陷","Crown distinctly depressed between eyes in front view"],
+    "spurious_vein":["翅膜有纵向增厚线横过径中横脉","Vein-like thickening crosses the radio-medial crossvein"],
+    "wedge_body":["前部高宽，向后收窄成楔形","Raised broad front tapering into a wedge"],
+    "pointed_abdomen":["腹端尖细并伸出闭合鞘翅","Pointed abdominal tip projects beyond closed elytra"],
+    "foreleg_tympanum":["前足胫节有听器","Tympanum on fore tibia"],
+    "abdominal_tympanum":["第一腹节两侧各有听器","Tympanum on each side of first abdominal segment"]
+  },
   "additionalCharacters":{
     "terminal":["腹端有两或三条长丝","Two or three long terminal filaments"],
     "threeEqual":["腹端三条长丝，长度相近","Three terminal filaments of similar length"],
@@ -24,6 +40,7 @@
     "branch":["触角有侧枝","Laterally branched antennae"],
     "nine":["确认触角九节","Nine antennal segments counted"],
     "twoTarsi":["跗节二节","Two tarsomeres per leg"],
+    "fourTarsi":["跗节四节","Four tarsomeres per leg"],
     "oneCercusSegment":["尾须各为单节","Each cercus has one segment"],
     "gills":["腹部两侧四至九对片状或扇形鳃","Four to nine pairs of lateral abdominal leaf or fan gills"],
     "hooked":["腹端一对带钩腹足","Paired hooked prolegs at abdominal tip"]
@@ -76,8 +93,12 @@
     ["Hymenoptera","Formicidae","petiole","elbow","body:waist"],
     ["Diptera","Asilidae","mystax","vertex_hollow","pairs:one"],
     ["Diptera","Syrphidae","spurious_vein","pairs:one","wing:membrane"],
+    ["Coleoptera","Mordellidae","wing:covers","wedge_body","pointed_abdomen"],
+    ["Odonata","Gomphidae","broad_base","nodus","eye_gap","tail_club"],
+    ["Orthoptera","Tettigoniidae","foreleg_tympanum","fourTarsi","antenna:long","hindleg:jump","wing:leather"],
     ["Orthoptera","Acrididae","abdominal_tympanum","hindleg:jump","wing:leather"]
   ],
-  "traits":{"Odonata":["nodus"],"Hymenoptera":["petiole","elbow"],"Diptera":["mystax","vertex_hollow","spurious_vein"],"Orthoptera":["abdominal_tympanum"]},
-  "magnification":["coupling","nine","twoTarsi","oneCercusSegment","spurious_vein","abdominal_tympanum","combSpines","fringe","hooked","silkFoot","nodus"]
+  "traits":{"Odonata":["nodus","broad_base","eye_gap","tail_club"],"Hymenoptera":["petiole","elbow"],"Diptera":["haltere","mystax","vertex_hollow","spurious_vein"],"Orthoptera":["abdominal_tympanum","foreleg_tympanum"],"Coleoptera":["pointed_abdomen","wedge_body"]},
+  "scoped":[{"order":"Orthoptera","scope":"Tettigoniidae","features":["fourTarsi","antenna:long"],"url":"https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tettigoniidae/"}],
+  "magnification":["coupling","nine","twoTarsi","fourTarsi","oneCercusSegment","spurious_vein","haltere","abdominal_tympanum","foreleg_tympanum","combSpines","fringe","hooked","silkFoot","nodus"]
 }

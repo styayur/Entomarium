@@ -42,7 +42,10 @@ def data_inputs(public):
     data += [("schemas/"+p.name,p) for p in (ROOT/"data/schemas").glob("*.json")]
     data += [('api/v1/'+p.name,p) for p in (public/'api/v1').iterdir()]
     data += [('morphology/'+name,ROOT/'data/morphology'/name)
-             for name in ('character-matrix.json','odontraits.json','pollinators.json')]
+             for name in ('character-matrix.json','odontraits.json','pollinators.json','scientia-keys.json',
+                          'knowledge.json','museum.json','plates.json','visual-index.json','ecology-context.json')]
+    data += [('plates/'+p.name,p) for p in (public/'plates').glob('*.webp')]
+    data += [('visual.bin',public/'visual.bin')]
     tax = ROOT/'data/taxonomy'
     resources = json.loads((tax/'col-source.json').read_bytes())['sha256']
     data += [('taxonomy/'+name,tax/name) for name in ['col-source.json', *resources]]
@@ -97,6 +100,15 @@ def main():
     report.write_bytes((json.dumps(receipt,sort_keys=True,ensure_ascii=False,indent=2)+"\n").encode())
     archive(out/(prefix+"licenses.tar.gz"),credits(),epoch)
     archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch,inventory=True)
+    research = [(p.relative_to(ROOT).as_posix(),p) for pattern in (
+        'data/review/scientia-*.json','data/review/scientia-queries/*','data/review/identification-v*.json',
+        'docs/audit/scientia/*.*','docs/audit/naturalis/evaluation*.json','scripts/*benchmark.mjs',
+        'scripts/scientia-*.mjs','scripts/visual-index.mjs','app/src/core/*.ts','pipeline/**/*.py',
+        'requirements.txt') for p in ROOT.glob(pattern) if p.is_file()]
+    archive(out/(prefix+'benchmark.tar.gz'),research+credits(),epoch,inventory=True)
+    archive(out/(prefix+'ontology.tar.gz'),[(p.name,p) for p in (
+        ROOT/'data/morphology/knowledge.json', ROOT/'data/morphology/character-matrix.json',
+        ROOT/'data/morphology/scientia-keys.json')]+credits(),epoch,inventory=True)
     dist = [("dist/"+p.relative_to(DIST).as_posix(),p) for p in DIST.rglob("*") if p.is_file()]
     archive(out/(prefix+"dist.tar.gz"),dist+credits(),epoch)
     files = sorted(out.iterdir())

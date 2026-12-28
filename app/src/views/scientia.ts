@@ -1,6 +1,7 @@
 import visual from '../../../data/morphology/visual-index.json';
 import plates from '../../../data/morphology/plates.json';
 import museum from '../../../data/morphology/museum.json';
+import accounts from '../../../data/morphology/ecology-context.json';
 import {compileKey,identify,fuse,stageRelation,type Observation} from '../core/scientia';
 import {photoType} from '../core/photo';
 import {sample,dimensions,similarity} from '../core/vision';
@@ -109,7 +110,7 @@ function comparisons(key:ReturnType<typeof compileKey>){
       const dest=link('','#/morphology?'+params);
       img.alt=m.species+' · '+t(term.name);img.src=base+m.files.thumb_webp;dest.append(img);
       fig.append(dest,el('figcaption',img.alt),link(m.attribution.creator,m.source_page_url),' · ',
-        link(m.license.name,m.license.url!),el('p',t(term.positive)),el('p',t(term.limit)));
+        link(m.license.name,m.license.url!),el('p',t(term.definition)),el('p',t(term.limit)));
       for(const ref of term.sources){
         const source=atlas.sources[ref];fig.append(link(source.title,source.url),' ');
       }
@@ -122,7 +123,7 @@ function comparisons(key:ReturnType<typeof compileKey>){
       '#/morphology?'+new URLSearchParams({...first,with:last.media,withTrait:last.trait})));
     const table=el('table'),head=el('tr');
     head.append(el('th',tr('典型特征','Typical features')),el('th',a),el('th',b));table.append(head);
-    const rows=key.rules.filter(r=>r.stage==='adult'&&[a,b].includes(r.order)&&!r.sex);
+    const rows=key.rules.filter(r=>r.stage==='adult'&&[a,b].includes(r.order)&&!r.sex&&!r.scope);
     for(const axis of new Set(rows.map(r=>r.feature.split(':')[0]))){
       const line=el('tr');
       const label=characters[axis]?.name??key.labels.get(axis)!;
@@ -132,6 +133,7 @@ function comparisons(key:ReturnType<typeof compileKey>){
         for(const r of rows.filter(r=>r.feature.split(':')[0]===axis&&r.order===order)){
           const [zh,en]=key.labels.get(r.feature)!;
           cell.append(link(tr(zh,en)+(r.variable?tr('（可变）',' (variable)'):''),r.sources[0].url),' ');
+          if(r.conditions)cell.append(el('small',t(r.conditions)));
         }
         if(!cell.childElementCount)cell.textContent=tr('未知','Unknown');
         line.append(cell);
@@ -251,8 +253,19 @@ export function scientiaPanel(specimen?:Media){
       for(const c of [...row.matches,...row.tensions]){
         const entry=el('p',(row.tensions.includes(c)?tr('与典型形态冲突，请复核','Recheck disagreement with typical form'):
           c.variable?tr('可变','Variable'):tr('吻合','Matches'))+' · '+label(c.feature)+' ');
-        for(const source of c.sources)entry.append(link(source.title,source.url),' ');
+        const term=ds.atlas.traits.find(t=>t.id===c.feature);
+        if(term)entry.append(el('small',t(term.scope)+' · '+t(term.limit)));
+        else if(c.scope)entry.append(el('small',c.scope));
+        else if(c.conditions)entry.append(el('small',t(c.conditions)));
+        for(const source of c.sources)entry.append(' ',link(source.title,source.url),' ');
         line.append(entry);
+      }
+      for(const [order,stage,,zh,en] of accounts){
+        if(order!==row.order||(stage!=='unspecified'&&stage!==row.stage))continue;
+        const url=key.rules.find(rule=>rule.order===order&&rule.sources[0].title==='NC State · ENT 425 · '+order)?.sources[0].url;
+        if(!url)continue;
+        const field=el('p',tr('目内生态示例，不计分','Ecological example within the order, unscored')+' · '+tr(zh,en)+' ');
+        field.append(link('NC State',url));line.append(field);
       }
       results.append(line);
     }
@@ -303,4 +316,64 @@ export function scientiaPanel(specimen?:Media){
       if(exclude&&exclude.files.thumb_sha256!==digest)throw Error('Unexpected specimen bytes');
       known=exact;
       const bitmap=new Image();
-      const url=URL.createObjectURL(n
+      const url=URL.createObjectURL(new Blob([raw],{type}));
+      let vector:Uint8Array|null;
+      try{
+        bitmap.src=url;
+        await bitmap.decode();
+        if(session!==serial)return;
+        if(bitmap.width*bitmap.height>32000000||Math.min(bitmap.width,bitmap.height)<64)throw Error();
+        const ratio=Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
+        preview.width=Math.round(bitmap.width*ratio);preview.height=Math.round(bitmap.height*ratio);
+        const ctx=preview.getContext('2d')!;ctx.drawImage(bitmap,0,0,preview.width,preview.height);
+        preview.hidden=false;vector=sample(ctx.getImageData(0,0,preview.width,preview.height));
+      }finally{URL.revokeObjectURL(url);}
+      if(!vector)throw Error();
+      const bytes=await loadIndex();
+      if(session!==serial)return;
+      matches=visual.keys.flatMap((id,i)=>{
+        const media=getMedia(id);
+        return !media||media.source_record_id===known?.source_record_id?[]:
+          [{media,similarity:similarity(vector,bytes.subarray(i*dimensions,(i+1)*dimensions))}];
+      });
+      message.textContent=tr('相似图仅供比较。可能受背景影响，样本也可能不在馆藏中。','Matches are for comparison only. Background can dominate and the subject may be outside the collection.');
+      if(known)message.append(' ',link(tr('馆藏原文件，同一观察已从结果隐藏','Identical file found. Same observation omitted'),
+        '#/morphology?media='+encodeURIComponent(known.media_id)));
+      render();
+    }catch{if(session===serial)message.textContent=tr('无法检索。请检查索引连接及图像清晰度、格式和大小（≤16 MB）。','Search unavailable. Check index access, contrast, format and size (≤16 MB).');}
+  }
+  file.onchange=()=>{const f=file.files?.[0];if(f){reset(true);void lookup(f);}};
+  panel.append(el('summary',tr('照片与形态联合检索','Photo and morphology search')),
+    el('p',tr('照片只在本机处理。相似度不代表鉴定概率，环境资料只影响排序。','Photos stay on this device. Similarity is not identification probability. Context only affects ranking.')),
+    upload,button(tr('清空观察','Clear observations'),()=>reset()));
+  if(specimen)panel.append(button(tr('用当前馆藏图检索','Search with this specimen'),async()=>{
+    reset();const id=serial;
+    try{
+      const response=await fetch(base+specimen.files.thumb_webp);
+      const blob=await response.blob();
+      if(id===serial)await lookup(blob,specimen);
+    }catch{if(id===serial)message.textContent=tr('图像不可用','Image unavailable');}
+  }));
+  more.append(el('summary',tr('记录可见结构','Record visible structures')),observations);
+  form.onchange=observations.onchange=render;
+  const extra=el('details');extra.append(el('summary',tr('参考环境记录','Use environmental records')),hint,context);
+  extra.ontoggle=async()=>{
+    if(!extra.open||context.childElementCount)return;
+    try{
+      const [geo,eco]=await Promise.all([verifiedData<Geography>('geography'),verifiedData<Ecology>('ecology')]);
+      if(context.childElementCount)return;
+      const all=['',tr('不限','Any')];
+      const area=menu(tr('大洲','Continent'),[all,...Object.entries(geo.continents).map(([k,v])=>[k,v.name])],context);
+      const habitat=menu(tr('生境','Habitat'),[all,...Object.entries(eco.habitats).map(([k,v])=>[k,t(v)])],context);
+      hint.textContent=tr('地理和生境可来自不同记录。无记录不扣分。','Locality and habitat may come from separate records. Missing records carry no penalty.');
+      context.onchange=()=>{
+        const local=new Set(geo.observations.filter(o=>String(o.continent)===area.value).map(o=>o.taxon_id));
+        documented=habitat.value?new Set(eco.facts.filter(f=>f.habitats.includes(habitat.value)&&
+          (!area.value||local.has(f.taxon_id))).map(f=>f.taxon_id)):local;
+        render();
+      };
+    }catch{hint.textContent=tr('环境记录暂不可用','Context unavailable');}
+  };
+  panel.append(preview,message,form,more,trail,extra,status,results,gallery,comparisons(key));
+  render();return panel;
+}
