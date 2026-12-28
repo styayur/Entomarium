@@ -1,0 +1,6 @@
+{
+  "files": 6323,
+  "sha256": "c9dc1ed5708398cdca2874936ba7a158e2f62abebcc7e5b8709b80792686a84d",
+  "method": "Sorted by relative POSIX path, lines of SHA256 hex, two spaces, path and LF. Compared working dist byte hashes with fresh Vite output including the public directory.",
+  "identical": true
+}

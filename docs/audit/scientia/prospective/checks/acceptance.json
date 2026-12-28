@@ -1,0 +1,442 @@
+{
+  "assets_dir": "dist",
+  "checks": [
+    {
+      "check": "api.phylogeny",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.occurrences",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.inventory",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.release",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.endpoints",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.kinds",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.csv",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.jsonl",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "api.credits",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "min_orders(12)",
+      "detail": "orders=25",
+      "pass": true
+    },
+    {
+      "check": "min_species(120)",
+      "detail": "species(name)=1210 taxa=1210",
+      "pass": true
+    },
+    {
+      "check": "min_media(240)",
+      "detail": "media=3140",
+      "pass": true
+    },
+    {
+      "check": "min_quizzes(120)",
+      "detail": "quizzes=242",
+      "pass": true
+    },
+    {
+      "check": "min_confusable(12)",
+      "detail": "groups=12",
+      "pass": true
+    },
+    {
+      "check": "orders_are_canonical_12",
+      "detail": "orders=['Blattodea', 'Coleoptera', 'Dermaptera', 'Diptera', 'Embioptera', 'Ephemeroptera', 'Hemiptera', 'Hymenoptera', 'Lepidoptera', 'Mantodea', 'Mecoptera', 'Megaloptera', 'Neuroptera', 'Odonata', 'Orthoptera', 'Phasmatodea', 'Plecoptera', 'Psocodea', 'Raphidioptera', 'Siphonaptera', 'Strepsiptera', 'Thysanoptera', 'Trichoptera', 'Zoraptera', 'Zygentoma']",
+      "pass": true
+    },
+    {
+      "check": "manifest.media_matches",
+      "detail": "stored=3140 actual=3140",
+      "pass": true
+    },
+    {
+      "check": "manifest.quizzes_matches",
+      "detail": "stored=242 actual=242",
+      "pass": true
+    },
+    {
+      "check": "manifest.species_matches",
+      "detail": "stored=1210 actual(name)=1210",
+      "pass": true
+    },
+    {
+      "check": "manifest.confusable_matches",
+      "detail": "stored=12 actual=12",
+      "pass": true
+    },
+    {
+      "check": "checksum.taxa.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.media.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.quizzes.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.morphology.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.orders.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.atlas.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.taxonomy.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.practice.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.ecology.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "checksum.geography.json",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "practice.modes",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "practice.answers",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "practice.links",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "practice.observations",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ecology.species",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ecology.relationships",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ecology.evidence",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ecology.references",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ecology.games",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "geography.rights",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "geography.precision",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "tree.identity",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "manifest.gates",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "integrity.asset_bytes",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "quiz.unambiguous",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "license.code_in_allowlist",
+      "detail": "non-allowlisted=0",
+      "pass": true
+    },
+    {
+      "check": "license.version_present_valid",
+      "detail": "bad/missing version=0",
+      "pass": true
+    },
+    {
+      "check": "license.tier_release",
+      "detail": "tier!=release=0",
+      "pass": true
+    },
+    {
+      "check": "license.redistributable",
+      "detail": "not redistributable=0",
+      "pass": true
+    },
+    {
+      "check": "license.url_https",
+      "detail": "missing/non-https url=0",
+      "pass": true
+    },
+    {
+      "check": "license.ccby_has_credit",
+      "detail": "cc-by without creator=0",
+      "pass": true
+    },
+    {
+      "check": "prov.source_inaturalist",
+      "detail": "bad source=0",
+      "pass": true
+    },
+    {
+      "check": "prov.record_id",
+      "detail": "missing source_record_id=0",
+      "pass": true
+    },
+    {
+      "check": "prov.photo_id",
+      "detail": "missing source_photo_id=0",
+      "pass": true
+    },
+    {
+      "check": "prov.page_url_https",
+      "detail": "bad page url=0",
+      "pass": true
+    },
+    {
+      "check": "prov.original_url_https",
+      "detail": "bad original url=0",
+      "pass": true
+    },
+    {
+      "check": "integrity.full_sha256",
+      "detail": "bad full sha=0",
+      "pass": true
+    },
+    {
+      "check": "integrity.thumb_sha256",
+      "detail": "bad thumb sha=0",
+      "pass": true
+    },
+    {
+      "check": "integrity.perceptual_hash",
+      "detail": "missing phash=0",
+      "pass": true
+    },
+    {
+      "check": "prov.processing_log",
+      "detail": "missing processing_log=0",
+      "pass": true
+    },
+    {
+      "check": "prov.fetched_at",
+      "detail": "missing fetched_at=0",
+      "pass": true
+    },
+    {
+      "check": "prov.review_status",
+      "detail": "missing review=0",
+      "pass": true
+    },
+    {
+      "check": "prov.integrity_present",
+      "detail": "missing integrity=0",
+      "pass": true
+    },
+    {
+      "check": "sci.identification_confidence",
+      "detail": "missing id_confidence=0",
+      "pass": true
+    },
+    {
+      "check": "taxon.media_resolves",
+      "detail": "unresolvable media.taxon_id=0",
+      "pass": true
+    },
+    {
+      "check": "taxon.order_lineage_match",
+      "detail": "order mismatch=0",
+      "pass": true
+    },
+    {
+      "check": "dedup.no_exact_image_dup",
+      "detail": "exact sha dups=0",
+      "pass": true
+    },
+    {
+      "check": "ref.quiz_media_ids_resolve",
+      "detail": "orphan quiz media refs=0",
+      "pass": true
+    },
+    {
+      "check": "ref.quiz_options_present",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "ref.quiz_answer_in_options",
+      "detail": "answer not in options=0",
+      "pass": true
+    },
+    {
+      "check": "assets.full_present",
+      "detail": "missing full files=0",
+      "pass": true
+    },
+    {
+      "check": "assets.thumb_present",
+      "detail": "missing thumb files=0",
+      "pass": true
+    }
+  ],
+  "checks_passed": 71,
+  "checks_total": 71,
+  "data_dir": "dist/data",
+  "instrument": "entomarium-acceptance",
+  "label": "c80310fa31a3d78e6a23bf3ec8d2bda0756c6cc4",
+  "measured": {
+    "api": {
+      "edges": 24843,
+      "kinds": {
+        "ConfusionGroup": 12,
+        "DiagnosticRule": 20,
+        "Ecology": 329,
+        "Evidence": 1584,
+        "Habitat": 13,
+        "LearningItem": 711,
+        "License": 2,
+        "Media": 3140,
+        "Morphology": 374,
+        "Observation": 2967,
+        "Specimen": 2967,
+        "Taxon": 2451
+      },
+      "nodes": 14570
+    },
+    "counts": {
+      "confusable_groups": 12,
+      "media": 3140,
+      "orders": 25,
+      "orders_list": [
+        "Blattodea",
+        "Coleoptera",
+        "Dermaptera",
+        "Diptera",
+        "Embioptera",
+        "Ephemeroptera",
+        "Hemiptera",
+        "Hymenoptera",
+        "Lepidoptera",
+        "Mantodea",
+        "Mecoptera",
+        "Megaloptera",
+        "Neuroptera",
+        "Odonata",
+        "Orthoptera",
+        "Phasmatodea",
+        "Plecoptera",
+        "Psocodea",
+        "Raphidioptera",
+        "Siphonaptera",
+        "Strepsiptera",
+        "Thysanoptera",
+        "Trichoptera",
+        "Zoraptera",
+        "Zygentoma"
+      ],
+      "quizzes": 242,
+      "species_by_name": 1210,
+      "species_taxa": 1210
+    },
+    "duplicates": {
+      "exact_sha256_dups": 0,
+      "phash_identical": 0,
+      "unique_full_sha": 3140
+    },
+    "license": {
+      "by_family": {
+        "cc-by": 2579,
+        "cc0": 561
+      },
+      "summary": {
+        "cc-by": 2579,
+        "cc0": 561
+      }
+    },
+    "quiz_splits": {
+      "test": 69,
+      "train": 173
+    }
+  },
+  "overall": "PASS",
+  "release_version": "0.20.0-dev.1",
+  "source_commit_epoch": 1798460281
+}

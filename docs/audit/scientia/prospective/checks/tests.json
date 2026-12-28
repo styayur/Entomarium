@@ -1,0 +1,30 @@
+{
+  "appCommit": "5b8dc8ca74c6281fc229c2116d448ced48841155",
+  "scope": "Local checks on the research branch. Acceptance on c80310f covers the same static dataset. Python suite after corpus review, targeted literature and corpus rerun at 5b8dc8c. Final browser, build and unit checks at 5b8dc8c.",
+  "python": "Ran 146 tests in 270.528s\n\nOK",
+  "vitest": "Tests  55 passed (55)",
+  "commands": [
+    "python -m unittest discover -s tests",
+    "npm run test:unit -- --pool=threads --maxWorkers=1",
+    "npm run typecheck",
+    "npm run lint",
+    "node node_modules/@playwright/test/cli.js test --workers=2"
+  ],
+  "typecheck": 0,
+  "lint": 0,
+  "e2e": "204 passed (4.4m)",
+  "byEngine": {
+    "chromium": 68,
+    "firefox": 68,
+    "webkit": 68
+  },
+  "earlierRuns": [
+    "Unittest flagged corpus.lock after two knowledge source changes. Compared full snapshot, updated only those keys.",
+    "Four Vitest workers timed out before starting. Repeated serially with isolation.",
+    "203/204 first run. Firefox last thumbnail timed out again in isolation.",
+    "200/204 intermediate. Three Chromium load timeouts and one request cancellation check. Delayed offscreen scheduling without cancelling active requests. No timeout changes.",
+    "Initial Chromium DINO cold start timed out at 70 seconds during disk contention. Retested on the final client.",
+    "Extra Vitest check during full file hashing lost one worker at startup. Final isolated run completed all 55 tests in 10.65 s."
+  ],
+  "corpusSnapshot": "af637e0e5d93f4d02925c295ce2e6f9fedf57350a9298a20ca3baeda3d8222dc"
+}

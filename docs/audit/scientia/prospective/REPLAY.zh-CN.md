@@ -10,9 +10,19 @@
 python -m pipeline.scientia_isolation
 node scripts/scientia-information.mjs
 node scripts/scientia-prospective.mjs > local-study.json
+node scripts/scientia-agreement.mjs > local-agreement.json
+node scripts/scientia-strata.mjs > local-strata.json
 node scripts/scientia-benchmark.mjs --rc --vectors > local-gate-input.json
 node scripts/scientia-gates.mjs local-gate-input.json
 ```
+
+local-study.json 与 scores.json 比较。另两份输出分别对应 agreement.json 和 strata.json。后两项是揭晓后分析。前者检查同一面板首位名称一致性，后者仅在固定图库中按索引顺序每种选择首个符合条件的查询，排除同一观察，限制参照组的虫态、性别或属。两个查询方向分别计数，不合并个体。原协议回放含计时与内存，比较门禁 JSON 而非整份日志。本次最后一条命令预期返回非零，失败项必须与 gates.json 一致。
+
+## 独立研究包
+
+在干净的 Git 工作树执行 `python scripts/scientia-research.py data/cache/research-copy`，目标需是尚不存在的目录。脚本只生成带提交号的 open-data、ontology、benchmark 三个归档及 SHA256SUMS.txt。先按外层清单核对归档，再分别解到空目录，逐一核对各自的 SHA256SUMS.txt 及完整文件列表。进入 open-data 执行 `python -I -S -B scripts/verify-open.py`。本体包根目录含 knowledge.json、character-matrix.json、scientia-keys.json 和 family-evidence.json。进入 benchmark 根目录执行上节命令。归档解包后无需重新访问上游、下载权重或访问个人照片即可按描述符和矩阵复算。
+
+研究包中的 specimens 仅包含 9 张已核实姿势和授权的 NHM 图片。原作者、原件、馆藏号、许可和处理方式见 [credits.json](specimens/credits.json)。它们不参与应用检索图库、训练或正式门禁计数。
 
 前三个样本清单的 SHA-256 按 UTF-8、LF 计算。封存时只提交摘要，参考表保存在本机。先锁定按不透明编号记录的影像观察和质量，再提交推理与评估代码，随后才将参考表移入复算目录。属于单人流程隔离，采集、看图和研发由同一助手完成，未经外部盲审。照片中可能有水印和馆藏标签。未用测试标签选模型或阈值。
 
