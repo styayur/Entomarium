@@ -8,6 +8,15 @@ import {describe,dimensions,similarity} from '../../src/core/vision';
 const read=(path:string)=>JSON.parse(readFileSync(path,'utf8'));
 const key=compileKey(read('public/data/atlas.json'),read('public/data/morphology.json'));
 const adult=(...features:string[])=>identify(key,'adult',features.map(feature=>({feature})));
+it('distinguishes forewing clubs from posterior halteres and requires the male scope',()=>{
+  const male=(...features:string[])=>identify(key,'adult',features.map(feature=>({feature})),'male');
+  expect(male('fan','branch').decision).toBe('Strepsiptera');
+  expect(adult('fan','branch').decision).toBeNull();
+  expect(male('fan','branch','pairs:two').decision).toBeNull();
+  expect(male('fan','branch','haltere').decision).toBeNull();
+  expect(adult('haltere','mouth:sponge').decision).toBe('Diptera');
+  expect(adult('haltere','pairs:one').decision).toBeNull();
+});
 it('keeps head shape, eye size and different aspects of venation independent',()=>{
   expect(adult('eyes:large','eyes:triangle','veins:net','veins:costal').conflicts).toEqual([]);
   expect(adult('pairs:one','pairs:two').conflicts).toEqual(['pairs']);

@@ -5,6 +5,7 @@ import accounts from '../../../data/morphology/ecology-context.json';
 import {compileKey,identify,fuse,stageRelation,observationAxis,type Observation} from '../core/scientia';
 import {photoType} from '../core/photo';
 import {sample,dimensions,similarity} from '../core/vision';
+import {modelPage,modelBytes,semanticScores,semanticHash,tensor} from '../core/semantic';
 import {characters} from '../core/diagnosis';
 import type {Stage} from '../core/ontology';
 import {getDataset,getMedia} from '../core/store';
@@ -93,6 +94,20 @@ const pairs=[
   ['Hemiptera','vein','Diptera','vein'],
 ];
 
+// Counterexamples prompt a new observation. They never add a state to the input.
+const lookalikes=[
+  ['neck:long','foreleg:grasp','Mantispidae','螳蛉也有长前胸和捕捉足。请核对前翅是否全部膜质。','Mantidflies also have a long prothorax and raptorial legs. Inspect the forewing texture.',
+    'https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/family-mantispidae/'],
+  ['body:waist','wing:membrane','Conopidae','头蝇也有窄腰。请放大翅基，查找平衡棒或翅钩。','Thick-headed flies can also have a narrow waist. Magnify the wing bases to check for halteres or hooks.',
+    'https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-conopidae/'],
+  ['eyes:large','veins:net','Neuroptera','蝶角蛉也有突出复眼与网状翅脉。核对棒状触角和前缘翅结。','Owlflies also have prominent eyes and lacy wings. Check for antennal clubs and a wing nodus.',
+    'https://entnemdept.ufl.edu/projex/gallery/dl/Beneficial_Arthropods_Predators/text/owlflies.htm'],
+  ['veins:costal','antenna:long','Megaloptera','广翅目也可有长触角和多条前缘横脉。拍摄展开的后翅基部，检查褶区。','Alderflies and relatives can share these features. Inspect the unfolded hindwing base for pleats.',
+    'https://genent.cals.ncsu.edu/insect-identification/megaloptera/'],
+  ['body:shield','antenna:long','Plagiometriona clavata','部分龟甲也有遮头的背盾和长触角。核对鞘翅中缝及尾须。','Some tortoise beetles share this outline and long antennae. Inspect the midline seam and the abdominal tip.',
+    'https://www.biokids.umich.edu/critters/Plagiometriona_clavata/']
+];
+
 function comparisons(key:ReturnType<typeof compileKey>){
   const {atlas}=getDataset(),panel=el('details'),body=el('div'),field=el('select');
   panel.append(el('summary',tr('并列比较成虫结构','Compare adult structures')),field,body);
@@ -160,7 +175,7 @@ async function loadIndex(){
   index=new Uint8Array(bytes);return index;
 }
 
-async function saveForComparison(media:Media[],version:string){
+async function saveForComparison(media:Media[],version:string,semantic:boolean){
   if(!navigator.serviceWorker?.controller||!window.caches)throw Error('No active offline shell');
   const names=(await caches.keys()).filter(n=>n.startsWith('entomarium-v'+version+'-'));
   if(names.length!==1)throw Error('Shell changing');
@@ -168,7 +183,14 @@ async function saveForComparison(media:Media[],version:string){
   const files=media.flatMap(({files:f})=>[
     [f.full_webp,f.full_sha256],[f.thumb_webp,f.thumb_sha256]
   ]);
-  files.push(['visual.bin',visual.sha256]);
+  if(semantic){
+    files.push(['semantic.bin',semanticHash]);
+    const assets=(await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.length));
+    const wasm=assets.find(p=>/^assets\/ort-wasm-simd-threaded-[\w-]+\.wasm$/.test(p));
+    const worker=assets.find(p=>/^assets\/semantic\.worker-[\w-]+\.js$/.test(p));
+    if(!worker||!wasm||!(await cache.match(base+worker,{ignoreVary:true}))?.ok)throw Error('Missing runtime');
+    files.push([wasm,'4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d']);
+  }else files.push(['visual.bin',visual.sha256]);
   for(const [path,expected] of files){
     const url=base+path;
     let stored=await cache.match(url,{ignoreVary:true});
@@ -200,6 +222,15 @@ export function scientiaPanel(specimen?:Media){
   const status=el('p'),message=el('p');
   status.setAttribute('role','status');message.setAttribute('role','status');preview.hidden=true;
   const file=el('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';
+  const model=el('input');model.type='file';model.accept='.onnx';
+  const advanced=el('details'),modelLabel=el('label',tr('本地模型文件','Local model file'));
+  modelLabel.append(model);
+  advanced.append(el('summary',tr('选用 DINOv2 语义检索（实验）','Optional DINOv2 semantic search (experimental)')),
+    el('p',tr('先选择指定的量化模型，再打开照片。首次使用加载本网站的运算组件和馆藏索引。模型和照片仅在当前页面处理。裁剪可能遗漏主体，未经独立校准。清空观察可切回基础检索。',
+    'Choose the specified quantized model before opening a photo. The first run loads the local runtime and gallery index from this site. Model and photo stay on this page. Cropping can miss the subject. Uncalibrated. Clear observations to return to basic search.')),
+    link('Xenova/dinov2-small · model_quantized.onnx · 24.5 MB',modelPage),' · ',
+    link('ONNX Runtime Web · MIT',base+'onnx-notices.txt'),modelLabel);
+  let controller:AbortController|undefined;
   const upload=el('label',tr('本地照片 · JPEG / PNG / WebP','Local photograph · JPEG / PNG / WebP'));
   upload.append(file);
   const menus=new Map<string,HTMLSelectElement>();
@@ -275,6 +306,12 @@ export function scientiaPanel(specimen?:Media){
       adult:tr('先辨认翅基和前后翅。透明度不能证明前翅材质。','Trace wing bases first. Transparency alone cannot establish forewing texture.')
     };
     results.append(el('p',advice[s]));
+    if(s==='adult')for(const [one,two,taxon,zh,en,url] of lookalikes){
+      if([one,two].every(f=>active.some(o=>o.feature===f&&o.quality==='confirmed'))){
+        const example=el('p',tr(zh,en)+' ');
+        example.append(link(taxon,url));results.append(example);
+      }
+    }
     if(r.next){
       const field=menus.get(r.next.axis)!;
       results.append(button(tr('下一步观察','Inspect next')+' · '+field.closest('label')!.firstChild!.textContent+
@@ -350,9 +387,10 @@ export function scientiaPanel(specimen?:Media){
         save.disabled=true;
         note.textContent=tr('正在下载并校验馆藏图…','Downloading and checking gallery images…');
         try{
-          await saveForComparison(chosen,ds.manifest.version);
+          await saveForComparison(chosen,ds.manifest.version,!!model.files?.length);
           note.textContent=tr('已校验缓存。离线仅检索缓存的馆藏。继续浏览或空间不足时可能被替换。',
             'Cache verified. Offline results use cached records only. More browsing or storage pressure may evict them.');
+          if(model.files?.length)note.append(tr('重载后请重新选择本地模型。',' Choose the local model again after reload.'));
         }catch{
           note.textContent=tr('缓存未完成。请联网检查存储空间后重试。','Cache incomplete. Check connectivity and storage, then retry.');
           save.disabled=false;
@@ -363,13 +401,16 @@ export function scientiaPanel(specimen?:Media){
     }else if(!navigator.onLine&&matches.length)results.append(el('p',tr('离线只检索已缓存的馆藏。','Offline search covers cached records only.')));
   }
   function reset(keepFile=false){
+    controller?.abort();
     serial++;known=undefined;matches=[];preview.width=0;preview.hidden=true;message.textContent='';
-    if(!keepFile)file.value='';
+    if(!keepFile){file.value='';model.value='';}
     for(const select of panel.querySelectorAll('select'))select.selectedIndex=0;
     documented=new Set();render();
   }
   async function lookup(source:Blob,exclude?:Media){
     const session=++serial;
+    const weights=model.files?.[0];
+    const job=controller=new AbortController();
     matches=[];preview.hidden=true;message.textContent=tr('正在本地检索…','Searching locally…');render();
     try{
       if(!source.size||source.size>16000000)throw Error();
@@ -383,7 +424,7 @@ export function scientiaPanel(specimen?:Media){
       known=exact;
       const bitmap=new Image();
       const url=URL.createObjectURL(new Blob([raw],{type}));
-      let vector:Uint8Array|null;
+      let vector:Uint8Array|null,semantic:Float32Array|undefined;
       try{
         bitmap.src=url;
         await bitmap.decode();
@@ -392,28 +433,40 @@ export function scientiaPanel(specimen?:Media){
         const ratio=Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
         preview.width=Math.round(bitmap.width*ratio);preview.height=Math.round(bitmap.height*ratio);
         const ctx=preview.getContext('2d')!;ctx.drawImage(bitmap,0,0,preview.width,preview.height);
+        // Shared low-contrast refusal also applies to the optional semantic path.
         preview.hidden=false;vector=sample(ctx.getImageData(0,0,preview.width,preview.height));
+        if(weights&&vector)semantic=tensor(bitmap);
       }finally{URL.revokeObjectURL(url);}
       if(!vector)throw Error();
-      const bytes=await loadIndex();
+      const scores=weights&&semantic?await semanticScores(weights,semantic,visual.keys.length,job.signal):undefined;
+      const bytes=scores?undefined:await loadIndex();
       if(session!==serial)return;
       matches=visual.keys.flatMap((id,i)=>{
         const media=getMedia(id);
         return !media||media.source_record_id===known?.source_record_id?[]:
-          [{media,similarity:similarity(vector,bytes.subarray(i*dimensions,(i+1)*dimensions))}];
+          [{media,similarity:scores?scores[i]:similarity(vector,bytes!.subarray(i*dimensions,(i+1)*dimensions))}];
       });
       message.textContent=tr('相似图仅供比较。可能受背景影响，样本也可能不在馆藏中。','Matches are for comparison only. Background can dominate and the subject may be outside the collection.');
+      if(scores)message.prepend('DINOv2 Small · ');
       if(known)message.append(' ',link(tr('馆藏原文件，同一观察已从结果隐藏','Identical file found. Same observation omitted'),
         '#/morphology?media='+encodeURIComponent(known.media_id)));
       render();
-    }catch{if(session===serial)message.textContent=tr('无法检索。请检查索引连接及图像清晰度、格式和大小（≤16 MB）。','Search unavailable. Check index access, contrast, format and size (≤16 MB).');}
+    }catch{if(session===serial)message.textContent=weights?
+      tr('语义检索失败。请检查模型版本、网络和照片，或清空观察后用基础检索。','Semantic search failed. Check the model, network and photo, or clear observations to use basic search.'):
+      tr('无法检索。请检查索引连接及图像清晰度、格式和大小（≤16 MB）。','Search unavailable. Check index access, contrast, format and size (≤16 MB).');}
   }
+  model.onchange=()=>{
+    reset(true);file.value='';
+    if(model.files?.length)message.textContent=model.files[0].size===modelBytes?
+      tr('请选择照片。检索前将校验模型摘要。','Choose a photo. The model digest will be checked before search.'):
+      tr('模型大小不符，请重新选择。','Unexpected model size. Choose the indicated file.');
+  };
   file.onchange=()=>{const f=file.files?.[0];if(f){reset(true);void lookup(f);}};
   panel.append(el('summary',tr('照片与形态联合检索','Photo and morphology search')),
     el('p',tr('照片只在本机处理。相似度不代表鉴定概率，环境资料只影响排序。','Photos stay on this device. Similarity is not identification probability. Context only affects ranking.')),
-    upload,button(tr('清空观察','Clear observations'),()=>reset()));
+    advanced,upload,button(tr('清空观察','Clear observations'),()=>reset()));
   if(specimen)panel.append(button(tr('用当前馆藏图检索','Search with this specimen'),async()=>{
-    reset();const id=serial;
+    reset(true);file.value='';const id=serial;
     try{
       const response=await fetch(base+specimen.files.thumb_webp);
       const blob=await response.blob();

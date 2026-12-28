@@ -25,3 +25,7 @@ node scripts/scientia-diagnostics.mjs > diagnostic.json
 ## 实验边界
 
 `scripts/scientia-dino.py` 仅供独立的本地 CPU 研究。下载和使用前需自行核验权重与运行时条款。仓库、应用及归档均不分发权重。配置和精确摘要在脚本中。研究使用 onnxruntime 1.24.4、Pillow 13.0.0、NumPy 2.5.5 及 Xenova/dinov2-small 对应修订的 onnx/model_quantized.onnx，文件位于 data/cache/scientia-dino.onnx。该项额外实验需要完整源码与 app/public/assets/thumbs，添加 `--independent` 时还需要上述三个本地派生文件。不能排除基础训练污染。
+
+运行脚本时用 --export 可以核对现有图库的全部 384 维向量。跨运行时浮点差异可能导致逐字节核对失败。用 --ablation 生成本地观察特征后，执行 `node scripts/scientia-benchmark.mjs --rc --experimental-dino` 可进行语义检索消融。此模式不进入正式评分。Python 单模型检索对照不筛低梯度，四臂对照与浏览器均保留低对比度保护。中央取景的插值实现不同，须独立报告。未加参数的主流程继续使用基础检索。
+
+当前检索表 1.1.0 为雄性捻翅目和具平衡棒及舐吸口器的成虫增设了两条组合。复测时需区分新增组合、既有复测和初始冻结。任何新增实验均不能替代首次独立成绩。

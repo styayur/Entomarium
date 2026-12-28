@@ -46,6 +46,7 @@ export default defineConfig({
     },
   }],
   publicDir: 'public',
+  worker: {format:'es'},
   build: {
     outDir: 'dist',
     assetsInlineLimit: 2048,

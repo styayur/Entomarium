@@ -39,10 +39,12 @@ for(const [engine,browserType] of Object.entries({chromium,firefox,webkit})){
     await summary.press('Enter');
     row.keyboardOpened=await panel.evaluate(d=>d.open);
     if(!row.keyboardOpened)await summary.click();
-    await expect(panel.locator('input[type=file]')).toBeVisible();
+    await expect(panel.locator('input[type=file][accept*="image"]')).toBeVisible();
     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-    const file=panel.locator('input[type=file]');
+    const file=panel.locator('input[type=file][accept*="image"]');
     const upload=async()=>{
+      await panel.getByRole('button',{name:/Clear observations|清空观察/}).click();
+      await expect(panel.locator('figure')).toHaveCount(0);
       const start=performance.now();
       await file.setInputFiles(resolve('public/assets/thumbs/med_777984524.webp'));
       await expect(panel.locator('figure')).toHaveCount(6);

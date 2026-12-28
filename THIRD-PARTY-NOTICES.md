@@ -4,6 +4,17 @@ Entomarium is an independent, original project. It contains **no assets from any
 game** (including the work that inspired its concept). Photos from iNaturalist, Wikimedia
 Commons and the Natural History Museum retain their individual licences and attribution requirements.
 
+## Optional local representation search
+
+ONNX Runtime Web 1.31.1 is distributed under the MIT license. Copyright (c) Microsoft Corporation.
+See [the license and bundled third-party notices](app/public/onnx-notices.txt).
+The executable, worker and WebAssembly runtime contain no model weights.
+The optional 384-component gallery index uses [DINOv2 Small](https://huggingface.co/facebook/dinov2-small)
+and the [pinned external ONNX conversion](https://huggingface.co/Xenova/dinov2-small/tree/c2bb04a51fab207c420665f1946016107bffc701).
+Each row corresponds to the identically positioned media key in data/morphology/visual-index.json.
+Preserve individual source credits in ATTRIBUTIONS.json. No separate weight license is
+asserted for the conversion. Weights are not redistributed by Entomarium.
+
 ## Taxonomic names
 
 Bánki, O., Roskov, Y., Döring, M., Ower, G., Hernández Robles, D. R., Plata Corredor, C. A., Stjernegaard Jeppesen, T., Örn, A., Pape, T., Hobern, D., Garnett, S., Little, H., DeWalt, R. E., Miller, J., Orrell, T., Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). Catalogue of Life (2026-08-26 XR). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgyy9

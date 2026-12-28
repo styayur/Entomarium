@@ -6,6 +6,7 @@ const read=p=>JSON.parse(readFileSync(p));
 const audit='docs/audit/scientia/';
 const protocol=read(audit+'protocol.json'),rules=protocol.gates;
 const report=read(process.argv[2]??audit+'scores.json');
+assert(!report.exploratory,'Exploratory experiments cannot certify release gates');
 const census=read(audit+'collection.json');
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 assert.equal(report.manifest,sha('app/public/data/manifest.json'));

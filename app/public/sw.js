@@ -9,7 +9,7 @@ self.addEventListener('install', event => {
     const html = await (await fetch(absolute('index.html'), {cache:'reload'})).text();
     const bundles = Array.from(html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g), m=>absolute(m[1]));
     if (!bundles.length || bundles.some(url=>!url.startsWith(SCOPE))) throw Error('Incomplete shell');
-    const required = ['index.html', 'manifest.webmanifest', 'assets/favicon.svg',
+    const required = ['index.html', 'manifest.webmanifest', 'assets/favicon.svg','onnx-notices.txt',
       'api/v1/graph.json','api/v1/phylogeny.json', ...DATA.map(n=>'data/'+n+'.json'), ...bundles];
     await cache.addAll(required.map(p => new Request(absolute(p),{cache:'reload'})));
     const manifest = await (await cache.match(absolute('data/manifest.json'))).json();
@@ -66,13 +66,14 @@ async function savePhoto(cache, req, response) {
 self.addEventListener('fetch', event=>{
   const req=event.request;
   if(req.method!=='GET' || !req.url.startsWith(SCOPE)) return;
-  const target=req.mode==='navigate' ? absolute('index.html') : req;
+  const target=req.mode==='navigate' && req.url!==absolute('onnx-notices.txt') ? absolute('index.html') : req;
   const result=(async()=>{
     const cache=await caches.open(VERSION);
     const stored=await cache.match(target, {ignoreVary:true});
     if(stored) return {response:stored};
     const response=await fetch(req);
-    if(response.ok && (req.url===absolute('visual.bin') ||
+    if(response.ok && (req.url===absolute('visual.bin') || req.url===absolute('semantic.bin') ||
+        /^assets\/(?:semantic\.worker|ort-wasm-simd-threaded)-[a-zA-Z0-9_-]+\.(?:js|wasm)$/.test(req.url.slice(SCOPE.length)) ||
         /^assets\/knowledge-[a-zA-Z0-9_-]+\.json$/.test(req.url.slice(SCOPE.length)))) {
       const copy=response.clone();
       return {response,pending:cache.put(req,copy).catch(()=>{})};

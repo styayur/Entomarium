@@ -66,7 +66,7 @@ export function compileKey(atlas:Atlas,morphology:MorphologyPayload){
       sig.features.some(f=>!rules.some(r=>r.order===sig.order&&r.feature===f&&r.stage==='adult')))
       throw Error('Unsupported diagnosis '+sig.order);
   }
-  return {rules,labels,signatures,version:keys.version};
+  return {rules,labels,signatures,version:keys.diagnosisVersion};
 }
 export type Key=ReturnType<typeof compileKey>;
 export function identify(key:Key,stage:Stage,observations:Observation[],sex?:string){
@@ -84,6 +84,7 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
     if(!facts.has(a)||o.quality!=='uncertain')facts.set(a,o);
   }
   const confirmed=(a:string)=>facts.has(a)&&facts.get(a)?.quality!=='uncertain';
+  if(confirmed('fan')&&confirmed('pairs')){conflicts.add('pairs');conflicts.add('fan');}
   if(confirmed('twoTarsi')&&confirmed('fourTarsi')){conflicts.add('twoTarsi');conflicts.add('fourTarsi');}
   for(const a of wingAxes)if(confirmed('taper')&&confirmed(a)){conflicts.add(a);conflicts.add('taper');}
   if(confirmed('haltere')&&confirmed('pairs')&&facts.get('pairs')?.feature==='pairs:two'){

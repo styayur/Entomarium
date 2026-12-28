@@ -1,0 +1,208 @@
+{
+  "model": "Xenova/dinov2-small",
+  "revision": "c2bb04a51fab207c420665f1946016107bffc701",
+  "sha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917",
+  "bytes": 24451943,
+  "runtime": "1.24.4",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "provider": "CPU",
+  "threads": 4,
+  "msStartup": 386.617100040894,
+  "msDecodeAndEmbedP50P95": [
+    33.79880002466962,
+    44.80683999718166
+  ],
+  "count": 2979,
+  "dimensions": 384,
+  "scope": "Exploratory only. Pretraining overlap cannot be excluded.",
+  "unseenObservation": {
+    "n": 814,
+    "top135": {
+      "order": [
+        653,
+        768,
+        792
+      ],
+      "family": [
+        471,
+        621,
+        681
+      ],
+      "genus": [
+        288,
+        424,
+        479
+      ],
+      "species": [
+        228,
+        353,
+        411
+      ]
+    },
+    "unanimity": {
+      "order": {
+        "1": {
+          "correct": 653,
+          "wrong": 161
+        },
+        "3": {
+          "correct": 463,
+          "wrong": 21
+        },
+        "5": {
+          "correct": 348,
+          "wrong": 8
+        },
+        "10": {
+          "correct": 216,
+          "wrong": 4
+        }
+      },
+      "family": {
+        "1": {
+          "correct": 471,
+          "wrong": 343
+        },
+        "3": {
+          "correct": 185,
+          "wrong": 27
+        },
+        "5": {
+          "correct": 98,
+          "wrong": 6
+        },
+        "10": {
+          "correct": 29,
+          "wrong": 2
+        }
+      }
+    }
+  },
+  "unseenSpecies": {
+    "n": 814,
+    "top135": {
+      "order": [
+        589,
+        742,
+        772
+      ],
+      "family": [
+        338,
+        483,
+        553
+      ],
+      "genus": [
+        84,
+        132,
+        147
+      ],
+      "species": [
+        0,
+        0,
+        0
+      ]
+    },
+    "unanimity": {
+      "order": {
+        "1": {
+          "correct": 589,
+          "wrong": 225
+        },
+        "3": {
+          "correct": 423,
+          "wrong": 35
+        },
+        "5": {
+          "correct": 318,
+          "wrong": 12
+        },
+        "10": {
+          "correct": 197,
+          "wrong": 6
+        }
+      },
+      "family": {
+        "1": {
+          "correct": 338,
+          "wrong": 476
+        },
+        "3": {
+          "correct": 132,
+          "wrong": 35
+        },
+        "5": {
+          "correct": 77,
+          "wrong": 8
+        },
+        "10": {
+          "correct": 26,
+          "wrong": 3
+        }
+      }
+    }
+  },
+  "independentExploratory": {
+    "n": 49,
+    "top135": {
+      "order": [
+        32,
+        39,
+        44
+      ],
+      "family": [
+        14,
+        22,
+        24
+      ],
+      "genus": [
+        3,
+        7,
+        9
+      ],
+      "species": [
+        0,
+        1,
+        1
+      ]
+    },
+    "unanimity": {
+      "order": {
+        "1": {
+          "correct": 32,
+          "wrong": 17
+        },
+        "3": {
+          "correct": 15,
+          "wrong": 4
+        },
+        "5": {
+          "correct": 10,
+          "wrong": 1
+        },
+        "10": {
+          "correct": 6,
+          "wrong": 0
+        }
+      },
+      "family": {
+        "1": {
+          "correct": 14,
+          "wrong": 35
+        },
+        "3": {
+          "correct": 4,
+          "wrong": 2
+        },
+        "5": {
+          "correct": 3,
+          "wrong": 0
+        },
+        "10": {
+          "correct": 2,
+          "wrong": 0
+        }
+      }
+    }
+  }
+}

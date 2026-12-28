@@ -33,7 +33,8 @@ def pixels(path, digest):
 
 def encode(session, items, name):
     target = CACHE / ('scientia-dino-'+name+'.npz')
-    fingerprint = hashlib.sha256((SHA+pil_version+ort.__version__+''.join(d for _,d in items)).encode()).hexdigest()
+    run = (SHA,pil_version,ort.__version__,np.__version__,'bicubic-256-center224-rgb-v1','CPU-4-1')
+    fingerprint = hashlib.sha256((''.join(run)+''.join(d for _,d in items)).encode()).hexdigest()
     if target.exists():
         with np.load(target,allow_pickle=False) as data:
             if str(data['inputs'])==fingerprint:
@@ -92,6 +93,8 @@ def assess(media, queries, matrix, group):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--independent',action='store_true')
+    parser.add_argument('--ablation',action='store_true',help='Prepare locked pixel descriptors for the exploratory four-arm comparison')
+    parser.add_argument('--export',action='store_true',help='Export the reference gallery only')
     args = parser.parse_args()
     path = CACHE/'scientia-dino.onnx'
     if hashlib.sha256(path.read_bytes()).hexdigest()!=SHA:
@@ -106,6 +109,15 @@ def main():
     by_id = {m['media_id']:m for m in read(PUBLIC/'data/media.json')}
     media = [by_id[x] for x in read(ROOT/'data/morphology/visual-index.json')['keys']]
     gallery,ms = encode(session,[(PUBLIC/m['files']['thumb_webp'],m['files']['thumb_sha256']) for m in media],'gallery')
+    if args.export:
+        target = PUBLIC/'semantic.bin'
+        content = gallery.astype('<f4').tobytes()
+        if target.exists():
+            if content!=target.read_bytes():
+                raise ValueError('Gallery differs from committed descriptors')
+        else:
+            with target.open('xb') as dest:
+                dest.write(content)
     groups = {}
     for i,m in enumerate(media):
         groups.setdefault(m['taxon_id'],[]).append(i)
@@ -128,6 +140,15 @@ def main():
         v,_ = encode(session,photos,'queries')
         cases = [dict(source_record_id=r['observation'],**r['expected']) for r in rows]
         result['independentExploratory'] = assess(media,cases,v@gallery.T,'independent')
+    if args.ablation:
+        review = ROOT/'data/review'
+        cases = read(review/'scientia-sample.json')['cases']
+        items = []
+        for r in cases:
+            path = review/'scientia-queries'/(r['case']+'.webp')
+            items.append((path if path.exists() else CACHE/'scientia-local'/path.name,r['thumb']))
+        v,_ = encode(session,items,'all')
+        (CACHE/'scientia-dino-exploratory.bin').write_bytes(v.astype('<f4').tobytes())
     (CACHE/'scientia-dino-results.json').write_bytes((json.dumps(result,indent=2)+'\n').encode())
     print('Complete')
 

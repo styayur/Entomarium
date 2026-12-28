@@ -26,7 +26,7 @@ test('local photo, scoped identification and reversible refusal',async({page},in
   const panel=page.locator('details.scientia');
   await panel.locator(':scope > summary').click();
   const start=requests.length;
-  await panel.locator('input[type=file]').setInputFiles(resolve('public/assets/thumbs/med_777984524.webp'));
+  await panel.locator('input[type=file][accept*="image"]').setInputFiles(resolve('public/assets/thumbs/med_777984524.webp'));
   await expect(panel.locator('figure')).toHaveCount(6);
   const origin=new URL(page.url()).origin;
   // Chromium reports the local blob URL for the decoder as a request too.

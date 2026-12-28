@@ -64,11 +64,28 @@ function activeTest(stage,obs,sex){
   return steps;
 }
 const replay=process.argv.includes('--vectors');
+const exploratory=process.argv.includes('--experimental-dino');
+function floats(path){
+  const buf=readFileSync(path);
+  return new Float32Array(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength));
+}
+const semantic=exploratory?floats('app/public/semantic.bin'):null;
+const queries=exploratory?floats('data/cache/scientia-dino-exploratory.bin'):null;
+if(queries){
+  assert.equal(queries.length,list.length*384);
+  assert.equal(createHash('sha256').update(new Uint8Array(queries.buffer)).digest('hex'),
+    '0c319f05079649ba4153d9c0a4bf8283d0ccc1bf0a760bdeb444966697ab80c4');
+}
+function semanticSimilarity(i,j){
+  let dot=0;
+  for(let k=0;k<384;k++)dot+=queries[i*384+k]*semantic[j*384+k];
+  return dot;
+}
 const vectorsText=readFileSync('data/review/scientia-vectors.json','utf8').replaceAll('\r\n','\n');
 assert.equal(createHash('sha256').update(vectorsText).digest('hex'),'f8a55a324c5eec28826be4e03613b993b0c936608a47c14177255f5cbdf569ff');
 const saved=JSON.parse(vectorsText);
 assert.deepEqual(saved.map(r=>[r.case,r.thumb]),list.map(r=>[r.case,r.thumb]));
-const pixels=replay?null:execFileSync(process.env.PYTHON||'python',['-m','pipeline.scientia_queries'],{maxBuffer:4000000});
+const pixels=replay||exploratory?null:execFileSync(process.env.PYTHON||'python',['-m','pipeline.scientia_queries'],{maxBuffer:4000000});
 const stride=side*side*3;
 if(pixels)assert.equal(pixels.length,list.length*stride);
 const digest=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -144,8 +161,8 @@ function run(annotation,i,mode,documented){
   const query=useVisual?(pixels?describe(pixels.subarray(i*stride,(i+1)*stride)):
     saved[i].vector?Buffer.from(saved[i].vector,'base64'):null):null;
   if(useVisual)assert.equal(query?Buffer.from(query).toString('base64'):null,saved[i].vector);
-  const images=query?keys.map((id,i)=>({media:byId.get(id),
-    similarity:similarity(query,vectors.subarray(i*dimensions,(i+1)*dimensions))})):[];
+  const images=query?keys.map((id,j)=>({media:byId.get(id),
+    similarity:exploratory?semanticSimilarity(i,j):similarity(query,vectors.subarray(j*dimensions,(j+1)*dimensions))})):[];
   const scores=useVisual?imageScores(fuse(r,images,documented)):morphScores(r);
   const decision=quality?{order:r.decision,family:r.family}:{};
   const ms=performance.now()-start;
@@ -176,7 +193,7 @@ for(const mode of ['visual','morphology','fusion','context']){
     rows:all.map(({case:id,scores,decision,ms,reasons,steps})=>({id,decision,ms,
       ...(mode==='morphology'?{reasons,steps}:{}),order:[...scores.order].sort((a,b)=>b[1]-a[1])}))};
 }
-console.log(JSON.stringify({historical,results,input:replay?'descriptor replay':'checked pixels',
+console.log(JSON.stringify({historical,results,exploratory,input:exploratory?'post-hoc DINOv2 CPU descriptors':replay?'descriptor replay':'checked pixels',
   limits:['The context arm adds screened continents only. There are no independent habitat labels.',
     'Declared image quality is a human-interface control, not automatic unknown detection.',
     'Timings exclude file decoding and user interaction. Semantic citation agreement needs independent review.'],

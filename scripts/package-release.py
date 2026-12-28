@@ -45,7 +45,7 @@ def data_inputs(public):
              for name in ('character-matrix.json','odontraits.json','pollinators.json','scientia-keys.json',
                           'knowledge.json','museum.json','plates.json','visual-index.json','ecology-context.json')]
     data += [('plates/'+p.name,p) for p in (public/'plates').glob('*.webp')]
-    data += [('visual.bin',public/'visual.bin')]
+    data += [(name,public/name) for name in ('visual.bin','semantic.bin')]
     tax = ROOT/'data/taxonomy'
     resources = json.loads((tax/'col-source.json').read_bytes())['sha256']
     data += [('taxonomy/'+name,tax/name) for name in ['col-source.json', *resources]]
@@ -58,7 +58,7 @@ def data_inputs(public):
 
 
 def credits():
-    return [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json",
+    return [(name,ROOT/name) for name in ("LICENSE","LICENSE-CONTENT","LICENSE-DATA","ATTRIBUTIONS.json","app/public/onnx-notices.txt",
                                           "THIRD-PARTY-NOTICES.md","DATA-SOURCES.md","docs/DATA-LICENSE-POLICY.md")]
 
 
@@ -102,14 +102,14 @@ def main():
     archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch,inventory=True)
     research = [(p.relative_to(ROOT).as_posix(),p) for pattern in (
         'data/review/scientia-*.json','data/review/scientia-queries/*','data/review/identification-v*.json',
-        'docs/audit/scientia/*.*','docs/audit/naturalis/evaluation*.json','scripts/*benchmark.mjs',
+        'docs/audit/scientia/*.*','docs/audit/naturalis/evaluation*.json','docs/audit/naturalis/visual-4.json','scripts/*benchmark.mjs',
         'scripts/scientia-*.mjs','scripts/scientia-dino.py','scripts/visual-index.mjs','app/src/core/*.ts','pipeline/**/*.py',
         'requirements.txt') for p in ROOT.glob(pattern) if p.is_file()]
     # Reproduce the original overlap scans on the full tracked development
     # trees. The public descriptor replay needs no raw photographs or network.
     paths = command("git","-c","core.quotepath=false","ls-files","--","data/intake/quarantine.json",
                     "data/morphology","data/quizzes","app/src","app/tests","tests",
-                    "app/public/data","app/public/visual.bin","app/public/plates").splitlines()
+                    "app/public/data","app/public/visual.bin","app/public/semantic.bin","app/public/plates").splitlines()
     research = list(dict(research + [(p,ROOT/p) for p in paths]).items())
     archive(out/(prefix+'benchmark.tar.gz'),research+credits(),epoch,inventory=True)
     archive(out/(prefix+'ontology.tar.gz'),[(p.name,p) for p in (

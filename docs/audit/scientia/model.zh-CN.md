@@ -2,7 +2,7 @@
 
 ## 功能边界
 
-引擎在本地寻找可供比对的图像，先按观察号去重，再按目、科、属或种聚合。纯图像模式不作分类判断。评分是特征相似度，未经概率校准。没有训练、微调、权重文件或云端照片转发。图像输入限定为静态 JPEG、PNG 和 WebP，文件上限 16 MB，像素上限 3200 万。跨标签页、浏览器扩展和操作系统的行为超出应用的隐私保证。
+引擎在本地寻找可供比对的图像，先按观察号去重，再按目、科、属或种聚合。纯图像模式不作分类判断。评分是特征相似度，未经概率校准。没有在本项目训练或微调权重，不转发照片。基础模式无需权重。可选模式只接收指定的本地 ONNX 文件。图像输入限定为静态 JPEG、PNG 和 WebP，文件上限 16 MB，像素上限 3200 万。跨标签页、浏览器扩展和操作系统的行为超出应用的隐私保证。
 
 - 在 64 × 64 的 RGB 采样网格上统计 64 个颜色箱，中央区域权重为 3。另按 4 × 4 区块统计 8 个无向梯度方向，以幅值累加。分别归一化、开方并量化成 192 个无符号字节，以余弦相似度穷举检索。全局梯度过低时停止。这个阈值只覆盖低对比度的一类情形。
 - 仅纳入接受名对齐、研究级、非痕迹的图像。每一行对应 visual-index.json 的同位置媒体 ID。首次检索时加载 visual.bin 并核对 SHA-256。馆藏索引包含 2,979 行，共 571,968 字节。图库原图和派生图像遵守各自 CC0 或 CC BY 4.0 条款，见根目录 ATTRIBUTIONS.json。原始程序沿用项目代码许可。
@@ -23,16 +23,24 @@
 
 ## 查阅过的候选模型
 
-下表区分权重声明、代码及训练资料。仅做文档、实现和部署条件审查。没有在本站运行这些权重，也未用其论文数字补填实验结果。
+下表记录初选时的权重、代码及训练资料。后续仅 DINOv2 Small 做了本地 CPU 和浏览器实测。其他模型只做资料审查。
 
 | 候选 | 许可与训练信息 | 适用条件与风险 |
 |---|---|---|
 | [BioCLIP](https://huggingface.co/imageomics/bioclip) | 模型卡 MIT，[代码 MIT](https://github.com/Imageomics/bioclip/blob/main/LICENSE)。TreeOfLife‑10M 包括 iNat21、BIOSCAN 与 EOL | ViT‑B/16 可构造分类名零样本提示或少样本原型。自然观察与标本图域偏差、既有 iNaturalist 转载重合尚未排除。 |
 | [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) | 模型卡 MIT，[代码 MIT](https://github.com/Imageomics/bioclip-2/blob/main/LICENSE)。TreeOfLife‑200M 及上游 LAION 初始化 | ViT‑L/14 有较大的计算和传输需求。需核查训练子集和上游语料重复，不能由模型许可推及训练图像。 |
-| [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) | 通用检查点 Apache‑2.0，[上游代码](https://github.com/facebookresearch/dinov2)列明单独授权的变体。训练资料 LVD‑142M 未逐图核实 | 可比较局部 patch 表征，缺少原生文本分类器。无需传照片的 CPU 推理需本地模型和解码器，尚无本站内存与速度数据。 |
+| [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) | 通用检查点 Apache‑2.0，[上游代码](https://github.com/facebookresearch/dinov2)列明单独授权的变体。训练资料 LVD‑142M 未逐图核实 | 可比较局部 patch 表征，缺少原生文本分类器。此处只测试整图 CLS。 |
 | [CLIP ViT‑B/32](https://github.com/openai/CLIP/blob/main/model-card.md) | [代码 MIT](https://github.com/openai/CLIP/blob/main/LICENSE)，公开图文对和抓取语料未提供完整逐图清单。未取得针对候选转换权重的单独许可核验 | 开放词汇检索需实测细粒度种名和中文提示偏差。暂不再分发权重。 |
 
-[ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) 和 [Transformers.js](https://huggingface.co/docs/transformers.js/) 可作为独立的按需试验层。部署前需固定转换文件摘要、测试 WASM 回退与 WebGPU 算子支持，分别测量冷启动、稳态、量化误差与内存。当前小型索引无额外运行时下载。私人输入不纳入训练。
+## 可选语义检索
+
+采用 [量化 ONNX 转换](https://huggingface.co/Xenova/dinov2-small/tree/c2bb04a51fab207c420665f1946016107bffc701/onnx) 的 model_quantized.onnx。文件大小 24,451,943 字节，SHA-256 为 `3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917`。转换仓库未单列权重许可，应用不附带、不代下载。用户本地选择文件并验证摘要后，才加载 [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) 1.31.1 的单线程 WASM（14,848,852 字节），在独立 Worker 中运行。附带 [MIT 及第三方声明](../../../app/public/onnx-notices.txt)。不需要 Transformers.js、WebGPU 或云服务。未对浮点模型、GPU 或不同量化方案作性能声明。
+
+图库以 RGB 短边 256 等比缩放、中央 224 方形裁剪和通道标准化，取 CLS 的 384 个分量并归一化。semantic.bin 以小端浮点数按 visual-index.json 的 ID 顺序存储，4,575,744 字节。图库内容和次序均由摘要锁定。浏览器的 Canvas 插值可能与 Pillow 有差异。相似度采用归一化点积，候选冲突和环境排序规则与基础检索相同。浏览器重载后须重新选择模型。图像与权重不通过 HTTP 提交。
+
+按 [1d065ff 中的研究计划](https://github.com/styayur/Entomarium/blob/1d065ff/docs/audit/scientia/checkpoint.json) 复用 814 个开发查询，保留前 128 次独立观察，边界同分未展开时按未命中计。排除同次观察，目、科、属、种 Top‑5 分别为 792、681、479、411。排除同种全部图后，目、科、属为 772、553、147。五次相邻观察同科时，后者仅 77 对、8 错。大图库类群占优，投票没有成为判定规则。
+
+49 例既有单主体的事后复测中，五次相邻观察同科仅 3/3 答对。这个样本小且预训练重合无法排除。独立数据的结果在模型引入前已经公开，不能用这三例替代盲测科级成绩。聚合比较见 [dino.json](dino.json) 和 [semantic-ablation.json](semantic-ablation.json)。每张图的 Python CPU 解码与向量提取中位数 33.80 ms，P95 为 44.81 ms。应用操作计时见 [浏览器记录](screens/semantic.json)，包含现场模型核验、创建 Worker、推理、排序和六图解码。
 
 ## 数据与标准
 

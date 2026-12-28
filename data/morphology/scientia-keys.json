@@ -1,5 +1,6 @@
 {
   "version":"1.0.0",
+  "diagnosisVersion":"1.1.0",
   "scope":"Teaching comparisons among documented forms only. No universal species inference. Do not use label frequencies as priors.",
   "region":"No regional key applied. Source coverage is incomplete.",
   "license":"Original project encoding of published observations and anatomical facts, CC BY 4.0. No third-party key text.",
@@ -68,6 +69,8 @@
     ["Lepidoptera","surface:scales","mouth:coil"],
     ["Lepidoptera","surface:scales","pairs:two"],
     ["Diptera","pairs:one","wing:membrane"],
+    ["Diptera","haltere","mouth:sponge"],
+    ["Strepsiptera","fan","branch"],
     ["Hymenoptera","coupling:hooks","wing:membrane"],
     ["Hymenoptera","coupling:hooks","pairs:two"],
     ["Hemiptera","wing:half","mouth:pierce"],
