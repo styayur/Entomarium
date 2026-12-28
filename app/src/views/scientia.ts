@@ -14,6 +14,7 @@ import {t} from '../core/i18n';
 import type {Media} from '../core/types';
 import type {Ecology,Geography} from './ecology';
 import '../styles/scientia.css';
+import {familyPanel} from './families';
 
 const tr=(zh:string,en:string)=>t({'zh-CN':zh,en});
 const base=import.meta.env.BASE_URL;
@@ -221,7 +222,7 @@ export function scientiaPanel(specimen?:Media){
   const form=el('div','','matrix-fields'),preview=el('canvas'),results=el('section'),gallery=el('div','','scientia-grid');
   const status=el('p'),message=el('p');
   status.setAttribute('role','status');message.setAttribute('role','status');preview.hidden=true;
-  const file=el('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';
+  const file=el('input');file.type='file';file.multiple=true;file.accept='image/png,image/jpeg,image/webp';
   const model=el('input');model.type='file';model.accept='.onnx';
   const advanced=el('details'),modelLabel=el('label',tr('本地模型文件','Local model file'));
   modelLabel.append(model);
@@ -233,6 +234,13 @@ export function scientiaPanel(specimen?:Media){
   let controller:AbortController|undefined;
   const upload=el('label',tr('本地照片 · JPEG / PNG / WebP','Local photograph · JPEG / PNG / WebP'));
   upload.append(file);
+  const views=el('div','','scientia-grid');
+  const combine=button(tr('确认是同一标本的不同视角并检索','Confirm different views of one specimen and search'),()=>{
+    const group=Array.from(file.files??[]);
+    if(group.length>=2&&group.length<=4){combine.hidden=true;void lookup(group);}
+  });
+  combine.hidden=true;
+  upload.append(el('small',tr('同一标本可选 1–4 张。每张不超过 16 MB。','Choose 1–4 views of one specimen, up to 16 MB each.')));
   const menus=new Map<string,HTMLSelectElement>();
   function menu(name:string,options:string[][],parent:HTMLElement=form){
     const select=el('select'),label=el('label',name);
@@ -248,6 +256,12 @@ export function scientiaPanel(specimen?:Media){
     ['genus',tr('属','Genus')],['species',tr('种','Species')]]) ;
   const observations=el('div','','matrix-fields'),trail=el('div','','matrix-history');
   const more=el('details'),context=el('div','','matrix-fields');
+  const macro=menu(tr('观察条件','Observation equipment'),[['macro',tr('可放大','Magnification available')],
+    ['field',tr('仅肉眼','Unaided eye')]]);
+  const families=familyPanel(key,render);
+  const search=el('input'),find=el('label',tr('筛选结构','Filter structures'));
+  search.type='search';find.append(search);
+  search.oninput=()=>render();
   const hint=el('p');
   const label=(feature:string)=>{const [zh,en]=key.labels.get(feature)!;return tr(zh,en);};
   for(const [feature] of key.labels){
@@ -270,7 +284,7 @@ export function scientiaPanel(specimen?:Media){
       const visible=[...field.options].some(o=>scope.has(o.value));
       for(const option of field.options)option.disabled=option.hidden=!!option.value&&option.value!=='?'&&!scope.has(option.value);
       if(!visible||field.selectedOptions[0]?.disabled)field.value='';
-      field.closest('label')!.hidden=!visible;
+      field.closest('label')!.hidden=!visible||!field.closest('label')!.textContent!.toLowerCase().includes(search.value.trim().toLowerCase());
       if(!visible||!field.value)continue;
       const hidden=field.value==='?';
       const feature=hidden?axis:field.value;
@@ -279,12 +293,19 @@ export function scientiaPanel(specimen?:Media){
         field.value='';render();field.focus();
       }));
     }
-    const r=identify(key,s,active,sex.value||undefined);
+    const r=identify(key,s,active,sex.value||undefined,macro.value==='macro');
+    const proposed=[...new Set(matches.slice().sort((a,b)=>b.similarity-a.similarity)
+      .map(x=>x.media.family).filter((x):x is string=>!!x))].slice(0,6);
+    families.box.hidden=s!=='adult'||['other','mixed','eight'].includes(subject.value);
+    const comparison=families.update(s,r.decision,proposed,active);
+    const familyConflict=s==='adult'&&(comparison.invalid||comparison.conflict||
+      comparison.rows.some(p=>p.family===r.family&&p.different.length));
+    if(familyConflict){r.decision=null;r.family=null;r.proof=[];r.followUp=[];}
     const mismatch=known&&((r.decision&&known.order!==r.decision)||(r.family&&known.family&&r.family!==known.family)
       ||stageRelation(s,known.life_stage)==='conflict');
     const clear=subject.value==='single',blocked=['other','mixed','eight'].includes(subject.value);
     status.textContent=blocked?tr('暂停鉴定。请确认单一昆虫主体并补拍清晰照片。','Identification paused. Confirm one insect and obtain a clear view.'):
-      r.conflicts.length||r.outside.length||r.invalid?tr('特征相互冲突或超出适用范围，请复核。','Conflicting or out-of-scope evidence. Please recheck.'):
+      familyConflict||r.conflicts.length||r.outside.length||r.invalid?tr('特征相互冲突或超出适用范围，请复核。','Conflicting or out-of-scope evidence. Please recheck.'):
       mismatch?tr('与相同馆藏文件的记录冲突，暂停判断。请复核虫态和结构。','Conflict with the identical gallery file. Recheck stage and structures before identification.'):
       !clear?tr('确认主体后才可给出暂定判断。','Confirm the subject before a tentative decision.'):
       r.decision?tr('暂定目','Tentative order')+' · '+r.decision+(r.family?' / '+tr('限定科级比较','Scoped family comparison')+' · '+r.family:''):
@@ -306,17 +327,32 @@ export function scientiaPanel(specimen?:Media){
       adult:tr('先辨认翅基和前后翅。透明度不能证明前翅材质。','Trace wing bases first. Transparency alone cannot establish forewing texture.')
     };
     results.append(el('p',advice[s]));
+    if(clear&&!mismatch&&r.decision){
+      const proof=el('details');
+      proof.append(el('summary',tr('核对诊断依据','Inspect diagnostic evidence')));
+      for(const p of r.proof){
+        const line=el('p',(p.family??p.order)+' · ');
+        for(const cell of p.evidence)line.append(link(label(cell.feature),cell.sources[0].url),' ');
+        proof.append(line);
+      }
+      proof.append(el('p',tr('限已核对的成虫组合。相似类群、形态变异与来源范围仍需复核。',
+        'Scoped adult combinations only. Recheck lookalikes, variation and source coverage.')));
+      results.append(proof);
+    }
     if(s==='adult')for(const [one,two,taxon,zh,en,url] of lookalikes){
       if([one,two].every(f=>active.some(o=>o.feature===f&&o.quality==='confirmed'))){
         const example=el('p',tr(zh,en)+' ');
         example.append(link(taxon,url));results.append(example);
       }
     }
-    if(r.next){
+    function inspect(field:HTMLSelectElement){
+      search.value='';field.closest('label')!.hidden=false;more.open=true;field.focus();
+    }
+    if(r.next&&!familyConflict){
       const field=menus.get(r.next.axis)!;
       results.append(button(tr('下一步观察','Inspect next')+' · '+field.closest('label')!.firstChild!.textContent+
         (r.next.cost>1?tr('（需微距或放大）',' (macro or magnification)'):''),
-        ()=>{more.open=true;field.focus();}));
+        ()=>inspect(field)));
     }
     if(clear&&!mismatch&&r.followUp.length){
       results.append(el('p',tr('科级对照仍缺以下证据。只记录看清的结构，无法观察时选“不确定”。',
@@ -324,7 +360,7 @@ export function scientiaPanel(specimen?:Media){
       for(const comparison of r.followUp){
         const row=el('div',comparison.family+' · ');
         for(const item of comparison.missing)row.append(button(label(item.feature)+
-          (item.cost>1?tr('（需放大）',' (magnify)'):''),()=>{more.open=true;menus.get(item.axis)!.focus();}));
+          (item.cost>1?tr('（需放大）',' (magnify)'):''),()=>inspect(menus.get(item.axis)!)));
         results.append(row);
       }
     }
@@ -353,9 +389,10 @@ export function scientiaPanel(specimen?:Media){
       }
       results.append(line);
     }
-    if(active.length)results.append(button(tr('保存观察笔记（不含照片）','Save field notes without photo'),()=>{
+    if(active.length||s==='adult')results.append(button(tr('保存观察笔记（不含照片）','Save field notes without photo'),()=>{
       const note={version:key.version,stage:s,sex:sex.value||null,subject:subject.value,
         evidence:active,conclusion:status.textContent,next:r.next?.axis??null,furtherChecks:r.followUp,
+        proof:clear&&!mismatch?r.proof:[],equipment:macro.value,familyChecks:s==='adult'?families.notes():undefined,
         candidates:r.supported.map(row=>({order:row.order,stage:row.stage,
           support:row.matches,conflicts:row.tensions}))};
       const url=URL.createObjectURL(new Blob([JSON.stringify(note,null,2)],{type:'application/json'}));
@@ -401,57 +438,78 @@ export function scientiaPanel(specimen?:Media){
     }else if(!navigator.onLine&&matches.length)results.append(el('p',tr('离线只检索已缓存的馆藏。','Offline search covers cached records only.')));
   }
   function reset(keepFile=false){
+    families.reset();search.value='';combine.hidden=true;views.replaceChildren();
     controller?.abort();
     serial++;known=undefined;matches=[];preview.width=0;preview.hidden=true;message.textContent='';
     if(!keepFile){file.value='';model.value='';}
     for(const select of panel.querySelectorAll('select'))select.selectedIndex=0;
     documented=new Set();render();
   }
-  async function lookup(source:Blob,exclude?:Media){
+  async function lookup(sources:Blob[],exclude?:Media){
     const session=++serial;
     const weights=model.files?.[0];
     const job=controller=new AbortController();
     matches=[];preview.hidden=true;message.textContent=tr('正在本地检索…','Searching locally…');render();
     try{
-      if(!source.size||source.size>16000000)throw Error();
-      const raw=await source.arrayBuffer();
-      const type=photoType(raw);
-      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),
-        b=>b.toString(16).padStart(2,'0')).join('');
-      if(session!==serial)return;
-      const exact=ds.media.find(m=>[m.integrity.sha256_original,m.files.thumb_sha256,m.files.full_sha256].includes(digest));
-      if(exclude&&exclude.files.thumb_sha256!==digest)throw Error('Unexpected specimen bytes');
-      known=exact;
-      const bitmap=new Image();
-      const url=URL.createObjectURL(new Blob([raw],{type}));
-      let vector:Uint8Array|null,semantic:Float32Array|undefined;
-      try{
-        bitmap.src=url;
-        await bitmap.decode();
+      const digests=new Set<string>(),mean=new Float64Array(visual.keys.length);
+      let matched:Media|undefined;
+      for(const source of sources){
+        if(!source.size||source.size>16000000)throw Error();
+        const raw=await source.arrayBuffer();
+        const type=photoType(raw);
+        const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),
+          b=>b.toString(16).padStart(2,'0')).join('');
         if(session!==serial)return;
-        if(bitmap.width*bitmap.height>32000000||Math.min(bitmap.width,bitmap.height)<64)throw Error();
-        const ratio=Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
-        preview.width=Math.round(bitmap.width*ratio);preview.height=Math.round(bitmap.height*ratio);
-        const ctx=preview.getContext('2d')!;ctx.drawImage(bitmap,0,0,preview.width,preview.height);
-        // Shared low-contrast refusal also applies to the optional semantic path.
-        preview.hidden=false;vector=sample(ctx.getImageData(0,0,preview.width,preview.height));
-        if(weights&&vector)semantic=tensor(bitmap);
-      }finally{URL.revokeObjectURL(url);}
-      if(!vector)throw Error();
-      const scores=weights&&semantic?await semanticScores(weights,semantic,visual.keys.length,job.signal):undefined;
-      const bytes=scores?undefined:await loadIndex();
-      if(session!==serial)return;
+        const exact=ds.media.find(m=>[m.integrity.sha256_original,m.files.thumb_sha256,m.files.full_sha256].includes(digest));
+        if(exclude&&exclude.files.thumb_sha256!==digest)throw Error('Unexpected specimen bytes');
+        if(digests.has(digest)||exact&&matched&&matched.source_record_id!==exact.source_record_id){
+          message.textContent=tr('照片重复或来自不同的馆藏观察，请重新选择。','Duplicate files or different gallery observations. Select again.');
+          preview.hidden=true;views.replaceChildren();return;
+        }
+        digests.add(digest);
+        matched??=exact;
+        const surface=digests.size===1?preview:el('canvas');
+        surface.setAttribute('aria-label',tr('标本视角','Specimen view')+' '+digests.size);
+        if(surface!==preview)views.append(surface);
+        const bitmap=new Image();
+        const url=URL.createObjectURL(new Blob([raw],{type}));
+        let vector:Uint8Array|null,semantic:Float32Array|undefined;
+        try{
+          bitmap.src=url;
+          await bitmap.decode();
+          if(session!==serial)return;
+          if(bitmap.width*bitmap.height>32000000||Math.min(bitmap.width,bitmap.height)<64)throw Error();
+          const ratio=Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
+          surface.width=Math.round(bitmap.width*ratio);surface.height=Math.round(bitmap.height*ratio);
+          const ctx=surface.getContext('2d')!;ctx.drawImage(bitmap,0,0,surface.width,surface.height);
+          // Shared low-contrast refusal also applies to the optional semantic path.
+          surface.hidden=false;vector=sample(ctx.getImageData(0,0,surface.width,surface.height));
+          if(weights&&vector)semantic=tensor(bitmap);
+        }finally{URL.revokeObjectURL(url);}
+        if(!vector)throw Error();
+        const scores=weights&&semantic?await semanticScores(weights,semantic,visual.keys.length,job.signal):undefined;
+        const bytes=scores?undefined:await loadIndex();
+        if(session!==serial)return;
+        for(let i=0;i<mean.length;i++){
+          mean[i]+=(scores?scores[i]:similarity(vector,bytes!.subarray(i*dimensions,(i+1)*dimensions)))/sources.length;
+        }
+      }
+      known=matched;
       matches=visual.keys.flatMap((id,i)=>{
         const media=getMedia(id);
         return !media||media.source_record_id===known?.source_record_id?[]:
-          [{media,similarity:scores?scores[i]:similarity(vector,bytes!.subarray(i*dimensions,(i+1)*dimensions))}];
+          [{media,similarity:mean[i]}];
       });
       message.textContent=tr('相似图仅供比较。可能受背景影响，样本也可能不在馆藏中。','Matches are for comparison only. Background can dominate and the subject may be outside the collection.');
-      if(scores)message.prepend('DINOv2 Small · ');
+      if(weights)message.prepend('DINOv2 Small · ');
+      if(sources.length>1)message.prepend(sources.length+tr(' 个视角，按标本合并 · ',' views of one specimen · '));
       if(known)message.append(' ',link(tr('馆藏原文件，同一观察已从结果隐藏','Identical file found. Same observation omitted'),
         '#/morphology?media='+encodeURIComponent(known.media_id)));
       render();
-    }catch{if(session===serial)message.textContent=weights?
+    }catch{
+      if(session!==serial)return;
+      preview.hidden=true;views.replaceChildren();
+      message.textContent=weights?
       tr('语义检索失败。请检查模型版本、网络和照片，或清空观察后用基础检索。','Semantic search failed. Check the model, network and photo, or clear observations to use basic search.'):
       tr('无法检索。请检查索引连接及图像清晰度、格式和大小（≤16 MB）。','Search unavailable. Check index access, contrast, format and size (≤16 MB).');}
   }
@@ -461,19 +519,28 @@ export function scientiaPanel(specimen?:Media){
       tr('请选择照片。检索前将校验模型摘要。','Choose a photo. The model digest will be checked before search.'):
       tr('模型大小不符，请重新选择。','Unexpected model size. Choose the indicated file.');
   };
-  file.onchange=()=>{const f=file.files?.[0];if(f){reset(true);void lookup(f);}};
+  file.onchange=()=>{
+    const group=Array.from(file.files??[]);
+    reset(true);
+    if(group.length===1)void lookup(group);
+    else if(group.length>4)message.textContent=tr('请最多选择四个不同视角。','Select up to four distinct views.');
+    else if(group.length>1){
+      message.textContent=tr('不同个体请分开检索。只有同一标本才能合并。','Search different individuals separately. Combine only views of one specimen.');
+      combine.hidden=false;
+    }
+  };
   panel.append(el('summary',tr('照片与形态联合检索','Photo and morphology search')),
     el('p',tr('照片只在本机处理。相似度不代表鉴定概率，环境资料只影响排序。','Photos stay on this device. Similarity is not identification probability. Context only affects ranking.')),
-    advanced,upload,button(tr('清空观察','Clear observations'),()=>reset()));
+    advanced,upload,combine,button(tr('清空观察','Clear observations'),()=>reset()));
   if(specimen)panel.append(button(tr('用当前馆藏图检索','Search with this specimen'),async()=>{
     reset(true);file.value='';const id=serial;
     try{
       const response=await fetch(base+specimen.files.thumb_webp);
       const blob=await response.blob();
-      if(id===serial)await lookup(blob,specimen);
+      if(id===serial)await lookup([blob],specimen);
     }catch{if(id===serial)message.textContent=tr('图像不可用','Image unavailable');}
   }));
-  more.append(el('summary',tr('记录可见结构','Record visible structures')),observations);
+  more.append(el('summary',tr('记录可见结构','Record visible structures')),find,observations);
   form.onchange=observations.onchange=render;
   const extra=el('details');extra.append(el('summary',tr('参考环境记录','Use environmental records')),hint,context);
   extra.ontoggle=async()=>{
@@ -493,6 +560,6 @@ export function scientiaPanel(specimen?:Media){
       };
     }catch{hint.textContent=tr('环境记录暂不可用','Context unavailable');}
   };
-  panel.append(preview,message,form,more,trail,extra,status,results,gallery,comparisons(key));
+  panel.append(preview,views,message,form,more,trail,extra,status,families.box,results,gallery,comparisons(key));
   render();return panel;
 }

@@ -78,3 +78,50 @@ test('anatomy traversal and attributed, zoomable Commons plates',async({page},in
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:info.outputPath('plates.png'),fullPage:true});
 });
+
+test('compare adult family evidence, recheck conflicts and clear the record',async({page},info)=>{
+  await page.goto('./#/key');
+  const panel=page.locator('details.scientia');
+  await panel.locator(':scope > summary').press('Enter');
+  await panel.getByLabel('Subject').selectOption('single');
+  await panel.getByLabel('Stage').first().selectOption('adult');
+  await panel.getByText('Compare family traits',{exact:false}).click();
+  const search=panel.getByLabel('Find a family or structure');
+  await search.fill('Alydidae');
+  await panel.getByText('Measurements or ranges').click();
+  await panel.getByRole('textbox',{name:/Antennomeres$/}).fill('4');
+  await panel.getByRole('textbox',{name:/Pronotum .*head width$/}).fill('1.8–1.9');
+  await search.focus();
+  const row=panel.locator('#family-Alydidae');
+  await expect(row.locator('summary')).toContainText('2/4');
+  await row.locator('summary').click();
+  await row.getByLabel('Ocelli present').selectOption('confirmed');
+  await expect(row.locator('summary')).toContainText('3/4');
+  await expect(panel.locator('[role=status]').last()).toContainText('Insufficient');
+  await row.scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath('family-check.png')});
+  await row.getByLabel('Ocelli present').selectOption('contradiction');
+  await expect(panel.locator('[role=status]').last()).toContainText('Conflicting');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await panel.getByRole('button',{name:/Clear observations/}).click();
+  await panel.getByLabel('Stage').first().selectOption('adult');
+  await expect(search).toHaveValue('');
+  await expect(row.locator('summary')).toContainText('0/4');
+});
+
+test('requires an explicit specimen grouping and discards mixed observation files',async({page})=>{
+  await page.goto('./#/key');
+  const panel=page.locator('details.scientia');
+  await panel.locator(':scope > summary').click();
+  const upload=panel.locator('input[accept*="image"]');
+  const confirm=panel.getByRole('button',{name:/Confirm different views/});
+  await upload.setInputFiles(['','-1'].map(x=>resolve('public/plates/nhm-3993977794'+x+'.webp')));
+  await expect(panel.locator('figure')).toHaveCount(0);
+  await confirm.click();
+  await expect(panel.locator('figure')).toHaveCount(6);
+  await expect(panel.locator('canvas')).toHaveCount(2);
+  await upload.setInputFiles(['777984524','777993806'].map(x=>resolve('public/assets/thumbs/med_'+x+'.webp')));
+  await confirm.click();
+  await expect(panel.locator('[role=status]').first()).toContainText('different gallery observations');
+  await expect(panel.locator('figure')).toHaveCount(0);
+});

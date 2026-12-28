@@ -2,6 +2,7 @@ import keys from '../../../data/morphology/scientia-keys.json' with {type:'json'
 import {buildMatrix,characters,immatureAxes} from './diagnosis.ts';
 import type {Atlas,Media,MorphologyPayload} from './types';
 import {applicable,compareStates,type Stage} from './ontology.ts';
+import {information} from './families.ts';
 
 export type Observation={feature:string;quality?:'confirmed'|'uncertain'|'hidden'|'conflicting'};
 type Citation={title:string;url:string};
@@ -69,7 +70,7 @@ export function compileKey(atlas:Atlas,morphology:MorphologyPayload){
   return {rules,labels,signatures,version:keys.diagnosisVersion};
 }
 export type Key=ReturnType<typeof compileKey>;
-export function identify(key:Key,stage:Stage,observations:Observation[],sex?:string){
+export function identify(key:Key,stage:Stage,observations:Observation[],sex?:string,macro=true){
   const facts=new Map<string,Observation>();
   const conflicts=new Set<string>();
   const skipped=new Set<string>();
@@ -138,6 +139,8 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
     ?winner.order:null;
   const families=complete.filter(s=>s.family&&s.order===decision);
   const family=families.length===1?families[0].family:null;
+  const proof=complete.filter(sig=>sig.order===decision&&(!sig.family||sig.family===family))
+    .map(sig=>({...sig,evidence:sig.features.map(f=>winner.matches.find(m=>m.feature===f)!)}));
   const followUp=valid&&decision&&!family?key.signatures.flatMap(sig=>{
     if(!sig.family||sig.order!==decision)return [];
     const missing=sig.features.filter(f=>facts.get(axis(f))?.feature!==f||!confirmed(axis(f)));
@@ -152,12 +155,14 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
       if(characters[a]?.exclusive)values.forEach((v,i)=>{
         if(v.length===1)splits+=values.slice(i+1).filter(w=>w.length===1&&v[0].feature!==w[0].feature).length;
       });
-      const gain=key.signatures.filter(sig=>supported.some(r=>r.order===sig.order)&&sig.features.some(f=>axis(f)===a)
-        &&sig.features.every(f=>axis(f)===a||facts.get(axis(f))?.feature===f)).length;
+      const gain=key.signatures.filter(sig=>supported.some(r=>r.order===sig.order&&!r.tensions.length)&&sig.features.some(f=>axis(f)===a)
+        &&sig.features.every(f=>axis(f)===a||confirmed(axis(f))&&facts.get(axis(f))?.feature===f)).length;
       const known=values.filter(v=>v.length).length;
-      return {axis:a,splits,cost:cost(a),utility:(splits+gain+known/(pool.length+1))/cost(a)};
-    }).filter(n=>n.utility>0).sort((a,b)=>b.utility-a.utility);
-  return {stage,invalid,outside,conflicts:[...conflicts],supported,decision,family,followUp,
+      const bits=characters[a]?.exclusive?information(values.map(v=>v.length===1?v[0].feature:undefined)):0;
+      return {axis:a,splits,cost:cost(a),bits,closes:gain,known};
+    }).filter(n=>(macro||n.cost===1)&&(n.known||n.closes))
+    .sort((a,b)=>b.closes/b.cost-a.closes/a.cost||b.bits/b.cost-a.bits/a.cost||b.known/b.cost-a.known/a.cost);
+  return {stage,invalid,outside,conflicts:[...conflicts],supported,decision,family,followUp,proof,
     next:valid&&hypotheses.length===1?next[0]:undefined,excluded:[] as string[],hypotheses};
 }
 
@@ -172,7 +177,11 @@ export function fuse(result:ReturnType<typeof identify>,images:{media:Media;simi
     const conflict=!!(mismatch||support?.tensions.length||result.decision&&result.decision!==row.media.order||
       result.family&&result.family!==row.media.family);
     const documented=context.has(row.media.taxon_id);
-    const score=row.similarity+(support&&!conflict?Math.min(.25,support.score*.1):0)
+    // Once a conjunction is verified, keep contradicting lineages for
+    // inspection but never let similarity outrank a compatible lineage.
+    const incompatible=result.decision&&result.decision!==row.media.order||
+      result.family&&result.family!==row.media.family;
+    const score=incompatible?row.similarity-3:row.similarity+(support&&!conflict?Math.min(.25,support.score*.1):0)
       +(documented? .015:0)-(conflict? .15:0);
     return {...row,score,conflict,documented};
   }).sort((a,b)=>b.score-a.score).filter(row=>{

@@ -131,12 +131,17 @@ def historical_cases():
     return historical
 
 
-def benchmark_cases():
+def benchmark_cases(*, prospective=True):
     cases = historical_cases() + read(config.DATA/'review/scientia-sample.json')['cases']
     for name in ('replication', 'transfer'):
         locked = config.DATA/'review'/('scientia-'+name+'.json')
         if locked.is_file():
             cases.extend(read(locked)['cases'])
+    if prospective:
+        # Preserve the field holdout independently of the staging directory.
+        path = config.ROOT / 'docs/audit/scientia/prospective/field.json'
+        if path.exists():
+            cases.extend(read(path))
     return cases
 
 

@@ -1,9 +1,11 @@
 import { defineConfig } from 'vitest/config';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
 
 // GitHub Pages project site path. Override with VITE_BASE=/ for a domain root.
 const base = process.env.VITE_BASE || '/Entomarium/';
+let output = 'dist';
 
 export default defineConfig({
   base,
@@ -11,6 +13,7 @@ export default defineConfig({
   plugins: [{
     name: 'version-offline-shell',
     apply: 'build',
+    configResolved(config) { output=resolve(config.root,config.build.outDir); },
     transformIndexHtml() {
       // Only reviewed, annotated photographs are eligible. Inline numeric IDs
       // let the browser start a single responsive image while the app downloads.
@@ -40,9 +43,9 @@ export default defineConfig({
       ];
     },
     closeBundle() {
-      const digest = createHash('sha256').update(readFileSync('dist/index.html'))
-        .update(readFileSync('dist/data/manifest.json')).digest('hex').slice(0,16);
-      writeFileSync('dist/sw.js', readFileSync('public/sw.js','utf8').replace('__BUNDLE__',digest));
+      const digest = createHash('sha256').update(readFileSync(resolve(output,'index.html')))
+        .update(readFileSync(resolve(output,'data/manifest.json'))).digest('hex').slice(0,16);
+      writeFileSync(resolve(output,'sw.js'), readFileSync('public/sw.js','utf8').replace('__BUNDLE__',digest));
     },
   }],
   publicDir: 'public',

@@ -81,4 +81,3 @@ def museum():
 if __name__ == '__main__':
     ROOT.mkdir(exist_ok=True)
     museum()
-

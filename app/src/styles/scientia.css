@@ -35,3 +35,17 @@
 .scientia table {table-layout:fixed;width:100%;border-collapse:collapse;font-size:.94rem}
 .scientia :is(td,th) {text-align:start;vertical-align:top;padding:.5rem;border-bottom:1px solid var(--line)}
 .scientia .shared-state {background:var(--paper-sunken)}
+.scientia input[type=search], .scientia .matrix-fields input {
+  display:block;
+  border:1px solid var(--line);
+  background:var(--paper-sunken);
+  border-radius:.45rem;
+  color:inherit;
+  padding:.4rem .7rem;
+  font:inherit;
+  width:100%;
+}
+.scientia details[id^=family-] {border-top:1px solid var(--line);padding:.15rem .6rem}
+.scientia details[id^=family-][open] {background:var(--paper-sunken);padding-bottom:.8rem}
+.scientia details[id^=family-] small {display:block}
+.scientia .matrix-fields label[hidden] {display:none}

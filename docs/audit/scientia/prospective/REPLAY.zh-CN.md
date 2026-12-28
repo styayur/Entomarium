@@ -1,0 +1,44 @@
+# 补充试验复算
+
+适用研究分支，未授权发行。[预注册](plan.json)在采样前提交，基线协议在上级目录。新队列不得替换原有门禁。以下命令从仓库根目录运行。
+
+## 数据隔离与评估
+
+先安装根目录 requirements.txt。建议 Python 3.12 和 Node 24.24.0。
+
+```sh
+python -m pipeline.scientia_isolation
+node scripts/scientia-information.mjs
+node scripts/scientia-prospective.mjs > local-study.json
+node scripts/scientia-benchmark.mjs --rc --vectors > local-gate-input.json
+node scripts/scientia-gates.mjs local-gate-input.json
+```
+
+前三个样本清单的 SHA-256 按 UTF-8、LF 计算。封存时只提交摘要，参考表保存在本机。先锁定按不透明编号记录的影像观察和质量，再提交推理与评估代码，随后才将参考表移入复算目录。属于单人流程隔离，采集、看图和研发由同一助手完成，未经外部盲审。照片中可能有水印和馆藏标签。未用测试标签选模型或阈值。
+
+每个模型的 .bin 是行优先、小端 float32 余弦相似度矩阵。行顺序、列数、来源模型修订和权重摘要在 runs.json。无后缀为标准中心裁剪，-pooled 合并中心与灰色方形补边整图，-multi 对同一标本不同标准视角取单位向量的均值再归一化。DINOv2 列顺序为全部 visual-index.keys。其余模型用 panel 指定的零基下标，同列子集也用于 DINOv2 横向对照。后加的 -crop 和 -cropMean 仅用于 DINOv2 的标本定位探索，方窗取自 windows.json。位置由看图记录，未自动辨认解剖部位。
+
+按等级取每个名称的最高相似度，跨越 K 的并列组不命中。单主体野外记录每种最多一次，按封存顺序分为开发、校准和测试。主比较仅用测试分区。分类判断需形态诊断。检索只评估候选排序和送审风险。风险表中的 margin 是第一名与第二个不同名称之差，阈值取校准组中位数，错误数除以进入送审列表的数量。开放集单列蛛形纲及混合质量对照。统计区间用 Wilson 双侧 95% 边际区间，小样本、多次比较和非随机抽样限制外推。byStage 和 bySex 使用来源元数据，未知保留。视觉排名不读取这些字段。
+
+## 来源复核
+
+```sh
+python -m pipeline.scientia_literature --online
+python -m pipeline.scientia_literature --treatment
+```
+
+逐页提取 NC State 的 Spot ID Key Characters 段，去掉标签、脚本和样式，解码 HTML 实体并折叠空白，再与 family-evidence.json 的段落摘要比对。字段是本项目按来源核对后编写的中英文结构摘要。原段落和插图不随库发布。原站内容漂移需重新核查。Plazi XML 只输出段落定位、文献标识、材料及图版引用和词法提示。任何未核实的提取结果均不进入推理。已对齐的 localTaxon 引用项目分类表的来源号，未对齐项留空。
+
+## 有授权的本机重新编码
+
+网络采样会随上游变化。固定复算以封存清单为准。原始野外照片均不在归档中，也不上传到任何推理服务。只有原图与清单摘要一致时才能从像素开始。保持原有 data/cache/scope 结构。W 编号缩略图及 negative/N 编号缩略图用 pipeline.validation.quality 的项目缩略图设置编码。馆藏图片用原始 SHA-256 加 .webp 命名，最长边 960、质量 84。编码器按清单验证每个输入和权重，缺失或变更即停止。生成对照矩阵前应保留封存文件，使用独立工作副本。
+
+```sh
+python scripts/scientia-panel.py dino data/cache/scientia-dino.onnx
+python scripts/scientia-panel.py bioclip data/cache/scope/bioclip
+python scripts/scientia-panel.py bioclip-2 data/cache/scope/bio2.part
+python scripts/scientia-panel.py bioclip-2.5-vith14 data/cache/scope/bioclip-2.5-vith14
+python scripts/scientia-similarities.py dino bioclip bioclip-2 bioclip-2.5-vith14
+```
+
+DINOv2 环境使用 ONNX Runtime 1.24.4。BioCLIP 环境使用 open_clip_torch 4.3.0、torch 2.16.0 和 torchvision 0.29.2。均用 Pillow 13.0.0、NumPy 2.5.5 和四线程 CPU。第一代使用官方 open_clip_pytorch_model.bin，后两代使用 open_clip_model.safetensors。bio2.part 是本机续传文件名，必须通过完整 SHA-256 校验。仅使用图像塔。应用不捆绑这些权重。不同 CPU、库版本和浮点路径可能影响摘要和并列结果。

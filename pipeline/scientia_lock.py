@@ -19,7 +19,7 @@ def lock(rows, name):
 
 def field():
     ids = [int(line.split()[1]) for line in (ROOT/'queue.log').read_text().splitlines() if ' review ' in line]
-    additional = h.benchmark_cases()[len(h.historical_cases()):]
+    additional = h.benchmark_cases(prospective=False)[len(h.historical_cases()):]
     rows = scientia_sample.select(ids,ROOT/'blind',additional=additional,prefix='W')['cases']
     rows.sort(key=lambda r:sha256(('scope/'+r['sha256']).encode()).digest())
     for i,r in enumerate(rows):
