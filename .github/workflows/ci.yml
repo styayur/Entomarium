@@ -211,8 +211,14 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-bundle
-          path: ${{ runner.temp }}/release
-      - working-directory: ${{ runner.temp }}/release
+          path: candidate
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: candidate
+          directory: candidate
+          checksums: SHA256SUMS.txt
+          workflow: ci.yml
+      - working-directory: candidate
         run: sha256sum -c SHA256SUMS.txt
       - name: Tag the deployed revision and publish attachments
         env:
@@ -229,4 +235,8 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$object"
           fi
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$GITHUB_SHA" ]]
-          gh release create "$tag" "$RUNNER_TEMP"/release/* --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release create "$tag" candidate/* --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          for path in candidate/*; do
+            curl -q -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 480 --output "$RUNNER_TEMP/observed" "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/${path##*/}"
+            cmp "$path" "$RUNNER_TEMP/observed"
+          done
