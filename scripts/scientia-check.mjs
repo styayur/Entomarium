@@ -20,6 +20,13 @@ assert.equal(sha(context),'1280fc3e13b5fec1064de3f679b1418d1c505b0f833d001d2f12f
 assert.equal(sha(suite),'40a8b63e234c7d5f3569845ba0640853c5c03dd1aabd1e56ee63d110c0102e3a');
 assert.equal(sha(blind),'49eecf36ea316720be201818174c6f7db57795ec1968b51ca01dabc0aad587c3');
 const {cases}=JSON.parse(suite), annotations=JSON.parse(blind);
+const replica=raw('data/review/scientia-replication.json');
+const replicaBlind=raw('data/review/scientia-replication-blind.json');
+assert.equal(sha(replica),'9346259b60ca05788868bb60cb8adb792f5c508532fc908d1f461d2c3d02c136');
+assert.equal(sha(replicaBlind),'9969b43073394d703a9cd4cdf6801b92ed9e3d478964e49ef1715ef219536a0a');
+const extra=JSON.parse(replica).cases;
+assert.deepEqual(extra.map(r=>r.case),JSON.parse(replicaBlind).map(r=>r.case));
+const reserved=[...cases,...extra];
 const queryRoot='data/review/scientia-queries/';
 const credits=read(queryRoot+'ATTRIBUTIONS.json');
 const privateIds=new Set(['S005','S045','S057']);
@@ -54,7 +61,7 @@ function add(p,o,b,h){
   }
   assert(/^[0-9a-f]{16}$/.test(h));hashes.push(BigInt('0x'+h));
 }
-for(const r of cases){
+for(const r of reserved){
   assert([r.license,r.recordLicense].every(x=>['cc0','cc-by'].includes(x)));
   assert(r.credit&&r.source==='https://www.inaturalist.org/observations/'+r.observation);
   assert(r.expected.species.startsWith(r.expected.genus+' '));
@@ -68,7 +75,7 @@ function check(p,o,b,h){
     assert(bits,'near duplicate '+p);
   }
 }
-for(const r of cases){
+for(const r of reserved){
   const x=hashes.shift();
   hashes.push(x);
   assert(!hashes.slice(0,-1).some(y=>{
@@ -109,7 +116,7 @@ for(const p of plates){
 for(const dir of ['app/src','app/tests','app/public/data','data/morphology','data/quizzes']){
   for(const name of readdirSync(file(dir),{recursive:true}).filter(n=>/\.(?:json|tsx?|m?js)$/.test(n))){
     const text=raw(dir+'/'+name);
-    assert(!/scientia-(?:sample|blind)\.json/.test(text),'evaluation import '+name);
+    assert(!/scientia-(?:sample|blind|replication(?:-blind)?)\.json/.test(text),'evaluation import '+name);
     for(const [token] of text.matchAll(/\b[a-f0-9]{64}\b|(?<!\d)\d+(?!\d)/g))
       assert(!refs.has(token),'possible evaluation reference '+name+' '+token);
   }
@@ -125,7 +132,7 @@ for(const rule of key.rules){
 for(const node of graph.nodes.values()){
   if(node['@type']==='Image')assert.equal(ids.get(node.media).files.full_sha256,node.sha256);
 }
-console.log(JSON.stringify({cases:cases.length,orders:new Set(cases.map(r=>r.expected.order)).size,
+console.log(JSON.stringify({cases:cases.length,replication:extra.length,orders:new Set(cases.map(r=>r.expected.order)).size,
   quality:Object.fromEntries(Object.entries(Object.groupBy(annotations,r=>r.quality)).map(([k,v])=>[k,v.length])),
   comparisons:key.rules.length,signatures:key.signatures.length,graph:graph.nodes.size,
   plates:plates.length,crossPostFlags:plates.filter(p=>p.crossPostFlag).length,

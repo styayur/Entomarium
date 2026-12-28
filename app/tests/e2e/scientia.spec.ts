@@ -36,10 +36,11 @@ test('local photo, scoped identification and reversible refusal',async({page},in
   await panel.getByLabel('Stage',{exact:false}).first().selectOption('adult');
   await panel.getByText('Record visible structures',{exact:false}).click();
   await panel.getByLabel('Forewing structure').selectOption('wing:covers');
-  await panel.getByLabel('Mouthparts').selectOption('mouth:chew');
+  const mouth=panel.getByLabel('Mouthparts').filter({has:page.locator('option[value="mouth:chew"]')});
+  await mouth.selectOption('mouth:chew');
   await expect(panel.locator('[role=status]').last()).toContainText('Conflict');
   await panel.getByLabel('Forewing structure').selectOption('');
-  await panel.getByLabel('Mouthparts').selectOption('');
+  await mouth.selectOption('');
   await panel.getByLabel('Wing surface').selectOption('surface:scales');
   await panel.getByLabel('Developed flight wings').selectOption('pairs:two');
   await expect(panel.locator('[role=status]').last()).toContainText('Lepidoptera');

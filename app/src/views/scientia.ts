@@ -2,7 +2,7 @@ import visual from '../../../data/morphology/visual-index.json';
 import plates from '../../../data/morphology/plates.json';
 import museum from '../../../data/morphology/museum.json';
 import accounts from '../../../data/morphology/ecology-context.json';
-import {compileKey,identify,fuse,stageRelation,type Observation} from '../core/scientia';
+import {compileKey,identify,fuse,stageRelation,observationAxis,type Observation} from '../core/scientia';
 import {photoType} from '../core/photo';
 import {sample,dimensions,similarity} from '../core/vision';
 import {characters} from '../core/diagnosis';
@@ -219,7 +219,7 @@ export function scientiaPanel(specimen?:Media){
   const hint=el('p');
   const label=(feature:string)=>{const [zh,en]=key.labels.get(feature)!;return tr(zh,en);};
   for(const [feature] of key.labels){
-    const axis=feature.split(':')[0];
+    const axis=observationAxis(feature);
     if(!menus.has(axis)){
       const field=menu(characters[axis]?tr(...characters[axis].name):label(feature),
         [['',tr('未记录','Unrecorded')],['?',tr('遮挡或不确定','Hidden or uncertain')]],observations);
@@ -280,12 +280,25 @@ export function scientiaPanel(specimen?:Media){
         (r.next.cost>1?tr('（需微距或放大）',' (macro or magnification)'):''),
         ()=>{more.open=true;field.focus();}));
     }
+    if(clear&&!mismatch&&r.followUp.length){
+      results.append(el('p',tr('科级对照仍缺以下证据。只记录看清的结构，无法观察时选“不确定”。',
+        'These scoped family comparisons still need evidence. Record only visible structures. Mark obscured details as uncertain.')));
+      for(const comparison of r.followUp){
+        const row=el('div',comparison.family+' · ');
+        for(const item of comparison.missing)row.append(button(label(item.feature)+
+          (item.cost>1?tr('（需放大）',' (magnify)'):''),()=>{more.open=true;menus.get(item.axis)!.focus();}));
+        results.append(row);
+      }
+    }
+    if(r.supported.length)results.append(el('p',tr('以下仅列局部吻合的特征。展开查看冲突与适用条件。',
+      'Partial matches only. Expand to inspect disagreements and scope.')));
     for(const row of r.supported){
       const line=el('details');
       line.append(el('summary',row.order+' · '+stageName(row.stage)+' · '+row.matches.map(c=>label(c.feature)).join(' / ')));
       for(const c of [...row.matches,...row.tensions]){
         const entry=el('p',(row.tensions.includes(c)?tr('与典型形态冲突，请复核','Recheck disagreement with typical form'):
           c.variable?tr('可变','Variable'):tr('吻合','Matches'))+' · '+label(c.feature)+' ');
+        if(c.sex)entry.append(el('small',tr('仅限雄虫','Male only')));
         const term=ds.atlas.traits.find(t=>t.id===c.feature);
         if(term)entry.append(el('small',t(term.scope)+' · '+t(term.limit)));
         else if(c.scope)entry.append(el('small',c.scope));
@@ -304,7 +317,7 @@ export function scientiaPanel(specimen?:Media){
     }
     if(active.length)results.append(button(tr('保存观察笔记（不含照片）','Save field notes without photo'),()=>{
       const note={version:key.version,stage:s,sex:sex.value||null,subject:subject.value,
-        evidence:active,conclusion:status.textContent,next:r.next?.axis??null,
+        evidence:active,conclusion:status.textContent,next:r.next?.axis??null,furtherChecks:r.followUp,
         candidates:r.supported.map(row=>({order:row.order,stage:row.stage,
           support:row.matches,conflicts:row.tensions}))};
       const url=URL.createObjectURL(new Blob([JSON.stringify(note,null,2)],{type:'application/json'}));
@@ -331,7 +344,7 @@ export function scientiaPanel(specimen?:Media){
       gallery.append(fig);if(groups.size===6)break;
     }
     if(chosen.length&&navigator.onLine){
-      const note=el('p');note.setAttribute('role','status');
+      const note=el('p');note.setAttribute('aria-live','polite');
       const save=button(tr('缓存这组对照原图供离线检索','Cache this group in full for offline search'),async()=>{
         save.disabled=true;
         note.textContent=tr('正在下载并校验馆藏图…','Downloading and checking gallery images…');

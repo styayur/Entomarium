@@ -8,6 +8,16 @@ import {describe,dimensions,similarity} from '../../src/core/vision';
 const read=(path:string)=>JSON.parse(readFileSync(path,'utf8'));
 const key=compileKey(read('public/data/atlas.json'),read('public/data/morphology.json'));
 const adult=(...features:string[])=>identify(key,'adult',features.map(feature=>({feature})));
+it('keeps head shape, eye size and different aspects of venation independent',()=>{
+  expect(adult('eyes:large','eyes:triangle','veins:net','veins:costal').conflicts).toEqual([]);
+  expect(adult('pairs:one','pairs:two').conflicts).toEqual(['pairs']);
+  const shared=adult('antenna:long','veins:costal').supported.find(s=>s.order==='Zygentoma');
+  expect(shared?.tensions.map(r=>r.feature)).toContain('taper');
+  const inspect=adult('pairs:one','wing:membrane').followUp;
+  expect(inspect.some(f=>f.missing.some(m=>m.feature==='spurious_vein'&&m.cost>1))).toBe(true);
+  expect(identify(key,'adult',[{feature:'pairs:one'},{feature:'wing:membrane'},
+    {feature:'spurious_vein',quality:'hidden'}]).followUp.some(f=>f.family==='Syrphidae')).toBe(false);
+});
 it('resolves declared stages without inferring adulthood from missing annotations',()=>{
   expect(stageRelation('adult','teneral')).toBe('match');
   expect(stageRelation('adult','subimago')).toBe('conflict');

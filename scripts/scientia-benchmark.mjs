@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {strict as assert} from 'node:assert';
 import {createHash} from 'node:crypto';
-import {compileKey,identify,fuse} from '../app/src/core/scientia.ts';
+import {compileKey,identify,fuse,observationAxis,wingAxes} from '../app/src/core/scientia.ts';
 import {describe,dimensions,side,similarity} from '../app/src/core/vision.ts';
 
 const read=f=>JSON.parse(readFileSync(f));
@@ -31,8 +31,9 @@ const refs=graph.filter(n=>n['@type']==='ReferenceForm');
 function trace(r,obs){
   const list=[];
   for(const row of r.supported)for(const cell of [...row.matches,...row.tensions]){
-    const axis=cell.feature.split(':')[0];
-    const from=obs.find(o=>o.feature.split(':')[0]===axis);
+    const axis=observationAxis(cell.feature);
+    const from=obs.find(o=>observationAxis(o.feature)===axis)??(axis==='taper'
+      ?obs.find(o=>wingAxes.has(observationAxis(o.feature))):undefined);
     const ref=refs.find(n=>n.order===row.order&&n['has-state'].includes('ent:state/'+cell.feature)&&
       n['applicable-to'].includes('ent:state/stage:'+row.stage));
     const urls=ref?.['supported-by'].flatMap(id=>{
@@ -41,7 +42,7 @@ function trace(r,obs){
     const match=row.matches.includes(cell);
     const verified=!!from&&match===(cell.feature===from.feature)&&!!urls?.length&&
       cell.sources.length>0&&cell.sources.every(s=>urls.includes(s.url))&&(!cell.sex||cell.sex===ref.sex);
-    list.push({order:row.order,state:cell.feature,input:from?.feature,match,verified});
+    list.push({order:row.order,stage:row.stage,state:cell.feature,input:from?.feature,match,verified});
   }
   return list;
 }
@@ -51,11 +52,11 @@ function activeTest(stage,obs,sex){
   for(let i=1;i<obs.length;i++){
     const prefix=obs.slice(0,i),r=identify(key,stage,prefix,sex);
     if(!r.next)continue;
-    const answer=obs.slice(i).find(o=>o.feature.split(':')[0]===r.next.axis);
+    const answer=obs.slice(i).find(o=>observationAxis(o.feature)===r.next.axis);
     const after=answer?identify(key,stage,[...prefix,answer],sex):null;
     const alternatives=new Set(r.supported.map(s=>s.order));
     const separated=after?.supported.some(s=>alternatives.has(s.order)&&s.tensions.some(c=>
-      c.feature.split(':')[0]===r.next.axis))&&after.supported.some(s=>alternatives.has(s.order)&&
+      observationAxis(c.feature)===r.next.axis))&&after.supported.some(s=>alternatives.has(s.order)&&
         s.matches.some(c=>c.feature===answer.feature));
     steps.push({axis:r.next.axis,answer:answer?.feature??null,split:!!separated,
       newDecision:!!after?.decision&&!r.decision});

@@ -23,7 +23,14 @@ test('no console errors, failed requests, or 4xx/5xx same-origin responses acros
     // an active image fetch could hide a real transfer error on a slow link.
     await page.locator('main img').evaluateAll(images => Promise.all(images
       .filter(img=>img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom>0)
-      .map(img=>(img as HTMLImageElement).decode())));
+      .map(async img=>{
+        const photo=img as HTMLImageElement;
+        // A closed details panel can retain a layout rectangle. Force the
+        // selected images to load even if native lazy loading defers them.
+        photo.loading='eager';
+        try{await photo.decode();}
+        catch{throw Error('Image decode failed '+location.hash+' '+photo.src);}
+      })));
   }
 
   expect(pageErrors, 'pageerror:\n' + pageErrors.join('\n')).toEqual([]);

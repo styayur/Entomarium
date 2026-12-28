@@ -7,11 +7,18 @@ export type Observation={feature:string;quality?:'confirmed'|'uncertain'|'hidden
 type Citation={title:string;url:string};
 type Rule={order:string;stage:Stage;feature:string;sources:Citation[];variable:boolean;sex?:string;scope?:string;
   conditions?:{en:string;'zh-CN':string}};
-const axis=(feature:string)=>feature.split(':')[0];
+// Preserve the published state IDs. The legacy eye menu also contains a
+// head-shape observation. Costal crossveins can coexist with a network.
+export function observationAxis(feature:string){
+  if(feature==='eyes:triangle')return 'headShape';
+  if(feature==='veins:costal')return 'costalCrossveins';
+  return feature.split(':')[0];
+}
+const axis=observationAxis;
 const structural=(f:string)=>!['habit','immatureHabit'].includes(axis(f));
 const immature:Stage[]=['larva','nymph','egg','pupa','subimago'];
 const stages:Stage[]=['adult',...immature,'immature','unknown'];
-const wingAxes=new Set(['wing','pairs','surface','veins','coupling','stigma','covers','triangularWing',
+export const wingAxes:ReadonlySet<string>=new Set(['wing','pairs','surface','veins','costalCrossveins','coupling','stigma','covers','triangularWing',
   'foldedFan','fringe','narrowWings','roof','fewVeins','fan','spurious_vein','nodus','haltere','broad_base']);
 export function stageRelation(stage:Stage,record?:string|null){
   const observed=record==='teneral'?'adult':record as Stage;
@@ -108,6 +115,8 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
           if(compareStates(state(obs.feature),state(states[0].feature))==='conflicting')tensions.push(states[0]);
         }
       }
+      const wingless=cells.find(c=>c.feature==='taper');
+      if(wingless&&[...wingAxes].some(confirmed))tensions.push(wingless);
       // Disagreements with a typical form require reinspection. A single wing
       // observation cannot eliminate a taxon, even for an exclusive character.
       return {order,stage:s,cells,matches,tensions,score:score/(1+tensions.length)};
@@ -128,6 +137,12 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
     ?winner.order:null;
   const families=complete.filter(s=>s.family&&s.order===decision);
   const family=families.length===1?families[0].family:null;
+  const followUp=valid&&decision&&!family?key.signatures.flatMap(sig=>{
+    if(!sig.family||sig.order!==decision)return [];
+    const missing=sig.features.filter(f=>facts.get(axis(f))?.feature!==f||!confirmed(axis(f)));
+    if(!missing.length||missing.some(f=>skipped.has(axis(f))))return [];
+    return [{family:sig.family,missing:missing.map(feature=>({feature,axis:axis(feature),cost:cost(feature)}))}];
+  }):[];
   const pool=supported.length?supported:results;
   const next=[...new Set(pool.flatMap(r=>r.cells.map(c=>axis(c.feature))))]
     .filter(a=>!skipped.has(a)&&structural(a)).map(a=>{
@@ -141,7 +156,7 @@ export function identify(key:Key,stage:Stage,observations:Observation[],sex?:str
       const known=values.filter(v=>v.length).length;
       return {axis:a,splits,cost:cost(a),utility:(splits+gain+known/(pool.length+1))/cost(a)};
     }).filter(n=>n.utility>0).sort((a,b)=>b.utility-a.utility);
-  return {stage,invalid,outside,conflicts:[...conflicts],supported,decision,family,
+  return {stage,invalid,outside,conflicts:[...conflicts],supported,decision,family,followUp,
     next:valid&&hypotheses.length===1?next[0]:undefined,excluded:[] as string[],hypotheses};
 }
 
