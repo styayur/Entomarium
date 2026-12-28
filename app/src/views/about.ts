@@ -42,9 +42,21 @@ export function renderAbout(root: HTMLElement) {
     <p class="faint small">照片许可逐张核验（非仅凭站点声明）。区分实体标本与野外观察。</p>`;
   grid.appendChild(src);
 
-  const gates = card('验收门禁 Gates');
+  const gates = card('数据验收 Dataset checks');
   const g = Object.entries(man.gate_status);
   gates.innerHTML += `<div class="gate-grid">${g.map(([k, v]) => `<span class="gate gate--${v}">${v === 'pass' ? '✓' : '✕'} ${k}</span>`).join('')}</div>`;
+  if (man.version === '0.20.0') {
+    const limits = document.createElement('p');
+    limits.className = 'small';
+    limits.textContent = m === 'en'
+      ? 'Three identification criteria were waived for this release. The key correctly answered 1 of 160 historical cases at order level. It offered no family identification in 49 independent cases, so family precision is unknown. '
+      : '本版豁免三项鉴定门禁。历史 160 例中仅 1 例正确实答到目。独立 49 例均未实答到科，科级条件正确率无法计算。';
+    const evidence = document.createElement('a');
+    evidence.href = 'https://github.com/styayur/Entomarium/blob/v0.20.0/docs/audit/scientia/prospective/gates.json';
+    evidence.textContent = m === 'en' ? 'View all 28 criteria' : '查看全部 28 项结果';
+    limits.append(evidence);
+    gates.append(limits);
+  }
   grid.appendChild(gates);
 
   const sci = card('科学说明 Science');

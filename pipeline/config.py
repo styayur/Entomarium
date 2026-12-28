@@ -22,7 +22,7 @@ for _d in (CACHE, DERIVED, RAW, RELEASE_TAXA, RELEASE_MEDIA, RELEASE_QUIZ, MANIF
            APP_ASSETS / "thumbs", APP_ASSETS / "full"):
     _d.mkdir(parents=True, exist_ok=True)
 
-VERSION = "0.20.0-dev.1"
+VERSION = "0.20.0"
 USER_AGENT = f"Entomarium/{VERSION} (data pipeline; https://github.com/styayur/Entomarium)"
 INAT_BASE = "https://api.inaturalist.org/v1"
 INAT_PHOTO_BASE = "https://inaturalist-open-data.s3.amazonaws.com/photos"
