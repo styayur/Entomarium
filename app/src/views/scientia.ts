@@ -159,6 +159,39 @@ async function loadIndex(){
   index=new Uint8Array(bytes);return index;
 }
 
+async function saveForComparison(media:Media[],version:string){
+  if(!navigator.serviceWorker?.controller||!window.caches)throw Error('No active offline shell');
+  const names=(await caches.keys()).filter(n=>n.startsWith('entomarium-v'+version+'-'));
+  if(names.length!==1)throw Error('Shell changing');
+  const cache=await caches.open(names[0]);
+  const files=media.flatMap(({files:f})=>[
+    [f.full_webp,f.full_sha256],[f.thumb_webp,f.thumb_sha256]
+  ]);
+  files.push(['visual.bin',visual.sha256]);
+  for(const [path,expected] of files){
+    const url=base+path;
+    let stored=await cache.match(url,{ignoreVary:true});
+    if(!stored){
+      const response=await fetch(url);
+      if(!response.ok)throw Error('Unavailable image');
+      await response.arrayBuffer();
+      // The worker commits runtime images in sequence and limits the cache.
+      for(let i=0;i<40&&!stored;i++){
+        await new Promise(resolve=>setTimeout(resolve,50));
+        stored=await cache.match(url,{ignoreVary:true});
+      }
+    }
+    if(!stored)throw Error('Offline save incomplete');
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await stored.arrayBuffer()));
+    if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==expected){
+      await cache.delete(url,{ignoreVary:true});
+      throw Error('Invalid cached bytes');
+    }
+  }
+  const saved=new Set((await cache.keys()).map(r=>new URL(r.url).pathname));
+  if(files.some(([path])=>!saved.has(base+path)))throw Error('Cache changed');
+}
+
 export function scientiaPanel(specimen?:Media){
   const ds=getDataset(),key=compileKey(ds.atlas,ds.morphology);
   const panel=el('details','','scientia');
@@ -279,12 +312,14 @@ export function scientiaPanel(specimen?:Media){
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     }));
     const groups=new Set<string>();
+    const chosen:Media[]=[];
     for(const item of fuse(mismatch?identify(key,'unknown',[]):r,matches,documented)){
       const m=item.media;
       const group=rank.value==='order'?m.order:rank.value==='family'?m.family:
         rank.value==='genus'?m.species.split(' ')[0]:m.species;
       if(!group||groups.has(group))continue;
       groups.add(group);
+      chosen.push(m);
       const fig=el('figure'),image=el('img');image.src=base+m.files.thumb_webp;image.alt=m.species;
       const dest=link('','#/morphology?media='+encodeURIComponent(m.media_id));dest.append(image);
       fig.append(dest,el('figcaption',group+' · '+m.species),el('small',m.order+' / '+m.family),
@@ -295,6 +330,23 @@ export function scientiaPanel(specimen?:Media){
         link(tr('研习','Study'),'#/study?media='+encodeURIComponent(m.media_id)));
       gallery.append(fig);if(groups.size===6)break;
     }
+    if(chosen.length&&navigator.onLine){
+      const note=el('p');note.setAttribute('role','status');
+      const save=button(tr('缓存这组对照原图供离线检索','Cache this group in full for offline search'),async()=>{
+        save.disabled=true;
+        note.textContent=tr('正在下载并校验馆藏图…','Downloading and checking gallery images…');
+        try{
+          await saveForComparison(chosen,ds.manifest.version);
+          note.textContent=tr('已校验缓存。离线仅检索缓存的馆藏。继续浏览或空间不足时可能被替换。',
+            'Cache verified. Offline results use cached records only. More browsing or storage pressure may evict them.');
+        }catch{
+          note.textContent=tr('缓存未完成。请联网检查存储空间后重试。','Cache incomplete. Check connectivity and storage, then retry.');
+          save.disabled=false;
+        }
+      });
+      save.classList.add('save-comparison');
+      results.append(save,note);
+    }else if(!navigator.onLine&&matches.length)results.append(el('p',tr('离线只检索已缓存的馆藏。','Offline search covers cached records only.')));
   }
   function reset(keepFile=false){
     serial++;known=undefined;matches=[];preview.width=0;preview.hidden=true;message.textContent='';

@@ -12,10 +12,10 @@ from .validation import quality
 FROZEN = config.DATA / 'review/scientia-sample.json'
 
 
-def select(batch, folder):
+def select(batch, folder, *, additional=(), prefix='S'):
     archive = harvest.read(config.ROOT / 'app/public/data/media.json')
-    previous = harvest.historical_cases()
-    plates = harvest.read(config.DATA / 'morphology/plates.json')
+    previous = harvest.historical_cases() + list(additional)
+    plates = harvest.read(config.DATA / 'morphology/plates.json') + harvest.read(config.DATA / 'morphology/museum.json')
     hashes = [r['phash'] for r in archive + previous + plates]
     quarantine = harvest.read(intake.ROOT / 'quarantine.json')
     blocked = previous + quarantine['excluded'] + quarantine['withdrawn']
@@ -62,7 +62,7 @@ def select(batch, folder):
     cases = list(selected.values())[:64]
     folder.mkdir(exist_ok=True, parents=True)
     for i, row in enumerate(cases, 1):
-        row['case'] = f'S{i:03}'
+        row['case'] = f'{prefix}{i:03}'
         for role in ['full','thumb']:
             path = harvest.REVIEW / 'assets' / ('thumbs' if role=='thumb' else 'full') / f"med_{row['photo']}.webp"
             raw = path.read_bytes()
