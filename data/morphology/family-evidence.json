@@ -1,0 +1,1696 @@
+{
+  "version": "1.0",
+  "license": "CC BY 4.0 original structured encoding. Source text and images excluded.",
+  "scope": "NC State ENT 425 adult spot-ID forms only, no geographic extrapolation. Positive comparisons, never universal conditions or sufficient identifications.",
+  "grade": "educational-key",
+  "section": "Spot ID Key Characters",
+  "terms": {
+    "shortOfBody": [
+      "触角短于体长",
+      "Antenna shorter than body"
+    ],
+    "longAsBody": [
+      "触角至少与体等长",
+      "Antenna at least body length"
+    ],
+    "manyMembrane": [
+      "前翅膜区多条纵脉",
+      "Numerous veins in forewing membrane"
+    ],
+    "ocelli": [
+      "有单眼",
+      "Ocelli present"
+    ],
+    "fullArista": [
+      "触角芒全长羽状",
+      "Arista feathered throughout"
+    ],
+    "straightM1": [
+      "M1 不向前弯",
+      "M1 not bent forward"
+    ],
+    "analMargin": [
+      "臀脉达翅缘",
+      "Anal vein reaches margin"
+    ],
+    "broadBasitarsus": [
+      "后基跗节宽扁",
+      "Broad flat hind basitarsus"
+    ],
+    "branchedHairs": [
+      "体毛分枝",
+      "Branched body hairs"
+    ],
+    "slender": [
+      "身体狭长",
+      "Slender body"
+    ],
+    "longLegs": [
+      "足细长",
+      "Elongate legs"
+    ],
+    "tipKnob": [
+      "触角末端小球",
+      "Small knob at antennal tip"
+    ],
+    "denseHair": [
+      "体毛密",
+      "Hairy body"
+    ],
+    "longProboscis": [
+      "喙长",
+      "Long proboscis"
+    ],
+    "broadAbdomen": [
+      "腹部宽大",
+      "Large abdomen"
+    ],
+    "metallic": [
+      "体表金属光泽",
+      "Metallic sheen"
+    ],
+    "plumoseArista": [
+      "触角芒具羽枝",
+      "Feathered arista"
+    ],
+    "largeCalypter": [
+      "翅瓣大",
+      "Large calypter"
+    ],
+    "manyAntenodal": [
+      "两翅各至少十条结前横脉",
+      "At least ten antenodals on each wing"
+    ],
+    "tinted": [
+      "翅面显色",
+      "Pigmented wings"
+    ],
+    "offsetTrochanter": [
+      "后转节大且偏置",
+      "Large offset hind trochanter"
+    ],
+    "filiform": [
+      "丝状触角",
+      "Threadlike antennae"
+    ],
+    "reducedVeins": [
+      "翅脉简化",
+      "Reduced venation"
+    ],
+    "club": [
+      "棒状触角",
+      "Clubbed antennae"
+    ],
+    "trapezoid": [
+      "前胸背板梯形",
+      "Trapezoid pronotum"
+    ],
+    "broadWaist": [
+      "胸腹间宽接",
+      "Broad thorax–abdomen junction"
+    ],
+    "wrapEye": [
+      "复眼部分包围触角基部",
+      "Eye curves around antennal base"
+    ],
+    "falseThree": [
+      "跗节看似三节实为四节",
+      "Four tarsomeres appearing as three"
+    ],
+    "convexOval": [
+      "身体卵形隆起",
+      "Convex oval outline"
+    ],
+    "thoracicGlands": [
+      "中后基节间侧方臭腺明显",
+      "Distinct lateral scent glands between mid and hind coxae"
+    ],
+    "smallHead": [
+      "头明显窄于胸",
+      "Head much narrower than thorax"
+    ],
+    "scoopFoot": [
+      "前跗单节勺形",
+      "One scoop-like fore tarsomere"
+    ],
+    "swimmingFringe": [
+      "后跗具长毛缘",
+      "Hind tarsus fringed with long hairs"
+    ],
+    "noHindClaw": [
+      "后足无爪",
+      "Hind claws confirmed absent"
+    ],
+    "piercing": [
+      "刺吸式喙",
+      "Piercing proboscis"
+    ],
+    "veinScales": [
+      "翅脉有鳞片",
+      "Scales along veins"
+    ],
+    "hump": [
+      "胸背隆起",
+      "Arched thorax"
+    ],
+    "apicalChew": [
+      "喙端有咀嚼口器",
+      "Mandibles at rostrum tip"
+    ],
+    "midRostrum": [
+      "肘状触角着生于喙中部附近",
+      "Elbowed antenna near mid-rostrum"
+    ],
+    "twoDorsal": [
+      "背视腹部仅见两节",
+      "Two dorsal abdominal segments visible"
+    ],
+    "oval": [
+      "体形卵圆或长卵圆",
+      "Oval to elongate oval"
+    ],
+    "fineCover": [
+      "细毛或鳞片覆体",
+      "Fine hairs or scales on body"
+    ],
+    "fiveVeins": [
+      "五条纵脉达缘",
+      "Five longitudinal veins reach margin"
+    ],
+    "brokenSc": [
+      "亚前缘脉不完整",
+      "Incomplete Sc"
+    ],
+    "middleForward": [
+      "中足基部更近前足",
+      "Midleg insertion nearer foreleg"
+    ],
+    "flatMesosternum": [
+      "中胸腹板宽平",
+      "Broad flat mesosternum"
+    ],
+    "rearCorners": [
+      "前胸后角后突",
+      "Pronotal corners directed back"
+    ],
+    "clickSpine": [
+      "前胸腹板具弹跳突",
+      "Prosternal clicking process"
+    ],
+    "parallel": [
+      "身体两侧平行",
+      "Parallel sides"
+    ],
+    "roundHead": [
+      "头近球形",
+      "Globular head"
+    ],
+    "terminalStyle": [
+      "触角末端长芒状突",
+      "Long terminal style"
+    ],
+    "bentSc": [
+      "后翅亚前缘脉近基部急弯",
+      "Hindwing Sc bends sharply near base"
+    ],
+    "trifid": [
+      "前翅肘脉似三分枝",
+      "Apparently three-branched forewing Cu"
+    ],
+    "subapicalClaws": [
+      "跗爪着生于端前",
+      "Claws inserted before tip"
+    ],
+    "similarTriangle": [
+      "前后翅三角室相似",
+      "Similar wing triangles"
+    ],
+    "noLoop": [
+      "后翅无臀环",
+      "Hindwing anal loop absent"
+    ],
+    "dividedEye": [
+      "复眼分为上下两部",
+      "Eyes divided dorsoventrally"
+    ],
+    "submarginal3": [
+      "前翅亚缘室三个",
+      "Three submarginal cells"
+    ],
+    "archedBasal": [
+      "前翅基脉强弯",
+      "Strongly curved basal vein"
+    ],
+    "tipHook": [
+      "触角末端反钩",
+      "Hooked antennal tip"
+    ],
+    "distantBases": [
+      "两触角基部宽离",
+      "Widely spaced antennal bases"
+    ],
+    "twoTrochanter": [
+      "转节分两节",
+      "Two-part trochanter"
+    ],
+    "lightOrgan": [
+      "腹末腹面发光器",
+      "Ventral terminal light organ"
+    ],
+    "hiddenHead": [
+      "前胸背板遮头",
+      "Head concealed by pronotum"
+    ],
+    "broadHumerus": [
+      "后翅肩区扩大",
+      "Expanded hindwing shoulder"
+    ],
+    "noFrenulum": [
+      "无翅缰",
+      "Frenulum confirmed absent"
+    ],
+    "bipectinate": [
+      "双栉状触角",
+      "Bipectinate antennae"
+    ],
+    "asymmetricClub": [
+      "触角末段单侧扩大",
+      "Asymmetric antennal club"
+    ],
+    "veins45": [
+      "前翅膜区四或五条强脉",
+      "Four or five strong membrane veins"
+    ],
+    "submarginal2": [
+      "前翅亚缘室两个",
+      "Two submarginal cells"
+    ],
+    "heartAbdomen": [
+      "腹呈心形",
+      "Heart-shaped abdomen"
+    ],
+    "narrowPronotum": [
+      "前胸背板窄",
+      "Narrow pronotum"
+    ],
+    "tarsi554": [
+      "跗节式 5-5-4",
+      "Tarsal formula 5-5-4"
+    ],
+    "splitClaws": [
+      "跗爪分叉",
+      "Forked claws"
+    ],
+    "serrate": [
+      "触角第五至十一节锯齿状",
+      "Serrations on antennomeres 5–11"
+    ],
+    "marginalCells": [
+      "翅膜外缘多闭室",
+      "Closed cells along membrane edge"
+    ],
+    "grasp": [
+      "前足捕捉型",
+      "Raptorial forelegs"
+    ],
+    "triangleFemur": [
+      "前腿节粗大近三角",
+      "Triangular fore femur"
+    ],
+    "smoothMembrane": [
+      "前翅膜区无脉",
+      "Veinless forewing membrane"
+    ],
+    "bladeTibia": [
+      "前胫弯刀形",
+      "Curved blade-like fore tibia"
+    ],
+    "breathingTube": [
+      "尾端呼吸管",
+      "Terminal breathing siphon"
+    ],
+    "keel": [
+      "背面呈龙骨状",
+      "Keeled back"
+    ],
+    "reducedForeleg": [
+      "前足退化",
+      "Reduced forelegs"
+    ],
+    "noForeClaw": [
+      "前足无爪",
+      "Fore claws confirmed absent"
+    ],
+    "developedForeleg": [
+      "前足发达",
+      "Developed forelegs"
+    ],
+    "epiphysis": [
+      "前胫具粗大净角器",
+      "Stout fore tibial epiphysis"
+    ],
+    "touchTegula": [
+      "前胸后角达翅基片",
+      "Pronotal corners reach tegulae"
+    ],
+    "pleuralSuture": [
+      "中胸侧板有横缝",
+      "Transverse mesopleural suture"
+    ],
+    "hairyWing": [
+      "翅表密被细毛",
+      "Densely hairy wings"
+    ],
+    "sharpWing": [
+      "翅尖呈锐角",
+      "Pointed wing apex"
+    ],
+    "hairWhorls": [
+      "触角各节具轮毛",
+      "Whorls on antennal segments"
+    ],
+    "longForewing": [
+      "前翅狭长",
+      "Elongate forewing"
+    ],
+    "longPalp": [
+      "下唇须长且伸出",
+      "Projecting labial palps"
+    ],
+    "anal3": [
+      "后翅有三条臀脉",
+      "Three hindwing anal veins"
+    ],
+    "humpBody": [
+      "身体驼背状",
+      "Humpbacked body"
+    ],
+    "apterous": [
+      "无翅成虫",
+      "Wingless adult"
+    ],
+    "absentGlands": [
+      "无后胸侧臭腺",
+      "Metapleural scent glands absent"
+    ],
+    "halfArista": [
+      "触角芒仅基半羽状",
+      "Plumes confined to basal half"
+    ],
+    "checkers": [
+      "腹部棋盘斑",
+      "Checkered abdomen"
+    ],
+    "bristles4": [
+      "背侧片四鬃",
+      "Four notopleural setae"
+    ],
+    "midBristle": [
+      "中足腿节中部强鬃",
+      "Prominent seta near mid femur centre"
+    ],
+    "forwardAntennae": [
+      "触角向前伸",
+      "Antennae project forward"
+    ],
+    "shortAntenna": [
+      "触角短",
+      "Short antennae"
+    ],
+    "anteriorVeins": [
+      "翅前缘脉明显较粗",
+      "Stout veins along leading edge"
+    ],
+    "horn": [
+      "腹端背面有突",
+      "Dorsal apical abdominal process"
+    ],
+    "spur1": [
+      "前胫端一距",
+      "One fore tibial spur"
+    ],
+    "freeLobe": [
+      "前胸侧叶不触翅基片",
+      "Lateral pronotal lobe clear of tegula"
+    ],
+    "slimBasitarsus": [
+      "基跗节不宽扁",
+      "Unexpanded basitarsus"
+    ],
+    "thickMiddle": [
+      "触角中段最粗",
+      "Antenna thickest near middle"
+    ],
+    "centralCell": [
+      "翅中央有小圆室或六角室",
+      "Small round or hexagonal central cell"
+    ],
+    "pads3": [
+      "跗端三个垫",
+      "Three tarsal pads"
+    ],
+    "annulated": [
+      "触角第三节长且环纹",
+      "Annulate elongate third antennomere"
+    ],
+    "forkR": [
+      "R4、R5 叉开围翅端",
+      "R4 and R5 fork around wing tip"
+    ],
+    "largeEyes": [
+      "复眼占头部大部",
+      "Eyes cover most of head"
+    ],
+    "spur2": [
+      "前胫端二距",
+      "Two fore tibial spurs"
+    ],
+    "bentShortSc": [
+      "亚前缘脉急弯未达前缘",
+      "Sc bends abruptly short of costa"
+    ],
+    "pointedCell": [
+      "臀室闭合后尖",
+      "Closed posteriorly pointed anal cell"
+    ],
+    "extendedPronotum": [
+      "前胸背板延至腹末",
+      "Pronotum reaches abdominal end"
+    ],
+    "vSuture": [
+      "胸背有 V 形缝",
+      "V-shaped thoracic suture"
+    ],
+    "squareWing": [
+      "前翅端方截",
+      "Squared forewing tip"
+    ],
+    "downPalp": [
+      "下唇须末节下弯",
+      "Terminal labial palpomere bends down"
+    ],
+    "meetEyes": [
+      "复眼背面相接",
+      "Eyes touch dorsally"
+    ],
+    "twoAntenodal": [
+      "前后翅各二结前横脉",
+      "Two antenodals on each wing"
+    ],
+    "proximalM3": [
+      "M3 起点靠近弓脉侧",
+      "M3 starts nearer arculus"
+    ],
+    "bandedAntenna": [
+      "触角黑白相间",
+      "Black and white antennal bands"
+    ],
+    "indentedEye": [
+      "复眼在触角基部附近内凹",
+      "Eye indented near antennal base"
+    ],
+    "longNeck": [
+      "前胸延长",
+      "Elongate prothorax"
+    ],
+    "simpleSc": [
+      "后翅亚前缘脉不分枝",
+      "Unbranched hindwing Sc"
+    ],
+    "wrinkles": [
+      "翅膜多纵细褶",
+      "Fine lengthwise wing wrinkles"
+    ],
+    "clearHindwing": [
+      "后翅透明",
+      "Transparent hindwings"
+    ],
+    "bandedAbdomen": [
+      "腹部有黄或橙横带",
+      "Yellow or orange abdominal bands"
+    ],
+    "uPronotum": [
+      "前胸背板后缘 U 形",
+      "U-shaped posterior pronotal edge"
+    ],
+    "foldLengthwise": [
+      "前翅纵向对折",
+      "Forewings folded lengthwise"
+    ],
+    "singleClaw": [
+      "前足单爪",
+      "Single fore claw"
+    ],
+    "flatOval": [
+      "身体扁平卵形",
+      "Flattened oval body"
+    ],
+    "bullet": [
+      "身体子弹形",
+      "Bullet-shaped body"
+    ],
+    "roundedTips": [
+      "鞘翅末端圆钝",
+      "Rounded elytral tips"
+    ],
+    "hind5": [
+      "后跗五节",
+      "Five hind tarsomeres"
+    ],
+    "softElytra": [
+      "鞘翅软且扁",
+      "Soft flattened elytra"
+    ],
+    "apparent4": [
+      "跗节外观四节",
+      "Apparently four tarsomeres"
+    ],
+    "bifidThird": [
+      "第三跗节两裂",
+      "Bilobed third tarsomere"
+    ],
+    "distalM3": [
+      "M3 起点靠近翅结侧",
+      "M3 starts nearer nodus"
+    ],
+    "longerPalp": [
+      "下颚须长于触角",
+      "Maxillary palps longer than antennae"
+    ],
+    "keelThorax": [
+      "胸腹面中线隆脊",
+      "Median ventral thoracic keel"
+    ],
+    "cuneus": [
+      "前翅有楔片",
+      "Forewing cuneus"
+    ],
+    "noOcelli": [
+      "无单眼",
+      "Ocelli confirmed absent"
+    ],
+    "multipleBristles": [
+      "腹侧片鬃多于一根",
+      "Multiple sternopleural bristles"
+    ],
+    "ridges": [
+      "鞘翅有纵隆脊",
+      "Longitudinal elytral ridges"
+    ],
+    "thoracicWaist": [
+      "前胸后方收窄",
+      "Constriction behind prothorax"
+    ],
+    "largeScutellum": [
+      "小盾片大且三角形",
+      "Large triangular scutellum"
+    ],
+    "shieldShape": [
+      "体呈盾形",
+      "Shield outline"
+    ],
+    "lamellae": [
+      "触角末端鳃片状",
+      "Lamellate club"
+    ],
+    "exposed": [
+      "鞘翅短，露出超过四块腹背板",
+      "Short elytra expose over four tergites"
+    ],
+    "noForceps": [
+      "确认腹端无钳状尾须",
+      "No forceps at abdominal tip"
+    ],
+    "pronotumRatio": [
+      "前胸背板宽 / 头宽（含眼）< 2",
+      "Pronotum / head width including eyes < 2"
+    ],
+    "wingAngle": [
+      "前翅后角 > 120°",
+      "Forewing posterior angle > 120°"
+    ],
+    "tarsi3": [
+      "跗节 3 节",
+      "3 tarsomeres"
+    ],
+    "a4": [
+      "触角 4 节",
+      "4 antennomeres"
+    ],
+    "a12_14": [
+      "触角 12–14 节",
+      "12–14 antennomeres"
+    ],
+    "a17_30": [
+      "触角 17–30 节",
+      "17–30 antennomeres"
+    ],
+    "a13_16": [
+      "触角 13–16 节",
+      "13–16 antennomeres"
+    ],
+    "a16plus": [
+      "触角 16+ 节",
+      "16+ antennomeres"
+    ],
+    "a10": [
+      "触角 10 节",
+      "10 antennomeres"
+    ],
+    "a11": [
+      "触角 11 节",
+      "11 antennomeres"
+    ],
+    "a12_16": [
+      "触角 12–16 节",
+      "12–16 antennomeres"
+    ],
+    "a7_10": [
+      "触角 7–10 节",
+      "7–10 antennomeres"
+    ],
+    "a5": [
+      "触角 5 节",
+      "5 antennomeres"
+    ],
+    "tarsi5": [
+      "跗节 5 节",
+      "5 tarsomeres"
+    ]
+  },
+  "profiles": [
+    {
+      "family": "Acrididae",
+      "order": "Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-acrididae/",
+      "checks": [
+        "tarsi3",
+        "abdominal_tympanum",
+        "shortOfBody"
+      ],
+      "sectionSHA256": "9eecf9b5c27b460b7ea0552d409098a7f400a8da28ddae424babd4414adce869",
+      "localTaxon": "inat:47649"
+    },
+    {
+      "family": "Alydidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-alydidae/",
+      "checks": [
+        "a4",
+        "pronotumRatio",
+        "manyMembrane",
+        "ocelli"
+      ],
+      "sectionSHA256": "2443a20c217ce0a3fbbe96e9ea64795b6e33ce97cbb02eb96ca1cd9cd8e35977",
+      "localTaxon": "inat:62059"
+    },
+    {
+      "family": "Anthomyiidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-anthomyiidae/",
+      "checks": [
+        "fullArista",
+        "straightM1",
+        "analMargin"
+      ],
+      "sectionSHA256": "b411fb41a4c7b5b3b840b46ca194c83dfb55d7d9721081910f26c5c77900f6a3",
+      "localTaxon": "inat:49996"
+    },
+    {
+      "family": "Apidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-apidae/",
+      "checks": [
+        "broadBasitarsus",
+        "branchedHairs"
+      ],
+      "sectionSHA256": "698769b8a2752e3711dec8be431c0670992b7e6ebd708de1f532bad321147f11",
+      "localTaxon": "inat:47221"
+    },
+    {
+      "family": "Asilidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-asilidae/",
+      "checks": [
+        "mystax",
+        "vertex_hollow"
+      ],
+      "sectionSHA256": "0220c163147f30e165d383729b9bb329e5b3691f9f3c76be18ba85e3feed8774",
+      "localTaxon": "inat:47982"
+    },
+    {
+      "family": "Berytidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-berytidae/",
+      "checks": [
+        "slender",
+        "longLegs",
+        "a4",
+        "tipKnob",
+        "ocelli"
+      ],
+      "sectionSHA256": "5a503258473c85be7962ff5b30f52e822f63e78b1e963d7fd7c3252b8e77306e",
+      "localTaxon": null
+    },
+    {
+      "family": "Bombyliidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-bombyliidae/",
+      "checks": [
+        "denseHair",
+        "longProboscis",
+        "broadAbdomen"
+      ],
+      "sectionSHA256": "d571a1442647eee70b38b5d9d4d791ce6b2acf919569373efa4193b276064ded",
+      "localTaxon": "inat:51558"
+    },
+    {
+      "family": "Calliphoridae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-calliphoridae/",
+      "checks": [
+        "metallic",
+        "plumoseArista",
+        "largeCalypter"
+      ],
+      "sectionSHA256": "ba49f6c3b38c0cdf5463ee8112cf4b5a3c699dc725a7648d1a0ba6fea87df931",
+      "localTaxon": "inat:61860"
+    },
+    {
+      "family": "Calopterygidae",
+      "order": "Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-calopterygidae/",
+      "checks": [
+        "manyAntenodal",
+        "tinted"
+      ],
+      "sectionSHA256": "e5bee2444ed8ccae9620c3132d1d11de0257c26e466d866a2708b8bf09505f58",
+      "localTaxon": "inat:47929"
+    },
+    {
+      "family": "Carabidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-carabidae/",
+      "checks": [
+        "offsetTrochanter",
+        "filiform"
+      ],
+      "sectionSHA256": "38e6d472abeb00ebacb8768537c313fd17d0d7f87f84695a137fe5aa06414a75",
+      "localTaxon": "inat:49567"
+    },
+    {
+      "family": "Cecidomyiidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-cecidomyiidae/",
+      "checks": [
+        "a12_14",
+        "longLegs",
+        "reducedVeins"
+      ],
+      "sectionSHA256": "efe1e3bf35d5c08b530efa758ede0498bc4be8674809bf520ff0338d75cf58f8",
+      "localTaxon": null
+    },
+    {
+      "family": "Cephidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-cephidae/",
+      "checks": [
+        "a17_30",
+        "club",
+        "trapezoid",
+        "broadWaist"
+      ],
+      "sectionSHA256": "620a3b17a7571031bdb134a9855347f394b0a6fc5a5ea7d59e65cbac0ca89570",
+      "localTaxon": null
+    },
+    {
+      "family": "Cerambycidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-cerambycidae/",
+      "checks": [
+        "longAsBody",
+        "wrapEye"
+      ],
+      "sectionSHA256": "88ca5ea25cb7043ce3ff36f8c4862fbf3ec71795ab3d0ba6fe192b4b38ac6f57",
+      "localTaxon": "inat:47961"
+    },
+    {
+      "family": "Coccinellidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-coccinellidae/",
+      "checks": [
+        "falseThree",
+        "convexOval"
+      ],
+      "sectionSHA256": "4a31d1e0173923f845863fe0d0df65fd01a9c73996f4e05731c2d8db4bdb5dd6",
+      "localTaxon": "inat:48486"
+    },
+    {
+      "family": "Coreidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-coreidae/",
+      "checks": [
+        "thoracicGlands",
+        "smallHead",
+        "ocelli",
+        "manyMembrane"
+      ],
+      "sectionSHA256": "f2244b547e26fe3de48fdd12f16edbb9e64224ab8fcb0e8bfb38a725d51fcfdd",
+      "localTaxon": "inat:51777"
+    },
+    {
+      "family": "Corixidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-corixidae/",
+      "checks": [
+        "scoopFoot",
+        "swimmingFringe",
+        "noHindClaw"
+      ],
+      "sectionSHA256": "47e73f8e7371c6ccda16733219aaac9e11ebd6b2973a61cab7339d1e1c353099",
+      "localTaxon": null
+    },
+    {
+      "family": "Culicidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-culicidae/",
+      "checks": [
+        "piercing",
+        "veinScales",
+        "hump"
+      ],
+      "sectionSHA256": "40042ed45a677b196deae7ee78c8c28eb93808f58be26f006eeafca56261f682",
+      "localTaxon": "inat:52134"
+    },
+    {
+      "family": "Curculionidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-curculionidae/",
+      "checks": [
+        "apicalChew",
+        "midRostrum"
+      ],
+      "sectionSHA256": "26a500ffc2ca22cc10c86ef725fbd6ca8d3d47956a6c8db8472b3dc7084e9a1d",
+      "localTaxon": "inat:48736"
+    },
+    {
+      "family": "Cynipidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-cynipidae/",
+      "checks": [
+        "a13_16",
+        "filiform",
+        "twoDorsal",
+        "reducedVeins"
+      ],
+      "sectionSHA256": "d8aca158538712095df3fd99d6f080fab912ea232490cc4bc80595e9b9791f7e",
+      "localTaxon": "inat:55594"
+    },
+    {
+      "family": "Dermestidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-dermestidae/",
+      "checks": [
+        "club",
+        "oval",
+        "fineCover"
+      ],
+      "sectionSHA256": "766816f0979d59211f09021e9a4d49abf9564d8433f2e4cf4a6984cfc847eea7",
+      "localTaxon": null
+    },
+    {
+      "family": "Drosophilidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-drosophilidae/",
+      "checks": [
+        "fiveVeins",
+        "brokenSc",
+        "plumoseArista"
+      ],
+      "sectionSHA256": "a60ba3033d61033a64c82654c1d746dbfa893ea49d64048328d6cfe0f63c2889",
+      "localTaxon": null
+    },
+    {
+      "family": "Dytiscidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-dytiscidae/",
+      "checks": [
+        "filiform",
+        "middleForward",
+        "flatMesosternum"
+      ],
+      "sectionSHA256": "2c07a43ce9f884fe7799f5347bc3425eee7099ea199bde8a5cbc798459a1b975",
+      "localTaxon": "inat:57659"
+    },
+    {
+      "family": "Elateridae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-elateridae/",
+      "checks": [
+        "rearCorners",
+        "clickSpine",
+        "parallel"
+      ],
+      "sectionSHA256": "78ca797fbfde55afe51ab16e52f2ea15d5336d8b452e2e8869316a1312bb0223",
+      "localTaxon": "inat:53248"
+    },
+    {
+      "family": "Empididae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-empididae/",
+      "checks": [
+        "roundHead",
+        "longProboscis",
+        "hump",
+        "terminalStyle"
+      ],
+      "sectionSHA256": "2b0530d4cd499c31f24c10a09457037e53e7dfd36a4660f58604f4c2f39c489e",
+      "localTaxon": "inat:49460"
+    },
+    {
+      "family": "Geometridae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-geometridae/",
+      "checks": [
+        "abdominal_tympanum",
+        "bentSc",
+        "trifid"
+      ],
+      "sectionSHA256": "191e958c224d4b8072a5758d2b1e949871d6dbf927543a8936e16380092ed1aa",
+      "localTaxon": "inat:49530"
+    },
+    {
+      "family": "Gerridae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-gerridae/",
+      "checks": [
+        "longLegs",
+        "subapicalClaws"
+      ],
+      "sectionSHA256": "a5fdce7807273fbaf79a0e8adc6d9427b882656b6d7117faee29dc320a4aa6fd",
+      "localTaxon": null
+    },
+    {
+      "family": "Gomphidae",
+      "order": "Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-gomphidae/",
+      "checks": [
+        "similarTriangle",
+        "noLoop",
+        "eye_gap"
+      ],
+      "sectionSHA256": "a6bc1d265fbe08d2ee2e337a6f42bf9d9122303789a279aa5e7614d444cbff9b",
+      "localTaxon": "inat:51128"
+    },
+    {
+      "family": "Gryllidae",
+      "order": "Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-gryllidae/",
+      "checks": [
+        "tarsi3",
+        "foreleg_tympanum",
+        "longAsBody",
+        "filiform"
+      ],
+      "sectionSHA256": "16f8ca948bc4acbbc66c4057b275fb535e168ea31cc63c99479bcdb52c673903",
+      "localTaxon": "inat:52884"
+    },
+    {
+      "family": "Gyrinidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-gyrinidae/",
+      "checks": [
+        "dividedEye",
+        "oval"
+      ],
+      "sectionSHA256": "9bfb38f3e6a3f974edf7c15b673062b8d69bb664547b72b04b7a561fe5942af0",
+      "localTaxon": null
+    },
+    {
+      "family": "Halictidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-halictidae/",
+      "checks": [
+        "submarginal3",
+        "archedBasal"
+      ],
+      "sectionSHA256": "17a23ecdbf9b0113a59babe25060774fb962900d749080e836c82b284b29fc5b",
+      "localTaxon": "inat:49707"
+    },
+    {
+      "family": "Hesperiidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-hesperiidae/",
+      "checks": [
+        "tipHook",
+        "distantBases"
+      ],
+      "sectionSHA256": "da1d4b9076d2746d59188db90a31c06caa4e1907341713820835f1afe27a436d",
+      "localTaxon": "inat:47653"
+    },
+    {
+      "family": "Ichneumonidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-ichneumonidae/",
+      "checks": [
+        "twoTrochanter",
+        "a16plus"
+      ],
+      "sectionSHA256": "9e6667d84ba3968778e495ea7ce4816b9ef07972425221f17ffdec4b8563f66b",
+      "localTaxon": "inat:47199"
+    },
+    {
+      "family": "Lampyridae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-lampyridae/",
+      "checks": [
+        "lightOrgan",
+        "hiddenHead"
+      ],
+      "sectionSHA256": "ab4217311bc5bfd34cb094972c20d5dcef1cf68d4acbfda3049587600983a4cb",
+      "localTaxon": "inat:47731"
+    },
+    {
+      "family": "Lasiocampidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-lasiocampidae/",
+      "checks": [
+        "broadHumerus",
+        "noFrenulum",
+        "bipectinate"
+      ],
+      "sectionSHA256": "80ad1c6a506dfc688c4304b6ff5f1fbaebe05134697b0220eb64b6a9631e33d0",
+      "localTaxon": "inat:56584"
+    },
+    {
+      "family": "Lucanidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-lucanidae/",
+      "checks": [
+        "a10",
+        "asymmetricClub"
+      ],
+      "sectionSHA256": "1eba555f27a5bd94e58d7ff590e660f2365c9c0d96a83737d38bc69874598c7d",
+      "localTaxon": "inat:49083"
+    },
+    {
+      "family": "Lygaeidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-lygaeidae/",
+      "checks": [
+        "a4",
+        "veins45",
+        "ocelli"
+      ],
+      "sectionSHA256": "c343a44903190900b14172c6a5b9ef50997789fab91dc728cdbb8804138ed8e6",
+      "localTaxon": "inat:55558"
+    },
+    {
+      "family": "Megachilidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-megachilidae/",
+      "checks": [
+        "submarginal2",
+        "heartAbdomen"
+      ],
+      "sectionSHA256": "8903fe782920cda17f931020251df2f5d296e1f61224deb46338ca1347ad26fe",
+      "localTaxon": "inat:52777"
+    },
+    {
+      "family": "Meloidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-meloidae/",
+      "checks": [
+        "narrowPronotum",
+        "tarsi554",
+        "splitClaws"
+      ],
+      "sectionSHA256": "f8f1315376325b8d6a5071557b26b32a700c1aab67b6a0d262092bf033996945",
+      "localTaxon": null
+    },
+    {
+      "family": "Mordellidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-mordellidae/",
+      "checks": [
+        "wedge_body",
+        "pointed_abdomen",
+        "a11",
+        "serrate"
+      ],
+      "sectionSHA256": "9a057f92a82964ecee6695dfd1893fa0a0e0fe576cc7f728a51f91417d3d4978",
+      "localTaxon": "inat:81969"
+    },
+    {
+      "family": "Nabidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-nabidae/",
+      "checks": [
+        "slender",
+        "a4",
+        "marginalCells",
+        "ocelli"
+      ],
+      "sectionSHA256": "0fd3d5c6306d951c0ba3d27fbef9a4544a14fa2cd25707bf750b3829d92f3580",
+      "localTaxon": null
+    },
+    {
+      "family": "Naucoridae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-naucoridae/",
+      "checks": [
+        "grasp",
+        "triangleFemur",
+        "smoothMembrane",
+        "bladeTibia"
+      ],
+      "sectionSHA256": "ef6f0a648e8b4d961d495a23e2faec326ec4337bccf920e2b49ca74f34ad392a",
+      "localTaxon": null
+    },
+    {
+      "family": "Nepidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-nepidae/",
+      "checks": [
+        "grasp",
+        "breathingTube",
+        "longLegs"
+      ],
+      "sectionSHA256": "655e90c98a0231035889a32b346ce93a1dbdcd47ae2368fe623b07dab18b3afd",
+      "localTaxon": null
+    },
+    {
+      "family": "Nitidulidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-nitidulidae/",
+      "checks": [
+        "club",
+        "oval"
+      ],
+      "sectionSHA256": "0369778f9c2eb438e96dd9941b5875f00d9400bde86f440fdd44db6429b1bb8e",
+      "localTaxon": null
+    },
+    {
+      "family": "Notonectidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-notonectidae/",
+      "checks": [
+        "keel",
+        "swimmingFringe",
+        "noHindClaw"
+      ],
+      "sectionSHA256": "6cf1c3428e7e32612fbbdfb2de4671e19c5128aafac9f4ff2267908979c31ba8",
+      "localTaxon": null
+    },
+    {
+      "family": "Nymphalidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-nymphalidae/",
+      "checks": [
+        "reducedForeleg",
+        "noForeClaw"
+      ],
+      "sectionSHA256": "dfc72208c814a342db8e97eadaa54dfc24eadf237e45a6dd5b4f309d03df2e6b",
+      "localTaxon": "inat:47922"
+    },
+    {
+      "family": "Papilionidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-papilionidae/",
+      "checks": [
+        "developedForeleg",
+        "epiphysis"
+      ],
+      "sectionSHA256": "a0f311d876396103e74afaa621902171ac2f696040d9c789f5f0f230b9d220b9",
+      "localTaxon": "inat:47223"
+    },
+    {
+      "family": "Pompilidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-pompilidae/",
+      "checks": [
+        "touchTegula",
+        "pleuralSuture"
+      ],
+      "sectionSHA256": "159dd3459a56b28998fd11b6ea41715dc81e7d365b3655cf0dd387d9b2ae2a8f",
+      "localTaxon": null
+    },
+    {
+      "family": "Psychodidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-psychodidae/",
+      "checks": [
+        "hairyWing",
+        "sharpWing",
+        "a12_16",
+        "hairWhorls"
+      ],
+      "sectionSHA256": "bfe6eb1fc573571d2ad5c49783ee1a8ac77d82cbb660dadc9c375a548592b3d0",
+      "localTaxon": "inat:52071"
+    },
+    {
+      "family": "Pyralidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-pyralidae/",
+      "checks": [
+        "longForewing",
+        "longPalp",
+        "anal3"
+      ],
+      "sectionSHA256": "ae216b09d37310e0d1c4352351039e19304da1789ba832a26ec0f85980505cda",
+      "localTaxon": null
+    },
+    {
+      "family": "Rhaphidophoridae",
+      "order": "Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-rhaphidophoridae/",
+      "checks": [
+        "humpBody",
+        "apterous",
+        "longLegs"
+      ],
+      "sectionSHA256": "3d61795c01e7fc491c0bcf456c7ae630e38a507e39fdea581453f9e28077ffc8",
+      "localTaxon": "inat:61441"
+    },
+    {
+      "family": "Rhopalidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-rhopalidae/",
+      "checks": [
+        "a4",
+        "manyMembrane",
+        "ocelli",
+        "absentGlands"
+      ],
+      "sectionSHA256": "24e8badd5ac018f5624378c7d2083532b34f0d9b3ff833ad4dcfd2cbdf16d40e",
+      "localTaxon": "inat:53225"
+    },
+    {
+      "family": "Sarcophagidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-sarcophagidae/",
+      "checks": [
+        "halfArista",
+        "checkers",
+        "bristles4"
+      ],
+      "sectionSHA256": "54c80beaf4fd71aab0db4344c7bc005fac3c12fdf61110f7aa654c225c9972af",
+      "localTaxon": null
+    },
+    {
+      "family": "Sciomyzidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-sciomyzidae/",
+      "checks": [
+        "midBristle",
+        "forwardAntennae"
+      ],
+      "sectionSHA256": "38169efaf94bcc0037ff8434a4f3924c81de7201926498f55fbeaebf46d2ee8e",
+      "localTaxon": null
+    },
+    {
+      "family": "Simuliidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-simuliidae/",
+      "checks": [
+        "shortAntenna",
+        "hump",
+        "anteriorVeins"
+      ],
+      "sectionSHA256": "d1eb61d1f72849e01c752ff085587a7a8d323fb61909ef4f28adcf7b4718a735",
+      "localTaxon": null
+    },
+    {
+      "family": "Siricidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-siricidae/",
+      "checks": [
+        "horn",
+        "spur1",
+        "broadWaist"
+      ],
+      "sectionSHA256": "feb03f0498b149e3d14eee5af7b988575730f088c654e7e661e2182ccf56c8a2",
+      "localTaxon": null
+    },
+    {
+      "family": "Sphecidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-sphecidae/",
+      "checks": [
+        "freeLobe",
+        "slimBasitarsus"
+      ],
+      "sectionSHA256": "1e44c4fdd1591789fe8f28caa688b4f2c6a2368f9a5ae9913f4f04809ec81c37",
+      "localTaxon": "inat:48742"
+    },
+    {
+      "family": "Sphingidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sphingidae/",
+      "checks": [
+        "spindle",
+        "thickMiddle",
+        "longForewing",
+        "wingAngle"
+      ],
+      "sectionSHA256": "1ebc7b57331fe52c2945c3bb69af768e13d1e9c144304861d41b57cf800c5a5c",
+      "localTaxon": "inat:47213"
+    },
+    {
+      "family": "Stratiomyidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-stratiomyidae/",
+      "checks": [
+        "centralCell",
+        "pads3"
+      ],
+      "sectionSHA256": "12201a6adf216b3698829b4801a8f9b14c4bb2782c4be1819be7f04c1b6e2373",
+      "localTaxon": "inat:70127"
+    },
+    {
+      "family": "Tabanidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-tabanidae/",
+      "checks": [
+        "annulated",
+        "forkR",
+        "largeEyes"
+      ],
+      "sectionSHA256": "b43088065ca203ee81215591229cf6b053e3f2980a74a51250168257eb36568d",
+      "localTaxon": "inat:47821"
+    },
+    {
+      "family": "Tenthredinidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-tenthredinidae/",
+      "checks": [
+        "a7_10",
+        "filiform",
+        "spur2",
+        "broadWaist"
+      ],
+      "sectionSHA256": "62c9018529fb3c410fff4988d60186552cfdb967b9a701405e55bc8284f2ef81",
+      "localTaxon": "inat:60628"
+    },
+    {
+      "family": "Tephritidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-tephritidae/",
+      "checks": [
+        "bentShortSc",
+        "pointedCell"
+      ],
+      "sectionSHA256": "8e0fa096aae1b240208fdf1c1ba00d7cd3568db31a95ead45cb0e3437abdeb36",
+      "localTaxon": "inat:47990"
+    },
+    {
+      "family": "Tetrigidae",
+      "order": "Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tetrigidae/",
+      "checks": [
+        "tarsi3",
+        "extendedPronotum",
+        "shortOfBody"
+      ],
+      "sectionSHA256": "204da4719b69a511d10b4f24a3df26a23efe59cb7fe45cbc5a3d1f2470178fde",
+      "localTaxon": "inat:57658"
+    },
+    {
+      "family": "Tettigoniidae",
+      "order": "Orthoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-orthoptera/family-tettigoniidae/",
+      "checks": [
+        "fourTarsi",
+        "foreleg_tympanum",
+        "longAsBody",
+        "filiform"
+      ],
+      "sectionSHA256": "f9ec92b23d7a707946fdf8e9e36251fc4fd58228c5b02e3de5a4e4ae910a841b",
+      "localTaxon": "inat:48124"
+    },
+    {
+      "family": "Tipulidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-tipulidae/",
+      "checks": [
+        "longLegs",
+        "vSuture",
+        "haltere"
+      ],
+      "sectionSHA256": "d8de779fe2eb025e4db1a1cc99f754afc4fde3aeabb668497d649d33e3a5da43",
+      "localTaxon": "inat:51225"
+    },
+    {
+      "family": "Tortricidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-tortricidae/",
+      "checks": [
+        "squareWing",
+        "downPalp",
+        "anal3"
+      ],
+      "sectionSHA256": "ec01895b7b87e53015598842d3689dccab3ca818951c93bb9090e9eec0ee5d0f",
+      "localTaxon": "inat:47155"
+    },
+    {
+      "family": "Aeshnidae",
+      "order": "Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-aeshnidae/",
+      "checks": [
+        "meetEyes",
+        "similarTriangle"
+      ],
+      "sectionSHA256": "016e45daf426e785d4160c92f93b724a9870fa35adb07b205212a89af3b4daa3",
+      "localTaxon": "inat:51469"
+    },
+    {
+      "family": "Lestidae",
+      "order": "Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-lestidae/",
+      "checks": [
+        "twoAntenodal",
+        "proximalM3"
+      ],
+      "sectionSHA256": "9a828673545014ec573f6ca6cd0196a36b41c35e7eb5f56eb0407a1d65e68ddc",
+      "localTaxon": "inat:47930"
+    },
+    {
+      "family": "Lycaenidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-lycaenidae/",
+      "checks": [
+        "bandedAntenna",
+        "indentedEye"
+      ],
+      "sectionSHA256": "4ee0e0c176a7d56cb9928399b0a8bc1f97ea7904a6dccc2e9372b74cb549e313",
+      "localTaxon": "inat:47923"
+    },
+    {
+      "family": "Mantispidae",
+      "order": "Neuroptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/family-mantispidae/",
+      "checks": [
+        "longNeck",
+        "grasp"
+      ],
+      "sectionSHA256": "2e7a99d9293f8d48b45c636284b9c29a35beb4721d508a99a14b72a48dbfe2de",
+      "localTaxon": "inat:52955"
+    },
+    {
+      "family": "Noctuidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-noctuidae/",
+      "checks": [
+        "filiform",
+        "simpleSc"
+      ],
+      "sectionSHA256": "bf481802b0e22ce43910003fdfc6c32e514e4a2b49a5a6f1199f51145ac8e00b",
+      "localTaxon": "inat:48670"
+    },
+    {
+      "family": "Pieridae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-pieridae/",
+      "checks": [
+        "developedForeleg",
+        "splitClaws"
+      ],
+      "sectionSHA256": "7e0bfa35b5ca50e65379bb8a2705f7c35e3c4fadc51196af530701853f034eb5",
+      "localTaxon": "inat:48508"
+    },
+    {
+      "family": "Scoliidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-scoliidae/",
+      "checks": [
+        "denseHair",
+        "wrinkles"
+      ],
+      "sectionSHA256": "cd6efa435ac45f1a3a21e6fa51332a84b2a2eced39bf3ae49b34b23ba6310829",
+      "localTaxon": null
+    },
+    {
+      "family": "Sesiidae",
+      "order": "Lepidoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-lepidoptera/family-sesiidae/",
+      "checks": [
+        "clearHindwing",
+        "longForewing",
+        "bandedAbdomen"
+      ],
+      "sectionSHA256": "94c41f4afcc28d85f21adcb22900807b0c2f4a1bf7051cd00cbd1a77423d5ece",
+      "localTaxon": "inat:51573"
+    },
+    {
+      "family": "Vespidae",
+      "order": "Hymenoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hymenoptera/family-vespidae/",
+      "checks": [
+        "uPronotum",
+        "foldLengthwise"
+      ],
+      "sectionSHA256": "5fe6846d551d5bea85fdd33fec96f1df2f21ef6c60c3585a06d84d1218a342cf",
+      "localTaxon": "inat:52747"
+    },
+    {
+      "family": "Belostomatidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-belostomatidae/",
+      "checks": [
+        "grasp",
+        "singleClaw",
+        "flatOval"
+      ],
+      "sectionSHA256": "3ed89910c34ce3f40d903fc1ece38dfaefad114555654a81a97629465fd0c3a0",
+      "localTaxon": null
+    },
+    {
+      "family": "Buprestidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-buprestidae/",
+      "checks": [
+        "bullet",
+        "roundedTips"
+      ],
+      "sectionSHA256": "cb1c70c337fd874314227a7f1e68974b12130c751ea775de0099e2621491bef8",
+      "localTaxon": "inat:54964"
+    },
+    {
+      "family": "Cantharidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-cantharidae/",
+      "checks": [
+        "hind5",
+        "parallel",
+        "softElytra",
+        "filiform"
+      ],
+      "sectionSHA256": "0dd1ca5d358e8eae920e3a6863b5ba88e823b4db54d6786a75f83944b3e458d4",
+      "localTaxon": "inat:52932"
+    },
+    {
+      "family": "Chrysomelidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-chrysomelidae/",
+      "checks": [
+        "apparent4",
+        "bifidThird",
+        "oval"
+      ],
+      "sectionSHA256": "81597ab91f4096e14139671de2ae3aad93fe62d4534c0d5755575baee930e509",
+      "localTaxon": "inat:51146"
+    },
+    {
+      "family": "Coenagrionidae",
+      "order": "Odonata",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/family-coenagrionidae/",
+      "checks": [
+        "twoAntenodal",
+        "distalM3"
+      ],
+      "sectionSHA256": "ca2ff19eb61f6183efe20624c40c92a1eb242aca2ef346c04cc74513392ae147",
+      "localTaxon": "inat:47925"
+    },
+    {
+      "family": "Hydrophilidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-hydrophilidae/",
+      "checks": [
+        "club",
+        "longerPalp",
+        "keelThorax"
+      ],
+      "sectionSHA256": "87bcca3a81d6572f2a331d92effee456cd94dd23edd7768230bb9c22411c08fd",
+      "localTaxon": null
+    },
+    {
+      "family": "Miridae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-miridae/",
+      "checks": [
+        "cuneus",
+        "noOcelli"
+      ],
+      "sectionSHA256": "f08695fb4ecbe39752c43cb7d565f5ed311a71366b647357c4032ddd91060830",
+      "localTaxon": "inat:53505"
+    },
+    {
+      "family": "Muscidae",
+      "order": "Diptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-muscidae/",
+      "checks": [
+        "fullArista",
+        "multipleBristles"
+      ],
+      "sectionSHA256": "51c860b8a23fc43ebd42cc020477351244ea43f6aa32f323500d36b7c6f6bfd2",
+      "localTaxon": null
+    },
+    {
+      "family": "Passalidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-passalidae/",
+      "checks": [
+        "ridges",
+        "thoracicWaist"
+      ],
+      "sectionSHA256": "689399e5cc0b1235aaf804a6f1ed9f71be44db7f30d42134975ba970a288e684",
+      "localTaxon": null
+    },
+    {
+      "family": "Pentatomidae",
+      "order": "Hemiptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-hemiptera-suborder-heteroptera/family-pentatomidae/",
+      "checks": [
+        "a5",
+        "tarsi3",
+        "largeScutellum",
+        "shieldShape"
+      ],
+      "sectionSHA256": "ee566b6b4b7a397754bc41034f3b2e73dd3a595545958b23d938346ae382451b",
+      "localTaxon": "inat:47742"
+    },
+    {
+      "family": "Scarabaeidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-scarabaeidae/",
+      "checks": [
+        "lamellae",
+        "tarsi5",
+        "oval"
+      ],
+      "sectionSHA256": "a862573ba1eac308e30776f8f29938b94397a03f836d50c7e8684fe748985355",
+      "localTaxon": "inat:48201"
+    },
+    {
+      "family": "Staphylinidae",
+      "order": "Coleoptera",
+      "url": "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-staphylinidae/",
+      "checks": [
+        "exposed",
+        "noForceps"
+      ],
+      "sectionSHA256": "a8280932338e2c765062ced8a0645e04bdbecfff39075f3993c4de142d97e791",
+      "localTaxon": "inat:47951"
+    }
+  ]
+}

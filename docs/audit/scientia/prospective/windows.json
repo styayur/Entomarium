@@ -1,0 +1,10 @@
+{
+  "scope":"Exploratory object-crop ablation on the four eligible NHM accessions. Visibility already reviewed, reference labels and retrieval results not yet joined. Never part of the gate.",
+  "method":"Manually locate the whole animal from the opaque sheets. Square window in normalized frame coordinates centred on specimen with side expressed as fraction of frame width. Use DINOv2 Small with the same preprocessing as the primary panel, compare first and mean over distinct poses. No labels, coordinate optimization or model selection. No claim of automated anatomy.",
+  "windows":{
+    "M01-1":[0.55,0.39,0.20],"M01-2":[0.52,0.45,0.20],
+    "M04-1":[0.42,0.38,0.32],"M04-2":[0.47,0.36,0.32],"M04-3":[0.40,0.43,0.32],
+    "M05-1":[0.38,0.45,0.32],"M05-2":[0.39,0.41,0.32],
+    "M07-1":[0.51,0.35,0.42],"M07-2":[0.51,0.36,0.42]
+  }
+}

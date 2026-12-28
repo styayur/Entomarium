@@ -1,0 +1,230 @@
+{
+  "limits": [
+    "Exploratory arms only. The leader ignores eligibility to measure the cost of forced ranking.",
+    "No query is used to fit the algorithm. The 814 gallery queries are development data.",
+    "Distinct features appear in family signatures and no order signature. They may also occur elsewhere."
+  ],
+  "historical": {
+    "n": 160,
+    "required": 138,
+    "controls": 0,
+    "observed": {
+      "body:waist": 2
+    },
+    "complete": {},
+    "arm": {
+      "leader": {
+        "answered": 65,
+        "correct": 38,
+        "wrong": 27,
+        "requiredAnswered": 50
+      },
+      "multiAxis": {
+        "answered": 12,
+        "correct": 8,
+        "wrong": 4,
+        "requiredAnswered": 5
+      },
+      "uniqueComplete": {
+        "answered": 11,
+        "correct": 8,
+        "wrong": 3,
+        "requiredAnswered": 5
+      },
+      "signature": {
+        "answered": 1,
+        "correct": 1,
+        "wrong": 0,
+        "requiredAnswered": 0
+      },
+      "family": {
+        "answered": 0,
+        "correct": 0,
+        "wrong": 0,
+        "requiredAnswered": 0
+      }
+    }
+  },
+  "independent": {
+    "n": 61,
+    "required": 12,
+    "controls": 12,
+    "observed": {
+      "body:waist": 1,
+      "elbow": 1
+    },
+    "complete": {},
+    "arm": {
+      "leader": {
+        "answered": 25,
+        "correct": 16,
+        "wrong": 9,
+        "requiredAnswered": 0
+      },
+      "multiAxis": {
+        "answered": 12,
+        "correct": 10,
+        "wrong": 2,
+        "requiredAnswered": 0
+      },
+      "uniqueComplete": {
+        "answered": 2,
+        "correct": 2,
+        "wrong": 0,
+        "requiredAnswered": 0
+      },
+      "signature": {
+        "answered": 6,
+        "correct": 6,
+        "wrong": 0,
+        "requiredAnswered": 0
+      },
+      "family": {
+        "answered": 0,
+        "correct": 0,
+        "wrong": 0,
+        "requiredAnswered": 0
+      }
+    }
+  },
+  "replication": {
+    "n": 21,
+    "required": 4,
+    "controls": 4,
+    "observed": {
+      "broad_base": 1,
+      "eye_gap": 1
+    },
+    "complete": {},
+    "arm": {
+      "leader": {
+        "answered": 11,
+        "correct": 8,
+        "wrong": 3,
+        "requiredAnswered": 0
+      },
+      "multiAxis": {
+        "answered": 5,
+        "correct": 3,
+        "wrong": 2,
+        "requiredAnswered": 0
+      },
+      "uniqueComplete": {
+        "answered": 1,
+        "correct": 1,
+        "wrong": 0,
+        "requiredAnswered": 0
+      },
+      "signature": {
+        "answered": 3,
+        "correct": 3,
+        "wrong": 0,
+        "requiredAnswered": 0
+      },
+      "family": {
+        "answered": 0,
+        "correct": 0,
+        "wrong": 0,
+        "requiredAnswered": 0
+      }
+    }
+  },
+  "trials": {
+    "unseenObservation/order/1": {
+      "n": 814,
+      "answered": 814,
+      "correct": 99,
+      "wrong": 715
+    },
+    "unseenObservation/order/3": {
+      "n": 814,
+      "answered": 11,
+      "correct": 6,
+      "wrong": 5
+    },
+    "unseenObservation/order/5": {
+      "n": 814,
+      "answered": 1,
+      "correct": 1,
+      "wrong": 0
+    },
+    "unseenObservation/order/10": {
+      "n": 814,
+      "answered": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "unseenObservation/family/1": {
+      "n": 814,
+      "answered": 814,
+      "correct": 45,
+      "wrong": 769
+    },
+    "unseenObservation/family/3": {
+      "n": 814,
+      "answered": 3,
+      "correct": 3,
+      "wrong": 0
+    },
+    "unseenObservation/family/5": {
+      "n": 814,
+      "answered": 1,
+      "correct": 1,
+      "wrong": 0
+    },
+    "unseenObservation/family/10": {
+      "n": 814,
+      "answered": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "unseenSpecies/order/1": {
+      "n": 814,
+      "answered": 814,
+      "correct": 89,
+      "wrong": 725
+    },
+    "unseenSpecies/order/3": {
+      "n": 814,
+      "answered": 11,
+      "correct": 6,
+      "wrong": 5
+    },
+    "unseenSpecies/order/5": {
+      "n": 814,
+      "answered": 1,
+      "correct": 1,
+      "wrong": 0
+    },
+    "unseenSpecies/order/10": {
+      "n": 814,
+      "answered": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "unseenSpecies/family/1": {
+      "n": 814,
+      "answered": 814,
+      "correct": 34,
+      "wrong": 780
+    },
+    "unseenSpecies/family/3": {
+      "n": 814,
+      "answered": 3,
+      "correct": 3,
+      "wrong": 0
+    },
+    "unseenSpecies/family/5": {
+      "n": 814,
+      "answered": 1,
+      "correct": 1,
+      "wrong": 0
+    },
+    "unseenSpecies/family/10": {
+      "n": 814,
+      "answered": 0,
+      "correct": 0,
+      "wrong": 0
+    }
+  }
+}

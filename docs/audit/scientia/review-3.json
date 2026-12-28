@@ -1,0 +1,98 @@
+[
+  {
+    "photo": 252736975,
+    "full": "8a5429bf9ce9982f158f55e139d5ac01fe8e8101b39202a3fa10ebfee3b8548f",
+    "decision": "hold",
+    "view": "oblique",
+    "notes": "Glare and the surrounding leaf hairs obscure much of this tiny subject. The visible patches do not establish adult morphology.",
+    "marks": [],
+    "observation": 146934619,
+    "taxon": 409097,
+    "sha256": "2d094e6bf2414b05c4ba7e9618a843c73584a8574a10f4a60f131c9411522a08",
+    "thumb": "0a1664f3434e1f2cdfce903bb75dec064bd2462d8ee474c6947d4f700a4d35b6"
+  },
+  {
+    "photo": 323308079,
+    "full": "87f386104e911f3eaeb8b76133bc3ca7939117231c73218abe1ea92a70248dff",
+    "decision": "collection",
+    "view": "oblique",
+    "notes": "A single winged mayfly shows prominent eyes, contrasting wing veins and a banded abdomen. The terminal filaments extend beyond the frame. No precise stage is inferred.",
+    "marks": [],
+    "observation": 185147384,
+    "taxon": 223569,
+    "sha256": "0079b768fab33c6b182138d85a9d948d6f7fc62aaedf75fa0d9752803ed3f298",
+    "thumb": "d318858c514a616871ea3cb8118d4231d8c53e0e06dcb4f21183bf46cc77ef5a"
+  },
+  {
+    "photo": 683066847,
+    "full": "728d9208eb7b47f26e888e887a45e3bdb025abb3675e9a9dc9f49b603421af4d",
+    "decision": "collection",
+    "view": "lateral",
+    "notes": "One dark nymphal form lies on a leaf. Its segmented abdomen, paired terminal filaments and wing pads are visible. A hand supports the leaf with no identifying text or face.",
+    "marks": [],
+    "observation": 373748525,
+    "taxon": 59975,
+    "sha256": "ea11675a7670b3edaa47e16d231ae1c22524cd92657bcfb37dbf8027bb77b5e5",
+    "thumb": "259e3035c40797807c1420b61d0415b20c214f1263ccaff0eb8b5750293491ed"
+  },
+  {
+    "photo": 662056559,
+    "full": "92d8a5fda47e083c75189157bd58d04225e54bbc89971db728aeb7fdd8ee91a5",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "One earwig has visible antennae, short patterned wing covers and a clearly exposed pair of curved terminal pincers. Stage is unspecified.",
+    "marks": [],
+    "observation": 362724682,
+    "taxon": 1662178,
+    "sha256": "cb0bf9720316a0c55f8e1fdbd4903647ba8445a2db976c5433ce5cba04a6fc73",
+    "thumb": "4d3a8a476405e6ff1a5bb62f4c375e996ff10297bd5723279419e336c7c4ee46"
+  },
+  {
+    "photo": 151370158,
+    "full": "c17863818310eeb80f8d9935c1da622b634f6a285412f8d0784af8159b2363bb",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "The photograph cuts off the head, nearly all of the forelegs and the abdominal tip. The partial body cannot establish the recorded sex or adult stage.",
+    "marks": [],
+    "observation": 91503780,
+    "taxon": 748829,
+    "sha256": "1802e6c478bd8151bf15c71090cb6011ae0cdbfb65737026a84583df9f27594e",
+    "thumb": "62b9d164e457926722ea9b81ccedb22d9baaa9f66b198847910d1224b3b91f8d"
+  },
+  {
+    "photo": 112412229,
+    "full": "db514db017ef1a4c15726f00e76939ec99c5d0ea3cb5b984877adbdd0374c3de",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "Dark winged adults and pale spiny nymphs share the foliage. The adult label is ambiguous for this mixed group.",
+    "marks": [],
+    "observation": 69295020,
+    "taxon": 1194038,
+    "sha256": "d2b81db8862d03cca494a8a541c30a0f189f8cbc7b28cc93ada7b72958e64b56",
+    "thumb": "1ce9745c45bdf5aac5d5e7fa3ec460a1606305f5278a85699a2f7fb2dafbb802"
+  },
+  {
+    "photo": 429910074,
+    "full": "2584e1e18ca6ef8f451fb46eb517eb56c9fd2369b7226515ef3246a2385678fe",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "Two subjects in frame. Retain outside single-subject collection.",
+    "marks": [],
+    "observation": 36564533,
+    "taxon": 428220,
+    "sha256": "38a756cb39df06e82f9ec61c3f241f4753cfac37aeb6406daf5c778987ed9cf8",
+    "thumb": "bc1f8d307d3cb4e7ff99243ee912c1ad7ac8b98d46a6af792ad15867fa001c03"
+  },
+  {
+    "photo": 438434531,
+    "full": "3a36938a8ec13687ab9f0e44de27de99244654a6de9651763defc842f4e25831",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "The front of the insect is concealed in a wood crevice. Glare on the exposed abdomen and the obscured head limit assessment of the subject and stage.",
+    "marks": [],
+    "observation": 245671722,
+    "taxon": 296482,
+    "sha256": "224cc6d379b1f3795fc33b440b1b9031eb7e0e3062cec86b8b8f8eba22c7ba01",
+    "thumb": "78621bbfc1e7fccd4e0cee2aff7fd54bb8b680f528abc610f875e0955063b533"
+  }
+]

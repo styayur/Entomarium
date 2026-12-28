@@ -67,6 +67,21 @@ def main() -> int:
         "[AISM, 2026-02-14](https://github.com/insect-morphology/aism) · Giulio Montanaro, István Mikó, Jennifer C. Girón, Luis A. González Montaña, Sergei Tarasov.",
         "[COLAO, 2024-06-21](https://github.com/insect-morphology/colao) · Aaron Smith, Giulio Montanaro, Jennifer C. Girón, Ryan Lumen, Sergei Tarasov.",
         "Both ontology subsets retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected English labels, definitions and identifiers with editorial Chinese summaries. Source versions and OBO digests are in atlas.json.", ""])
+    plates = json.loads((ROOT/'data/morphology/plates.json').read_bytes())
+    external.extend(['## Wikimedia Commons teaching plates', '',
+        'Author labels with Catalogue of Life name alignment. These plates contribute no research-grade observations.',
+        'Full frames converted to WebP. The viewer shows selectable details. Source and output digests are in `data/morphology/plates.json`.', ''])
+    for p in plates:
+        external.append(f"- [{p['title']}]({p['url']}) · {p['creator']} · [CC BY 4.0]({p['license']}) · {p['changes']}"
+                        + (' · flagged as from iNaturalist' if p['crossPostFlag'] else ''))
+    external.extend(['', '## Natural History Museum, London · preserved specimens', '',
+                     'Occurrence metadata via GBIF under CC0. The six images retain CC BY 4.0.',
+                     'Catalogue numbers identify four specimens. Museum IDs are teaching references only.',
+                     'Digests, rights and reported matching issues are in `data/morphology/museum.json`.', ''])
+    for p in json.loads((ROOT/'data/morphology/museum.json').read_bytes()):
+        external.append(f"- [{p['catalogNumber']}]({p['url']}) · [{p['view']}]({p['original']}) · "
+                        f"{p['creator']} · [CC BY 4.0]({p['license']}) · {p['changes']}")
+    external.append('')
     geo=json.loads((ROOT/"app/public/data/geography.json").read_bytes())
     external.extend(["## Ecological evidence","",
         "The project supplies original bilingual descriptions (CC BY 4.0). Literature is cited only.",
@@ -77,13 +92,24 @@ def main() -> int:
         "# Third-Party Notices",
         "",
         "Entomarium is an independent, original project. It contains **no assets from any third-party",
-        "game** (including the work that inspired its concept). All insect photographs are contributed by",
-        "iNaturalist community members under their own Creative Commons licenses and remain their property.",
+        "game** (including the work that inspired its concept). Photos from iNaturalist, Wikimedia",
+        "Commons and the Natural History Museum retain their individual licences and attribution requirements.",
+        "",
+        "## Optional local representation search",
+        "",
+        "ONNX Runtime Web 1.31.1 is distributed under the MIT license. Copyright (c) Microsoft Corporation.",
+        "See [the license and bundled third-party notices](app/public/onnx-notices.txt).",
+        "The executable, worker and WebAssembly runtime contain no model weights.",
+        "The optional 384-component gallery index uses [DINOv2 Small](https://huggingface.co/facebook/dinov2-small)",
+        "and the [pinned external ONNX conversion](https://huggingface.co/Xenova/dinov2-small/tree/c2bb04a51fab207c420665f1946016107bffc701).",
+        "Each row corresponds to the identically positioned media key in data/morphology/visual-index.json.",
+        "Preserve individual source credits in ATTRIBUTIONS.json. No separate weight license is",
+        "asserted for the conversion. Weights are not redistributed by Entomarium.",
         "",
         *external,
-        "## Insect photographs",
+        "## iNaturalist collection photographs",
         "",
-        f"- Total redistributable images in this release: **{len(attributions)}**",
+        f"- Collection images excluding supplementary plates: **{len(attributions)}**",
         f"- License distribution: " + ", ".join(f"{k}: {v}" for k, v in sorted(by_license.items())),
         "- Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.",
         "- CC-BY images require the attribution shown; CC0 images are public-domain.",

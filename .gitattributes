@@ -5,6 +5,7 @@ data/**/*.json text eol=lf
 data/intake/*.jsonl text eol=lf
 data/taxonomy/*.jsonl text eol=lf
 *.webp binary
+*.bin binary
 *.png binary
 ATTRIBUTIONS.json text eol=lf
 DATA-SOURCES.md text eol=lf

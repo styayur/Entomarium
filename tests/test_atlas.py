@@ -23,7 +23,18 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(result["annotated_media"], len({h["media_id"] for h in marks}))
         self.assertGreaterEqual(result["annotated_media"], 100)
         self.assertGreaterEqual(result["traits"], 120)
-        self.assertEqual({h["order"] for h in marks}, set(RULES))
+        # The original adult key is frozen at 12 orders. Eight more orders
+        # have independently reviewed image regions in Scientia.
+        illustrated = {"Ephemeroptera", "Raphidioptera", "Psocodea", "Megaloptera",
+                       "Zygentoma", "Mecoptera", "Plecoptera", "Trichoptera"}
+        self.assertEqual({h["order"] for h in marks}, set(RULES) | illustrated)
+        reviewed = {f"med:{row['photo']}": row for file in (ROOT/"docs/audit/scientia").glob("review-*.json")
+                    for row in json.loads(file.read_bytes()) if row["decision"] == "collection"}
+        for h in marks:
+            if h["order"] in illustrated or h["media_id"] in reviewed:
+                proof = reviewed[h["media_id"]]
+                self.assertEqual(h["full_sha256"], proof["full"])
+                self.assertIn({k:h[k] for k in ("trait_id","x","y","r")}, proof["marks"])
         photos = {m["media_id"]: m for m in self.photos}
         by_id = {h["media_id"]: h for h in marks}
         for mid, mark in by_id.items():

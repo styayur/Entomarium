@@ -1,0 +1,37 @@
+{
+  "entomarium-v0.20.0-dev.1-acceptance.json": {
+    "sha256": "fa0b6e8f26d2186b21955eb77600d9266b4d0a30536fd701d3ec8ea492ffae95",
+    "bytes": 9239
+  },
+  "entomarium-v0.20.0-dev.1-benchmark.tar.gz": {
+    "sha256": "6b14fd5b69889775eaeb2f4a96629134064f2b8a4cecd3b8e8451cdcc414265e",
+    "bytes": 11034346,
+    "files": 308,
+    "innerDigestCount": 308
+  },
+  "entomarium-v0.20.0-dev.1-dist.tar.gz": {
+    "sha256": "d7e88d12f3285bd93279efce8037c1bcc737e0e6bfaa470d9b2e2221ec470c6b",
+    "bytes": 368890327,
+    "media": 6280,
+    "files": 6331,
+    "innerDigestCount": 0
+  },
+  "entomarium-v0.20.0-dev.1-licenses.tar.gz": {
+    "sha256": "902ce372657d1694c9214d5414e87363307a0597a27cb3e66f359945af8a2825",
+    "bytes": 790084,
+    "files": 8,
+    "innerDigestCount": 0
+  },
+  "entomarium-v0.20.0-dev.1-ontology.tar.gz": {
+    "sha256": "418982c93840f323a4c9b1d4a41b208b79cf62ad49dbbbe1522a31252839c9f9",
+    "bytes": 1015496,
+    "files": 11,
+    "innerDigestCount": 11
+  },
+  "entomarium-v0.20.0-dev.1-open-data.tar.gz": {
+    "sha256": "0162052003ba2f033b3c986a9e64b38d3e4099ae49680f984820af776e4d597d",
+    "bytes": 11987286,
+    "files": 79,
+    "innerDigestCount": 79
+  }
+}

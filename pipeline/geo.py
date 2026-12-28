@@ -166,15 +166,22 @@ def build_geography(media):
     require(sha256(raw).hexdigest() == proof["geography_sha256"]
             and sha256((INTAKE / "photos.jsonl").read_bytes()).hexdigest() == proof["intake_sha256"],
             "changed geography or observation snapshot")
-    public = _project(media, json.loads(raw), proof)
+    data = json.loads(raw)
+    public = _project(media, data, proof)
     summary_path = ROOT/'country-summary.json'
     if summary_path.exists():
         require(sha256(summary_path.read_bytes()).hexdigest() ==
                 '13c17edf36787be455c653f295cea4bac7c1bc810e2fad6c638cc1c50a5d64c4',
                 'country aggregate requires fresh review')
         summary=json.loads(summary_path.read_bytes())
+        # The pinned summary covers the original 2,914 rows (including a
+        # retired observation). Only fully withheld rows may be appended.
+        records = data['observations']
+        snapshot = dict(data, observations=records[:2914])
+        frozen = (json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n').encode()
         require(summary['catalogue']==proof['catalogue'] and summary['threshold']==2 and
-                summary['snapshot']==proof['snapshot'] and summary['geography_sha256']==proof['geography_sha256'],
+                summary['snapshot']==proof['snapshot'] and summary['geography_sha256']==sha256(frozen).hexdigest()
+                and all(r['withheld'] == ['pending_screening'] for r in records[2914:]),
                 'country summary snapshot mismatch')
         seen=set()
         people={}

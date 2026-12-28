@@ -1,0 +1,1923 @@
+{
+  "scope": "Post-reveal descriptive analysis of center retrieval. No selection, acceptance or calibration.",
+  "models": [
+    "dino",
+    "bioclip",
+    "bioclip-2",
+    "bioclip-2.5-vith14"
+  ],
+  "field": {
+    "order": {
+      "n": 26,
+      "unanimous": 2,
+      "correct": 2,
+      "inPanel": 26,
+      "inIndex": 26,
+      "values": [
+        {
+          "id": "W042",
+          "expected": "Ephemeroptera",
+          "names": [
+            "Thysanoptera",
+            "Ephemeroptera",
+            "Ephemeroptera",
+            "Ephemeroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W064",
+          "expected": "Odonata",
+          "names": [
+            "Odonata",
+            "Neuroptera",
+            "Hemiptera",
+            "Hemiptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W041",
+          "expected": "Dermaptera",
+          "names": [
+            "Dermaptera",
+            "Zygentoma",
+            "Dermaptera",
+            "Dermaptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W051",
+          "expected": "Orthoptera",
+          "names": [
+            "Orthoptera",
+            "Plecoptera",
+            "Orthoptera",
+            "Orthoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W038",
+          "expected": "Zygentoma",
+          "names": [
+            "Zygentoma",
+            "Zygentoma",
+            "Zygentoma",
+            "Zygentoma"
+          ],
+          "unanimous": "Zygentoma"
+        },
+        {
+          "id": "W058",
+          "expected": "Ephemeroptera",
+          "names": [
+            "Ephemeroptera",
+            "Zygentoma",
+            "Embioptera",
+            "Ephemeroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W026",
+          "expected": "Lepidoptera",
+          "names": [
+            "Lepidoptera",
+            "Megaloptera",
+            "Hymenoptera",
+            "Neuroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W027",
+          "expected": "Mantodea",
+          "names": [
+            "Mantodea",
+            "Mantodea",
+            "Mantodea",
+            "Mantodea"
+          ],
+          "unanimous": "Mantodea"
+        },
+        {
+          "id": "W045",
+          "expected": "Lepidoptera",
+          "names": [
+            "Lepidoptera",
+            "Diptera",
+            "Diptera",
+            "Diptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W025",
+          "expected": "Hymenoptera",
+          "names": [
+            "Diptera",
+            "Raphidioptera",
+            "Raphidioptera",
+            "Raphidioptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W015",
+          "expected": "Plecoptera",
+          "names": [
+            "Megaloptera",
+            "Plecoptera",
+            "Plecoptera",
+            "Plecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W034",
+          "expected": "Plecoptera",
+          "names": [
+            "Mecoptera",
+            "Megaloptera",
+            "Megaloptera",
+            "Megaloptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W056",
+          "expected": "Blattodea",
+          "names": [
+            "Plecoptera",
+            "Blattodea",
+            "Blattodea",
+            "Blattodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W022",
+          "expected": "Dermaptera",
+          "names": [
+            "Thysanoptera",
+            "Dermaptera",
+            "Dermaptera",
+            "Dermaptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W012",
+          "expected": "Odonata",
+          "names": [
+            "Odonata",
+            "Megaloptera",
+            "Orthoptera",
+            "Diptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W033",
+          "expected": "Phasmatodea",
+          "names": [
+            "Orthoptera",
+            "Phasmatodea",
+            "Phasmatodea",
+            "Phasmatodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W029",
+          "expected": "Megaloptera",
+          "names": [
+            "Raphidioptera",
+            "Plecoptera",
+            "Plecoptera",
+            "Plecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W053",
+          "expected": "Plecoptera",
+          "names": [
+            "Embioptera",
+            "Plecoptera",
+            "Plecoptera",
+            "Plecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W011",
+          "expected": "Neuroptera",
+          "names": [
+            "Neuroptera",
+            "Mecoptera",
+            "Neuroptera",
+            "Neuroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W048",
+          "expected": "Megaloptera",
+          "names": [
+            "Megaloptera",
+            "Megaloptera",
+            "Raphidioptera",
+            "Megaloptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W014",
+          "expected": "Phasmatodea",
+          "names": [
+            "Mantodea",
+            "Phasmatodea",
+            "Phasmatodea",
+            "Phasmatodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W057",
+          "expected": "Coleoptera",
+          "names": [
+            "Thysanoptera",
+            "Zygentoma",
+            "Zygentoma",
+            "Blattodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W031",
+          "expected": "Odonata",
+          "names": [
+            "Odonata",
+            "Odonata",
+            "Hemiptera",
+            "Diptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W030",
+          "expected": "Neuroptera",
+          "names": [
+            "Orthoptera",
+            "Orthoptera",
+            "Neuroptera",
+            "Neuroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W018",
+          "expected": "Trichoptera",
+          "names": [
+            "Psocodea",
+            "Megaloptera",
+            "Mecoptera",
+            "Mecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W024",
+          "expected": "Hemiptera",
+          "names": [
+            "Hemiptera",
+            "Mantodea",
+            "Phasmatodea",
+            "Mantodea"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "family": {
+      "n": 26,
+      "unanimous": 1,
+      "correct": 1,
+      "inPanel": 17,
+      "inIndex": 24,
+      "values": [
+        {
+          "id": "W042",
+          "expected": "Heptageniidae",
+          "names": [
+            "Thripidae",
+            "Leptophlebiidae",
+            "Leptophlebiidae",
+            "Ameletopsidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W064",
+          "expected": "Coenagrionidae",
+          "names": [
+            "Coenagrionidae",
+            "Myrmeleontidae",
+            "Reduviidae",
+            "Rhopalidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W041",
+          "expected": "Forficulidae",
+          "names": [
+            "Forficulidae",
+            "Lepismatidae",
+            "Forficulidae",
+            "Forficulidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W051",
+          "expected": "Tettigoniidae",
+          "names": [
+            "Acrididae",
+            "Eustheniidae",
+            "Tettigoniidae",
+            "Tettigoniidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W038",
+          "expected": "Lepismatidae",
+          "names": [
+            "Lepismatidae",
+            "Lepismatidae",
+            "Lepismatidae",
+            "Lepismatidae"
+          ],
+          "unanimous": "Lepismatidae"
+        },
+        {
+          "id": "W058",
+          "expected": "Ichthybotidae",
+          "names": [
+            "Acanthametropodidae",
+            "Lepismatidae",
+            "Embiidae",
+            "Ephemeridae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W026",
+          "expected": "Saturniidae",
+          "names": [
+            "Geometridae",
+            "Corydalidae",
+            "Formicidae",
+            "Nymphidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W027",
+          "expected": "Mantidae",
+          "names": [
+            "Acanthopidae",
+            "Miomantidae",
+            "Miomantidae",
+            "Miomantidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W045",
+          "expected": "Erebidae",
+          "names": [
+            "Geometridae",
+            "Psychodidae",
+            "Psychodidae",
+            "Psychodidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W025",
+          "expected": "Formicidae",
+          "names": [
+            "Syrphidae",
+            "Raphidiidae",
+            "Raphidiidae",
+            "Raphidiidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W015",
+          "expected": "Chloroperlidae",
+          "names": [
+            "Corydalidae",
+            "Perlidae",
+            "Perlidae",
+            "Perlidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W034",
+          "expected": "Gripopterygidae",
+          "names": [
+            "Panorpidae",
+            "Corydalidae",
+            "Corydalidae",
+            "Corydalidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W056",
+          "expected": "Ectobiidae",
+          "names": [
+            "Pteronarcyidae",
+            "Pseudophyllodromiidae",
+            "Pseudophyllodromiidae",
+            "Ectobiidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W022",
+          "expected": "Anisolabididae",
+          "names": [
+            "Phlaeothripidae",
+            "Anisolabididae",
+            "Anisolabididae",
+            "Anisolabididae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W012",
+          "expected": "Libellulidae",
+          "names": [
+            "Coenagrionidae",
+            "Corydalidae",
+            "Acrididae",
+            "Psychodidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W033",
+          "expected": "Heteropterygidae",
+          "names": [
+            "Tettigoniidae",
+            "Pseudophasmatidae",
+            "Phylliidae",
+            "Phylliidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W029",
+          "expected": "Sialidae",
+          "names": [
+            "Inocelliidae",
+            "Pteronarcyidae",
+            "Pteronarcyidae",
+            "Pteronarcyidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W053",
+          "expected": "Perlidae",
+          "names": [
+            "Oligotomidae",
+            "Gripopterygidae",
+            "Gripopterygidae",
+            "Gripopterygidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W011",
+          "expected": "Myrmeleontidae",
+          "names": [
+            "Nymphidae",
+            "Bittacidae",
+            "Myrmeleontidae",
+            "Myrmeleontidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W048",
+          "expected": "Corydalidae",
+          "names": [
+            "Corydalidae",
+            "Corydalidae",
+            "Inocelliidae",
+            "Corydalidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W014",
+          "expected": "Phasmatidae",
+          "names": [
+            "Thespidae",
+            "Phylliidae",
+            "Pseudophasmatidae",
+            "Phylliidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W057",
+          "expected": "Dermestidae",
+          "names": [
+            "Thripidae",
+            "Lepismatidae",
+            "Lepismatidae",
+            "Blaberidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W031",
+          "expected": "Libellulidae",
+          "names": [
+            "Libellulidae",
+            "Libellulidae",
+            "Pentatomidae",
+            "Psychodidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W030",
+          "expected": "Chrysopidae",
+          "names": [
+            "Tettigoniidae",
+            "Tettigoniidae",
+            "Chrysopidae",
+            "Chrysopidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W018",
+          "expected": "Limnephilidae",
+          "names": [
+            "Psocidae",
+            "Corydalidae",
+            "Bittacidae",
+            "Panorpidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W024",
+          "expected": "Reduviidae",
+          "names": [
+            "Coreidae",
+            "Empusidae",
+            "Phylliidae",
+            "Empusidae"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "genus": {
+      "n": 26,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 3,
+      "inIndex": 10,
+      "values": [
+        {
+          "id": "W042",
+          "expected": "Stenonema",
+          "names": [
+            "Scirtothrips",
+            "Deleatidium",
+            "Deleatidium",
+            "Ameletopsis"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W064",
+          "expected": "Argia",
+          "names": [
+            "Ceriagrion",
+            "Deutoleon",
+            "Zelus",
+            "Jadera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W041",
+          "expected": "Forficula",
+          "names": [
+            "Forficula",
+            "Lepisma",
+            "Forficula",
+            "Forficula"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W051",
+          "expected": "Scudderia",
+          "names": [
+            "Valanga",
+            "Stenoperla",
+            "Leptophyes",
+            "Vellea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W038",
+          "expected": "Allacrotelsa",
+          "names": [
+            "Lepisma",
+            "Lepisma",
+            "Ctenolepisma",
+            "Ctenolepisma"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W058",
+          "expected": "Ichthybotus",
+          "names": [
+            "Acanthametropus",
+            "Lepisma",
+            "Embia",
+            "Ephemera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W026",
+          "expected": "Antheraea",
+          "names": [
+            "Scopula",
+            "Nevromus",
+            "Oecophylla",
+            "Nymphes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W027",
+          "expected": "Statilia",
+          "names": [
+            "Tithrone",
+            "Miomantis",
+            "Miomantis",
+            "Miomantis"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W045",
+          "expected": "Diaphora",
+          "names": [
+            "Scopula",
+            "Clogmia",
+            "Clogmia",
+            "Clogmia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W025",
+          "expected": "Carebara",
+          "names": [
+            "Episyrphus",
+            "Xanthostigma",
+            "Xanthostigma",
+            "Xanthostigma"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W015",
+          "expected": "Haploperla",
+          "names": [
+            "Nevromus",
+            "Eccoptura",
+            "Eccoptura",
+            "Eccoptura"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W034",
+          "expected": "Megaleptoperla",
+          "names": [
+            "Panorpa",
+            "Chauliodes",
+            "Corydalus",
+            "Chauliodes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W056",
+          "expected": "Ectobius",
+          "names": [
+            "Pteronarcys",
+            "Balta",
+            "Balta",
+            "Planuncus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W022",
+          "expected": "Euborellia",
+          "names": [
+            "Bolothrips",
+            "Euborellia",
+            "Euborellia",
+            "Euborellia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W012",
+          "expected": "Libellula",
+          "names": [
+            "Ceriagrion",
+            "Chauliodes",
+            "Schistocerca",
+            "Clogmia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W033",
+          "expected": "Heteropteryx",
+          "names": [
+            "Conocephalus",
+            "Acanthoclonia",
+            "Pulchriphyllium",
+            "Pulchriphyllium"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W029",
+          "expected": "Sialis",
+          "names": [
+            "Parainocellia",
+            "Pteronarcys",
+            "Pteronarcys",
+            "Pteronarcys"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W053",
+          "expected": "Claassenia",
+          "names": [
+            "Haploembia",
+            "Zelandoperla",
+            "Zelandoperla",
+            "Zelandoperla"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W011",
+          "expected": "Porrerus",
+          "names": [
+            "Nymphes",
+            "Orobittacus",
+            "Deutoleon",
+            "Deutoleon"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W048",
+          "expected": "Neohermes",
+          "names": [
+            "Nevromus",
+            "Chauliodes",
+            "Fibla",
+            "Corydalus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W014",
+          "expected": "Hypocyrtus",
+          "names": [
+            "Thesprotia",
+            "Pulchriphyllium",
+            "Acanthoclonia",
+            "Pulchriphyllium"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W057",
+          "expected": "Dermestes",
+          "names": [
+            "Frankliniella",
+            "Lepisma",
+            "Lepisma",
+            "Notolampra"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W031",
+          "expected": "Plathemis",
+          "names": [
+            "Sympetrum",
+            "Diplacodes",
+            "Halyomorpha",
+            "Clogmia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W030",
+          "expected": "Chrysoperla",
+          "names": [
+            "Conocephalus",
+            "Conocephalus",
+            "Chrysoperla",
+            "Chrysoperla"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W018",
+          "expected": "Halesus",
+          "names": [
+            "Metylophorus",
+            "Chauliodes",
+            "Orobittacus",
+            "Panorpa"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W024",
+          "expected": "Phymata",
+          "names": [
+            "Cletus",
+            "Blepharopsis",
+            "Nanophyllium",
+            "Blepharopsis"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "species": {
+      "n": 26,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 0,
+      "inIndex": 0,
+      "values": [
+        {
+          "id": "W042",
+          "expected": "Stenonema femoratum",
+          "names": [
+            "Scirtothrips dorsalis",
+            "Deleatidium magnum",
+            "Deleatidium magnum",
+            "Ameletopsis perscitus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W064",
+          "expected": "Argia translata",
+          "names": [
+            "Ceriagrion glabrum",
+            "Deutoleon lineatus",
+            "Zelus longipes",
+            "Jadera haematoloma"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W041",
+          "expected": "Forficula tomis",
+          "names": [
+            "Forficula dentata",
+            "Lepisma saccharinum",
+            "Forficula dentata",
+            "Forficula dentata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W051",
+          "expected": "Scudderia furcata",
+          "names": [
+            "Valanga nigricornis",
+            "Stenoperla prasina",
+            "Leptophyes punctatissima",
+            "Vellea cruenta"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W038",
+          "expected": "Allacrotelsa spinulata",
+          "names": [
+            "Lepisma saccharinum",
+            "Lepisma saccharinum",
+            "Ctenolepisma longicaudatum",
+            "Ctenolepisma longicaudatum"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W058",
+          "expected": "Ichthybotus hudsoni",
+          "names": [
+            "Acanthametropus nikolskyi",
+            "Lepisma saccharinum",
+            "Embia tartara",
+            "Ephemera danica"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W026",
+          "expected": "Antheraea assamensis",
+          "names": [
+            "Scopula rubraria",
+            "Nevromus austroindicus",
+            "Oecophylla smaragdina",
+            "Nymphes myrmeleonoides"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W027",
+          "expected": "Statilia nobilis",
+          "names": [
+            "Tithrone roseipennis",
+            "Miomantis caffra",
+            "Miomantis caffra",
+            "Miomantis caffra"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W045",
+          "expected": "Diaphora mendica",
+          "names": [
+            "Scopula rubraria",
+            "Clogmia albipunctata",
+            "Clogmia albipunctata",
+            "Clogmia albipunctata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W025",
+          "expected": "Carebara oertzeni",
+          "names": [
+            "Episyrphus balteatus",
+            "Xanthostigma xanthostigma",
+            "Xanthostigma xanthostigma",
+            "Xanthostigma xanthostigma"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W015",
+          "expected": "Haploperla brevis",
+          "names": [
+            "Nevromus austroindicus",
+            "Eccoptura xanthenes",
+            "Eccoptura xanthenes",
+            "Eccoptura xanthenes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W034",
+          "expected": "Megaleptoperla grandis",
+          "names": [
+            "Panorpa communis",
+            "Chauliodes rastricornis",
+            "Corydalus cornutus",
+            "Chauliodes rastricornis"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W056",
+          "expected": "Ectobius sylvestris",
+          "names": [
+            "Pteronarcys reticulata",
+            "Balta bicolor",
+            "Balta bicolor",
+            "Planuncus tingitanus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W022",
+          "expected": "Euborellia annulata",
+          "names": [
+            "Bolothrips bicolor",
+            "Euborellia annulipes",
+            "Euborellia annulipes",
+            "Euborellia annulipes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W012",
+          "expected": "Libellula vibrans",
+          "names": [
+            "Ceriagrion glabrum",
+            "Chauliodes rastricornis",
+            "Schistocerca nitens",
+            "Clogmia albipunctata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W033",
+          "expected": "Heteropteryx dilatata",
+          "names": [
+            "Conocephalus longipes",
+            "Acanthoclonia ornatum",
+            "Pulchriphyllium crurifolium",
+            "Pulchriphyllium crurifolium"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W029",
+          "expected": "Sialis lutaria",
+          "names": [
+            "Parainocellia bicolor",
+            "Pteronarcys reticulata",
+            "Pteronarcys reticulata",
+            "Pteronarcys reticulata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W053",
+          "expected": "Claassenia sabulosa",
+          "names": [
+            "Haploembia palaui",
+            "Zelandoperla fenestrata",
+            "Zelandoperla fenestrata",
+            "Zelandoperla fenestrata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W011",
+          "expected": "Porrerus dealbatus",
+          "names": [
+            "Nymphes myrmeleonoides",
+            "Orobittacus obscurus",
+            "Deutoleon lineatus",
+            "Deutoleon lineatus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W048",
+          "expected": "Neohermes concolor",
+          "names": [
+            "Nevromus austroindicus",
+            "Chauliodes rastricornis",
+            "Fibla hesperica",
+            "Corydalus cornutus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W014",
+          "expected": "Hypocyrtus ornatissimus",
+          "names": [
+            "Thesprotia graminis",
+            "Pulchriphyllium agathyrsus",
+            "Acanthoclonia ornatum",
+            "Pulchriphyllium agathyrsus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W057",
+          "expected": "Dermestes haemorrhoidalis",
+          "names": [
+            "Frankliniella intonsa",
+            "Lepisma saccharinum",
+            "Lepisma saccharinum",
+            "Notolampra antillarum"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W031",
+          "expected": "Plathemis lydia",
+          "names": [
+            "Sympetrum vulgatum",
+            "Diplacodes melanopsis",
+            "Halyomorpha halys",
+            "Clogmia albipunctata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W030",
+          "expected": "Chrysoperla lucasina",
+          "names": [
+            "Conocephalus longipes",
+            "Conocephalus longipes",
+            "Chrysoperla rufilabris",
+            "Chrysoperla rufilabris"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W018",
+          "expected": "Halesus digitatus",
+          "names": [
+            "Metylophorus nebulosus",
+            "Chauliodes rastricornis",
+            "Orobittacus obscurus",
+            "Panorpa alpina"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "W024",
+          "expected": "Phymata fortificata",
+          "names": [
+            "Cletus saucius",
+            "Blepharopsis mendica",
+            "Nanophyllium asekiense",
+            "Blepharopsis mendica"
+          ],
+          "unanimous": null
+        }
+      ]
+    }
+  },
+  "arachnid": {
+    "order": {
+      "n": 12,
+      "unanimous": 0,
+      "correct": null,
+      "inPanel": 0,
+      "inIndex": 0,
+      "values": [
+        {
+          "id": "N01",
+          "names": [
+            "Thysanoptera",
+            "Embioptera",
+            "Dermaptera",
+            "Embioptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N02",
+          "names": [
+            "Embioptera",
+            "Phasmatodea",
+            "Phasmatodea",
+            "Phasmatodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N03",
+          "names": [
+            "Embioptera",
+            "Hemiptera",
+            "Plecoptera",
+            "Plecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N04",
+          "names": [
+            "Neuroptera",
+            "Siphonaptera",
+            "Zoraptera",
+            "Zoraptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N05",
+          "names": [
+            "Neuroptera",
+            "Neuroptera",
+            "Megaloptera",
+            "Hymenoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N06",
+          "names": [
+            "Hymenoptera",
+            "Plecoptera",
+            "Phasmatodea",
+            "Phasmatodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N07",
+          "names": [
+            "Ephemeroptera",
+            "Trichoptera",
+            "Coleoptera",
+            "Orthoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N08",
+          "names": [
+            "Dermaptera",
+            "Dermaptera",
+            "Dermaptera",
+            "Plecoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N09",
+          "names": [
+            "Mantodea",
+            "Diptera",
+            "Orthoptera",
+            "Trichoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N10",
+          "names": [
+            "Diptera",
+            "Mecoptera",
+            "Megaloptera",
+            "Orthoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N11",
+          "names": [
+            "Embioptera",
+            "Embioptera",
+            "Phasmatodea",
+            "Blattodea"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N12",
+          "names": [
+            "Coleoptera",
+            "Hemiptera",
+            "Phasmatodea",
+            "Dermaptera"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "family": {
+      "n": 12,
+      "unanimous": 0,
+      "correct": null,
+      "inPanel": 0,
+      "inIndex": 0,
+      "values": [
+        {
+          "id": "N01",
+          "names": [
+            "Thripidae",
+            "Notoligotomidae",
+            "Forficulidae",
+            "Notoligotomidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N02",
+          "names": [
+            "Embiidae",
+            "Pseudophasmatidae",
+            "Phylliidae",
+            "Pseudophasmatidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N03",
+          "names": [
+            "Notoligotomidae",
+            "Pentatomidae",
+            "Capniidae",
+            "Capniidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N04",
+          "names": [
+            "Hemerobiidae",
+            "Pulicidae",
+            "Zorotypidae",
+            "Zorotypidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N05",
+          "names": [
+            "Hemerobiidae",
+            "Chrysopidae",
+            "Corydalidae",
+            "Formicidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N06",
+          "names": [
+            "Formicidae",
+            "Gripopterygidae",
+            "Pseudophasmatidae",
+            "Pseudophasmatidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N07",
+          "names": [
+            "Ephemeridae",
+            "Leptoceridae",
+            "Coccinellidae",
+            "Tettigoniidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N08",
+          "names": [
+            "Labiduridae",
+            "Labiduridae",
+            "Apachyidae",
+            "Gripopterygidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N09",
+          "names": [
+            "Miomantidae",
+            "Psychodidae",
+            "Tettigoniidae",
+            "Leptoceridae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N10",
+          "names": [
+            "Culicidae",
+            "Bittacidae",
+            "Corydalidae",
+            "Tettigoniidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N11",
+          "names": [
+            "Notoligotomidae",
+            "Notoligotomidae",
+            "Phylliidae",
+            "Blaberidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N12",
+          "names": [
+            "Coccinellidae",
+            "Coreidae",
+            "Phylliidae",
+            "Forficulidae"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "genus": {
+      "n": 12,
+      "unanimous": 0,
+      "correct": null,
+      "inPanel": 0,
+      "inIndex": 0,
+      "values": [
+        {
+          "id": "N01",
+          "names": [
+            "Frankliniella",
+            "Notoligotoma",
+            "Forficula",
+            "Notoligotoma"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N02",
+          "names": [
+            "Embia",
+            "Acanthoclonia",
+            "Pulchriphyllium",
+            "Acanthoclonia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N03",
+          "names": [
+            "Notoligotoma",
+            "Halyomorpha",
+            "Allocapnia",
+            "Allocapnia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N04",
+          "names": [
+            "Micromus",
+            "Ctenocephalides",
+            "Usazoros",
+            "Usazoros"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N05",
+          "names": [
+            "Micromus",
+            "Vieira",
+            "Platyneuromus",
+            "Myrmecia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N06",
+          "names": [
+            "Myrmecia",
+            "Zelandoperla",
+            "Acanthoclonia",
+            "Acanthoclonia"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N07",
+          "names": [
+            "Ephemera",
+            "Mystacides",
+            "Harmonia",
+            "Conocephalus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N08",
+          "names": [
+            "Nala",
+            "Nala",
+            "Apachyus",
+            "Zelandoperla"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N09",
+          "names": [
+            "Miomantis",
+            "Clogmia",
+            "Leptophyes",
+            "Mystacides"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N10",
+          "names": [
+            "Aedes",
+            "Orobittacus",
+            "Nigronia",
+            "Leptophyes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N11",
+          "names": [
+            "Notoligotoma",
+            "Notoligotoma",
+            "Nanophyllium",
+            "Blaberus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N12",
+          "names": [
+            "Harmonia",
+            "Cletus",
+            "Nanophyllium",
+            "Doru"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "species": {
+      "n": 12,
+      "unanimous": 0,
+      "correct": null,
+      "inPanel": 0,
+      "inIndex": 0,
+      "values": [
+        {
+          "id": "N01",
+          "names": [
+            "Frankliniella intonsa",
+            "Notoligotoma nitens",
+            "Forficula dentata",
+            "Notoligotoma nitens"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N02",
+          "names": [
+            "Embia ramburi",
+            "Acanthoclonia ornatum",
+            "Pulchriphyllium crurifolium",
+            "Acanthoclonia ornatum"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N03",
+          "names": [
+            "Notoligotoma nitens",
+            "Halyomorpha halys",
+            "Allocapnia recta",
+            "Allocapnia recta"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N04",
+          "names": [
+            "Micromus tasmaniae",
+            "Ctenocephalides felis",
+            "Usazoros hubbardi",
+            "Usazoros hubbardi"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N05",
+          "names": [
+            "Micromus tasmaniae",
+            "Vieira elegans",
+            "Platyneuromus honduranus",
+            "Myrmecia analis"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N06",
+          "names": [
+            "Myrmecia nigriscapa",
+            "Zelandoperla fenestrata",
+            "Acanthoclonia ornatum",
+            "Acanthoclonia ornatum"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N07",
+          "names": [
+            "Ephemera danica",
+            "Mystacides niger",
+            "Harmonia axyridis",
+            "Conocephalus longipes"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N08",
+          "names": [
+            "Nala lividipes",
+            "Nala lividipes",
+            "Apachyus athertonensis",
+            "Zelandoperla fenestrata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N09",
+          "names": [
+            "Miomantis caffra",
+            "Clogmia albipunctata",
+            "Leptophyes punctatissima",
+            "Mystacides alafimbriatus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N10",
+          "names": [
+            "Aedes notoscriptus",
+            "Orobittacus obscurus",
+            "Nigronia serricornis",
+            "Leptophyes punctatissima"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N11",
+          "names": [
+            "Notoligotoma nitens",
+            "Notoligotoma nitens",
+            "Nanophyllium asekiense",
+            "Blaberus giganteus"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "N12",
+          "names": [
+            "Harmonia axyridis",
+            "Cletus saucius",
+            "Nanophyllium asekiense",
+            "Doru taeniatum"
+          ],
+          "unanimous": null
+        }
+      ]
+    }
+  },
+  "museum": {
+    "order": {
+      "n": 4,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 4,
+      "inIndex": 4,
+      "values": [
+        {
+          "id": "M01",
+          "expected": "Coleoptera",
+          "names": [
+            "Thysanoptera",
+            "Coleoptera",
+            "Coleoptera",
+            "Ephemeroptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M04",
+          "expected": "Coleoptera",
+          "names": [
+            "Thysanoptera",
+            "Coleoptera",
+            "Coleoptera",
+            "Coleoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M05",
+          "expected": "Coleoptera",
+          "names": [
+            "Thysanoptera",
+            "Coleoptera",
+            "Coleoptera",
+            "Coleoptera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M07",
+          "expected": "Coleoptera",
+          "names": [
+            "Coleoptera",
+            "Coleoptera",
+            "Diptera",
+            "Psocodea"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "family": {
+      "n": 4,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 4,
+      "inIndex": 4,
+      "values": [
+        {
+          "id": "M01",
+          "expected": "Coccinellidae",
+          "names": [
+            "Thripidae",
+            "Melyridae",
+            "Coccinellidae",
+            "Ephemeridae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M04",
+          "expected": "Coccinellidae",
+          "names": [
+            "Thripidae",
+            "Melyridae",
+            "Coccinellidae",
+            "Coccinellidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M05",
+          "expected": "Coccinellidae",
+          "names": [
+            "Phlaeothripidae",
+            "Melyridae",
+            "Coccinellidae",
+            "Coccinellidae"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M07",
+          "expected": "Coccinellidae",
+          "names": [
+            "Melyridae",
+            "Coccinellidae",
+            "Syrphidae",
+            "Stenopsocidae"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "genus": {
+      "n": 4,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 1,
+      "inIndex": 1,
+      "values": [
+        {
+          "id": "M01",
+          "expected": "Chilocorus",
+          "names": [
+            "Frankliniella",
+            "Anthocomus",
+            "Harmonia",
+            "Ephemera"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M04",
+          "expected": "Adalia",
+          "names": [
+            "Frankliniella",
+            "Anthocomus",
+            "Coccinella",
+            "Coccinella"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M05",
+          "expected": "Coccinella",
+          "names": [
+            "Bolothrips",
+            "Anthocomus",
+            "Coccinella",
+            "Coccinella"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M07",
+          "expected": "Halyzia",
+          "names": [
+            "Anthocomus",
+            "Henosepilachna",
+            "Myathropa",
+            "Graphopsocus"
+          ],
+          "unanimous": null
+        }
+      ]
+    },
+    "species": {
+      "n": 4,
+      "unanimous": 0,
+      "correct": 0,
+      "inPanel": 1,
+      "inIndex": 1,
+      "values": [
+        {
+          "id": "M01",
+          "expected": "Chilocorus renipustulatus",
+          "names": [
+            "Frankliniella occidentalis",
+            "Anthocomus equestris",
+            "Harmonia axyridis",
+            "Ephemera danica"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M04",
+          "expected": "Adalia bipunctata",
+          "names": [
+            "Frankliniella intonsa",
+            "Anthocomus equestris",
+            "Coccinella undecimpunctata",
+            "Coccinella undecimpunctata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M05",
+          "expected": "Coccinella undecimpunctata",
+          "names": [
+            "Bolothrips bicolor",
+            "Anthocomus equestris",
+            "Coccinella undecimpunctata",
+            "Coccinella undecimpunctata"
+          ],
+          "unanimous": null
+        },
+        {
+          "id": "M07",
+          "expected": "Halyzia sedecimguttata",
+          "names": [
+            "Anthocomus equestris",
+            "Henosepilachna vigintioctopunctata",
+            "Myathropa florea",
+            "Graphopsocus cruciatus"
+          ],
+          "unanimous": null
+        }
+      ]
+    }
+  }
+}

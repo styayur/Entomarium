@@ -1,0 +1,210 @@
+{
+  "checks": [
+    {
+      "name": "alignedSpecies",
+      "value": 1155,
+      "comparison": "atLeast",
+      "goal": 1150,
+      "pass": true
+    },
+    {
+      "name": "qualified",
+      "value": 3113,
+      "comparison": "atLeast",
+      "goal": 3100,
+      "pass": true
+    },
+    {
+      "name": "sources",
+      "value": 2,
+      "comparison": "atLeast",
+      "goal": 2,
+      "pass": true
+    },
+    {
+      "name": "independentNonINatImages",
+      "value": 6,
+      "comparison": "atLeast",
+      "goal": 3,
+      "pass": true
+    },
+    {
+      "name": "ontologyIDs",
+      "value": 940,
+      "comparison": "atLeast",
+      "goal": 600,
+      "pass": true
+    },
+    {
+      "name": "markedSpecies",
+      "value": 358,
+      "comparison": "atLeast",
+      "goal": 340,
+      "pass": true
+    },
+    {
+      "name": "views",
+      "value": 457,
+      "comparison": "atLeast",
+      "goal": 450,
+      "pass": true
+    },
+    {
+      "name": "multiObservation",
+      "value": 851,
+      "comparison": "atLeast",
+      "goal": 845,
+      "pass": true
+    },
+    {
+      "name": "v1",
+      "value": 20,
+      "comparison": "atLeast",
+      "goal": 20,
+      "pass": true
+    },
+    {
+      "name": "v2",
+      "value": 160,
+      "comparison": "atLeast",
+      "goal": 160,
+      "pass": true
+    },
+    {
+      "name": "controls",
+      "value": 16,
+      "comparison": "atLeast",
+      "goal": 16,
+      "pass": true
+    },
+    {
+      "name": "v2 correct",
+      "value": 1,
+      "comparison": "atLeast",
+      "goal": 6,
+      "pass": false
+    },
+    {
+      "name": "v2 top 5",
+      "value": 66,
+      "comparison": "atLeast",
+      "goal": 40,
+      "pass": true
+    },
+    {
+      "name": "wrong historical decisions",
+      "value": 0,
+      "comparison": "atMost",
+      "goal": 0,
+      "pass": true
+    },
+    {
+      "name": "v2 false exclusions",
+      "value": 0,
+      "comparison": "atMost",
+      "goal": 2,
+      "pass": true
+    },
+    {
+      "name": "independent observations",
+      "value": 49,
+      "comparison": "atLeast",
+      "goal": 48,
+      "pass": true
+    },
+    {
+      "name": "orders",
+      "value": 23,
+      "comparison": "atLeast",
+      "goal": 8,
+      "pass": true
+    },
+    {
+      "name": "order top 5",
+      "value": 0.6530612244897959,
+      "comparison": "atLeast",
+      "goal": 0.35,
+      "pass": true
+    },
+    {
+      "name": "correct order coverage",
+      "value": 0.12244897959183673,
+      "comparison": "atLeast",
+      "goal": 0.1,
+      "pass": true
+    },
+    {
+      "name": "order precision",
+      "value": 1,
+      "comparison": "atLeast",
+      "goal": 0.9,
+      "pass": true
+    },
+    {
+      "name": "correct families",
+      "value": 0,
+      "comparison": "atLeast",
+      "goal": 2,
+      "pass": false
+    },
+    {
+      "name": "family precision",
+      "value": null,
+      "comparison": "atLeast",
+      "goal": 0.9,
+      "pass": false
+    },
+    {
+      "name": "declared controls",
+      "value": 12,
+      "comparison": "atLeast",
+      "goal": 12,
+      "pass": true
+    },
+    {
+      "name": "declared control accepts",
+      "value": 0,
+      "comparison": "atMost",
+      "goal": 0,
+      "pass": true
+    },
+    {
+      "name": "false exclusion",
+      "value": 0,
+      "comparison": "atMost",
+      "goal": 0.025,
+      "pass": true
+    },
+    {
+      "name": "structural trace agreement",
+      "value": 1,
+      "comparison": "atLeast",
+      "goal": 1,
+      "pass": true
+    },
+    {
+      "name": "fusion additional hits",
+      "value": 16,
+      "comparison": "atLeast",
+      "goal": 1,
+      "pass": true
+    },
+    {
+      "name": "fusion additional errors",
+      "value": 0,
+      "comparison": "atMost",
+      "goal": 0,
+      "pass": true
+    }
+  ],
+  "failed": [
+    "v2 correct",
+    "correct families",
+    "family precision"
+  ],
+  "releaseAuthorized": false,
+  "limitations": [
+    "Review semantic evidence separately. Quality flags are supplied to the workbench.",
+    "Manual gates G1–G7 are not certified here."
+  ]
+}

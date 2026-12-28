@@ -1,0 +1,22 @@
+[
+  {
+    "assets/index-D7tytoOP.css": "ffb6a0a97fbdbab17cf0418771c0ca4c63037e513c3e64a4c7a60801fda4c79e",
+    "assets/index-DHSsJ-je.js": "4fd61367cbccf565f84ed4517b2875621344e1787946f5d4855776c9df7f33af",
+    "assets/knowledge-Ct-Ar9kw.json": "318cb9bd33682d5db839ad01cdf1b3caed8375503548661819da7e96dd9f3e21",
+    "assets/ort-wasm-simd-threaded-qh98TCA_.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+    "assets/semantic.worker-AiFdwOv8.js": "5ef9ef2486802fd235d7a26e34afda2362db1cc2cbc501b778dfb9440bf332f3",
+    "data/manifest.json": "a47039d8327eb40e2b5d320cd77f34ae6acb1791bb4929e991b28a7f4efe99cf",
+    "index.html": "2d8e1bf4add4b666d94dfd9d4486c1204eb8d60ce68f80e9c52853c228dcef8d",
+    "sw.js": "418d2f0c9f4f05fcaab5543f9910005224b890a15f8264ba1f14f56158a48966"
+  },
+  {
+    "assets/index-D7tytoOP.css": "ffb6a0a97fbdbab17cf0418771c0ca4c63037e513c3e64a4c7a60801fda4c79e",
+    "assets/index-DHSsJ-je.js": "4fd61367cbccf565f84ed4517b2875621344e1787946f5d4855776c9df7f33af",
+    "assets/knowledge-Ct-Ar9kw.json": "318cb9bd33682d5db839ad01cdf1b3caed8375503548661819da7e96dd9f3e21",
+    "assets/ort-wasm-simd-threaded-qh98TCA_.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+    "assets/semantic.worker-AiFdwOv8.js": "5ef9ef2486802fd235d7a26e34afda2362db1cc2cbc501b778dfb9440bf332f3",
+    "data/manifest.json": "a47039d8327eb40e2b5d320cd77f34ae6acb1791bb4929e991b28a7f4efe99cf",
+    "index.html": "2d8e1bf4add4b666d94dfd9d4486c1204eb8d60ce68f80e9c52853c228dcef8d",
+    "sw.js": "418d2f0c9f4f05fcaab5543f9910005224b890a15f8264ba1f14f56158a48966"
+  }
+]

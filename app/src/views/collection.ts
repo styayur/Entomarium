@@ -69,13 +69,15 @@ export function renderCollection(root: HTMLElement) {
       const img=entry.target as HTMLImageElement;
       clearTimeout(waiting.get(img));
       waiting.delete(img);
-      if(entry.isIntersecting) waiting.set(img,window.setTimeout(()=>{
+      // Let rapid advances through the long list settle before fetching.
+      // Cancel only pending timers, never a transfer already in progress.
+      if (entry.isIntersecting && entry.intersectionRatio>0) waiting.set(img,window.setTimeout(()=>{
         waiting.delete(img);
         visible.unobserve(img);
         if(img.isConnected && img.dataset.thumb) img.src=img.dataset.thumb;
-      },90));
+      },limit>60?280:90));
     }
-  },{rootMargin:'80px'});
+  },{threshold:0.001});
 
   let limit=60;
   function paint(more=false) {

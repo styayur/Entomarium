@@ -1,0 +1,51 @@
+.scientia, .plates, .ontology-panel {
+  border-block-start:1px solid var(--line);
+  padding-block:.65rem;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+:is(.scientia,.plates,.ontology-panel) summary {
+  cursor:pointer;
+  padding-block:.6rem;
+  font-weight:600;
+}
+:is(.scientia,.plates,.ontology-panel) a {text-decoration:underline;text-underline-offset:.15em}
+:is(.scientia,.ontology-panel) :is(input,button,select) {
+  min-height:44px;
+  margin:.2rem;
+  max-width:calc(100% - .4rem);
+  white-space:normal;
+  scroll-margin-top:10rem;
+}
+.scientia canvas {max-width:100%;max-height:18rem;object-fit:contain}
+.scientia canvas:not([hidden]) {display:block;margin:1rem auto}
+.scientia-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.1rem}
+.scientia-grid figure {margin:0;min-width:0;font-size:.9rem}
+.scientia-grid figcaption {font-style:italic;font-weight:600;margin-block:.4rem}
+.scientia-grid small {display:block}
+.scientia-grid img {width:100%;height:12rem;object-fit:contain;background:var(--paper-sunken)}
+.plate-detail {position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:1;border:none;padding:0;cursor:zoom-in}
+.plate-detail img {position:absolute;height:auto;max-width:none}
+.plate-detail.whole {cursor:zoom-out}
+.plate-detail.whole img {inset:0!important;width:100%!important;height:100%}
+.ontology-panel input {width:28rem;font:inherit}
+.ontology-panel a {display:block}
+.scientia section details {border-inline-start:2px solid var(--line);padding-inline:.7rem}
+.scientia [role=status] {font-weight:600}
+.scientia table {table-layout:fixed;width:100%;border-collapse:collapse;font-size:.94rem}
+.scientia :is(td,th) {text-align:start;vertical-align:top;padding:.5rem;border-bottom:1px solid var(--line)}
+.scientia .shared-state {background:var(--paper-sunken)}
+.scientia input[type=search], .scientia .matrix-fields input {
+  display:block;
+  border:1px solid var(--line);
+  background:var(--paper-sunken);
+  border-radius:.45rem;
+  color:inherit;
+  padding:.4rem .7rem;
+  font:inherit;
+  width:100%;
+}
+.scientia details[id^=family-] {border-top:1px solid var(--line);padding:.15rem .6rem}
+.scientia details[id^=family-][open] {background:var(--paper-sunken);padding-bottom:.8rem}
+.scientia details[id^=family-] small {display:block}
+.scientia .matrix-fields label[hidden] {display:none}

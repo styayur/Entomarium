@@ -31,8 +31,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.25
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 .topbar {
   position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  backdrop-filter: saturate(120%) blur(8px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line-soft);
 }
 .topbar .wrap { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; padding-block: 6px; }

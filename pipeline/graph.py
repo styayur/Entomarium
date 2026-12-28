@@ -718,7 +718,7 @@ def validate_graph(graph: dict) -> None:
     try:
         _require(set(graph) == {"schema_version", "version", "nodes", "edges"}
                  and type(graph["schema_version"]) is int and graph["schema_version"] == SCHEMA_VERSION
-                 and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", graph["version"]), "graph version")
+                 and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-dev\.[1-9][0-9]*)?", graph["version"]), "graph version")
         nodes = _index(graph["nodes"])
         _require(nodes.keys() and list(nodes) == sorted(nodes)
                  and {node["kind"] for node in nodes.values()} == KINDS, "node order or coverage")

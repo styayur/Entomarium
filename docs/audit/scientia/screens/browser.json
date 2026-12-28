@@ -1,0 +1,149 @@
+{
+  "chromium": {
+    "version": "161.0.8219.4",
+    "mobile": false,
+    "wallMs": [
+      113.15269999999987,
+      51.26219999999989,
+      35.89689999999996,
+      63.804499999999734,
+      35.86379999999963
+    ],
+    "images": [
+      {
+        "path": "chromium-gallery.png",
+        "sha256": "686996390afc1447bd482ca6fcf628046ffa5bc14afe3f6f3abd05ecead3e2e3",
+        "overflow": 0
+      },
+      {
+        "path": "chromium-matrix.png",
+        "sha256": "9ca988a403cc52482a21f58fffc36b37d98e4b81925834560bd476fa0238c7d3",
+        "overflow": 0
+      },
+      {
+        "path": "chromium-ontology.png",
+        "sha256": "8088325ac97eea00680bd972d64f5e7fa2d8a95e7e30e493e627bbd4f1f472c6",
+        "overflow": 0
+      },
+      {
+        "path": "chromium-specimens.png",
+        "sha256": "8931ca808bff4ae193b63dae98efadbdc63b16a89b9d154bb81fbbe8f4fa6f2b",
+        "overflow": 0
+      }
+    ],
+    "errors": [],
+    "axe": [
+      {
+        "name": "gallery",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "matrix",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "ontology",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "specimens",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    ],
+    "keyboardOpened": true,
+    "jsHeap": 42100000,
+    "offlineLookup": true
+  },
+  "firefox": {
+    "version": "162.0.1",
+    "mobile": false,
+    "wallMs": [
+      251.78780000000006,
+      128.09670000000006,
+      68.31580000000031,
+      55.40259999999944,
+      72.27230000000054
+    ],
+    "images": [
+      {
+        "path": "firefox-gallery.png",
+        "sha256": "4d9442e0e73046169062d1e44c3b86193e6db316479d4d79cad1c6e7b2f28a05",
+        "overflow": 0
+      },
+      {
+        "path": "firefox-matrix.png",
+        "sha256": "137dc8057cf6c4b69ee5e7dc71d11a546e8d2552c0336aafeb486e2c6c8c622f",
+        "overflow": 0
+      },
+      {
+        "path": "firefox-ontology.png",
+        "sha256": "60818fa2aa9bade752d11f6ea4a2b07d983662b884b834ba0256aea1e83e63b9",
+        "overflow": 0
+      },
+      {
+        "path": "firefox-specimens.png",
+        "sha256": "c0767fcda15b114b2922db00b527dae0a66ffc8c42305142d36fe5c20c803f3d",
+        "overflow": 0
+      }
+    ],
+    "errors": [],
+    "axe": [],
+    "keyboardOpened": true,
+    "jsHeap": null,
+    "offlineLookup": true
+  },
+  "webkit": {
+    "version": "27.2",
+    "mobile": true,
+    "wallMs": [
+      214.37099999999919,
+      103.29299999999967,
+      63.82589999999982,
+      66.56869999999981,
+      67.97530000000006
+    ],
+    "images": [
+      {
+        "path": "webkit-gallery.png",
+        "sha256": "897975754bcb8fa11679c04d33bf8ec7c3784173af293ec2a719f69c5ee130ad",
+        "overflow": 0
+      },
+      {
+        "path": "webkit-matrix.png",
+        "sha256": "041493e42163ed7fa954c2c4b478d7795c3b6c73e2dc52af71028327cf637d8d",
+        "overflow": 0
+      },
+      {
+        "path": "webkit-ontology.png",
+        "sha256": "1748dedfbda1749905227198fc2d4c3bb8e84b90b45c423e9fc30cc30eaef3ca",
+        "overflow": 0
+      },
+      {
+        "path": "webkit-specimens.png",
+        "sha256": "cef51fecc081a2cfb7c23dbc25af86a0bda88c0845641f1292eab0d778894060",
+        "overflow": 0
+      }
+    ],
+    "errors": [],
+    "axe": [],
+    "keyboardOpened": true,
+    "jsHeap": null,
+    "offlineLookup": true
+  }
+}

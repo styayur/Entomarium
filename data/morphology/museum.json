@@ -1,0 +1,196 @@
+[
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3994000417,
+    "occurrenceID": "ae16c41f-688e-4c30-8a62-c3c792a501f9",
+    "catalogNumber": "NHMUK014543616",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "COORDINATE_ROUNDED",
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3994000417",
+    "original": "https://data.nhm.ac.uk/media/c3597672-9047-4740-b194-30f489701468",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "ventral",
+    "window": [
+      678,
+      345,
+      756
+    ],
+    "stage": "adult",
+    "species": "Coccinella septempunctata",
+    "col": "N2HSP",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3994000417-1.webp",
+    "sha256": "c92a845f1ab8c654b743cf78fa544c76b5a6068ed67136fcdc3afa96ad7b4a4f",
+    "webpSHA256": "a00b15769d9325039174d47cde94fca2e5c55f402bc7f5a2f5393c77fda473df",
+    "phash": "ff9f9f9fc3c3e3ff"
+  },
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3993977794,
+    "occurrenceID": "fe1acd17-bfb9-4a4b-bd06-bf2a70841252",
+    "catalogNumber": "NHMUK015054527",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3993977794",
+    "original": "https://data.nhm.ac.uk/media/7d58062e-2664-44d4-bdff-ce9f3d5ac097",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "ventral",
+    "window": [
+      648,
+      429,
+      405
+    ],
+    "stage": "adult",
+    "species": "Coccinella septempunctata",
+    "col": "N2HSP",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3993977794.webp",
+    "sha256": "d88650461f570b7d633126342cba6364a72c1b01466cae16c246a5d4281857c7",
+    "webpSHA256": "1aaa5aa1953b83c28998f6cd0ef9eb53658c23b3c62847058d46728d85368dd7",
+    "phash": "013d3f0303030703"
+  },
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3993977794,
+    "occurrenceID": "fe1acd17-bfb9-4a4b-bd06-bf2a70841252",
+    "catalogNumber": "NHMUK015054527",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3993977794",
+    "original": "https://data.nhm.ac.uk/media/f3f17369-ae23-4e91-a5cf-b2ec52775833",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "dorsal",
+    "window": [
+      705,
+      405,
+      360
+    ],
+    "stage": "adult",
+    "species": "Coccinella septempunctata",
+    "col": "N2HSP",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3993977794-1.webp",
+    "sha256": "d81fb1496936ebce3efad0d0cbeb17b922897a3b7c574a3d65c00bed59806039",
+    "webpSHA256": "a3a6177fa7837699fc6dcbce5f59c74fbe9bc903f2e232f5aeec9a98273b72a1",
+    "phash": "003c3d3d03030301"
+  },
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3993977794,
+    "occurrenceID": "fe1acd17-bfb9-4a4b-bd06-bf2a70841252",
+    "catalogNumber": "NHMUK015054527",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3993977794",
+    "original": "https://data.nhm.ac.uk/media/258b2b76-3e82-43bd-9198-5401dccb6c6a",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "oblique",
+    "window": [
+      735,
+      435,
+      390
+    ],
+    "stage": "adult",
+    "species": "Coccinella septempunctata",
+    "col": "N2HSP",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3993977794-2.webp",
+    "sha256": "64be4e3ad2b0c72316645ff0ce82a0b5d97032b0efcd1ecc9c53bebd046555bd",
+    "webpSHA256": "3f25bf4bc12542412339554980becbf2ad89ab5fca805f8b32015222d91e5387",
+    "phash": "007c7c2000000000"
+  },
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3993996846,
+    "occurrenceID": "38f7de2c-dcd6-450e-929f-a7de30952b8d",
+    "catalogNumber": "NHMUK015058558",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3993996846",
+    "original": "https://data.nhm.ac.uk/media/4ab7b4b0-729e-429c-9333-7c3a4ce1130c",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "dorsal",
+    "window": [
+      762,
+      354,
+      408
+    ],
+    "stage": "adult",
+    "species": "Harmonia axyridis",
+    "col": "PNVYQ",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3993996846.webp",
+    "sha256": "f624d9303b2c63150f8c1c0f5eca5cba0aca6d9b467e9fe7962037aee333d307",
+    "webpSHA256": "84724e4f283cbdb34ebfcb4d1ead2bc4bf09a9e7680c6fe00aefe2ca63b465f1",
+    "phash": "073f3f3f07030707"
+  },
+  {
+    "dataset": "7e380070-f762-11e1-a439-00145eb45e9a",
+    "gbif": 3387308708,
+    "occurrenceID": "374bd734-3cfb-4c21-884e-5d0d9eaa24c4",
+    "catalogNumber": "NHMUK013805901",
+    "recordLicense": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "uncertainties": [
+      "COORDINATE_ROUNDED",
+      "GEODETIC_DATUM_ASSUMED_WGS84",
+      "COLLECTION_MATCH_NONE",
+      "INSTITUTION_MATCH_FUZZY"
+    ],
+    "url": "https://www.gbif.org/occurrence/3387308708",
+    "original": "https://data.nhm.ac.uk/media/286bda24-d14e-4cd6-af7e-782f779bd1d9",
+    "creator": "The Trustees of the Natural History Museum, London",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Full-frame WebP, metadata removed",
+    "view": "dorsal",
+    "window": [
+      729,
+      387,
+      420
+    ],
+    "stage": "adult",
+    "species": "Harmonia axyridis",
+    "col": "PNVYQ",
+    "doi": "10.48580/dgyy9",
+    "identification": "museum",
+    "path": "plates/nhm-3387308708.webp",
+    "sha256": "113fe402e251429df624f77d210d8f8e63fc06bdff1728e6b1fe765b8a3148f5",
+    "webpSHA256": "f9db03cdd7223fa1188da73fedac116bb50ed4880b71b06973a77e9b1af2d720",
+    "phash": "007f5f5f60000000"
+  }
+]

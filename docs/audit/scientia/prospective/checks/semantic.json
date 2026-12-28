@@ -1,0 +1,68 @@
+{
+  "chromium": {
+    "version": "161.0.8219.4",
+    "wallMs": [
+      9502.1511,
+      1374.7143000000015,
+      1419.6126999999979
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  },
+  "firefox": {
+    "version": "162.0.1",
+    "wallMs": [
+      1931.1628000000019,
+      1433.5877999999975,
+      1450.8797999999988
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  },
+  "webkit": {
+    "version": "27.2",
+    "wallMs": [
+      1924.990700000002,
+      1957.1967000000004,
+      1985.2425999999978
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  }
+}

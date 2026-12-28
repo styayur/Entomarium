@@ -1,0 +1,7298 @@
+{
+  "exploratory": true,
+  "source": "post-hoc DINOv2 CPU descriptors",
+  "results": {
+    "visual": {
+      "overall": {
+        "order": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 32,
+              "n": 49,
+              "rate": 0.6530612244897959
+            },
+            {
+              "k": 3,
+              "hits": 39,
+              "n": 49,
+              "rate": 0.7959183673469388
+            },
+            {
+              "k": 5,
+              "hits": 44,
+              "n": 49,
+              "rate": 0.8979591836734694
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 14,
+              "n": 49,
+              "rate": 0.2857142857142857
+            },
+            {
+              "k": 3,
+              "hits": 22,
+              "n": 49,
+              "rate": 0.4489795918367347
+            },
+            {
+              "k": 5,
+              "hits": 24,
+              "n": 49,
+              "rate": 0.4897959183673469
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 3,
+              "n": 49,
+              "rate": 0.061224489795918366
+            },
+            {
+              "k": 3,
+              "hits": 7,
+              "n": 49,
+              "rate": 0.14285714285714285
+            },
+            {
+              "k": 5,
+              "hits": 9,
+              "n": 49,
+              "rate": 0.1836734693877551
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 1,
+              "n": 49,
+              "rate": 0.02040816326530612
+            },
+            {
+              "k": 5,
+              "hits": 1,
+              "n": 49,
+              "rate": 0.02040816326530612
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 11.861112244897974,
+          "p50": 11.073500000000195,
+          "p95": 17.355199999999968
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 49,
+          "rate": 0
+        }
+      },
+      "withContinent": {
+        "order": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 22,
+              "n": 34,
+              "rate": 0.6470588235294118
+            },
+            {
+              "k": 3,
+              "hits": 27,
+              "n": 34,
+              "rate": 0.7941176470588235
+            },
+            {
+              "k": 5,
+              "hits": 30,
+              "n": 34,
+              "rate": 0.8823529411764706
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 10,
+              "n": 34,
+              "rate": 0.29411764705882354
+            },
+            {
+              "k": 3,
+              "hits": 16,
+              "n": 34,
+              "rate": 0.47058823529411764
+            },
+            {
+              "k": 5,
+              "hits": 17,
+              "n": 34,
+              "rate": 0.5
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 34,
+              "rate": 0.058823529411764705
+            },
+            {
+              "k": 3,
+              "hits": 5,
+              "n": 34,
+              "rate": 0.14705882352941177
+            },
+            {
+              "k": 5,
+              "hits": 7,
+              "n": 34,
+              "rate": 0.20588235294117646
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 1,
+              "n": 34,
+              "rate": 0.029411764705882353
+            },
+            {
+              "k": 5,
+              "hits": 1,
+              "n": 34,
+              "rate": 0.029411764705882353
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 11.518329411764698,
+          "p50": 10.97790000000009,
+          "p95": 16.39969999999994
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 34,
+          "rate": 0
+        }
+      },
+      "traceAgreement": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "active": {
+        "available": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "separated": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "newDecision": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "inGallery": {
+        "order": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 1,
+              "n": 3,
+              "rate": 0.3333333333333333
+            },
+            {
+              "k": 3,
+              "hits": 1,
+              "n": 3,
+              "rate": 0.3333333333333333
+            },
+            {
+              "k": 5,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 1,
+              "n": 3,
+              "rate": 0.3333333333333333
+            },
+            {
+              "k": 5,
+              "hits": 1,
+              "n": 3,
+              "rate": 0.3333333333333333
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.993999999999915,
+          "p50": 10.711099999999988,
+          "p95": 11.728799999999865
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 3,
+          "rate": 0
+        }
+      },
+      "outside": {
+        "order": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 29,
+              "n": 46,
+              "rate": 0.6304347826086957
+            },
+            {
+              "k": 3,
+              "hits": 36,
+              "n": 46,
+              "rate": 0.782608695652174
+            },
+            {
+              "k": 5,
+              "hits": 41,
+              "n": 46,
+              "rate": 0.8913043478260869
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 12,
+              "n": 46,
+              "rate": 0.2608695652173913
+            },
+            {
+              "k": 3,
+              "hits": 19,
+              "n": 46,
+              "rate": 0.41304347826086957
+            },
+            {
+              "k": 5,
+              "hits": 21,
+              "n": 46,
+              "rate": 0.45652173913043476
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 46,
+              "rate": 0.043478260869565216
+            },
+            {
+              "k": 3,
+              "hits": 6,
+              "n": 46,
+              "rate": 0.13043478260869565
+            },
+            {
+              "k": 5,
+              "hits": 7,
+              "n": 46,
+              "rate": 0.15217391304347827
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 11.917663043478283,
+          "p50": 11.073500000000195,
+          "p95": 17.355199999999968
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 46,
+          "rate": 0
+        }
+      },
+      "stage": {
+        "adult": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 24,
+                "n": 36,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 29,
+                "n": 36,
+                "rate": 0.8055555555555556
+              },
+              {
+                "k": 5,
+                "hits": 31,
+                "n": 36,
+                "rate": 0.8611111111111112
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 11,
+                "n": 36,
+                "rate": 0.3055555555555556
+              },
+              {
+                "k": 3,
+                "hits": 17,
+                "n": 36,
+                "rate": 0.4722222222222222
+              },
+              {
+                "k": 5,
+                "hits": 19,
+                "n": 36,
+                "rate": 0.5277777777777778
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 3,
+                "n": 36,
+                "rate": 0.08333333333333333
+              },
+              {
+                "k": 3,
+                "hits": 7,
+                "n": 36,
+                "rate": 0.19444444444444445
+              },
+              {
+                "k": 5,
+                "hits": 9,
+                "n": 36,
+                "rate": 0.25
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 36,
+                "rate": 0.027777777777777776
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 36,
+                "rate": 0.027777777777777776
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 11.894875000000033,
+            "p50": 11.073500000000195,
+            "p95": 17.355199999999968
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 36,
+            "rate": 0
+          }
+        },
+        "nymph": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 14.74655000000007,
+            "p50": 10.785100000000057,
+            "p95": 18.708000000000084
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "larva": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 13.388750000000073,
+            "p50": 11.404999999999973,
+            "p95": 15.372500000000173
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "unknown": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 6,
+                "n": 9,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 8,
+                "n": 9,
+                "rate": 0.8888888888888888
+              },
+              {
+                "k": 5,
+                "hits": 9,
+                "n": 9,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 9,
+                "rate": 0.1111111111111111
+              },
+              {
+                "k": 3,
+                "hits": 3,
+                "n": 9,
+                "rate": 0.3333333333333333
+              },
+              {
+                "k": 5,
+                "hits": 3,
+                "n": 9,
+                "rate": 0.3333333333333333
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.7453777777777,
+            "p50": 10.97790000000009,
+            "p95": 13.898400000000038
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 9,
+            "rate": 0
+          }
+        }
+      },
+      "declaredQualityControlRefusal": {
+        "hits": 12,
+        "n": 12,
+        "rate": 1
+      }
+    },
+    "morphology": {
+      "overall": {
+        "order": {
+          "all": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "conditional": {
+            "hits": 6,
+            "n": 6,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "refusal": {
+            "hits": 43,
+            "n": 49,
+            "rate": 0.8775510204081632
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 6,
+            "rate": 0
+          },
+          "meanCandidates": 5.591836734693878,
+          "top": [
+            {
+              "k": 1,
+              "hits": 16,
+              "n": 49,
+              "rate": 0.32653061224489793
+            },
+            {
+              "k": 3,
+              "hits": 29,
+              "n": 49,
+              "rate": 0.5918367346938775
+            },
+            {
+              "k": 5,
+              "hits": 33,
+              "n": 49,
+              "rate": 0.673469387755102
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 0.4543408163265537,
+          "p50": 0.2978000000002794,
+          "p95": 0.7672000000002299
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 49,
+          "rate": 0
+        }
+      },
+      "withContinent": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "refusal": {
+            "hits": 29,
+            "n": 34,
+            "rate": 0.8529411764705882
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 5.705882352941177,
+          "top": [
+            {
+              "k": 1,
+              "hits": 12,
+              "n": 34,
+              "rate": 0.35294117647058826
+            },
+            {
+              "k": 3,
+              "hits": 23,
+              "n": 34,
+              "rate": 0.6764705882352942
+            },
+            {
+              "k": 5,
+              "hits": 25,
+              "n": 34,
+              "rate": 0.7352941176470589
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 0.49536764705885616,
+          "p50": 0.2840000000001055,
+          "p95": 1.5495999999998276
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 34,
+          "rate": 0
+        }
+      },
+      "traceAgreement": {
+        "hits": 361,
+        "n": 361,
+        "rate": 1
+      },
+      "active": {
+        "available": {
+          "hits": 14,
+          "n": 64,
+          "rate": 0.21875
+        },
+        "separated": {
+          "hits": 1,
+          "n": 14,
+          "rate": 0.07142857142857142
+        },
+        "newDecision": {
+          "hits": 8,
+          "n": 14,
+          "rate": 0.5714285714285714
+        }
+      },
+      "inGallery": {
+        "order": {
+          "all": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "conditional": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "refusal": {
+            "hits": 2,
+            "n": 3,
+            "rate": 0.6666666666666666
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 1,
+            "rate": 0
+          },
+          "meanCandidates": 8.666666666666666,
+          "top": [
+            {
+              "k": 1,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 0.40173333333329236,
+          "p50": 0.5039999999999054,
+          "p95": 0.6177999999999884
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 3,
+          "rate": 0
+        }
+      },
+      "outside": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "refusal": {
+            "hits": 41,
+            "n": 46,
+            "rate": 0.8913043478260869
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 5.391304347826087,
+          "top": [
+            {
+              "k": 1,
+              "hits": 13,
+              "n": 46,
+              "rate": 0.2826086956521739
+            },
+            {
+              "k": 3,
+              "hits": 26,
+              "n": 46,
+              "rate": 0.5652173913043478
+            },
+            {
+              "k": 5,
+              "hits": 30,
+              "n": 46,
+              "rate": 0.6521739130434783
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 0,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 0.45777173913046204,
+          "p50": 0.29179999999996653,
+          "p95": 0.7672000000002299
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 46,
+          "rate": 0
+        }
+      },
+      "stage": {
+        "adult": {
+          "order": {
+            "all": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "conditional": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1
+            },
+            "coverage": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "refusal": {
+              "hits": 30,
+              "n": 36,
+              "rate": 0.8333333333333334
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 6,
+              "rate": 0
+            },
+            "meanCandidates": 6.472222222222222,
+            "top": [
+              {
+                "k": 1,
+                "hits": 14,
+                "n": 36,
+                "rate": 0.3888888888888889
+              },
+              {
+                "k": 3,
+                "hits": 23,
+                "n": 36,
+                "rate": 0.6388888888888888
+              },
+              {
+                "k": 5,
+                "hits": 25,
+                "n": 36,
+                "rate": 0.6944444444444444
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 0.4217638888888915,
+            "p50": 0.3148000000001048,
+            "p95": 0.7672000000002299
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 36,
+            "rate": 0
+          }
+        },
+        "nymph": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 2,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 0.03050000000007458,
+            "p50": 0.028800000000046566,
+            "p95": 0.03220000000010259
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "larva": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 0.04310000000009495,
+            "p50": 0.02690000000029613,
+            "p95": 0.05929999999989377
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "unknown": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 4.111111111111111,
+            "top": [
+              {
+                "k": 1,
+                "hits": 2,
+                "n": 9,
+                "rate": 0.2222222222222222
+              },
+              {
+                "k": 3,
+                "hits": 4,
+                "n": 9,
+                "rate": 0.4444444444444444
+              },
+              {
+                "k": 5,
+                "hits": 6,
+                "n": 9,
+                "rate": 0.6666666666666666
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 0,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 0.7702222222222999,
+            "p50": 0.3051999999997861,
+            "p95": 4.2179000000001
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 9,
+            "rate": 0
+          }
+        }
+      },
+      "declaredQualityControlRefusal": {
+        "hits": 12,
+        "n": 12,
+        "rate": 1
+      }
+    },
+    "fusion": {
+      "overall": {
+        "order": {
+          "all": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "conditional": {
+            "hits": 6,
+            "n": 6,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "refusal": {
+            "hits": 43,
+            "n": 49,
+            "rate": 0.8775510204081632
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 6,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 33,
+              "n": 49,
+              "rate": 0.673469387755102
+            },
+            {
+              "k": 3,
+              "hits": 40,
+              "n": 49,
+              "rate": 0.8163265306122449
+            },
+            {
+              "k": 5,
+              "hits": 44,
+              "n": 49,
+              "rate": 0.8979591836734694
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 17,
+              "n": 49,
+              "rate": 0.3469387755102041
+            },
+            {
+              "k": 3,
+              "hits": 22,
+              "n": 49,
+              "rate": 0.4489795918367347
+            },
+            {
+              "k": 5,
+              "hits": 25,
+              "n": 49,
+              "rate": 0.5102040816326531
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 49,
+              "rate": 0.04081632653061224
+            },
+            {
+              "k": 3,
+              "hits": 9,
+              "n": 49,
+              "rate": 0.1836734693877551
+            },
+            {
+              "k": 5,
+              "hits": 10,
+              "n": 49,
+              "rate": 0.20408163265306123
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.58262653061225,
+          "p50": 9.955899999999929,
+          "p95": 15.201199999999972
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 49,
+          "rate": 0
+        }
+      },
+      "withContinent": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "refusal": {
+            "hits": 29,
+            "n": 34,
+            "rate": 0.8529411764705882
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 25,
+              "n": 34,
+              "rate": 0.7352941176470589
+            },
+            {
+              "k": 3,
+              "hits": 27,
+              "n": 34,
+              "rate": 0.7941176470588235
+            },
+            {
+              "k": 5,
+              "hits": 30,
+              "n": 34,
+              "rate": 0.8823529411764706
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 12,
+              "n": 34,
+              "rate": 0.35294117647058826
+            },
+            {
+              "k": 3,
+              "hits": 16,
+              "n": 34,
+              "rate": 0.47058823529411764
+            },
+            {
+              "k": 5,
+              "hits": 18,
+              "n": 34,
+              "rate": 0.5294117647058824
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 1,
+              "n": 34,
+              "rate": 0.029411764705882353
+            },
+            {
+              "k": 3,
+              "hits": 6,
+              "n": 34,
+              "rate": 0.17647058823529413
+            },
+            {
+              "k": 5,
+              "hits": 7,
+              "n": 34,
+              "rate": 0.20588235294117646
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.665691176470599,
+          "p50": 9.817099999999755,
+          "p95": 15.844900000000052
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 34,
+          "rate": 0
+        }
+      },
+      "traceAgreement": {
+        "hits": 361,
+        "n": 361,
+        "rate": 1
+      },
+      "active": {
+        "available": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "separated": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "newDecision": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "inGallery": {
+        "order": {
+          "all": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "conditional": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "refusal": {
+            "hits": 2,
+            "n": 3,
+            "rate": 0.6666666666666666
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 1,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            },
+            {
+              "k": 5,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 9.8444666666666,
+          "p50": 9.817099999999755,
+          "p95": 10.69820000000027
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 3,
+          "rate": 0
+        }
+      },
+      "outside": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "refusal": {
+            "hits": 41,
+            "n": 46,
+            "rate": 0.8913043478260869
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 30,
+              "n": 46,
+              "rate": 0.6521739130434783
+            },
+            {
+              "k": 3,
+              "hits": 37,
+              "n": 46,
+              "rate": 0.8043478260869565
+            },
+            {
+              "k": 5,
+              "hits": 41,
+              "n": 46,
+              "rate": 0.8913043478260869
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 15,
+              "n": 46,
+              "rate": 0.32608695652173914
+            },
+            {
+              "k": 3,
+              "hits": 19,
+              "n": 46,
+              "rate": 0.41304347826086957
+            },
+            {
+              "k": 5,
+              "hits": 22,
+              "n": 46,
+              "rate": 0.4782608695652174
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 46,
+              "rate": 0.043478260869565216
+            },
+            {
+              "k": 3,
+              "hits": 7,
+              "n": 46,
+              "rate": 0.15217391304347827
+            },
+            {
+              "k": 5,
+              "hits": 8,
+              "n": 46,
+              "rate": 0.17391304347826086
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.630767391304358,
+          "p50": 9.955899999999929,
+          "p95": 15.201199999999972
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 46,
+          "rate": 0
+        }
+      },
+      "stage": {
+        "adult": {
+          "order": {
+            "all": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "conditional": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1
+            },
+            "coverage": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "refusal": {
+              "hits": 30,
+              "n": 36,
+              "rate": 0.8333333333333334
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 6,
+              "rate": 0
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 24,
+                "n": 36,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 28,
+                "n": 36,
+                "rate": 0.7777777777777778
+              },
+              {
+                "k": 5,
+                "hits": 31,
+                "n": 36,
+                "rate": 0.8611111111111112
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 12,
+                "n": 36,
+                "rate": 0.3333333333333333
+              },
+              {
+                "k": 3,
+                "hits": 16,
+                "n": 36,
+                "rate": 0.4444444444444444
+              },
+              {
+                "k": 5,
+                "hits": 19,
+                "n": 36,
+                "rate": 0.5277777777777778
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 2,
+                "n": 36,
+                "rate": 0.05555555555555555
+              },
+              {
+                "k": 3,
+                "hits": 9,
+                "n": 36,
+                "rate": 0.25
+              },
+              {
+                "k": 5,
+                "hits": 10,
+                "n": 36,
+                "rate": 0.2777777777777778
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.544333333333347,
+            "p50": 9.878600000000006,
+            "p95": 15.844900000000052
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 36,
+            "rate": 0
+          }
+        },
+        "nymph": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 3,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 11.252649999999903,
+            "p50": 9.00669999999991,
+            "p95": 13.498599999999897
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "larva": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.536399999999958,
+            "p50": 9.548299999999927,
+            "p95": 11.524499999999989
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "unknown": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 6,
+                "n": 9,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 8,
+                "n": 9,
+                "rate": 0.8888888888888888
+              },
+              {
+                "k": 5,
+                "hits": 9,
+                "n": 9,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 3,
+                "n": 9,
+                "rate": 0.3333333333333333
+              },
+              {
+                "k": 3,
+                "hits": 4,
+                "n": 9,
+                "rate": 0.4444444444444444
+              },
+              {
+                "k": 5,
+                "hits": 4,
+                "n": 9,
+                "rate": 0.4444444444444444
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.59717777777779,
+            "p50": 9.955899999999929,
+            "p95": 13.518300000000181
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 9,
+            "rate": 0
+          }
+        }
+      },
+      "declaredQualityControlRefusal": {
+        "hits": 12,
+        "n": 12,
+        "rate": 1
+      }
+    },
+    "context": {
+      "overall": {
+        "order": {
+          "all": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "conditional": {
+            "hits": 6,
+            "n": 6,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 6,
+            "n": 49,
+            "rate": 0.12244897959183673
+          },
+          "refusal": {
+            "hits": 43,
+            "n": 49,
+            "rate": 0.8775510204081632
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 6,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 33,
+              "n": 49,
+              "rate": 0.673469387755102
+            },
+            {
+              "k": 3,
+              "hits": 40,
+              "n": 49,
+              "rate": 0.8163265306122449
+            },
+            {
+              "k": 5,
+              "hits": 43,
+              "n": 49,
+              "rate": 0.8775510204081632
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 17,
+              "n": 49,
+              "rate": 0.3469387755102041
+            },
+            {
+              "k": 3,
+              "hits": 22,
+              "n": 49,
+              "rate": 0.4489795918367347
+            },
+            {
+              "k": 5,
+              "hits": 25,
+              "n": 49,
+              "rate": 0.5102040816326531
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 49,
+              "rate": 0.04081632653061224
+            },
+            {
+              "k": 3,
+              "hits": 9,
+              "n": 49,
+              "rate": 0.1836734693877551
+            },
+            {
+              "k": 5,
+              "hits": 10,
+              "n": 49,
+              "rate": 0.20408163265306123
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 49,
+            "n": 49,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 49,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 49,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.967691836734707,
+          "p50": 10.515000000000327,
+          "p95": 13.638900000000376
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 49,
+          "rate": 0
+        }
+      },
+      "withContinent": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 34,
+            "rate": 0.14705882352941177
+          },
+          "refusal": {
+            "hits": 29,
+            "n": 34,
+            "rate": 0.8529411764705882
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 25,
+              "n": 34,
+              "rate": 0.7352941176470589
+            },
+            {
+              "k": 3,
+              "hits": 27,
+              "n": 34,
+              "rate": 0.7941176470588235
+            },
+            {
+              "k": 5,
+              "hits": 29,
+              "n": 34,
+              "rate": 0.8529411764705882
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 12,
+              "n": 34,
+              "rate": 0.35294117647058826
+            },
+            {
+              "k": 3,
+              "hits": 16,
+              "n": 34,
+              "rate": 0.47058823529411764
+            },
+            {
+              "k": 5,
+              "hits": 18,
+              "n": 34,
+              "rate": 0.5294117647058824
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 1,
+              "n": 34,
+              "rate": 0.029411764705882353
+            },
+            {
+              "k": 3,
+              "hits": 6,
+              "n": 34,
+              "rate": 0.17647058823529413
+            },
+            {
+              "k": 5,
+              "hits": 7,
+              "n": 34,
+              "rate": 0.20588235294117646
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 34,
+            "n": 34,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 34,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 34,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.58110294117649,
+          "p50": 10.246900000000096,
+          "p95": 13.135600000000068
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 34,
+          "rate": 0
+        }
+      },
+      "traceAgreement": {
+        "hits": 361,
+        "n": 361,
+        "rate": 1
+      },
+      "active": {
+        "available": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "separated": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        },
+        "newDecision": {
+          "hits": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "inGallery": {
+        "order": {
+          "all": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "conditional": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 1,
+            "n": 3,
+            "rate": 0.3333333333333333
+          },
+          "refusal": {
+            "hits": 2,
+            "n": 3,
+            "rate": 0.6666666666666666
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 1,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            },
+            {
+              "k": 3,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            },
+            {
+              "k": 5,
+              "hits": 3,
+              "n": 3,
+              "rate": 1
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            },
+            {
+              "k": 5,
+              "hits": 2,
+              "n": 3,
+              "rate": 0.6666666666666666
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 3,
+            "n": 3,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 3,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 3,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 12.115200000000035,
+          "p50": 12.066000000000258,
+          "p95": 13.135600000000068
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 3,
+          "rate": 0
+        }
+      },
+      "outside": {
+        "order": {
+          "all": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "conditional": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1
+          },
+          "coverage": {
+            "hits": 5,
+            "n": 46,
+            "rate": 0.10869565217391304
+          },
+          "refusal": {
+            "hits": 41,
+            "n": 46,
+            "rate": 0.8913043478260869
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 5,
+            "rate": 0
+          },
+          "meanCandidates": 25,
+          "top": [
+            {
+              "k": 1,
+              "hits": 30,
+              "n": 46,
+              "rate": 0.6521739130434783
+            },
+            {
+              "k": 3,
+              "hits": 37,
+              "n": 46,
+              "rate": 0.8043478260869565
+            },
+            {
+              "k": 5,
+              "hits": 40,
+              "n": 46,
+              "rate": 0.8695652173913043
+            }
+          ]
+        },
+        "family": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 264,
+          "top": [
+            {
+              "k": 1,
+              "hits": 15,
+              "n": 46,
+              "rate": 0.32608695652173914
+            },
+            {
+              "k": 3,
+              "hits": 19,
+              "n": 46,
+              "rate": 0.41304347826086957
+            },
+            {
+              "k": 5,
+              "hits": 22,
+              "n": 46,
+              "rate": 0.4782608695652174
+            }
+          ]
+        },
+        "genus": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 898,
+          "top": [
+            {
+              "k": 1,
+              "hits": 2,
+              "n": 46,
+              "rate": 0.043478260869565216
+            },
+            {
+              "k": 3,
+              "hits": 7,
+              "n": 46,
+              "rate": 0.15217391304347827
+            },
+            {
+              "k": 5,
+              "hits": 8,
+              "n": 46,
+              "rate": 0.17391304347826086
+            }
+          ]
+        },
+        "species": {
+          "all": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "conditional": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "coverage": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "refusal": {
+            "hits": 46,
+            "n": 46,
+            "rate": 1
+          },
+          "wrongAll": {
+            "hits": 0,
+            "n": 46,
+            "rate": 0
+          },
+          "wrongAnswered": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "meanCandidates": 1155,
+          "top": [
+            {
+              "k": 1,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 3,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            },
+            {
+              "k": 5,
+              "hits": 0,
+              "n": 46,
+              "rate": 0
+            }
+          ]
+        },
+        "timingMs": {
+          "mean": 10.892854347826098,
+          "p50": 10.248800000000301,
+          "p95": 13.638900000000376
+        },
+        "falseExclusion": {
+          "hits": 0,
+          "n": 46,
+          "rate": 0
+        }
+      },
+      "stage": {
+        "adult": {
+          "order": {
+            "all": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "conditional": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1
+            },
+            "coverage": {
+              "hits": 6,
+              "n": 36,
+              "rate": 0.16666666666666666
+            },
+            "refusal": {
+              "hits": 30,
+              "n": 36,
+              "rate": 0.8333333333333334
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 6,
+              "rate": 0
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 24,
+                "n": 36,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 28,
+                "n": 36,
+                "rate": 0.7777777777777778
+              },
+              {
+                "k": 5,
+                "hits": 31,
+                "n": 36,
+                "rate": 0.8611111111111112
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 12,
+                "n": 36,
+                "rate": 0.3333333333333333
+              },
+              {
+                "k": 3,
+                "hits": 16,
+                "n": 36,
+                "rate": 0.4444444444444444
+              },
+              {
+                "k": 5,
+                "hits": 19,
+                "n": 36,
+                "rate": 0.5277777777777778
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 2,
+                "n": 36,
+                "rate": 0.05555555555555555
+              },
+              {
+                "k": 3,
+                "hits": 9,
+                "n": 36,
+                "rate": 0.25
+              },
+              {
+                "k": 5,
+                "hits": 10,
+                "n": 36,
+                "rate": 0.2777777777777778
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 36,
+              "n": 36,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 36,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 36,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.94913333333333,
+            "p50": 10.37480000000005,
+            "p95": 13.44380000000001
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 36,
+            "rate": 0
+          }
+        },
+        "nymph": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 3,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.818950000000314,
+            "p50": 10.248800000000301,
+            "p95": 11.389100000000326
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "larva": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              },
+              {
+                "k": 5,
+                "hits": 2,
+                "n": 2,
+                "rate": 1
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 3,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              },
+              {
+                "k": 5,
+                "hits": 1,
+                "n": 2,
+                "rate": 0.5
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 2,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 12.16034999999988,
+            "p50": 8.767499999999927,
+            "p95": 15.553199999999833
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 2,
+            "rate": 0
+          }
+        },
+        "unknown": {
+          "order": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 25,
+            "top": [
+              {
+                "k": 1,
+                "hits": 6,
+                "n": 9,
+                "rate": 0.6666666666666666
+              },
+              {
+                "k": 3,
+                "hits": 8,
+                "n": 9,
+                "rate": 0.8888888888888888
+              },
+              {
+                "k": 5,
+                "hits": 8,
+                "n": 9,
+                "rate": 0.8888888888888888
+              }
+            ]
+          },
+          "family": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 264,
+            "top": [
+              {
+                "k": 1,
+                "hits": 3,
+                "n": 9,
+                "rate": 0.3333333333333333
+              },
+              {
+                "k": 3,
+                "hits": 4,
+                "n": 9,
+                "rate": 0.4444444444444444
+              },
+              {
+                "k": 5,
+                "hits": 4,
+                "n": 9,
+                "rate": 0.4444444444444444
+              }
+            ]
+          },
+          "genus": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 898,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "species": {
+            "all": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "conditional": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "coverage": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "refusal": {
+              "hits": 9,
+              "n": 9,
+              "rate": 1
+            },
+            "wrongAll": {
+              "hits": 0,
+              "n": 9,
+              "rate": 0
+            },
+            "wrongAnswered": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "meanCandidates": 1155,
+            "top": [
+              {
+                "k": 1,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 3,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              },
+              {
+                "k": 5,
+                "hits": 0,
+                "n": 9,
+                "rate": 0
+              }
+            ]
+          },
+          "timingMs": {
+            "mean": 10.80994444444448,
+            "p50": 10.68249999999989,
+            "p95": 13.638900000000376
+          },
+          "falseExclusion": {
+            "hits": 0,
+            "n": 9,
+            "rate": 0
+          }
+        }
+      },
+      "declaredQualityControlRefusal": {
+        "hits": 12,
+        "n": 12,
+        "rate": 1
+      }
+    }
+  }
+}

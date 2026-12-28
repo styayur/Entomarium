@@ -38,7 +38,7 @@ try {
   await page.locator('.feedback').waitFor();
   const progress=()=>page.evaluate(()=>localStorage.getItem('ema.progress'));
   assert.equal(JSON.parse(await progress()).answered,1);
-  const stored=oldVersion==='0.9.0'?await populatePrevious(page,url):null;
+  const stored=['0.9.0','0.15.0'].includes(oldVersion)?await populatePrevious(page,url):null;
   const original=await progress();
   assert.equal(JSON.parse(original).answered,stored?2:1);
   root=current;

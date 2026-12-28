@@ -1,0 +1,64 @@
+W001 occluded unknown
+W002 single adult
+W003 single adult antenna:long covers:short
+W004 ambiguous unknown
+W005 single adult eyes:large
+W006 multiple unknown
+W007 single adult body:leaf
+W008 multiple adult
+W009 single adult snout
+W010 single adult antenna:long pairs:two veins:net veins:costal
+W011 single adult pairs:two veins:net
+W012 single adult eyes:large pairs:two veins:net nodus
+W013 multiple unknown
+W014 single unknown body:twig
+W015 single unknown
+W016 occluded unknown
+W017 ambiguous unknown
+W018 single adult antenna:long roof
+W019 single unknown
+W020 single unknown
+W021 single larva
+W022 single unknown tail:pincers
+W023 single unknown
+W024 single unknown
+W025 single adult
+W026 single adult pairs:two
+W027 single adult neck:long foreleg:grasp
+W028 single adult
+W029 single adult antenna:long veins:costal
+W030 single unknown eyes:large
+W031 single adult pairs:two
+W032 occluded unknown
+W033 single unknown body:leaf antenna:long
+W034 single adult antenna:long veins:net
+W035 single unknown antenna:long
+W036 multiple unknown
+W037 single adult antenna:long roof surface:hairy
+W038 single unknown taper
+W039 single unknown antenna:beaded mouth:chew
+W040 single adult wing:covers mouth:chew
+W041 single unknown antenna:long
+W042 single nymph eyes:large
+W043 occluded unknown
+W044 ambiguous unknown
+W045 single adult
+W046 multiple unknown
+W047 single adult antenna:long pairs:two narrowWings
+W048 single adult antenna:long pairs:two veins:net veins:costal
+W049 single adult veins:net veins:costal roof
+W050 single adult
+W051 single adult hindleg:jump
+W052 single unknown body:twig
+W053 single unknown
+W054 ambiguous unknown
+W055 single adult antenna:long roof
+W056 single adult antenna:long
+W057 single adult wing:covers
+W058 single larva
+W059 single adult
+W060 single adult pairs:two
+W061 single adult antenna:long narrowWings
+W062 occluded unknown
+W063 single adult pairs:two
+W064 single adult eyes:large

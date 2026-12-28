@@ -1,10 +1,12 @@
-# Entomarium · Naturalis
+# Entomarium · Scientia
 
-[进入馆藏](https://styayur.github.io/Entomarium/#/collection) · [多入口检索](https://styayur.github.io/Entomarium/#/key) · [中文报告](docs/NATURALIS.zh-CN.md) · [v0.15.0 下载](https://github.com/styayur/Entomarium/releases/tag/v0.15.0)
+[进入馆藏](https://styayur.github.io/Entomarium/#/collection) · [鉴定工作台](https://styayur.github.io/Entomarium/#/key) · [研究报告](docs/audit/scientia/prospective/report.zh-CN.md) · [v0.20.0 下载](https://github.com/styayur/Entomarium/releases/tag/v0.20.0)
 
-**Naturalis 0.15.0** 收录 3,086 张开放照片。扣除 21 张迹证后，有 3,065 张可见影像中有 3,059 张具备种级身份记录并计入发行门槛，1,125 个具图物种对齐接受名。形态工作台提供 374 个术语和 469 个标注。142 个种名下可比较独立观察中的不同虫态。不同记录不证明同一个体连续发育。
+**Scientia 0.20.0** 收录 3,140 张照片，3,113 张计入合格图像，1,155 个具图物种对齐接受名。工作台支持同标本多视角检索、86 科成虫结构比较和 554 个形态热点。可从任意可见结构开始，逐步补充观察和复查冲突。
 
-**Scientific scope.** This open natural history collection uses traceable source records, automated checks and AI review. It has no comprehensive human entomologist certification. Assisted identification frequently abstains. See the [frozen benchmark](docs/audit/naturalis/benchmark-rc.zh-CN.md) and [report a correction](https://github.com/styayur/Entomarium/issues/new). Do not include precise locations or private information.
+**鉴定限制**　仅本版豁免三项科学门禁。历史目级正确实答 1/160，独立科级正确实答 0/49，科级条件正确率无法计算。请把候选作为复查线索。[发行说明](CHANGELOG.md) · [逐项结果](docs/audit/scientia/prospective/gates.json)
+
+**Scientific scope.** Three criteria were waived for this release only. The key correctly answered 1 of 160 historical cases at order level and abstained at family level for all 49 independent cases. Family precision is unknown. The collection uses traceable source records, automated checks and AI review. There is no comprehensive human entomologist certification. [Replay the study](docs/audit/scientia/prospective/REPLAY.zh-CN.md) or [report a correction](https://github.com/styayur/Entomarium/issues/new). Do not include precise locations or private information.
 
 [Explore the evolutionary tree](https://styayur.github.io/Entomarium/#/phylogeny) or open the [taxonomic catalogue](https://styayur.github.io/Entomarium/#/tree). Compare two orders, switch among three early winged-insect hypotheses and follow references or a clade into practice. [Phylogeny API](https://styayur.github.io/Entomarium/api/v1/phylogeny.json) · [版本与科学边界](docs/PHYLOGENY.zh-CN.md)
 
@@ -16,7 +18,7 @@ See the [roadmap](docs/ROADMAP.zh-CN.md), [scientific policy](docs/SCIENTIFIC-DA
 
 Open [Specimen study](https://styayur.github.io/Entomarium/#/study) to keep one photograph in view while following its classification, marks, evidence, licence and related exercises. Compare another photograph or investigate the field account. Start with the [versioned public API](https://styayur.github.io/Entomarium/api/v1/index.json), the [data dictionary and offline examples](docs/OPEN-DATA.zh-CN.md) or the [review workflow](docs/CONTRIBUTIONS.zh-CN.md).
 
-The collection covers 25 orders, 267 families, 917 genera and 1,180 photographed species names. Its 3,086 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Ecological evidence covers 113 species.
+The collection covers 25 orders, 271 families, 935 genera and 1,210 photographed species names. Its 3,140 images have separate photo credits. Species names follow source determinations, with checklist matches and pending names kept distinct. Ecological evidence covers 113 species.
 
 See the [Biodiversity intake](docs/BIODIVERSITY.zh-CN.md) for licence screening and collection updates.
 

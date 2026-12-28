@@ -1,0 +1,8 @@
+{
+  "type": "additional visual transfer study only",
+  "engine": "b1bd0ea1fd15ad7e76233ab588b81c1b0e69d1e9",
+  "selection": "All review rows returned by the first new intake with budget 120 after b548bd0. Existing sample selector, maximum 64 by species, also exclude both Scientia splits. Do not retry or replace rejected or missing observations in this experiment.",
+  "method": "Pinned quantized CLS pipeline, unchanged index. Score every selected encounter as recorded, even if later found unsuitable for identification. Independent AI review of masked photos for subject clarity before label join. Also report single-subject stratum. No tuning.",
+  "metrics": "Whole-tie hit@1/3/5 and unanimous order and family votes among the nearest 1,3,5,10 distinct gallery observations. Include all false votes and coverage. No geography or labels as predictors.",
+  "limits": "No pooling with any earlier benchmark. Research grade record names do not establish photographed subject identity in mixed images. Pretraining intersection unknown. No automatic decisions in the product. No effect on release gates."
+}

@@ -122,6 +122,9 @@ def public_json():
     # Bundled teaching references travel inside JS and are not data URLs.
     for filename in ("viewpoints.json", "transfer-v1.json"):
         yield "bundle/" + filename, read(REVIEW / filename)
+    for filename in ("character-matrix.json", "knowledge.json", "scientia-keys.json", "ecology-context.json",
+                     "museum.json", "plates.json", "visual-index.json", "family-evidence.json"):
+        yield "bundle/" + filename, read(config.DATA / "morphology" / filename)
     for parent in (PUBLIC / "data", PUBLIC / "api/v1"):
         for path in sorted([*parent.rglob("*.json"), *parent.rglob("*.jsonld")]):
             yield path.relative_to(PUBLIC).as_posix(), read(path)

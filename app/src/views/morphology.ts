@@ -1,3 +1,5 @@
+import { ontologyBrowser } from './ontology';
+import { referencePlates } from './scientia';
 import viewpoints from '../../../data/review/viewpoints.json';
 import { citation } from '../components/citation';
 import { adultKeyApplicable } from '../core/key';
@@ -297,7 +299,7 @@ export function renderMorphology(root: HTMLElement, onStudy?: (m:Media)=>void) {
     views.selectedIndex=0;
   };
   if(views.options.length>1)top.append(views);
-  bench.append(top, panes, legend(), lookup.dialog);
+  bench.append(top, ontologyBrowser(id=>lookup.open(id)), referencePlates(), panes, legend(), lookup.dialog);
   function notice(zh: string, en: string) {
     const note = el('p', 'wb-notice', text(zh, en));
     note.setAttribute('role', 'status');

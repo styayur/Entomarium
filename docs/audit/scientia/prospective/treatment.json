@@ -1,0 +1,102 @@
+{
+  "source": "https://tb.plazi.org/GgServer/xml/8C4CE845A6DEE6FDFD1600A70D5BC71B",
+  "doi": "10.5281/zenodo.10693",
+  "title": "Revision of the ant genus Myrmoteras in the Malay Archipelago (Hymenoptera, Formicidae).",
+  "taxon": "Myrmoteras arcoelinae Agosti, 1992, new species",
+  "status": "unreviewed section locators only",
+  "sections": [
+    {
+      "section": "4C6EB410F7D1318FFF94FB161F6DD7B7",
+      "page": "413",
+      "kind": "nomenclature",
+      "sha256": "39ad0e26520d82f002be7d7c290c792608779eb1a5254253279548a006274880",
+      "signals": [],
+      "names": [
+        "Myrmoteras"
+      ],
+      "objects": []
+    },
+    {
+      "section": "0B5B78C08A0E8E5C606056E2D6B585C3",
+      "page": "413",
+      "kind": "description",
+      "sha256": "3ae3d67acf32fab7a2e246b3703eb823e4cdf59716a489d87cf74c6393252ee0",
+      "signals": [],
+      "names": [],
+      "objects": []
+    },
+    {
+      "section": "666F7E14A78F70E346DAC4BAEA7A92C5",
+      "page": "413",
+      "kind": "materials_examined",
+      "sha256": "ca0fb705ff8bd1ae8cbdd73d858742b0c9f70a21895d1404a7d7df3f37d44ec4",
+      "signals": [
+        "sexStage",
+        "exception",
+        "material",
+        "character"
+      ],
+      "names": [],
+      "objects": []
+    },
+    {
+      "section": "DF361281029397AE0F5FAB0891D6A5DB",
+      "page": "414",
+      "kind": "multiple",
+      "sha256": "388fb5bb68f7eb435bfbd9ea253ded35f4acbee7adee713078028692ed8553e1",
+      "signals": [
+        "illustration",
+        "character"
+      ],
+      "names": [
+        "Myrmoteras"
+      ],
+      "objects": []
+    },
+    {
+      "section": "CFE1B69BC00AF9F4402D4C468286136E",
+      "page": "414",
+      "kind": "description",
+      "sha256": "27c0c33aa76d282a9b15f33c4f27c17d54269822dd2a2babacf10b3519cca10d",
+      "signals": [
+        "variation",
+        "character"
+      ],
+      "names": [],
+      "objects": []
+    },
+    {
+      "section": "A638B4989684ED862B6858E1960F019A",
+      "page": "414",
+      "kind": "discussion",
+      "sha256": "85f0b0ce5509775c3883f835d3413098618fa7027e2d0c8d3d4f29f272b76154",
+      "signals": [
+        "comparison",
+        "variation"
+      ],
+      "names": [
+        "Myrmoteras"
+      ],
+      "objects": []
+    },
+    {
+      "section": "FCF1D6CFCDC8D7F55801FC9D4005BC60",
+      "page": "414",
+      "kind": "materials_examined",
+      "sha256": "ee90c584b3e1775f995e2058ab3ffe8d7f98dfe3d8aabb8f398ccc3dcb08c2c9",
+      "signals": [
+        "sexStage",
+        "geography",
+        "material"
+      ],
+      "names": [],
+      "objects": [
+        "B0E090DA273861A4AF78F433F92558D5",
+        "03CED6179B887F8A93A4F759A4B8CB27",
+        "66EDD4ABC7F75E45FE29FDEFF6D244A2",
+        "6E6C7EF5A4E81FACB1A69E6A31824BD8",
+        "BE1F2D4F74E96C23A8F74D32DBCF73FE"
+      ]
+    }
+  ]
+}

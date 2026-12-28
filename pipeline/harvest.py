@@ -123,11 +123,26 @@ def reserved(candidates=None):
     return {p['photo'] for p in prior + blocked}, {p['observation'] for p in prior}
 
 
-def benchmark_cases():
+def historical_cases():
     assets = intake.index(read(config.ROOT/'docs/audit/naturalis/evaluation-v1-assets.json'),'photo')
-    return [dict(assets.get(row['photo'],{}),**row)
-            for name in ('identification-v1.json','identification-v2.json')
-            for row in read(config.DATA/'review'/name)['cases']]
+    historical = [dict(assets.get(row['photo'],{}),**row)
+                  for name in ('identification-v1.json','identification-v2.json')
+                  for row in read(config.DATA/'review'/name)['cases']]
+    return historical
+
+
+def benchmark_cases(*, prospective=True):
+    cases = historical_cases() + read(config.DATA/'review/scientia-sample.json')['cases']
+    for name in ('replication', 'transfer'):
+        locked = config.DATA/'review'/('scientia-'+name+'.json')
+        if locked.is_file():
+            cases.extend(read(locked)['cases'])
+    if prospective:
+        # Preserve the field holdout independently of the staging directory.
+        path = config.ROOT / 'docs/audit/scientia/prospective/field.json'
+        if path.exists():
+            cases.extend(read(path))
+    return cases
 
 
 def enqueue(db, obs, order, url, denied, seen, requested=None):

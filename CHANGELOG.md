@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.20.0 Scientia
+
+### 中文
+
+[打开鉴定工作台](https://styayur.github.io/Entomarium/#/key) · [浏览馆藏](https://styayur.github.io/Entomarium/#/collection) · [科学评测](https://github.com/styayur/Entomarium/blob/v0.20.0/docs/audit/scientia/prospective/report.zh-CN.md)
+
+可用同一标本的多张照片检索候选，按结构、测量区间及证据冲突逐步复查。馆藏提供 3,140 张照片、1,155 个对齐接受名的有图物种、554 个形态热点及 86 科的成虫参考型。照片在本机处理。可选的 DINOv2 量化权重需自行提供。
+
+**仅本版豁免三项科学门禁。** 历史目级正确实答为 1/160，要求至少 6/160。独立科级正确实答为 0/49，要求至少 2/49。科级没有实答，条件正确率无法计算，未达到 90% 要求。其余 25 项自动检查通过。原协议、阈值和失败记录保留。候选排序仅供教学与复查，不能据此确认科或种。
+
+### English
+
+Compare multiple views of one specimen, inspect measurements and conflicting observations, and follow the evidence behind provisional identifications. Photos stay on your device. Optional DINOv2 weights are supplied locally.
+
+**Three scientific criteria were waived for v0.20.0 only.** Correct order answers reached 1/160 historical cases against a minimum of 6. Correct family answers reached 0/49 independent cases against a minimum of 2. With no family answers, conditional precision is undefined and the 90% minimum remains unmet. The other 25 automated checks passed. Candidate rankings are educational leads. No comprehensive human expert certification is claimed.
+
+[Protocol](https://github.com/styayur/Entomarium/blob/v0.20.0/docs/audit/scientia/protocol.json) · [Results](https://github.com/styayur/Entomarium/blob/v0.20.0/docs/audit/scientia/prospective/gates.json) · [Replay instructions](https://github.com/styayur/Entomarium/blob/v0.20.0/docs/audit/scientia/prospective/REPLAY.zh-CN.md)
+
+### 下载与验证 · Download and verify
+
+按 SHA256SUMS.txt 检查应用、开放数据、本体、基准、许可及验收记录。解开开放数据包，在根目录执行下方命令。Verify the downloads against SHA256SUMS.txt and run the offline check at the root of the extracted open-data archive.
+
+```sh
+python -I -S -B scripts/verify-open.py
+```
+
 ## v0.15.0 Naturalis Stable
 
 ### 中文

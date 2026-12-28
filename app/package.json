@@ -1,6 +1,6 @@
 {
   "name": "entomarium-app",
-  "version": "0.15.0",
+  "version": "0.20.0",
   "private": true,
   "type": "module",
   "description": "Entomarium — open entomology interactive taxonomy game (static PWA).",
@@ -24,5 +24,8 @@
     "typescript": "^5.7.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
   }
 }

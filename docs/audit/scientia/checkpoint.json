@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "branch": "road/scientia",
+  "developmentVersion": "0.20.0-dev.1",
+  "mainIntegrated": "72fa6e3e526e7fd5d3b678745698eabe5d52892d",
+  "freeze": "f87cb39",
+  "releaseAuthorizedByGates": false,
+  "collectionAudit": "collection.json",
+  "coverage": {
+    "multiObservation": 851,
+    "multiView": 457,
+    "markedSpecies": 358
+  },
+  "supplementaryPlates": {
+    "commons": 7,
+    "knownINatCrossPosts": 2,
+    "nhm": 6,
+    "specimens": 4,
+    "observationCredit": 0
+  },
+  "ontology": {
+    "obo": 940,
+    "teachingMapped": 215,
+    "referenceForms": 116,
+    "ecology": 312
+  },
+  "vision": {
+    "method": "RGB and gradient histograms",
+    "indexed": 2979,
+    "bytes": 571968,
+    "weights": null,
+    "exploratory": {
+      "model": "Xenova/dinov2-small ONNX quantized",
+      "sha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917",
+      "predeclared": "CLS and cosine. Fixed 814 gallery trials excluding same observation, then same species. Count whole-tie Top-1/3/5 on first 128 encounters and unanimous distinct observation votes at 1/3/5/10. Additional post-hoc diagnostic on same 49 single subjects. Do not count toward release gates or serve as a probability.",
+      "distributeWeights": false,
+      "results": [
+        "dino.json",
+        "semantic-ablation.json",
+        "screens/semantic.json"
+      ],
+      "active": "optional user-provided ONNX, pinned digest, WebAssembly CPU worker",
+      "default": false,
+      "indexSHA256": "47b36c8b5b8c8905fac7b38fb1e1be9de4c205d38a620c0e43cae519a683f1c4"
+    }
+  },
+  "blind": {
+    "locked": true,
+    "observations": 61,
+    "single": 49,
+    "qualityControls": 12,
+    "scored": true,
+    "referenceOnly": [
+      "S005",
+      "S045",
+      "S057"
+    ],
+    "coarseContext": 40
+  },
+  "scientificReview": "AI-only. See review-1 through review-4. Direct inspection of thumbnail views, no species reassignment.",
+  "next": [
+    "Preserve all frozen cases, refusals and counters. Do not certify exploratory scores.",
+    "Obtain independently verified distinguishing observations, evaluate a new locked method on a fresh blind split, retain historical gates.",
+    "Do not create an integration PR or publish until the scientific gates actually pass."
+  ],
+  "phase": "G3 scientific evidence hold",
+  "frozenSoftware": "bf2c0099e90a03a76778fa8b348f8015c9892924",
+  "scores": [
+    "historical.json",
+    "scores.json",
+    "gates.json"
+  ],
+  "failed": [
+    "v2 correct",
+    "correct order coverage",
+    "correct families",
+    "family precision"
+  ],
+  "replication": {
+    "frame": "All review records from next harvest --budget 105 after 5d699b0, same filters and ranking, also excluding sealed sample and museum overlap. R prefix. No replacements or pooling.",
+    "blind": "Fresh image-only pass with complete neutral observable vocabulary. Same quality and stage controls. No reference labels or ranking output.",
+    "outcomes": [
+      "usable inputs",
+      "coverage of discriminating structures",
+      "order and family decisions and errors with original engine"
+    ],
+    "role": "exploratory only",
+    "records": 21,
+    "controls": 4,
+    "interrupted": "SourceUnavailable after repeated TLS failures, 21 eligible records received, all retained",
+    "originalMethod": "signature rules retained with compatible head and venation facets fixed",
+    "observedOrdersCorrect": 3,
+    "actualCorrectOrders": 3
+  },
+  "experiments": [
+    "Compare exclusive highest score, multi-axis and unique fully supported adult matrix matches to the published signatures, count incorrect decisions and required refusals. No recalibration on frozen cases.",
+    "Independent encounter gallery study. Assess nearest neighbour consensus by distinct observation for order and family at k=1,3,5,10 with species-held-out trials. No decisions from unvalidated similarity."
+  ],
+  "followUpCommit": "58cfb69b8f8c6da26eb33967ca9fb6c48b013dde",
+  "followUpScores": [
+    "recheck.json",
+    "regate.json",
+    "diagnostics.json"
+  ],
+  "followUpFailed": [
+    "v2 correct",
+    "correct families",
+    "family precision"
+  ],
+  "diagnoses": {
+    "version": "1.1.0",
+    "combinations": 33,
+    "familyComparisons": 7,
+    "additionalOrderChecks": [
+      "male Strepsiptera",
+      "adult Diptera"
+    ],
+    "challengeNotes": 5
+  },
+  "developmentSnapshot": "b1bd0ea1fd15ad7e76233ab588b81c1b0e69d1e9",
+  "engineering": {
+    "ci": "https://github.com/styayur/Entomarium/actions/runs/52205486417",
+    "codeql": "https://github.com/styayur/Entomarium/actions/runs/52205481698",
+    "python": 143,
+    "frontend": 50,
+    "browsers": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "migration": "upgrade.json",
+    "archives": "archives.json",
+    "verifiedScienceReplay": true,
+    "productionChanged": false
+  },
+  "transfer": {
+    "plan": "e70605b",
+    "selection": "7ab920e",
+    "maskedReview": "04ef2c6",
+    "scope": "exploratory only",
+    "cases": 64,
+    "qualitySingle": 53,
+    "file": "transfer.json",
+    "weightsDistributed": false,
+    "rawQueriesDistributed": false
+  },
+  "releaseStatus": "BLOCKED",
+  "evidenceLimits": {
+    "historicalCorrect": 1,
+    "historicalMinimum": 6,
+    "independentCorrectOrders": 6,
+    "independentSingle": 49,
+    "independentCorrectFamilies": 0,
+    "conditionalFamilyPrecision": null,
+    "completeFamilySignaturesObserved": 0,
+    "relabelingPermitted": false
+  },
+  "report": "report.zh-CN.md"
+}

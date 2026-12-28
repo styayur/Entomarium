@@ -1,0 +1,33 @@
+{
+  "archiveSHA256": {
+    "research-7a6f9a0d52fc-benchmark.tar.gz": "c1fd4be4ffda679acc76b45beeb6e2ecaf7f3ca25b60a93c89f78b67488d228f",
+    "research-7a6f9a0d52fc-ontology.tar.gz": "8f7a42be6e89a57403772869ffd6c029c4b34e8c71007d3e6e6b38dac9eebcee",
+    "research-7a6f9a0d52fc-open-data.tar.gz": "524beaa3e8df25f5d809bab7b23fcfbf3c3cf68768da8b9c10a8cf4b53786a17"
+  },
+  "open-data": {
+    "inventory": 80,
+    "verifyOpen": "0.20.0-dev.1 3140 media credits, 14570 nodes, 24843 edges\r\nGraph, CSV, JSONL, credits and data checksums agree."
+  },
+  "ontology": {
+    "inventory": 12,
+    "nodes": 5549,
+    "profiles": 86,
+    "orders": 31
+  },
+  "benchmark": {
+    "inventory": 379,
+    "isolation": "{'field': 64, 'stress': 12, 'specimens': 9, 'museumFiles': 24}",
+    "information": "identical",
+    "prospective": "identical",
+    "agreement": "identical",
+    "strata": "identical",
+    "failed": [
+      "v2 correct",
+      "correct families",
+      "family precision"
+    ]
+  },
+  "commit": "7a6f9a0d52fcf452b40fe3097ffbb8330f45c560",
+  "rebuildIdentical": true,
+  "sha256OfChecksums": "2f1031470af04f159686ec82378472f5720754b939b6e38ee34d3ffd2d20c3ea"
+}

@@ -1,0 +1,68 @@
+{
+  "chromium": {
+    "version": "161.0.8219.4",
+    "wallMs": [
+      1393.8586,
+      1343.3971000000001,
+      882.2826000000005
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  },
+  "firefox": {
+    "version": "162.0.1",
+    "wallMs": [
+      1472.9624000000003,
+      885.6661999999997,
+      936.8961999999992
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  },
+  "webkit": {
+    "version": "27.2",
+    "wallMs": [
+      1420.8678,
+      1418.8053999999975,
+      1450.8315000000002
+    ],
+    "requests": [
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm",
+      "/Entomarium/semantic.bin",
+      "/Entomarium/assets/semantic.worker-AiFdwOv8.js",
+      "/Entomarium/assets/ort-wasm-simd-threaded-qh98TCA_.wasm"
+    ],
+    "errors": [],
+    "invalidRefused": true,
+    "offline": true
+  }
+}

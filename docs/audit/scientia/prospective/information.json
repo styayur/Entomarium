@@ -1,0 +1,29 @@
+{
+  "historical": {
+    "n": 160,
+    "eligible": 22,
+    "distinct": 56,
+    "mixed": 105,
+    "eligibleInMixed": 5,
+    "eligibleCollidingWithRequiredRefusals": 2,
+    "empiricalOracleCeilingIgnoringOtherSuites": 17,
+    "minimumMissingOrderStates": {
+      "0": 1,
+      "1": 20,
+      "2": 1
+    }
+  },
+  "independent": {
+    "single": 49,
+    "adults": 36,
+    "minimumMissingFamilyStates": {
+      "1": 1,
+      "2": 3,
+      "3": 32
+    }
+  },
+  "limitations": [
+    "Oracle sees answers. This is not a rule or an achievable performance estimate.",
+    "Distances ignore scope, mutually exclusive states and conflicts. They are optimistic lower bounds for current signatures."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "M01":["dorsal","ventral","repeat"],
+ "M02":["label","composite"],
+ "M03":["slide","fragment","fragment"],
+ "M04":["ventral","lateral","oblique"],
+ "M05":["ventral","oblique"],
+ "M06":["labelled","label"],
+ "M07":["dorsal","ventral"],
+ "M08":["slide","fragment","fragment","fragment"],
+ "M09":["slide","fragment","fragment"]
+}
