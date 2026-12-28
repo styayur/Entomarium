@@ -1,0 +1,73 @@
+{
+  "scope": "Development gallery only. First indexed photo per eligible species, same observation excluded. No blind queries.",
+  "queries": 814,
+  "photos": 2979,
+  "k": [
+    1,
+    3,
+    5
+  ],
+  "runs": {
+    "colour": {
+      "counts": {
+        "order": [
+          94,
+          220,
+          326
+        ],
+        "family": [
+          44,
+          88,
+          121
+        ],
+        "species": [
+          6,
+          18,
+          27
+        ]
+      },
+      "ms": 3936.6829000000002
+    },
+    "gradient": {
+      "counts": {
+        "order": [
+          73,
+          181,
+          278
+        ],
+        "family": [
+          23,
+          46,
+          74
+        ],
+        "species": [
+          3,
+          6,
+          9
+        ]
+      },
+      "ms": 3570.391699999999
+    },
+    "combined": {
+      "counts": {
+        "order": [
+          99,
+          238,
+          348
+        ],
+        "family": [
+          45,
+          90,
+          130
+        ],
+        "species": [
+          11,
+          18,
+          27
+        ]
+      },
+      "ms": 3669.1409000000012
+    }
+  },
+  "node": "v24.24.0"
+}

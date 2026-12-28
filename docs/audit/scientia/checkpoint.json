@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "branch": "road/scientia",
+  "developmentVersion": "0.20.0-dev.1",
+  "mainIntegrated": "72fa6e3e526e7fd5d3b678745698eabe5d52892d",
+  "freeze": "f87cb39",
+  "releaseAuthorizedByGates": false,
+  "collectionAudit": "collection.json",
+  "coverage": {"multiObservation":851,"multiView":457,"markedSpecies":358},
+  "supplementaryPlates": {"commons":7,"knownINatCrossPosts":2,"observationCredit":0},
+  "ontology": {"obo":940,"teachingMapped":215,"referenceForms":107,"ecology":302},
+  "vision": {"method":"RGB and gradient histograms","indexed":2979,"bytes":571968,"weights":null},
+  "blind": {"locked":true,"observations":61,"single":49,"qualityControls":12,"scored":false},
+  "scientificReview": "AI-only. See review-1 through review-4. Direct inspection of thumbnail views, no species reassignment.",
+  "next": ["verify independent specimen origins","compare retrieval on gallery data","exercise paired anatomy comparisons","freeze software and test RC"]
+}

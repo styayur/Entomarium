@@ -123,11 +123,16 @@ def reserved(candidates=None):
     return {p['photo'] for p in prior + blocked}, {p['observation'] for p in prior}
 
 
-def benchmark_cases():
+def historical_cases():
     assets = intake.index(read(config.ROOT/'docs/audit/naturalis/evaluation-v1-assets.json'),'photo')
-    return [dict(assets.get(row['photo'],{}),**row)
-            for name in ('identification-v1.json','identification-v2.json')
-            for row in read(config.DATA/'review'/name)['cases']]
+    historical = [dict(assets.get(row['photo'],{}),**row)
+                  for name in ('identification-v1.json','identification-v2.json')
+                  for row in read(config.DATA/'review'/name)['cases']]
+    return historical
+
+
+def benchmark_cases():
+    return historical_cases() + read(config.DATA/'review/scientia-sample.json')['cases']
 
 
 def enqueue(db, obs, order, url, denied, seen, requested=None):

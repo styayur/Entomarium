@@ -1,0 +1,676 @@
+[
+  {
+    "case": "S001",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "wing:leather",
+      "body:shield",
+      "pronotum:oval"
+    ],
+    "notes": "Threadlike antennae and broad dark shield partly concealing the head. Overlapping, strongly ribbed brown forewings hide the tip of the abdomen."
+  },
+  {
+    "case": "S002",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "wing:covers"
+    ],
+    "notes": "Two sculptured, ridged covers meet along a straight midline. Head and mouth largely hidden."
+  },
+  {
+    "case": "S003",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "tail:pincers"
+    ],
+    "notes": "Both individuals have exposed segmented abdomens ending in paired curved forceps. No clear basis to select one or confirm maturity."
+  },
+  {
+    "case": "S004",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large",
+      "antenna:short",
+      "mouth:sponge"
+    ],
+    "notes": "Frontal close-up shows extensive faceted eyes, short antennae with fine bristles and a ridged pad below the face. Wings out of view."
+  },
+  {
+    "case": "S005",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:beaded"
+    ],
+    "notes": "Repeated bead-like antennal units and long striped folded wings. Forefoot joints and short terminal projections are indistinct."
+  },
+  {
+    "case": "S006",
+    "stage": "nymph",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "terminal",
+      "longCerci",
+      "eyes:large"
+    ],
+    "notes": "Three long ringed tail filaments, large dark eyes, undeployed wing pads and delicate lateral lobes. Incomplete appendages prevent a reliable gill count."
+  },
+  {
+    "case": "S007",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "obscured",
+    "features": [
+      "foreleg:grasp"
+    ],
+    "notes": "Teeth show between opposed parts of a folded front limb. Backlighting conceals most other structures."
+  },
+  {
+    "case": "S008",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large"
+    ],
+    "notes": "Large pale green lateral eyes and overlapping developed wings. Subject too small to separate wing pairs or inspect their surface."
+  },
+  {
+    "case": "S009",
+    "stage": "larva",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [],
+    "notes": "Soft folded segments carry paired knobs with radiating spines. End-on view hides feet and mouth."
+  },
+  {
+    "case": "S010",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:triangle",
+      "eyes:large",
+      "antenna:long",
+      "neck:long",
+      "foreleg:grasp"
+    ],
+    "notes": "Angular head turned on a very long prothorax, large eyes, fine antennae and spines along opposed foreleg edges. Folded wings extend out of view."
+  },
+  {
+    "case": "S011",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "snout",
+      "antenna:long",
+      "pairs:two",
+      "narrowWings"
+    ],
+    "notes": "Head narrows into a projecting downturned snout below fine antennae. Four long rounded wings have numerous distal crossveins. Terminal structures unclear."
+  },
+  {
+    "case": "S012",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "roof",
+      "veins:net",
+      "veins:costal",
+      "neck:long"
+    ],
+    "notes": "Large central individual has an extended collar and sloping wings with interconnected cells and ladder-like outer rows. Smaller winged individual at right."
+  },
+  {
+    "case": "S013",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "eyes:large",
+      "antenna:beaded",
+      "neck:long",
+      "foreleg:grasp",
+      "veins:net",
+      "veins:costal",
+      "roof"
+    ],
+    "notes": "Large green subject has bead-like antennae, bulging eyes, an elongated prothorax, folded spined forelegs and tented wings with polygonal cells and a crossveined leading margin. Smaller individuals nearby."
+  },
+  {
+    "case": "S014",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large",
+      "antenna:short",
+      "veins:net",
+      "stigma:rectangular",
+      "habit:predator"
+    ],
+    "notes": "Prominent eyes with short fine antennae. Folded crossveined wings show dark oblong patches near their tips. Smaller winged prey held against mouth obscures jaw detail."
+  },
+  {
+    "case": "S015",
+    "stage": "adult",
+    "sex": "female",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "foreleg:grasp"
+    ],
+    "notes": "Long fine antennae and opposing rows of teeth along the folding front legs. Well-developed serrated sword-like ovipositor. No extended wings visible."
+  },
+  {
+    "case": "S016",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "body:twig",
+      "covers:short"
+    ],
+    "notes": "Thin straight elongated body, long threadlike antennae and short raised plates over the bases of longer striped wings. Plate overlap hides the wing bases."
+  },
+  {
+    "case": "S017",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long"
+    ],
+    "notes": "Fine antenna extends beyond the crop. Long overlapping wings have dark veins bounding distinct cells, with the rear appendages concealed."
+  },
+  {
+    "case": "S018",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "roof"
+    ],
+    "notes": "Fine antennae approach body length. Sloping wings with few branching veins and small marginal spots overlap too closely to compare sizes."
+  },
+  {
+    "case": "S019",
+    "stage": "adult",
+    "sex": "female",
+    "quality": "single",
+    "features": [
+      "neck:long",
+      "antenna:long",
+      "roof"
+    ],
+    "notes": "Very long narrow prothorax, threadlike antennae and wings held over the abdomen. Long single projecting ovipositor, wing detail soft."
+  },
+  {
+    "case": "S020",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "body:waist",
+      "elbow",
+      "pairs:two"
+    ],
+    "notes": "Abdomen narrows sharply where it meets the thorax. Antenna bends at the end of its basal shaft. Separate long and shorter wing outlines visible, near tips blurred."
+  },
+  {
+    "case": "S021",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "spindle"
+    ],
+    "notes": "Several pale and dark individuals with bodies tapered at both ends. Some have short narrow wing-like structures, with no clear single stage or fringe detail."
+  },
+  {
+    "case": "S022",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "roof"
+    ],
+    "notes": "Two fine antennae nearly as long as the folded tent of dark wings. Edge appears fuzzy, individual surface structures unresolved."
+  },
+  {
+    "case": "S023",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "taper"
+    ],
+    "notes": "Bristled, wingless flattened outline narrowing steadily to three short projections. Fine antennae extend over the grains. Maturity indeterminate."
+  },
+  {
+    "case": "S024",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "obscured",
+    "features": [],
+    "notes": "Small amber oval form with two pale tips at the rear. Blur prevents resolving wing margins, appendage joints or maturity."
+  },
+  {
+    "case": "S025",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "mouth:chew",
+      "antenna:beaded",
+      "covers:short"
+    ],
+    "notes": "Projecting paired jaws, bead-like antennal units and short dorsal covers leave most of the raised abdomen exposed. Side view hides the midline."
+  },
+  {
+    "case": "S026",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "tail:pincers",
+      "covers:short"
+    ],
+    "notes": "Short, squared paired covers leave a long banded abdomen exposed. Stout toothed forceps curve inward. Antennal tips soft."
+  },
+  {
+    "case": "S027",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large"
+    ],
+    "notes": "Prominent lateral eyes and two raised spotted wings. Frontal angle hides wing bases and much of the abdomen."
+  },
+  {
+    "case": "S028",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [],
+    "notes": "Pale jointed body with a darker segmented abdomen and two short terminal appendages. Cannot determine maturity or whether this is a cast skin."
+  },
+  {
+    "case": "S029",
+    "stage": "nymph",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "terminal",
+      "longCerci",
+      "immatureHabit:aquatic"
+    ],
+    "notes": "Submerged form with broad wing pads, paired lateral plates and three ringed tail filaments. Glare and cropping obscure fine details and tail ends."
+  },
+  {
+    "case": "S030",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [],
+    "notes": "Red wingless form with short segmented antennae, slender legs and an upturned, ridged abdomen. No clear maturity marker."
+  },
+  {
+    "case": "S031",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "antenna:club"
+    ],
+    "notes": "Central metallic subject bears a long rostrum and an antenna enlarged at its tip. Several different brown individuals grip it, making the target uncertain."
+  },
+  {
+    "case": "S032",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "body:leaf",
+      "roof",
+      "eyes:large"
+    ],
+    "notes": "Large green lateral eye and steeply folded, pointed wings with leaf-like midrib and mottling. Side view hides opposite wing and mouth."
+  },
+  {
+    "case": "S033",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:triangle",
+      "eyes:large",
+      "neck:long",
+      "antenna:long",
+      "foreleg:grasp"
+    ],
+    "notes": "Turned triangular head, bulbous eyes, thin antennae, extended prothorax and toothed folding forelegs. Full-length folded wing visible on one side."
+  },
+  {
+    "case": "S034",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "snout",
+      "antenna:long",
+      "eyes:large",
+      "narrowWings",
+      "pairs:two"
+    ],
+    "notes": "Large eyes above an elongate downward orange snout, fine antennae and two sets of long spotted wings with repeated crossveins. Wing tips overlap."
+  },
+  {
+    "case": "S035",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "roof"
+    ],
+    "notes": "Threadlike antennae extend forward. Broad dark wings with white patches slope over the body, obscuring the abdomen and wing bases."
+  },
+  {
+    "case": "S036",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "pairs:two",
+      "surface:hairy",
+      "antenna:beaded"
+    ],
+    "notes": "Four rounded wings, hind pair smaller. Distinct long hairs cover veins and margins. Antennae have repeated bead-like units, fine segment count uncertain."
+  },
+  {
+    "case": "S037",
+    "stage": "adult",
+    "sex": "male",
+    "quality": "single",
+    "features": [
+      "eyes:large",
+      "antenna:short"
+    ],
+    "notes": "Large round red eye, very short bristle above the face and a ventral projection near the abdominal base consistent with male secondary genitalia. Most of the wings cropped."
+  },
+  {
+    "case": "S038",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "hindleg:jump",
+      "terminal"
+    ],
+    "notes": "Very long fine antennae, thickened hind femora and two slender pointed tail processes. Grip and shadows obscure details of the rear legs. Maturity unclear."
+  },
+  {
+    "case": "S039",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "body:twig",
+      "covers:short",
+      "veins:net"
+    ],
+    "notes": "Narrow stick-like outline with short raised covers over a long wing showing polygonal cells. Legs incomplete and antennae cropped."
+  },
+  {
+    "case": "S040",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "roof"
+    ],
+    "notes": "Two fine antennae and dark wings folded in a steep tent. Glare and overlap hinder inspection of venation and the abdomen."
+  },
+  {
+    "case": "S041",
+    "stage": "adult",
+    "sex": "female",
+    "quality": "single",
+    "features": [
+      "neck:long",
+      "antenna:long",
+      "roof",
+      "veins:net",
+      "veins:costal",
+      "stigma:rectangular"
+    ],
+    "notes": "Elongated prothorax, fine antenna and roofed wings with a network of cells, costal ladder and dark elongate marginal patch. A slender ovipositor projects past the wings."
+  },
+  {
+    "case": "S042",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "ambiguous",
+    "features": [],
+    "notes": "Close-up of bent jointed limbs and a rounded protrusion against a dark body. Crop prevents determining which organism or body region is the target."
+  },
+  {
+    "case": "S043",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [],
+    "notes": "Tapering banded abdomen with long narrow overlapping dorsal strips. Image too coarse to resolve marginal hairs, joints or mouthparts."
+  },
+  {
+    "case": "S044",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "taper"
+    ],
+    "notes": "Dark wingless body broad at the front and narrowing toward the rear, with long fine antennae. Tail filaments hard to separate from gravel. Maturity uncertain."
+  },
+  {
+    "case": "S045",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "body:shield"
+    ],
+    "notes": "Small real subject above the printed photograph has an oval green outline, concealed head, folded wings and a fine extended antenna. Printed details excluded."
+  },
+  {
+    "case": "S046",
+    "stage": "larva",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [],
+    "notes": "Soft pale segmented underside with several pairs of pointed projections. Crop prevents locating the head, distinguishing prolegs from other processes or seeing the full body."
+  },
+  {
+    "case": "S047",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:beaded"
+    ],
+    "notes": "Antennae show repeated swollen units and constrictions. Broad head with palps and exposed dorsal segments. Antennal ends and abdominal tip cropped, maturity unclear."
+  },
+  {
+    "case": "S048",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large"
+    ],
+    "notes": "Large dark lateral eyes, long jointed legs and pleated, unexpanded pink wings. A newly emerged adult is suggested by the crumpled wing folds, with no molt visible."
+  },
+  {
+    "case": "S049",
+    "stage": "adult",
+    "sex": "female",
+    "quality": "multiple",
+    "features": [
+      "antenna:club"
+    ],
+    "notes": "Two winged individuals have antennae widening toward the ends and exceptionally long ovipositor-like projections. Fine wing detail unresolved."
+  },
+  {
+    "case": "S050",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "pairs:two",
+      "antenna:long",
+      "surface:scales"
+    ],
+    "notes": "Four spread wings with a dense powdery patterned covering and short even marginal fringe. Slender antennae extend sideways. Individual scale outlines indistinct."
+  },
+  {
+    "case": "S051",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "roof",
+      "veins:costal"
+    ],
+    "notes": "Long slender antennae, narrow tented mottled wings and a clear series of transverse veins along the leading margin. Overlap hides pair count."
+  },
+  {
+    "case": "S052",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [
+      "antenna:long"
+    ],
+    "notes": "Many small individuals with pale developed wings and fine forward antennae visible on the clearer subjects. Motion and overlap obscure wing detail."
+  },
+  {
+    "case": "S053",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large",
+      "pairs:two"
+    ],
+    "notes": "Two large adjacent eyes and four spread, banded wings with broader hindwing bases. Dark lighting obscures much of the venation."
+  },
+  {
+    "case": "S054",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "hindleg:jump",
+      "covers:parallel"
+    ],
+    "notes": "Enlarged patterned hind femur beside long parallel-sided striped forewings. Foliage hides wing tips and much of the abdomen."
+  },
+  {
+    "case": "S055",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "body:twig",
+      "antenna:long"
+    ],
+    "notes": "Extremely narrow straight body, long angular legs and threadlike antennae reaching beyond the frame. No clear maturity marker."
+  },
+  {
+    "case": "S056",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "multiple",
+    "features": [],
+    "notes": "Small dark individual on a larger cropped, hairy one. Broad fan-shaped wings with radiating veins are visible, but the small projecting stalk cannot be linked securely to a wing base."
+  },
+  {
+    "case": "S057",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "obscured",
+    "features": [],
+    "notes": "Tiny dark tapered shape tucked into a leaf axil. Insufficient contrast and detail to distinguish limbs or wings."
+  },
+  {
+    "case": "S058",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "pairs:two"
+    ],
+    "notes": "Four separate, similarly long round-ended wings spread from a compact body. Soft focus obscures veins and head structures."
+  },
+  {
+    "case": "S059",
+    "stage": "adult",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "eyes:large",
+      "pairs:two",
+      "narrowWings",
+      "veins:net",
+      "veins:costal",
+      "roof"
+    ],
+    "notes": "Prominent lateral eyes and two overlapping pairs of long, sloping wings with closely spaced crossveins, costal rows and separate patterned tips. Antennal ends soft."
+  },
+  {
+    "case": "S060",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "antenna:long",
+      "spindle"
+    ],
+    "notes": "One long threadlike antenna extends beyond the aligned front legs. Green body broadens then tapers to a point. No clear marker of maturity."
+  },
+  {
+    "case": "S061",
+    "stage": "unknown",
+    "sex": "unknown",
+    "quality": "single",
+    "features": [
+      "body:twig",
+      "antenna:long"
+    ],
+    "notes": "Extremely thin jointed body, slender legs and two parallel fine antennae. Both antennae and posterior body extend outside the image, limiting stage assessment."
+  }
+]

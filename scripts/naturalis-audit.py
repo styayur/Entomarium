@@ -146,6 +146,7 @@ def audit():
           'frozen synonym appears as accepted usage')
     admissions=index(read(ROOT/'data/intake/naturalis.json'),'photo')
     ledger_paths=sorted((ROOT/'docs/audit/naturalis').glob('visual-*.json'))
+    ledger_paths+=sorted((ROOT/'docs/audit/scientia').glob('review-*.json'))
     ledgers=index([r for path in ledger_paths for r in read(path)],'photo')
     check({pid for pid,row in ledgers.items() if row['decision']=='collection'}==admissions.keys(),
           'missing or extra admission decision')

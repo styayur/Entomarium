@@ -1,5 +1,5 @@
 /* One atomic shell per build. Never evict another Pages project's cache. */
-const VERSION = 'entomarium-v0.15.0-__BUNDLE__';
+const VERSION = 'entomarium-v0.20.0-dev.1-__BUNDLE__';
 const SCOPE = self.registration.scope;
 const DATA = ['manifest','taxa','media','orders','morphology','atlas','quizzes','taxonomy','practice','ecology','geography'];
 const absolute = path => new URL(path, SCOPE).href;
@@ -72,6 +72,11 @@ self.addEventListener('fetch', event=>{
     const stored=await cache.match(target, {ignoreVary:true});
     if(stored) return {response:stored};
     const response=await fetch(req);
+    if(response.ok && (req.url===absolute('visual.bin') ||
+        /^assets\/knowledge-[a-zA-Z0-9_-]+\.json$/.test(req.url.slice(SCOPE.length)))) {
+      const copy=response.clone();
+      return {response,pending:cache.put(req,copy).catch(()=>{})};
+    }
     if(response.ok && req.url.endsWith('.webp')) {
       const copy=response.clone();
       writes=writes.then(()=>savePhoto(cache,req,copy)).catch(()=>{ runtime=undefined; });

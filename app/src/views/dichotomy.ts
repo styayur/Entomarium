@@ -1,4 +1,5 @@
 import { matrixPanel } from './diagnosis';
+import { scientiaPanel } from './scientia';
 import { getDataset, getMedia, mediaByOrder } from '../core/store';
 import { s, orderLabel, t } from '../core/i18n';
 import { adultKeyApplicable, candidates, type Answer } from '../core/key';
@@ -24,8 +25,9 @@ export function renderDichotomy(root: HTMLElement) {
   const labels: Record<Answer, string> = {yes:tr('是','Yes'), no:tr('否','No'),
     unknown:tr('不确定','Unsure'), hidden:tr('无法观察','Hidden')};
   root.append(node('h2','section-title',s('navKey')),node('p','lede',
-    tr('仅比较 12 个目中的典型成虫。其他目仅供馆藏观察。看不到结构时请跳过。否定只排除典型形态，不能排除整个目。','Compare typical adults from 12 orders. Other orders are for observation only. Skip anything hidden. A negative rules out a form, never the whole order.')));
+    tr('可从照片或可见结构开始。下方的传统检索表只比较 12 个目的典型成虫。跳过看不清的结构，单项冲突不能排除整个目。','Start with a photo or visible features. The traditional key below compares typical adults of 12 orders. Skip hidden structures. A conflict cannot exclude a whole order.')));
   const layout = node('div',specimen ? 'key-layout' : 'key-text');
+  root.append(scientiaPanel(specimen));
   if (specimen) layout.append(createImageViewer(specimen, {showFull:true}));
   if (specimen && !adultKeyApplicable(specimen)) {
     layout.append(node('p','key-stage',tr('这张图的材料不适用于成虫检索。','The adult key does not apply to this material.')));

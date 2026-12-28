@@ -1,0 +1,345 @@
+{
+  "proof": {
+    "taxa": [
+      {
+        "source": "https://api.inaturalist.org/v1/taxa/47854,52885,53869,60066,64206,81582,84549,99919,103498,120347,128953,129041,129141,132790,194656,201279,210760,211134,225441,232580,233373,244906,261299,296456,307232",
+        "checked": "2026-12-28T00:54:22+00:00",
+        "sha256": "5db966bf588a99310a6cdf4a4e4b090802d5fe903f5a974aef63bdb8ed9b262e"
+      },
+      {
+        "source": "https://api.inaturalist.org/v1/taxa/311080,321933,324726,327207,330694,343254,362328,381094,391977,447104,451393,476210,481356,482065,482836,483226,486031,491254,506071,506224,563334,566613,695251,732794,744038",
+        "checked": "2026-12-28T00:54:24+00:00",
+        "sha256": "a4bb3f10e50f98aacfa214c308c4971718b142d4a9985d1e4df19173b354aefe"
+      },
+      {
+        "source": "https://api.inaturalist.org/v1/taxa/745616,749031,767707,797886,803779,874441,926972,1020199,1036204,1431964,1650041",
+        "checked": "2026-12-28T00:54:24+00:00",
+        "sha256": "8f132f57bd94d6aaa1df4d4801ce5fa3bb0d3805c08ccf57ade3bf4624f1921b"
+      }
+    ],
+    "observations": [
+      {
+        "source": "https://api.inaturalist.org/v1/observations/6824,9523047,22471690,58674335,99215683,102978668,104684605,106134710,107183105,108676771,119949203,120738096,121368582,125912874,141877613,142099182,142404512,144356344,144826877,154039971,155836325,156760412,166510711,172476206,182957126",
+        "checked": "2026-12-28T00:54:26+00:00",
+        "sha256": "20aeebbb8f6f485b11299942224c497f95cac69470aaa19f596fd0b53b16d8d2"
+      },
+      {
+        "source": "https://api.inaturalist.org/v1/observations/189841934,190193328,192642495,202515239,206861422,214525283,215672687,218270576,221019303,222372481,231844144,235048351,235552790,268782577,269657398,287059040,289741246,300535852,301006344,304882042,311004206,334692065,343786683,346647937,365820718",
+        "checked": "2026-12-28T00:54:28+00:00",
+        "sha256": "b184952b0d3b3922a2ebec76d0c7b7df6dcf2f6d8a41f294b293b0d393ce192a"
+      },
+      {
+        "source": "https://api.inaturalist.org/v1/observations/367178536,385595131,389164351,398498815,398866429,400116236,400944926,406977735,410818337,410897470,419353107",
+        "checked": "2026-12-28T00:54:31+00:00",
+        "sha256": "b81cb1b4c45b8a6dec35fb4d212ad2df3bd1ffd571aad3b839a6ab00a12a5242"
+      }
+    ]
+  },
+  "records": {
+    "S011": {
+      "continent": 97394,
+      "observer": "kueda",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S005": {
+      "continent": 97394,
+      "observer": "ck2az",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S036": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S058": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S015": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S030": {
+      "continent": 97394,
+      "observer": "aperturesciencebylyn",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S038": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S054": {
+      "continent": 97389,
+      "observer": "juanitoescamilla",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S060": {
+      "continent": 97393,
+      "observer": "samb0",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S023": {
+      "continent": 97394,
+      "observer": "trevvan",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S027": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S008": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S049": {
+      "continent": 97392,
+      "observer": "alandmanson",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S031": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S025": {
+      "continent": 97391,
+      "observer": "javsagg34",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S045": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S044": {
+      "continent": 97394,
+      "observer": "ethologist",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S002": {
+      "continent": 97389,
+      "observer": "grsalvatori",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S046": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S047": {
+      "continent": 97393,
+      "observer": "emily_r",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S055": {
+      "continent": 97394,
+      "observer": "jean_meunier",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S004": {
+      "continent": 97391,
+      "observer": "alexis_orion",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S057": {
+      "continent": 97394,
+      "observer": "a_schmidy_botanist",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S053": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S010": {
+      "continent": 97389,
+      "observer": "aranda87",
+      "checked": "2026-12-28T00:54:26+00:00"
+    },
+    "S050": {
+      "continent": 97391,
+      "observer": "stevem4560",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S039": {
+      "continent": 97389,
+      "observer": "aranda87",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S032": {
+      "continent": 97395,
+      "observer": "gancw1",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S056": {
+      "continent": 97391,
+      "observer": "insekteninsehnde",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S052": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S033": {
+      "continent": 97393,
+      "observer": "squiresk",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S041": {
+      "continent": 97391,
+      "observer": "ljazz",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S001": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S043": {
+      "continent": 97393,
+      "observer": "stephen_thorpe",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S006": {
+      "continent": 97394,
+      "observer": "cynodon",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S009": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S022": {
+      "continent": 97391,
+      "observer": "twig777",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S048": {
+      "continent": 97394,
+      "observer": "mnerrie",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S018": {
+      "continent": 97391,
+      "observer": "ginobrignoli",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S029": {
+      "continent": 97394,
+      "observer": "vitross",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S007": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S021": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S059": {
+      "continent": 97394,
+      "observer": "dendroleon",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S037": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S016": {
+      "continent": 97395,
+      "observer": "ian_dugdale",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S034": {
+      "continent": 97391,
+      "observer": "theworldofpaolo",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S042": {
+      "continent": 97393,
+      "observer": "holocene_matt",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S017": {
+      "continent": 97391,
+      "observer": "aaronwallace",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S019": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S035": {
+      "continent": 97394,
+      "observer": "davidgeorge",
+      "checked": "2026-12-28T00:54:28+00:00"
+    },
+    "S014": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S012": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S020": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S003": {
+      "continent": null,
+      "observer": null,
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S040": {
+      "continent": 97394,
+      "observer": "meaningful_name",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S013": {
+      "continent": 97394,
+      "observer": "jnemoebright",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S024": {
+      "continent": 97394,
+      "observer": "kaimurphy",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S026": {
+      "continent": 97391,
+      "observer": "wildhamandpetersham",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S061": {
+      "continent": 97389,
+      "observer": "carlosalexandreraposo",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S028": {
+      "continent": 97394,
+      "observer": "harrier",
+      "checked": "2026-12-28T00:54:31+00:00"
+    },
+    "S051": {
+      "continent": 97393,
+      "observer": "joedillon",
+      "checked": "2026-12-28T00:54:31+00:00"
+    }
+  }
+}

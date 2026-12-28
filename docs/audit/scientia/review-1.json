@@ -1,0 +1,548 @@
+[
+  {
+    "photo": 709933322,
+    "full": "c85defe1984262a13d37868d7a7ccb3539cfc7f644c935836072a4bdb9603290",
+    "decision": "hold",
+    "view": "uncertain",
+    "notes": "Partial specimen against a detached section of host. Boundaries of the subject and orientation are unclear.",
+    "marks": [],
+    "observation": 387682398,
+    "taxon": 486031,
+    "sha256": "f12d76fbb42ee1ec9c19b1b391eb1d192d73efd0c816689086cb044c79530faf",
+    "thumb": "5f1731373d573fc3517182d3a3d3f0fa1b271505716c2a2bcabd7cc9b7fd4e12"
+  },
+  {
+    "photo": 693350433,
+    "full": "96da121314ef939d5e1f68cf2176d6a6555826709013f2c6f5111dfd11342f90",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "Glare affects the center. The right antenna shows lateral teeth and the distal wings retain distinct veins.",
+    "marks": [
+      {
+        "trait_id": "forewing",
+        "x": 0.5495,
+        "y": 0.5859,
+        "r": 0.0716
+      },
+      {
+        "trait_id": "crossvein",
+        "x": 0.3867,
+        "y": 0.6348,
+        "r": 0.026
+      }
+    ],
+    "observation": 379064539,
+    "taxon": 129041,
+    "sha256": "07ce47aceca9333617d45bb5bd96b9d245727afad58ab726a9c1a5fea744efda",
+    "thumb": "7a986b66780e21a5f49a848785a547a01cda1b32975093adfb104dde4e63ca34"
+  },
+  {
+    "photo": 499802893,
+    "full": "fdda59cb94e7f60d5cfa05e710e8332a8cc1e4081fa6cdb4dc2a3219ce4e4aa2",
+    "decision": "hold",
+    "view": "uncertain",
+    "notes": "A tiny dark insect lies amid debris. The image resolves too little of its structure to assess stage.",
+    "marks": [],
+    "observation": 278360079,
+    "taxon": 330694,
+    "sha256": "5b1b883e0e00727d2eb88de58d22f745f87ac3ed4fd071e2dc8c83bcbc469e80",
+    "thumb": "0fb9618bafcce72a95ac773464a750b8d2738384f2a858b5c30edc7545851432"
+  },
+  {
+    "photo": 364023037,
+    "full": "7fd32c02af8a1a5bf771b74e593c745e293a4ffbb706e6fb3a0236cf7fa26b7e",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "The small nymph shows distinct abdominal segments and three terminal filaments. The point marks one outer cercus.",
+    "marks": [
+      {
+        "trait_id": "head",
+        "x": 0.18,
+        "y": 0.4668,
+        "r": 0.0304
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.3623,
+        "y": 0.4707,
+        "r": 0.0542
+      },
+      {
+        "trait_id": "cerci",
+        "x": 0.5466,
+        "y": 0.499,
+        "r": 0.0413
+      }
+    ],
+    "observation": 205847865,
+    "taxon": 482029,
+    "sha256": "cc1b31ea222859216fa5c66525903a666ccee6354898f11053e7872d445d6e1d",
+    "thumb": "8cc0600bd3288dadb7f44dd139d22f6a53fb250af9492733af3b406d65406ebc"
+  },
+  {
+    "photo": 626343032,
+    "full": "950d38c43d42f52b54fe1e186e52817333b898651a269ee5d0a140210b332027",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "Deep shadow merges the head and thorax with the ground. Only part of the wing pattern is legible.",
+    "marks": [],
+    "observation": 343803110,
+    "taxon": 451406,
+    "sha256": "c7ddc3ede872b4900fd64c3c262f3f05a8d07cbc3db3f0b9a641519b93f48d50",
+    "thumb": "ed421684b60d2cf93b82c8bf41323a7af06ad93ed315793622fc292a45bee26a"
+  },
+  {
+    "photo": 409798464,
+    "full": "2f8450d758bdd83c2eaa967cc5e5090520802e940e4fce7df6f97cd4f2cb2262",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "One small adult on a leaf. Two long antennae diverge above the head and translucent wings flank the exposed abdomen.",
+    "marks": [
+      {
+        "trait_id": "antenna",
+        "x": 0.4639,
+        "y": 0.2786,
+        "r": 0.0273
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.4365,
+        "y": 0.4193,
+        "r": 0.026
+      }
+    ],
+    "observation": 230780501,
+    "taxon": 363385,
+    "sha256": "8eca6a5d793ffa404de0c058c6b490fa932c7a5693acf1e6232d3f8a0e638347",
+    "thumb": "8f8b3f4adcf49f0a330f9aa6aeef9296d12d84a66db43e68b02109a0ec7ac19f"
+  },
+  {
+    "photo": 431276893,
+    "full": "5da85267f28979747439e4f32b1878130b92e9df23d481a65a9975e258f4b7ca",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "The reddish head, dark pronotum, exposed abdomen and curved terminal pincers are sharply separated.",
+    "marks": [
+      {
+        "trait_id": "head",
+        "x": 0.3154,
+        "y": 0.4167,
+        "r": 0.0495
+      },
+      {
+        "trait_id": "antenna",
+        "x": 0.2139,
+        "y": 0.3984,
+        "r": 0.0456
+      },
+      {
+        "trait_id": "pronotum",
+        "x": 0.3848,
+        "y": 0.4505,
+        "r": 0.0508
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.5938,
+        "y": 0.5586,
+        "r": 0.0899
+      },
+      {
+        "trait_id": "forceps",
+        "x": 0.7725,
+        "y": 0.5286,
+        "r": 0.0612
+      }
+    ],
+    "observation": 241951427,
+    "taxon": 333634,
+    "sha256": "19611d96d9508927690a97d284f4ccabcc676dae2c25c51c49671ab9a83a630b",
+    "thumb": "41ba2747f057b65a79209a791ad2e4f0cde2ac9bff03217266764689e3a5308c"
+  },
+  {
+    "photo": 324741529,
+    "full": "8a14ba33e13d222e3d1affde588c2b3e3771711eea13f8ea4677a52fc41aaf17",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "Sign lettering dominates the frame. The insect is too small for reliable structural labels.",
+    "marks": [],
+    "observation": 185893189,
+    "taxon": 324726,
+    "sha256": "b57cf058c9c15d8823a3df2f4d2f2eb9783d3a974f0e6d0adb64ac7cbff87e26",
+    "thumb": "2b52de124773e3af8fe81e14afa71c589c6bc5267b442750f6a5aac64ef4f0e1"
+  },
+  {
+    "photo": 537779584,
+    "full": "ad65a385b273a7edf0b501743b3c5b2cbf5ce133504b1fa311e8277c1084b8b6",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "Multiple visible individuals. Retain for review outside the single-subject collection.",
+    "marks": [],
+    "observation": 298556082,
+    "taxon": 335997,
+    "sha256": "94827792cfa1b1dd16f84bf6210c394e78f997c38686f91a7b1f244fb2607e43",
+    "thumb": "58d81b987956389ae6fdb758f5c142af2a3281bdc22f3480a029a62bf19a99d9"
+  },
+  {
+    "photo": 154883886,
+    "full": "9990443c72d04f4c7b4f58dffd351d8b9aeb8fb2956b69bbb1ba79c931e1138f",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "Unusual illumination obscures most of the wings and alters the appearance of body colors.",
+    "marks": [],
+    "observation": 93447526,
+    "taxon": 84549,
+    "sha256": "d8d08ab542edb981eacff391da7bbf0334f287bbbf388b0bc800bda2c6508821",
+    "thumb": "4fdafb3e51bd7c14838001d13ad248b408017a882c6295ca80c43c7431952f2a"
+  },
+  {
+    "photo": 622112976,
+    "full": "5fb115f37099a133eb9bd590cb11243b6cb5ea2c7f878bb66e662b659a52b937",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "The pale tapered body stands out against the dark substrate. The head and antennae are at lower right. Stage remains unspecified.",
+    "marks": [
+      {
+        "trait_id": "head",
+        "x": 0.5391,
+        "y": 0.6236,
+        "r": 0.0362
+      },
+      {
+        "trait_id": "antenna",
+        "x": 0.6074,
+        "y": 0.6463,
+        "r": 0.028
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.4541,
+        "y": 0.4074,
+        "r": 0.0599
+      }
+    ],
+    "observation": 341719412,
+    "taxon": 541898,
+    "sha256": "5a899763ace9f0579d78b939ff0347b8428285985ee1da003ca46f6dc423963f",
+    "thumb": "9573c82877a34cb26dec84dac454fd8ee667a9511aabcc2d6bd3b47154060035"
+  },
+  {
+    "photo": 287518262,
+    "full": "9d545fb70126c35a84cb0e01ddecddc97f09432d759cc72394f2f73eca99e7a6",
+    "decision": "collection",
+    "view": "oblique",
+    "notes": "An elongated prothorax separates the head from the wing bases. The long ovipositor projects left beyond the clear wings.",
+    "marks": [
+      {
+        "trait_id": "antenna",
+        "x": 0.6787,
+        "y": 0.3255,
+        "r": 0.0547
+      },
+      {
+        "trait_id": "head",
+        "x": 0.6475,
+        "y": 0.4635,
+        "r": 0.0456
+      },
+      {
+        "trait_id": "prothorax",
+        "x": 0.5693,
+        "y": 0.5352,
+        "r": 0.0404
+      }
+    ],
+    "observation": 166054616,
+    "taxon": 1098204,
+    "sha256": "23ebc43707819a7118ed1b6be231c8e04989501197f9bfaa0517edc3b17d6a3c",
+    "thumb": "bec66864067c7f4b5b6fb0d8e7905f974bbe318f7e79770b67098f6df94b03c1"
+  },
+  {
+    "photo": 478018721,
+    "full": "70593d9f9b647480fd07f3f754472af7334d724aa095b2adec6c8e2bf46518e8",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "Spot patterns are visible but soft focus obscures the wing edges. A device name and timestamp are embedded in the image.",
+    "marks": [],
+    "observation": 266070071,
+    "taxon": 308423,
+    "sha256": "10130883981d4f4247ef74efc250f963d7f1c3516bf268acdf164e95228331a8",
+    "thumb": "2aff5a7307d8011bf373ab1d619836a3e262ece4654f3bad2ed3bd148d9a0d87"
+  },
+  {
+    "photo": 392052642,
+    "full": "50052ac6a00d62f2c3ffa53b4af4c09400adf8022457646d875ce1139a869579",
+    "decision": "collection",
+    "view": "oblique",
+    "notes": "The nymph has a clearly faceted eye and a segmented antenna on the left of the image. The rear of the body is soft.",
+    "marks": [
+      {
+        "trait_id": "compound",
+        "x": 0.4473,
+        "y": 0.5226,
+        "r": 0.0227
+      },
+      {
+        "trait_id": "antenna",
+        "x": 0.3477,
+        "y": 0.5768,
+        "r": 0.0374
+      }
+    ],
+    "observation": 221387937,
+    "taxon": 245799,
+    "sha256": "7935522858b7c7c6472ab3b6df7f6d278df9aed1864fb211d249ca1fc4057e20",
+    "thumb": "026ebd98593bb56ca5f63cb47884408e0131aac00964f90d4b08871f8f849245"
+  },
+  {
+    "photo": 151493366,
+    "full": "95bc4d9540afedac5728e9a73470a390f332ce68f491648da97dfcf825e03b79",
+    "decision": "collection",
+    "view": "lateral",
+    "notes": "The nymph shows a large dark eye and exposed abdominal segments. The uppermost of three terminal filaments is an outer cercus.",
+    "marks": [
+      {
+        "trait_id": "compound",
+        "x": 0.5625,
+        "y": 0.5339,
+        "r": 0.0248
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.3564,
+        "y": 0.5299,
+        "r": 0.0547
+      },
+      {
+        "trait_id": "cerci",
+        "x": 0.1494,
+        "y": 0.4362,
+        "r": 0.0235
+      }
+    ],
+    "observation": 91572235,
+    "taxon": 393331,
+    "sha256": "45f491a70a967aa4dc31a6f330239ab39e24f2dc6afddfadb4cbc353668153e6",
+    "thumb": "16fa4dd58fe528867331e93ecc55743d2b354f919c3b51e8d377945d2e10d675"
+  },
+  {
+    "photo": 575390732,
+    "full": "c53dd771411559aa02fbb8e56c1ee00880c717c181c4adcb2f90f6f174ec9882",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "The head and pronotum are in focus. Both segmented antennae project to the right and the folded wings extend left.",
+    "marks": [
+      {
+        "trait_id": "antenna",
+        "x": 0.5469,
+        "y": 0.5902,
+        "r": 0.0432
+      },
+      {
+        "trait_id": "head",
+        "x": 0.4961,
+        "y": 0.551,
+        "r": 0.0412
+      },
+      {
+        "trait_id": "pronotum",
+        "x": 0.46,
+        "y": 0.5412,
+        "r": 0.0333
+      },
+      {
+        "trait_id": "forewing",
+        "x": 0.376,
+        "y": 0.5059,
+        "r": 0.051
+      }
+    ],
+    "observation": 318370320,
+    "taxon": 482069,
+    "sha256": "8b32b9fe9783169f48e1cf39629f6bb4bde052dc5c5f2e1eb071b6dc42b4083f",
+    "thumb": "443b35639a9ce9488a00455c60fe8fcdcb5a3f7e6aefc05b83df1ff2ca51064f"
+  },
+  {
+    "photo": 483772046,
+    "full": "42f53be66f314b96d9f951f9b280683a0d33d7740c5f8d50e41fd96a56853d33",
+    "decision": "collection",
+    "view": "lateral",
+    "notes": "The legs extend from a yellow thorax. The near hind leg bends below the body, with a slender tibia leading toward the grass.",
+    "marks": [
+      {
+        "trait_id": "head",
+        "x": 0.5137,
+        "y": 0.3525,
+        "r": 0.0217
+      },
+      {
+        "trait_id": "thorax",
+        "x": 0.4639,
+        "y": 0.4078,
+        "r": 0.0434
+      },
+      {
+        "trait_id": "femur",
+        "x": 0.502,
+        "y": 0.551,
+        "r": 0.038
+      },
+      {
+        "trait_id": "tibia",
+        "x": 0.6104,
+        "y": 0.7115,
+        "r": 0.0348
+      }
+    ],
+    "observation": 269086290,
+    "taxon": 60066,
+    "sha256": "9995ed82e1367641e8f6a43b2c2a0d9354aec6a1c5cf9a29b6bf62b5526c3b47",
+    "thumb": "235879eedd96125e481c329ba6bb332802adc0fa9acdc2cf4e00fcbfd9859999"
+  },
+  {
+    "photo": 411311652,
+    "full": "92b2dab1c0466746c34fff20e465eb6f9ff7ddafbf6fd23011f1a2a53da05f6e",
+    "decision": "hold",
+    "view": "oblique",
+    "notes": "A leaf obscures the central body, and several limbs blend into the surrounding stems. Stage cannot be assessed reliably.",
+    "marks": [],
+    "observation": 231570759,
+    "taxon": 337434,
+    "sha256": "377909fb6632f459b27512c94e79c7a23c1fda628500c1de606a621fff71a0d7",
+    "thumb": "1ac66b036387a9234649c0424705b34583d0f7ae864e2e13fab2f02f808d627d"
+  },
+  {
+    "photo": 320172036,
+    "full": "80c107e573319d82237c6f3716a6c0b876845f7598ec97cf8eafed4414e668ed",
+    "decision": "collection",
+    "view": "oblique",
+    "notes": "Both antennae have thickened tips above the head. A fine network of veins is clear within the patterned wing.",
+    "marks": [
+      {
+        "trait_id": "club",
+        "x": 0.4878,
+        "y": 0.2061,
+        "r": 0.0232
+      },
+      {
+        "trait_id": "compound",
+        "x": 0.5085,
+        "y": 0.2979,
+        "r": 0.0207
+      },
+      {
+        "trait_id": "net",
+        "x": 0.4927,
+        "y": 0.5811,
+        "r": 0.0548
+      }
+    ],
+    "observation": 183515226,
+    "taxon": 358384,
+    "sha256": "463c5ec13df33f17d7add92b8f8601f653368099a931fece4668a4664b249595",
+    "thumb": "c10af2af3ea7aad2fced349d965cf97c95f0b668e8d1da8d90133479707a6c09"
+  },
+  {
+    "photo": 704272456,
+    "full": "97dcebaa6304b6d3a3e9409f3230d62176629a2ecc2a3e9a67fd7214dcedf37c",
+    "decision": "collection",
+    "view": "dorsal",
+    "notes": "The mounted specimen shows two long antennae, a discrete pronotum and a pair of elongated terminal pincers. Stage remains unspecified.",
+    "marks": [
+      {
+        "trait_id": "antenna",
+        "x": 0.5617,
+        "y": 0.2842,
+        "r": 0.0502
+      },
+      {
+        "trait_id": "head",
+        "x": 0.4695,
+        "y": 0.3887,
+        "r": 0.0407
+      },
+      {
+        "trait_id": "pronotum",
+        "x": 0.4518,
+        "y": 0.458,
+        "r": 0.0421
+      },
+      {
+        "trait_id": "abdomen",
+        "x": 0.4586,
+        "y": 0.6582,
+        "r": 0.072
+      },
+      {
+        "trait_id": "forceps",
+        "x": 0.4166,
+        "y": 0.8418,
+        "r": 0.0624
+      }
+    ],
+    "observation": 384722801,
+    "taxon": 1727171,
+    "sha256": "b9b1880f48be42c5bf5c17a004b9fb24516d93534bdbda7fe25b4d6f4c54443a",
+    "thumb": "150ea6964bbfcf6d7e60dc4f1353347a57e423152017af2c623559d47ad94a46"
+  },
+  {
+    "photo": 134495428,
+    "full": "f9aee6ad8e9dd3f5a3ae20f184fc88a1cb8c0e152f041c110201cd0758ffbb7c",
+    "decision": "hold",
+    "view": "dorsal",
+    "notes": "Multiple nymphs surround open egg cases. A single stage label would conflate the two, and the frame carries a name watermark.",
+    "marks": [],
+    "observation": 81978795,
+    "taxon": 48957,
+    "sha256": "b37c042d463855b6ad96ec7524133aab681fced5240a6d917b6a153d662cad55",
+    "thumb": "61746f92f245e0e5a6b3ae3de6f239ed88fcedefe41967d865f800ccdf43543f"
+  },
+  {
+    "photo": 509397330,
+    "full": "7e6300665f927071b2725d67d1683c34fd5f2faf39b46f2c87c3a1bdd8af8797",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "Only the head and a small part of the emerging insect are exposed. Its expanded head could misrepresent the usual adult form.",
+    "marks": [],
+    "observation": 283492178,
+    "taxon": 85317,
+    "sha256": "ed29fa4948c1883bf7e1a77cecd5f8835d8d8e8bb90047eb820d7c5413309584",
+    "thumb": "ca60f79b83c33334090ed3b63c53ba1bae12681ceaf88ff7ae7d2c842761dfc6"
+  },
+  {
+    "photo": 241536295,
+    "full": "9e6ebd216f788e934db86aa6a22f6a6bca30502751bc9a4a1fbf276a629e8a70",
+    "decision": "hold",
+    "view": "uncertain",
+    "notes": "Filamentous material covers the subject. No body parts of the reported stage can be reliably located.",
+    "marks": [],
+    "observation": 141045065,
+    "taxon": 564413,
+    "sha256": "b697bdb2779db568f2194aa0cccb1a0eb4342d00db0d598d22ac5aec7c344553",
+    "thumb": "f2152916f681d8d8c6fbbeb39b0a18ed5549ac0e699d3b693794e5de3d0fd104"
+  },
+  {
+    "photo": 317471029,
+    "full": "48e1c3b6928cd6d77e6e594a3c7caf8f24b32bed0255cf49ab254c3f4e75946a",
+    "decision": "hold",
+    "view": "lateral",
+    "notes": "A spider dominates the image and grips the damselfly across its thorax. The two subjects overlap at the wing bases.",
+    "marks": [],
+    "observation": 182115988,
+    "taxon": 103498,
+    "sha256": "6a4082f56c485b69d08907919e5f475f63f9226838cbc738c45416ec7c8e5543",
+    "thumb": "06ba64e1e81f1dcfdfbd5ab5e5b69ebf32dc51eb7cc709eb9f2315d2619792b2"
+  },
+  {
+    "photo": 288350121,
+    "full": "37af28b0958575f8ff4fb8c468567e05294850e1ef78562ac0505ee83cdfd771",
+    "decision": "hold",
+    "view": "uncertain",
+    "notes": "Damaged leaves and fingertips fill the frame. The small dark specks cannot be resolved as individual adult insects.",
+    "marks": [],
+    "observation": 166510658,
+    "taxon": 803779,
+    "sha256": "273640d097dee2bb7415c7cd470e4a309004c012dc553d4b4c569c66f3a67a55",
+    "thumb": "9446e7fd0adaf91871ff095d854124170d0fb6a3998448d390829913424116e9"
+  }
+]
