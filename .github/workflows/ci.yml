@@ -72,7 +72,7 @@ jobs:
       - name: Build
         run: npm run build
       - name: Link the staged site to this source revision
-        uses: styayur/portfolio-governance/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
+        uses: styayur/pfgav/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
         with:
           directory: app/dist
       - name: Upload Pages artifact
@@ -168,7 +168,7 @@ jobs:
             (cd app && npm ci && npm run build)
           )
       - name: Apply the same source binding to the independent build
-        uses: styayur/portfolio-governance/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
+        uses: styayur/pfgav/actions/pages@7ee9c3edb9829c1c8d81e135580f819583f7d179
         with:
           directory: ${{ runner.temp }}/rebuild/app/dist
       - name: Compare independently packaged artifacts
@@ -214,7 +214,7 @@ jobs:
         with:
           name: release-bundle
           path: candidate
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: candidate
           directory: candidate
