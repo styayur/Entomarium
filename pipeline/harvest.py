@@ -132,9 +132,12 @@ def historical_cases():
 
 
 def benchmark_cases():
-    locked = config.DATA/'review/scientia-replication.json'
-    extra = read(locked)['cases'] if locked.exists() else []
-    return historical_cases() + read(config.DATA/'review/scientia-sample.json')['cases'] + extra
+    cases = historical_cases() + read(config.DATA/'review/scientia-sample.json')['cases']
+    for name in ('replication', 'transfer'):
+        locked = config.DATA/'review'/('scientia-'+name+'.json')
+        if locked.is_file():
+            cases.extend(read(locked)['cases'])
+    return cases
 
 
 def enqueue(db, obs, order, url, denied, seen, requested=None):
