@@ -29,3 +29,5 @@ node scripts/scientia-diagnostics.mjs > diagnostic.json
 运行脚本时用 --export 可以核对现有图库的全部 384 维向量。跨运行时浮点差异可能导致逐字节核对失败。用 --ablation 生成本地观察特征后，执行 `node scripts/scientia-benchmark.mjs --rc --experimental-dino` 可进行语义检索消融。此模式不进入正式评分。Python 单模型检索对照不筛低梯度，四臂对照与浏览器均保留低对比度保护。中央取景的插值实现不同，须独立报告。未加参数的主流程继续使用基础检索。
 
 当前检索表 1.1.0 为雄性捻翅目和具平衡棒及舐吸口器的成虫增设了两条组合。复测时需区分新增组合、既有复测和初始冻结。任何新增实验均不能替代首次独立成绩。
+
+追加研究采用 transfer-plan.json 中预先固定的指标。完整仓库内安装项目依赖及上述试验环境后，运行 `python scripts/scientia-transfer.py` 可从封存的 64 个汇总向量复算，不需要照片或权重。用 `python scripts/scientia-transfer.py --check` 仅检查隔离和许可。新增数据未纳入原有门禁或图库。开发快照 b1bd0ea 的本地归档先于追加研究，须在较新的研究分支复算该项。

@@ -43,6 +43,10 @@ def seal(ledger):
 
 
 def check():
+    for path,expected in ((SPLIT,'daad941da448d7d5a40ee5a3f15c5cb2e4c811a402a17c2f7407021ca3821e94'),
+                          (QUALITY,'c62b29372023746e95e74f21864283f7f5230dd3c5f633145f1348a1bba71eed')):
+        intake.require(hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected,
+                       'Sealed observations changed')
     prior = earlier()+harvest.historical_cases()
     media = harvest.read(ROOT/'app/public/data/media.json')
     plates = [row for name in ['plates','museum'] for row in harvest.read(config.DATA/'morphology'/(name+'.json'))]
@@ -93,6 +97,8 @@ def run(extract):
         with VECTORS.open('xb') as writer:
             writer.write(v.astype('<f4').tobytes())
     raw = VECTORS.read_bytes()
+    intake.require(hashlib.sha256(raw).hexdigest()=='0bde2f2973b5012e612e96ab7ceac06d589aab6b71f6ce72938c32c4ad88a0b9',
+                   'Transfer vector drift')
     v = np.frombuffer(raw,dtype='<f4').reshape(len(cases),384)
     intake.require(np.allclose(np.linalg.norm(v,axis=1),1),'Invalid descriptor')
     scores = v @ gallery.T

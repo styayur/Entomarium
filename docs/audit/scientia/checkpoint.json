@@ -89,7 +89,8 @@
     "controls": 4,
     "interrupted": "SourceUnavailable after repeated TLS failures, 21 eligible records received, all retained",
     "originalMethod": "signature rules retained with compatible head and venation facets fixed",
-    "observedOrdersCorrect": 3
+    "observedOrdersCorrect": 3,
+    "actualCorrectOrders": 3
   },
   "experiments": [
     "Compare exclusive highest score, multi-axis and unique fully supported adult matrix matches to the published signatures, count incorrect decisions and required refusals. No recalibration on frozen cases.",
@@ -115,5 +116,44 @@
       "adult Diptera"
     ],
     "challengeNotes": 5
-  }
+  },
+  "developmentSnapshot": "b1bd0ea1fd15ad7e76233ab588b81c1b0e69d1e9",
+  "engineering": {
+    "ci": "https://github.com/styayur/Entomarium/actions/runs/52205486417",
+    "codeql": "https://github.com/styayur/Entomarium/actions/runs/52205481698",
+    "python": 143,
+    "frontend": 50,
+    "browsers": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "migration": "upgrade.json",
+    "archives": "archives.json",
+    "verifiedScienceReplay": true,
+    "productionChanged": false
+  },
+  "transfer": {
+    "plan": "e70605b",
+    "selection": "7ab920e",
+    "maskedReview": "04ef2c6",
+    "scope": "exploratory only",
+    "cases": 64,
+    "qualitySingle": 53,
+    "file": "transfer.json",
+    "weightsDistributed": false,
+    "rawQueriesDistributed": false
+  },
+  "releaseStatus": "BLOCKED",
+  "evidenceLimits": {
+    "historicalCorrect": 1,
+    "historicalMinimum": 6,
+    "independentCorrectOrders": 6,
+    "independentSingle": 49,
+    "independentCorrectFamilies": 0,
+    "conditionalFamilyPrecision": null,
+    "completeFamilySignaturesObserved": 0,
+    "relabelingPermitted": false
+  },
+  "report": "report.zh-CN.md"
 }

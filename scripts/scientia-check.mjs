@@ -26,7 +26,14 @@ assert.equal(sha(replica),'9346259b60ca05788868bb60cb8adb792f5c508532fc908d1f461
 assert.equal(sha(replicaBlind),'9969b43073394d703a9cd4cdf6801b92ed9e3d478964e49ef1715ef219536a0a');
 const extra=JSON.parse(replica).cases;
 assert.deepEqual(extra.map(r=>r.case),JSON.parse(replicaBlind).map(r=>r.case));
-const reserved=[...cases,...extra];
+const transfer=raw('data/review/scientia-transfer.json');
+const clarity=raw('data/review/scientia-transfer-quality.json');
+assert.equal(sha(transfer),'daad941da448d7d5a40ee5a3f15c5cb2e4c811a402a17c2f7407021ca3821e94');
+assert.equal(sha(clarity),'c62b29372023746e95e74f21864283f7f5230dd3c5f633145f1348a1bba71eed');
+const followUp=JSON.parse(transfer).cases;
+assert.deepEqual(followUp.map(c=>c.case),JSON.parse(clarity).map(c=>c.case));
+assert.equal(sha(bytes('data/review/scientia-transfer.bin')),'0bde2f2973b5012e612e96ab7ceac06d589aab6b71f6ce72938c32c4ad88a0b9');
+const reserved=[...cases,...extra,...followUp];
 const queryRoot='data/review/scientia-queries/';
 const credits=read(queryRoot+'ATTRIBUTIONS.json');
 const privateIds=new Set(['S005','S045','S057']);
@@ -120,7 +127,7 @@ for(const p of plates){
 for(const dir of ['app/src','app/tests','app/public/data','data/morphology','data/quizzes']){
   for(const name of readdirSync(file(dir),{recursive:true}).filter(n=>/\.(?:json|tsx?|m?js)$/.test(n))){
     const text=raw(dir+'/'+name);
-    assert(!/scientia-(?:sample|blind|replication(?:-blind)?)\.json/.test(text),'evaluation import '+name);
+    assert(!/scientia-(?:sample|blind|replication(?:-blind)?|transfer(?:-quality)?)\.(?:json|bin)/.test(text),'evaluation import '+name);
     for(const [token] of text.matchAll(/\b[a-f0-9]{64}\b|(?<!\d)\d+(?!\d)/g))
       assert(!refs.has(token),'possible evaluation reference '+name+' '+token);
   }
@@ -136,7 +143,7 @@ for(const rule of key.rules){
 for(const node of graph.nodes.values()){
   if(node['@type']==='Image')assert.equal(ids.get(node.media).files.full_sha256,node.sha256);
 }
-console.log(JSON.stringify({cases:cases.length,replication:extra.length,orders:new Set(cases.map(r=>r.expected.order)).size,
+console.log(JSON.stringify({cases:cases.length,replication:extra.length,transfer:followUp.length,orders:new Set(cases.map(r=>r.expected.order)).size,
   quality:Object.fromEntries(Object.entries(Object.groupBy(annotations,r=>r.quality)).map(([k,v])=>[k,v.length])),
   comparisons:key.rules.length,signatures:key.signatures.length,graph:graph.nodes.size,
   plates:plates.length,crossPostFlags:plates.filter(p=>p.crossPostFlag).length,

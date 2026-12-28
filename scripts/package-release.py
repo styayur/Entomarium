@@ -101,9 +101,9 @@ def main():
     archive(out/(prefix+"licenses.tar.gz"),credits(),epoch)
     archive(out/(prefix+"open-data.tar.gz"),data_inputs(DIST)+credits(),epoch,inventory=True)
     research = [(p.relative_to(ROOT).as_posix(),p) for pattern in (
-        'data/review/scientia-*.json','data/review/scientia-queries/*','data/review/identification-v*.json',
+        'data/review/scientia-*.json','data/review/scientia-transfer.bin','data/review/scientia-queries/*','data/review/identification-v*.json',
         'docs/audit/scientia/*.*','docs/audit/naturalis/evaluation*.json','docs/audit/naturalis/visual-4.json','scripts/*benchmark.mjs',
-        'scripts/scientia-*.mjs','scripts/scientia-dino.py','scripts/visual-index.mjs','app/src/core/*.ts','pipeline/**/*.py',
+        'scripts/scientia-*.mjs','scripts/scientia-*.py','scripts/visual-index.mjs','app/src/core/*.ts','pipeline/**/*.py',
         'requirements.txt') for p in ROOT.glob(pattern) if p.is_file()]
     # Reproduce the original overlap scans on the full tracked development
     # trees. The public descriptor replay needs no raw photographs or network.
