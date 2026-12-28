@@ -12,7 +12,7 @@ assert.equal(report.manifest,sha('app/public/data/manifest.json'));
 assert.equal(report.index,sha('app/public/visual.bin'));
 assert.equal(report.manifest,census.manifestSHA256);
 assert.equal(census.errors.length,0);
-const coverage=read(process.argv[3]??'data/cache/scientia-coverage.json').priorities;
+const coverage=read(process.argv[3]??audit+'coverage.json').priorities;
 const specimens=read('data/morphology/museum.json');
 const n=new Set(specimens.map(p=>p.catalogNumber)).size;
 const censusValues={

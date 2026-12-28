@@ -105,6 +105,12 @@ def main():
         'docs/audit/scientia/*.*','docs/audit/naturalis/evaluation*.json','scripts/*benchmark.mjs',
         'scripts/scientia-*.mjs','scripts/visual-index.mjs','app/src/core/*.ts','pipeline/**/*.py',
         'requirements.txt') for p in ROOT.glob(pattern) if p.is_file()]
+    # Reproduce the original overlap scans on the full tracked development
+    # trees. The public descriptor replay needs no raw photographs or network.
+    paths = command("git","-c","core.quotepath=false","ls-files","--","data/intake/quarantine.json",
+                    "data/morphology","data/quizzes","app/src","app/tests","tests",
+                    "app/public/data","app/public/visual.bin","app/public/plates").splitlines()
+    research = list(dict(research + [(p,ROOT/p) for p in paths]).items())
     archive(out/(prefix+'benchmark.tar.gz'),research+credits(),epoch,inventory=True)
     archive(out/(prefix+'ontology.tar.gz'),[(p.name,p) for p in (
         ROOT/'data/morphology/knowledge.json', ROOT/'data/morphology/character-matrix.json',

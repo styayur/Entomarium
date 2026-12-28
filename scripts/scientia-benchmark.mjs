@@ -63,9 +63,14 @@ function activeTest(stage,obs,sex){
   }
   return steps;
 }
-const pixels=execFileSync(process.env.PYTHON||'python',['-m','pipeline.scientia_queries'],{maxBuffer:4000000});
+const replay=process.argv.includes('--vectors');
+const vectorsText=readFileSync('data/review/scientia-vectors.json','utf8').replaceAll('\r\n','\n');
+assert.equal(createHash('sha256').update(vectorsText).digest('hex'),'f8a55a324c5eec28826be4e03613b993b0c936608a47c14177255f5cbdf569ff');
+const saved=JSON.parse(vectorsText);
+assert.deepEqual(saved.map(r=>[r.case,r.thumb]),list.map(r=>[r.case,r.thumb]));
+const pixels=replay?null:execFileSync(process.env.PYTHON||'python',['-m','pipeline.scientia_queries'],{maxBuffer:4000000});
 const stride=side*side*3;
-assert.equal(pixels.length,list.length*stride);
+if(pixels)assert.equal(pixels.length,list.length*stride);
 const digest=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
 const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 const rate=(rows,fn)=>{
@@ -130,13 +135,15 @@ const historical=[1,2].map(v=>{
   return {v,metrics:summarize(rows),requiredRefusal:rate(rows.filter(x=>x.required),r=>!r.decision.order),
     controls,answers:rows.map(r=>({case:r.case,...r.decision}))};
 });
-function run(annotation,bytes,mode,documented){
+function run(annotation,i,mode,documented){
   const start=performance.now();
   const useVisual=mode!=='morphology',useMorph=mode!=='visual';
   const quality=annotation.quality==='single';
   const obs=annotation.features.map(feature=>({feature}));
   const r=identify(key,useMorph?annotation.stage:'unknown',useMorph?obs:[],useMorph?annotation.sex:undefined);
-  const query=useVisual?describe(bytes):null;
+  const query=useVisual?(pixels?describe(pixels.subarray(i*stride,(i+1)*stride)):
+    saved[i].vector?Buffer.from(saved[i].vector,'base64'):null):null;
+  if(useVisual)assert.equal(query?Buffer.from(query).toString('base64'):null,saved[i].vector);
   const images=query?keys.map((id,i)=>({media:byId.get(id),
     similarity:similarity(query,vectors.subarray(i*dimensions,(i+1)*dimensions))})):[];
   const scores=useVisual?imageScores(fuse(r,images,documented)):morphScores(r);
@@ -150,7 +157,7 @@ for(const mode of ['visual','morphology','fusion','context']){
   // The scorer joins truth only after the observation-only function returns.
   const all=blind.map((annotation,i)=>{
     const continent=fixed[annotation.case].continent;
-    const r=run(annotation,pixels.subarray(i*stride,(i+1)*stride),mode,
+    const r=run(annotation,i,mode,
       mode==='context'?locality.get(continent):undefined);
     const c=list[i];
     return {...r,case:c.case,expected:c.expected,quality:annotation.quality,stage:annotation.stage,continent,
@@ -169,7 +176,7 @@ for(const mode of ['visual','morphology','fusion','context']){
     rows:all.map(({case:id,scores,decision,ms,reasons,steps})=>({id,decision,ms,
       ...(mode==='morphology'?{reasons,steps}:{}),order:[...scores.order].sort((a,b)=>b[1]-a[1])}))};
 }
-console.log(JSON.stringify({historical,results,
+console.log(JSON.stringify({historical,results,input:replay?'descriptor replay':'checked pixels',
   limits:['The context arm adds screened continents only. There are no independent habitat labels.',
     'Declared image quality is a human-interface control, not automatic unknown detection.',
     'Timings exclude file decoding and user interaction. Semantic citation agreement needs independent review.'],
