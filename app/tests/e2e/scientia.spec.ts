@@ -71,6 +71,9 @@ test('anatomy traversal and attributed, zoomable Commons plates',async({page},in
   await expect(detail).toHaveAttribute('aria-pressed','true');
   await expect(plates.getByText('CC BY 4.0')).toHaveCount(13);
   await expect(plates.getByText('NHMUK015054527')).toHaveCount(3);
+  const windows=await plates.locator('.plate-detail:not(.whole) img').evaluateAll(images=>
+    images.every(img=>!!(img as HTMLImageElement).style.top&&!!(img as HTMLImageElement).style.left));
+  expect(windows).toBe(true);
   await detail.locator('img').evaluate((img:HTMLImageElement)=>img.decode());
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:info.outputPath('plates.png'),fullPage:true});

@@ -60,7 +60,8 @@ export function referencePlates(){
     const view=({dorsal:tr('背面','dorsal'),ventral:tr('腹面','ventral'),oblique:tr('斜侧面','oblique')})[p.view];
     img.alt=p.species+' · '+view;img.loading='lazy';img.src=base+p.path;
     const [x,y,span]=p.window;
-    img.style.cssText='width:'+144000/span+'%;left:-'+(x-span/2)*100/span+'%;top:-'+(y-span/2)*100/span+'%';
+    const shift=(pos:number,size:number)=>-Math.min(size-span,Math.max(0,pos-span/2))*100/span;
+    img.style.cssText='width:'+144000/span+'%;left:'+shift(x,1440)+'%;top:'+shift(y,1080)+'%';
     crop.type='button';crop.className='plate-detail';crop.setAttribute('aria-pressed','false');crop.append(img);
     crop.onclick=()=>crop.setAttribute('aria-pressed',String(crop.classList.toggle('whole')));
     fig.append(crop,el('figcaption',img.alt),link(p.catalogNumber,p.url),' · ',link('CoL '+p.col,'https://doi.org/'+p.doi),

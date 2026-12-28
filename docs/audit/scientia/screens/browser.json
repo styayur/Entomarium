@@ -3,11 +3,11 @@
     "version": "161.0.8219.4",
     "mobile": false,
     "wallMs": [
-      124.9489000000001,
-      19.35660000000007,
-      17.753600000000006,
-      14.709299999999985,
-      16.892299999999977
+      115.16669999999999,
+      20.41890000000012,
+      15.110700000000179,
+      16.541799999999967,
+      18.485299999999825
     ],
     "images": [
       {
@@ -27,7 +27,7 @@
       },
       {
         "path": "chromium-specimens.png",
-        "sha256": "a1555223428781f5fb77ad3975901095b251a31cef6d7a1fe55713b14f773b96",
+        "sha256": "8931ca808bff4ae193b63dae98efadbdc63b16a89b9d154bb81fbbe8f4fa6f2b",
         "overflow": 0
       }
     ],
@@ -67,38 +67,38 @@
       }
     ],
     "keyboardOpened": true,
-    "jsHeap": 42100000,
+    "jsHeap": 33100000,
     "offlineLookup": true
   },
   "firefox": {
     "version": "162.0.1",
     "mobile": false,
     "wallMs": [
-      423.0020999999997,
-      161.00610000000052,
-      115.77419999999984,
-      177.3162999999986,
-      86.46510000000126
+      268.663700000001,
+      244.35930000000008,
+      121.7453000000005,
+      135.73589999999967,
+      68.69050000000061
     ],
     "images": [
       {
         "path": "firefox-gallery.png",
-        "sha256": "5351ba876c17e3dda1bdfdc1897dd429bc3afad8d8e9000c8eef97a90530496d",
+        "sha256": "b5894d735a5ba728a6a681ef193ecfda10d4f22f09d5e31126283477a273555a",
         "overflow": 0
       },
       {
         "path": "firefox-matrix.png",
-        "sha256": "fab787cbabd1aef6fd67633ea5eac95841c1ce91c0bacf4bca052b4e7440db19",
+        "sha256": "77d3ba2085a49f1904543db83c94177c292f5c0f7518908c9b632cd1a8623294",
         "overflow": 0
       },
       {
         "path": "firefox-ontology.png",
-        "sha256": "d151ad24ed1e8d0b4c6c591341ae5fbf3cc8273a90986326c5c8701714b25b4d",
+        "sha256": "60818fa2aa9bade752d11f6ea4a2b07d983662b884b834ba0256aea1e83e63b9",
         "overflow": 0
       },
       {
         "path": "firefox-specimens.png",
-        "sha256": "e18bd87169aa59640257ba57bae08ef99e0067fdc96b76b9392bfd09e821f26a",
+        "sha256": "c0767fcda15b114b2922db00b527dae0a66ffc8c42305142d36fe5c20c803f3d",
         "overflow": 0
       }
     ],
@@ -112,11 +112,11 @@
     "version": "27.2",
     "mobile": true,
     "wallMs": [
-      272.91070000000036,
-      21.740099999999074,
-      27.900900000000547,
-      21.959600000001956,
-      21.428499999998166
+      252.90159999999923,
+      20.598500000000058,
+      21.3708000000006,
+      19.702699999999822,
+      23.14509999999973
     ],
     "images": [
       {
@@ -131,12 +131,12 @@
       },
       {
         "path": "webkit-ontology.png",
-        "sha256": "168512754dc853a100a45e7077d092eebfb730c2098edaee3805c222c826595c",
+        "sha256": "1748dedfbda1749905227198fc2d4c3bb8e84b90b45c423e9fc30cc30eaef3ca",
         "overflow": 0
       },
       {
         "path": "webkit-specimens.png",
-        "sha256": "57f421076edd75d87855ecb0d89f3d81b035d1baaae17b4be2613615639f1f57",
+        "sha256": "064c17911fc77de05797c191d58d1dca5c9cb605e7ac6976b3e86aa3e2dd10a3",
         "overflow": 0
       }
     ],
