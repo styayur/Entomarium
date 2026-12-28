@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "baseline": "6ccb8e4d6cb7ccf386f29af5c29a3233b29260cc",
+  "manifestSHA256": "73c0ca3ffcfcfc3fed185b5e6d100a4bb08752a151395835056f65b4ebc4a1a7",
+  "baselineCounts": {"stored":3086,"visible":3065,"qualified":3059,"alignedSpecies":1125,"observations":2913,"traits":374,"markedSpecies":331,"views":449,"multiObservation":840,"ecology":294,"hotspots":469},
+  "gates": {
+    "collectionMinimum": {"alignedSpecies":1150,"qualified":3100,"sources":2,"independentNonINatImages":3,"ontologyIDs":600,"markedSpecies":340,"views":450,"multiObservation":845},
+    "historical": {"v1":20,"v2":160,"controlsRefused":16,"v2MinTop5":40,"v2MinCorrectOrders":6,"maxFalseAccepts":0,"maxFalseExclusions":2},
+    "independent": {"minObservations":48,"minOrders":8,"minOrderTop5":0.35,"minCorrectOrderCoverage":0.10,"minOrderPrecision":0.90,"minCorrectFamilies":2,"minFamilyPrecision":0.90,"minOpenSetControls":12,"maxOpenSetAccepts":0,"maxFalseExclusionRate":0.025,"minTraceAgreement":1},
+    "fusion": {"comparison":"Order hit@5 versus visual alone on identical independent queries","minAdditionalHits":1,"maxAdditionalFalseAccepts":0},
+    "release":"All checks above and G1 through G7 as specified. Missing denominators never pass a minimum."
+  },
+  "sampling": {
+    "frame":"New research-grade iNaturalist submissions staged after the baseline freeze, photo and record CC0 or CC BY, exact accepted CoL species and lineage, no unresolved flags or dissent. Sample without replacement by round robin across orders, sorted within order by SHA256(scientia-1/ + original hex digest). One per species. Keep first 64 eligible or all if fewer. Freeze IDs before blind review.",
+    "blind":"Independent image-only AI annotation by opaque sequential index. No URLs, filenames, metadata, predictions, reference taxa or gallery in annotator context. Seal observations before joining labels. Retain uninformative observations. Record ambiguity and multi-subject images as rejection controls separately before scoring. Do not silently replace any selected cases.",
+    "separation":"Exclude v1, v2, archive, development, training, candidate retrieval and quarantine overlap by observation, photo, specimen, original and derivative SHA256, and 64-bit average hash distance <=8. Check cross-posts manually. No evaluation data enters the index. Report possible pretraining overlap or omit pretrained models.",
+    "strata":["gallery self retrieval (engineering only)","unseen individuals of catalogued species","out-of-gallery species","uncertain stage","immature","occlusion or blur","multiple subjects","non-insects","contradictory morphology or geography"],
+    "modes":["visual","morphology","visual+morphology","visual+morphology+context"],
+    "scoring":"Freeze all inputs and software before RC. Keep historical files, aliases, ties, scoring and control definitions unchanged. Count each true observation once. At each rank report correct/n, answered/n, refused/n, correct/answered, wrong/n, wrong/answered, hit@1/3/5 with whole ties, mean supported candidates, false exclusions/in-scope, unknown rejection separately. No forced labels. No posterior interpretation of similarities. Audit claim/input/source correspondence and observed candidate splits on next answer. Record latency p50/p95 and peak memory separately from end-to-end UI timings. Never count synthetic controls as independent accuracy samples."
+  }
+}
