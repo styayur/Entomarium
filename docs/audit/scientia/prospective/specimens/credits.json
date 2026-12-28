@@ -1,0 +1,86 @@
+{
+  "scope": "Benchmark only. Derived full frames, resized to at most 960 px, WebP quality 84, metadata stripped. Original rights and attribution retained.",
+  "images": {
+    "M01-1.webp": {
+      "catalogue": "NHMUK014551566",
+      "description": "Chilocorus renipustulatus dorsal",
+      "source": "https://www.gbif.org/occurrence/3891774326",
+      "original": "https://data.nhm.ac.uk/media/82b61582-f3a4-47ef-8722-53ad73504760",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "60822199ff1aa5033d765ffcb5f271af131e4c1b21be93b412fc22a83ad9fee5"
+    },
+    "M01-2.webp": {
+      "catalogue": "NHMUK014551566",
+      "description": "Chilocorus renipustulatus ventral",
+      "source": "https://www.gbif.org/occurrence/3891774326",
+      "original": "https://data.nhm.ac.uk/media/8dbaf0a6-60d6-4323-9007-03aac388b314",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "8e0930f6834a4dc97ffa6944d3c93a60a908a5b65cb69920a5b5c76220a9b05c"
+    },
+    "M04-1.webp": {
+      "catalogue": "NHMUK014440628",
+      "description": "Adalia bipunctata ventral",
+      "source": "https://www.gbif.org/occurrence/3981034716",
+      "original": "https://data.nhm.ac.uk/media/2608277f-d28c-402a-84e7-9ee0d535c2c8",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "e914fb61d606fbada41b932fb77a521db63035e3f985359882cc917527aa47b5"
+    },
+    "M04-2.webp": {
+      "catalogue": "NHMUK014440628",
+      "description": "Adalia bipunctata lateral",
+      "source": "https://www.gbif.org/occurrence/3981034716",
+      "original": "https://data.nhm.ac.uk/media/2779ae42-95ed-4aea-8833-8613843b0fb3",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "78814d7a6e73a76832f00c9707835b3abe36ce2ddde8fea84e62598bd4925fa9"
+    },
+    "M04-3.webp": {
+      "catalogue": "NHMUK014440628",
+      "description": "Adalia bipunctata oblique",
+      "source": "https://www.gbif.org/occurrence/3981034716",
+      "original": "https://data.nhm.ac.uk/media/faca2f46-5c13-4ee4-8e16-f444e6ec62bd",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "c73fbd0537e291dc2ccda0199d3819a4d70bbabfb5f9db2b31c73d650ae50dca"
+    },
+    "M05-1.webp": {
+      "catalogue": "NHMUK015054715",
+      "description": "Coccinella undecimpunctata ventral",
+      "source": "https://www.gbif.org/occurrence/3993974589",
+      "original": "https://data.nhm.ac.uk/media/f0fa7634-840f-40fd-82fa-cd6e1c122f20",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "9f7faff7664a8bcbe0ce4ba1c861f9f8fd80421a9737ff37ce67f92c31c0c76c"
+    },
+    "M05-2.webp": {
+      "catalogue": "NHMUK015054715",
+      "description": "Coccinella undecimpunctata oblique",
+      "source": "https://www.gbif.org/occurrence/3993974589",
+      "original": "https://data.nhm.ac.uk/media/a29d3d92-2d83-465a-ba30-16872a71ec23",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "0d4ad6a9160d73de33a64d11a5d576654a885f30d2a0fddb2f7aacf1f1c54590"
+    },
+    "M07-1.webp": {
+      "catalogue": "NHMUK014433263",
+      "description": "Halyzia sedecimguttata dorsal",
+      "source": "https://www.gbif.org/occurrence/3122864428",
+      "original": "https://data.nhm.ac.uk/media/ac928ad0-cb8a-4709-9eba-d1ccb88f505a",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "3c3cf7b61c0f995510ec833dfb2e659d0a5bdc91187ceed3b96a226fd6a39432"
+    },
+    "M07-2.webp": {
+      "catalogue": "NHMUK014433263",
+      "description": "Halyzia sedecimguttata ventral",
+      "source": "https://www.gbif.org/occurrence/3122864428",
+      "original": "https://data.nhm.ac.uk/media/cdf1699e-b086-4f56-ac06-16c0ea744df2",
+      "creator": "The Trustees of the Natural History Museum, London",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "89afbd09acc878286e8fceb09e5323a8a2340217f7ce8c90ede193a7ac447b58"
+    }
+  }
+}

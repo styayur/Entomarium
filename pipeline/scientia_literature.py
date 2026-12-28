@@ -75,4 +75,3 @@ if __name__=='__main__':
         print(json.dumps(treatments(harvest.Client().get(TREATMENT).content),indent=2))
     else:
         verify(harvest.read(OUTPUT)['profiles'],args.online)
-

@@ -69,11 +69,16 @@ export function renderCollection(root: HTMLElement) {
       const img=entry.target as HTMLImageElement;
       clearTimeout(waiting.get(img));
       waiting.delete(img);
-      if(entry.isIntersecting) waiting.set(img,window.setTimeout(()=>{
+      // A long sequence of page advances can queue hundreds of obsolete
+      // requests on a slow disk. Keep observing until the image has loaded.
+      if (!entry.isIntersecting) {
+        if (!img.complete) img.removeAttribute('src');
+        continue;
+      }
+      if (!img.hasAttribute('src')) waiting.set(img,window.setTimeout(()=>{
         waiting.delete(img);
-        visible.unobserve(img);
         if(img.isConnected && img.dataset.thumb) img.src=img.dataset.thumb;
-      },90));
+      },140));
     }
   },{rootMargin:'80px'});
 
@@ -129,7 +134,10 @@ export function renderCollection(root: HTMLElement) {
     photo.decoding='async';
     // Offline results already consist exclusively of complete cached photos.
     if (!navigator.onLine) photo.src=photo.dataset.thumb;
-    else visible.observe(photo);
+    else {
+      photo.onload=()=>{ if (photo.naturalWidth) visible.unobserve(photo); };
+      visible.observe(photo);
+    }
     const cap=document.createElement('span'); cap.className='tile-cap';
     const name=document.createElement('span'); name.className='sci';
     name.textContent=display(m);

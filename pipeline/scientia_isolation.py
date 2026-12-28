@@ -47,15 +47,27 @@ def verify():
         hashes.append(x['phash'])
     catalogues={p.get('catalogNumber') for p in plates}
     used=h.read(AUDIT/'views.json')
+    directory=AUDIT/'specimens'
+    credits=h.read(directory/'credits.json')['images']
+    selected=set()
     for r in museum:
         h.intake.require(r['catalogNumber'] not in catalogues and r['col'] and
                          len(used[r['case']])==len(r['views']) and 'publicdomain/zero/1.0' in r['recordLicense'],'specimen')
         catalogues.add(r['catalogNumber'])
-        for v in r['views']:
+        for i,v in enumerate(r['views']):
             h.intake.require(v['license']=='https://creativecommons.org/licenses/by/4.0/' and
                              v['original'].startswith('https://data.nhm.ac.uk/media/') and v['creator'],'NHM image')
             image(v)
+            if used[r['case']][i] in ('dorsal','ventral','lateral','oblique'):
+                name=f"{r['case']}-{i+1}.webp"
+                selected.add(name)
+                credit=credits[name]
+                h.intake.require(credit['catalogue']==r['catalogNumber'] and
+                                 all(credit[k]==v[k] for k in ('license','creator','original')) and
+                                 hashlib.sha256((directory/name).read_bytes()).hexdigest()==v['thumb']==credit['sha256'],
+                                 'specimen image or credit')
         hashes.extend(v['phash'] for v in r['views'])
+    h.intake.require(selected==set(credits)=={p.name for p in directory.glob('*.webp')},'unexpected specimen')
     return dict(field=len(field),stress=len(stress),specimens=len(museum),museumFiles=sum(len(x['views']) for x in museum))
 
 
