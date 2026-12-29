@@ -6,7 +6,7 @@
 
 ## 影像与科学深度
 
-采用三个可重算快照。[v0.9.0](audit/naturalis/depth-stable.json) 是上一个正式版本，[611cb72](audit/naturalis/depth-baseline.json) 是本轮施工基线，[0.15.0](audit/naturalis/depth-current.json) 使用最终公开清单。分母是有照片的种级来源名称。对齐的接受名另计。历史版沿用当时可用的视角与虫态标注，不能把早期未标注理解为图中没有相应特征。
+采用三个可重算快照。[v0.9.0](audit/naturalis/depth-stable.json) 是上一个正式版本，[611cb72](audit/naturalis/depth-baseline.json) 是此次比较的基准快照，[0.15.0](audit/naturalis/depth-current.json) 使用最终公开清单。分母是有照片的种级来源名称。对齐的接受名另计。历史版沿用当时可用的视角与虫态标注，不能把早期未标注理解为图中没有相应特征。
 
 |数据项|v0.9.0|611cb72|v0.15.0|
 |---|---:|---:|---:|
