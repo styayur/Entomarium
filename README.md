@@ -2,9 +2,13 @@
 
 [进入馆藏](https://styayur.github.io/Entomarium/#/collection) · [鉴定工作台](https://styayur.github.io/Entomarium/#/key) · [研究报告](docs/audit/scientia/prospective/report.zh-CN.md) · [v0.20.0 下载](https://github.com/styayur/Entomarium/releases/tag/v0.20.0)
 
+先挑一张标本照片，观察触角、翅或足，再到鉴定工作台记录看得清的结构。把候选放回馆藏中对照，无法判断的特征可以留空。
+
+Pick a specimen in the [collection](https://styayur.github.io/Entomarium/#/collection). In the [identification key](https://styayur.github.io/Entomarium/#/key), begin with a structure you can see, then compare the candidates with other views. Treat them as leads for further study.
+
 **Scientia 0.20.0** 收录 3,140 张照片，3,113 张计入合格图像，1,155 个具图物种对齐接受名。工作台支持同标本多视角检索、86 科成虫结构比较和 554 个形态热点。可从任意可见结构开始，逐步补充观察和复查冲突。
 
-**鉴定限制**　仅本版豁免三项科学门禁。历史目级正确实答 1/160，独立科级正确实答 0/49，科级条件正确率无法计算。请把候选作为复查线索。[发行说明](CHANGELOG.md) · [逐项结果](docs/audit/scientia/prospective/gates.json)
+**鉴定限制**　三项科学评估要求仅在本版获得豁免。在 160 个历史样例中，目级鉴定答对 1 个。49 个独立样例均未给出科级判断，无法据此计算作答时的科级正确率。请把候选作为复查线索。[发行说明](CHANGELOG.md) · [逐项结果](docs/audit/scientia/prospective/gates.json)
 
 **Scientific scope.** Three criteria were waived for this release only. The key correctly answered 1 of 160 historical cases at order level and abstained at family level for all 49 independent cases. Family precision is unknown. The collection uses traceable source records, automated checks and AI review. There is no comprehensive human entomologist certification. [Replay the study](docs/audit/scientia/prospective/REPLAY.zh-CN.md) or [report a correction](https://github.com/styayur/Entomarium/issues/new). Do not include precise locations or private information.
 
