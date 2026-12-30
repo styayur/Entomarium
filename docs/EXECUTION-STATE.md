@@ -10,6 +10,8 @@ The [final construction report](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md) records the
 
 ## Archived Specimen record
 
+The environment and timings below describe v0.1.0. For current setup instructions, see the [project guide](../README.md).
+
 # Entomarium — Execution State
 
 Last updated: 2026-12-26 (v0.1.0 — Specimen) · status: **STABLE_RELEASED (formally released + production-deployed + clean-checkout independent re-verification all green)**
@@ -27,9 +29,9 @@ the tag** re-ran every data gate + build + **12/12 e2e** independently of the bu
 Final status: **STABLE_RELEASED** — see `docs/RELEASE-VERIFICATION.zh-CN.md`.
 
 ## Environment (verified)
-- Node v26.14.0 (fnm). **Shell note:** non-login Bash must run `export FNM_DIR="D:/apps/runtimes/Node"; eval "$(fnm env --shell bash)"` before `node`/`npm`/`npx`. In this session a raw `node node_modules/...` call works in the **foreground**; backgrounded tasks lose the resolved PATH — so run builds/tests foreground, or invoke the JS entry via `node`.
-- **Machine contention caveat:** during verification this host also ran unrelated long jobs (two 24h `soak-test.mjs`, an Astro preview/check, a `chat-exportable` Playwright e2e + `npm ci`). This starved the first `vite build` (banner never printed in 7 min) and caused a port-4173 collision (that project's `serve-static.mjs`). Not an Entomarium defect; resolved by building in a quieter window and using a free e2e port via `PW_PORT`.
-- Python pipeline venv: `E:\GitHub\Entomarium\.venv` (CPython 3.12.16 via uv) with requests / Pillow / jsonschema. Run stages as `.venv/Scripts/python.exe -m pipeline.<stage>` (no `-I`).
+- Node v26.14.0 (fnm). In the non-login Bash shell used for this run, `FNM_DIR` had to point to the local fnm installation before running `eval "$(fnm env --shell bash)"`. Background jobs lost the resolved PATH, so the build and tests ran in the foreground.
+- The first `vite build` stalled for seven minutes before printing its banner. Other jobs on the same host were competing for resources and another server occupied port 4173. The build ran during a quieter period, with `PW_PORT` set to a free port for browser tests.
+- The pipeline used `.venv` in the repository root (CPython 3.12.16 via uv, with requests, Pillow and jsonschema). Stages ran as `.venv/Scripts/python.exe -m pipeline.<stage>` without `-I`.
 - git 2.56, gh 2.106 (logged in as styayur), pwsh 7.7. Raw image cache stays out of git (data/raw, data/cache).
 
 ## Verified release corpus (measured from `app/public/data/`)
