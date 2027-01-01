@@ -4,6 +4,12 @@
 
 本报告记录 v0.15.0 合并前冻结的产品和验收结果。馆藏和 Latest 链接指向当前版本。复查当时的数据请使用 [v0.15.0 的署名清单](https://github.com/styayur/Entomarium/blob/v0.15.0/ATTRIBUTIONS.json)及同版发行附件。发布后以标签指向的合并提交、同一提交的主线检查、线上数据清单及匿名下载件为准。[机器检查点](audit/naturalis/checkpoint.json)与[审核索引](audit/naturalis/rc-review.json)记录冻结时点，不能代替发行后的实测。
 
+## 如何核对历史记录
+
+- [早期校验清单](audit/naturalis/SHA256SUMS.txt)的 41 个路径以提交 [38e54bb](https://github.com/styayur/Entomarium/tree/38e54bb7db08953636a7df871d49e4abb34bb236) 的仓库根目录为准，覆盖当时的代码、数据和审查记录。请勿用它核验 v0.15.0 附件。
+- 复查冻结候选版时，在独立检出的 `v0.15.0` 根目录运行 `python scripts/naturalis-release.py`。脚本会比对该版公开数据清单、审核索引和原始报告的摘要。报告中的相对路径也应在[该标签](https://github.com/styayur/Entomarium/tree/v0.15.0/docs/audit/naturalis)下打开。部分复测涉及尚未提交的开发文件，单凭提交号无法还原。
+- 前两次鉴定报告里的通用结果链接现已指向最终数据。复核单次得分和耗时，请从[三次冻结版本对比](audit/naturalis/benchmark-rc.zh-CN.md)中选择同一行的报告与 JSON。
+
 ## 影像与科学深度
 
 采用三个可重算快照。[v0.9.0](audit/naturalis/depth-stable.json) 是上一个正式版本，[611cb72](audit/naturalis/depth-baseline.json) 是此次比较的基准快照，[0.15.0](audit/naturalis/depth-current.json) 使用最终公开清单。分母是有照片的种级来源名称。对齐的接受名另计。历史版沿用当时可用的视角与虫态标注，不能把早期未标注理解为图中没有相应特征。
