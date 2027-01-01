@@ -2,7 +2,7 @@
 
 [馆藏](https://styayur.github.io/Entomarium/#/collection) · [正式发行](https://github.com/styayur/Entomarium/releases/tag/v0.15.0) · [Latest](https://github.com/styayur/Entomarium/releases/latest) · [PR #23](https://github.com/styayur/Entomarium/pull/23) · [主线 CI 与部署](https://github.com/styayur/Entomarium/actions/workflows/ci.yml?query=branch%3Amain) · [前期记录](https://github.com/styayur/Entomarium/blob/38e54bb/docs/NATURALIS.zh-CN.md)
 
-本报告记录合并前冻结的产品和验收结果。发布后以标签指向的合并提交、同一提交的主线检查、线上数据清单及匿名下载件为准。[机器检查点](audit/naturalis/checkpoint.json)与[审核索引](audit/naturalis/rc-review.json)记录冻结时点，不能代替发行后的实测。
+本报告记录 v0.15.0 合并前冻结的产品和验收结果。馆藏和 Latest 链接指向当前版本。复查当时的数据请使用 [v0.15.0 的署名清单](https://github.com/styayur/Entomarium/blob/v0.15.0/ATTRIBUTIONS.json)及同版发行附件。发布后以标签指向的合并提交、同一提交的主线检查、线上数据清单及匿名下载件为准。[机器检查点](audit/naturalis/checkpoint.json)与[审核索引](audit/naturalis/rc-review.json)记录冻结时点，不能代替发行后的实测。
 
 ## 影像与科学深度
 
@@ -21,7 +21,7 @@
 |公开地理记录|314|915|1,747|
 |有双侧证据的对照组 / 分类单元|12 / 24|12 / 24|12 / 24|
 
-[发行复算](audit/naturalis/science-5.json)从 3,086 张中排除 21 张迹证或遮挡图，再排除 5 张仅定到目和 1 张种级身份未决的可见图。**3,059 张**具备许可、署名、物种级研究记录和可见影像，其中 2,925 张对应已对齐的接受名，134 张保留来源分类用法。55 个待对齐种名未计入 1,125。照片均来自 iNaturalist，逐图核对[署名](../ATTRIBUTIONS.json)、[许可](DATA-LICENSE-POLICY.md)、观察号和下载摘要。照片和观察的许可分别处理。
+[发行复算](audit/naturalis/science-5.json)从 3,086 张中排除 21 张迹证或遮挡图，再排除 5 张仅定到目和 1 张种级身份未决的可见图。**3,059 张**具备许可、署名、物种级研究记录和可见影像，其中 2,925 张对应已对齐的接受名，134 张保留来源分类用法。55 个待对齐种名未计入 1,125。照片均来自 iNaturalist，逐图核对[署名](https://github.com/styayur/Entomarium/blob/v0.15.0/ATTRIBUTIONS.json)、[许可](DATA-LICENSE-POLICY.md)、观察号和下载摘要。照片和观察的许可分别处理。
 
 |覆盖项|v0.9.0|611cb72|v0.15.0|相对基线缺口|
 |---|---:|---:|---:|---:|
@@ -64,4 +64,4 @@
 
 - [验收矩阵](ACCEPTANCE-MATRIX.md)区分日常回归、合并前门禁和线上复验。[独立代码审查](audit/naturalis/independent-code.md)、[整改复测](audit/naturalis/independent-code-retest.md)和[最终意见](audit/naturalis/independent-code-final.md)均由隔离 AI 完成，未代签 GitHub 审批。
 - [工程记录](audit/naturalis/engineering-rc.json)及[独立数据验收](audit/naturalis/acceptance-rc.json)含版本、依赖审计、恢复、构建和测试范围。浏览器 [13 个场景](audit/naturalis/browser-rc.json)记录可访问名称、焦点、对比度补查与截图摘要。[桌面](audit/naturalis/perf-desktop.json)及[移动视口](audit/naturalis/perf-mobile.json)各三次新配置文件。无现场 INP、实体手机或读屏器语音实测。
-- [开放数据说明](OPEN-DATA.zh-CN.md)包含匿名下载、内部 SHA-256 清单、Darwin Core 术语与 JSON-LD 的离线校验。生产复核需比对合并提交、标签、Latest、站点清单与发行附件。[科学纠错](https://github.com/styayur/Entomarium/issues/new)请附来源和字段，不附敏感位置。
+- [开放数据说明](OPEN-DATA.zh-CN.md)包含匿名下载、内部 SHA-256 清单、Darwin Core 术语与 JSON-LD 的离线校验。当时的生产复核要求比对合并提交、标签、Latest、站点清单与发行附件。[科学纠错](https://github.com/styayur/Entomarium/issues/new)请附来源和字段，不附敏感位置。

@@ -1,8 +1,7 @@
 # Entomarium P0 开放数据可行性审计（次级来源）
 
 审计日期：2026-12-26（UTC）
-执行方式：全部结论均来自本次会话内的真实 HTTP 调用。原始响应与逐次调用日志见
-`docs/audit/evidence/`（`raw-calls.jsonl` 共记录 237 次请求，含端点、参数、HTTP 状态、时间戳）。
+本报告按 `docs/audit/evidence/raw-calls.jsonl` 前 237 条请求统计。仓库保存的是日志、响应片段和汇总，未附完整原始响应。现存日志共 254 行，最后 17 行另含 16 次 GBIF 请求（均为 200）和 1 次 Smithsonian 请求（429）。下文保留原样本数。
 结构化证据见 `source-evidence.json`、`source-register.json`、`license-matrix.json`。
 
 **分级说明**：MEASURED＝本次实际取到响应；SAMPLED＝有界抽样（per_page ≤ 20）；
@@ -28,7 +27,7 @@ PLATFORM-REPORTED＝站点自述数字，未独立验证；UNKNOWN/BLOCKED＝未
 | AntWeb | 否（403 CF） | 未知 | 未验证 | 未知 | unverified |
 | Plazi | 部分（GBIF 可达，Plazi 数据集未定位） | 文本为主 | 未验证 | 未知 | unverified |
 | ITIS | 不稳定（404/TLS） | 无（仅名称） | 未验证 | 未知 | unverified |
-| Orthoptera Species File | 站点在线、无 API | 未知 | 未验证 | 未知 | unverified |
+| Orthoptera Species File | 站点在线、未发现所需 API | 未知 | 未验证 | 未知 | unverified |
 
 ---
 
@@ -48,8 +47,7 @@ PLATFORM-REPORTED＝站点自述数字，未独立验证；UNKNOWN/BLOCKED＝未
    没有 License/UsageTerms/LicenseShortName。去掉 `iiextmetadatafilter` 复查仍为空，
    证明不是过滤参数造成的假象。此类文件必须隔离（quarantine），不可默认为公有领域。
 2. **Share-Alike 占比可观。** Coleoptera 样本 6/8 为 CC BY-SA；Diptera 样本 3/10 为 CC BY-SA。
-   SA 对派生数据集具有传染性，与"可商用静态分发包"存在张力——这是本来源被判
-   resource-layer 的主因，而非可用性问题。
+   CC BY-SA 允许商业使用，分发改编作品时须按相同方式共享。首版未设单独处理这类改编的流程，故只将这些文件列为候选。
 
 **规模未被测量**：各目分类的**直属文件数**极小（Mantodea 仅 1 个、Coleoptera 13 个），
 但每个目都有 15–62 个子分类承载绝大部分媒体。因此这些数字**不能**当作媒体总量使用。
@@ -90,13 +88,13 @@ Insecta 共 348,862,926 条，其中 `CC_BY_4_0` 154,306,931、`CC_BY_NC_4_0` 15
 **陷阱二：媒体级许可不可信且与数据集级不一致。** 抽样中同一记录的数据集许可为 CC-BY 4.0，
 而其照片 `media[].license` 字面值为
 `Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/...`
-（即保留所有权利）。还出现 `None`（AM、QVMAG 两例）、裸 URL、以及描述串
+（须另查作者与许可详情）。还出现 `None`（AM、QVMAG 两例）、裸 URL、以及描述串
 `CC BY 4.0 (Creative Commons Attribution ...)`。仅凭数据集级许可放行会造成侵权发布。
 
 **重叠风险（MEASURED）**：抽到的 Odonata 媒体记录 publisher 为 **iNaturalist**，
 `references=https://www.inaturalist.org/photos/604915234`，许可 `CC BY-NC 4.0`，
 所属数据集即 "iNaturalist Research-grade Observations"（CC BY-NC 4.0）。
-即 GBIF 的昆虫图像与主源 iNaturalist 高度重叠，且以非商业条款到达，增量价值有限。
+此例表明两个来源可能重复，且该图有非商业限制。不能据此估计整体重叠比例。
 
 **批量下载**：文档路径为 POST `/occurrence/download/request`；本次未提交导出任务
 （会生成长时作业），故批量可行性记为**未确认**。
@@ -115,7 +113,7 @@ access_status：open 204,616 / restricted 20,321 / embargoed 447。
 另在 entomology 记录中见到 `cc-by-nc-3.0`。subtype 多为 `figure`（分类学线图/版式图）而非标本照片。
 针对 cc0+image 的查询返回 HTTP 200 但 total=0，即**未证实存在 CC0 昆虫图库**。
 
-**判定 allowed**：CC-BY  deposit 可署名后商用再分发；`notspecified` 与任何 `-nc` 记录必须剔除。
+**许可判断**　逐条核实后，CC BY 材料可按许可要求署名、保留许可链接并注明改动后再分发。首版仍只将 Zenodo 作为候选来源。`notspecified` 与任何 `-nc` 记录均排除。
 
 ## 4. Catalogue of Life — MEASURED（纯名称骨干）
 
@@ -212,7 +210,7 @@ curl 抓取根路径 **HTTP 200**（服务存活），但 Python requests 对该
 
 ---
 
-## 关于 12 目标目的序数覆盖（仅列实测项）
+## 12 个目标昆虫目的覆盖情况
 
 - **GBIF**：12/12 目均解析到 backbone usageKey（EXACT/ACCEPTED），并给出各目出现记录总量、
   StillImage 媒体量与三种许可码的完整分解（见 `license-matrix.json`）。
@@ -222,20 +220,20 @@ curl 抓取根路径 **HTTP 200**（服务存活），但 Python requests 对该
 - **Catalogue of Life**：12/12 目名称可检索；下级计数未测得，故不报告。
 - **Zenodo**：subject 聚合中可见 Insecta 72,808、Hymenoptera 19,814、Coleoptera 17,797 标签计数
   （PLATFORM 侧 facet，MEASURED 自响应，但为主题标签命中数而非图像数）。
-- 其余来源（Smithsonian、BHL、NHM、Naturalis、AntWeb、Plazi、ITIS、OSF）**未获得序数级数据**，
+- 其余来源（Smithsonian、BHL、NHM、Naturalis、AntWeb、Plazi、ITIS、OSF）**未获得目级数据**，
   不作任何推断。
 
 ## 三条主要风险
 
-1. **许可字段不可信 / 缺失是普遍现象，而非例外。** GBIF 的 `media[].license` 会出现
+1. **多组样本需要单独核实媒体许可。** GBIF 的 `media[].license` 会出现
    "Copyright by the creator"（数据集却标 CC-BY 4.0）与 `None`；Commons 有文件的
    extmetadata 完全不含许可；Smithsonian 的行里没有许可字段。
    → 必须以"逐媒体核验"为设计前提，凡许可不明者进入 quarantine 通道。
 2. **非商业（NC）条款大面积存在，直接冲击"可商用服务"目标。** GBIF 昆虫出现记录约
-   43.6% 为 CC BY-NC 4.0，且抽到的媒体多来自 iNaturalist CC BY-NC；
-   Commons 另有 Share-Alike 传染性问题。真正干净的可商用图像池远小于表面数量。
-3. **四个候选来源本次完全无法取证，结论悬空。** BHL、Naturalis、ITIS 为 TLS 握手失败
+   43.6% 为 CC BY-NC 4.0，样本中也有来自 iNaturalist 的非商业许可图片。
+   Commons 的 CC BY-SA 则涉及改编作品的共享条件。两者需分开处理。
+3. **八个来源的复用条件未核实。** BHL、Naturalis、ITIS 为 TLS 握手失败
    （疑似本机 TLS 栈/出网限制），NHM London 与 AntWeb 为 Cloudflare 质询 403，
-   OSF 无 API，Plazi 出版方未定位，Smithsonian 受 DEMO_KEY 限流。
+   OSF 未查到所需 API，Plazi 出版方未定位，Smithsonian 受 DEMO_KEY 限流。
    → 建议换网络环境复测 BHL/Naturalis/ITIS，并为 Smithsonian 申请正式 api_key、
    为 NHM/AntWeb 走正式授权或数据转储渠道后再评估。

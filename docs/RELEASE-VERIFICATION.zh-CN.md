@@ -3,19 +3,7 @@
 生成日期：2026-12-26 ｜ 复验结论：**STABLE_RELEASED（正式发行）**
 被复验对象：Git tag `v0.1.0` → 提交 `6d523211dcc692c093a97d798666dba9be732870`
 
-> 本报告全部数据来自**真实执行**，绑定到产生它的源提交，非沿用旧候选或他处结果。
-> 任何未实测项均如实标注，不推断为通过。
-
----
-
-## 0. 结论
-
-`v0.1.0 — Specimen` 已完成公开发行的全部闭环：公开仓库、CI/CodeQL 远程全绿、
-GitHub Pages 生产部署、生产站点端到端复验、Stable/Latest Release 与发行资产、
-公开资产重新下载并离线验收、以及**在清洁环境中重新检出该 tag 的独立复验**。
-所有门禁均以真实证据通过，故状态定为 **STABLE_RELEASED**。
-
----
+以下结果限于 2026-12-26 发布的 v0.1.0。文中的默认分支、Latest 和生产站点均指当时状态。今天复验时应以标签和同版附件为准。首版的[验收报告](DELIVERY-REPORT.zh-CN.md)另列门槛与许可范围。
 
 ## 1. 发行物与链接
 
@@ -33,12 +21,12 @@ Release 公开资产（SHA256 见 §4）：
 
 ---
 
-## 2. 清洁检出独立复验（P4 核心）
+## 2. 从标签重新检出复验
 
 方法：从**已公开发布的 tag** 全新克隆到独立目录（不依赖原施工机的工作树、未提交
-文件或构建缓存），在克隆内重跑全部数据门禁与前端门禁。
+文件或构建缓存），在克隆内验证已提交的语料并执行前端检查。此步骤不包含用空缓存从头生成首版语料。后续复核发现，旧生成器在缺少缓存时会丢失配对信息，见[首发报告中的复现限制](DELIVERY-REPORT.zh-CN.md)。
 
-- 克隆恒等：`git clone --branch v0.1.0 --depth 1` → `describe` = `v0.1.0`，`rev-parse HEAD` = `6d52321`，`ls-files` = 930。
+- 克隆恒等：`git clone --branch v0.1.0 --depth 1 https://github.com/styayur/Entomarium.git` → `describe` = `v0.1.0`，`rev-parse HEAD` = `6d52321`，`ls-files` = 930。
 - 数据门禁（脚本以 `__file__` 定位克隆根目录，验证的是克隆自带语料）：
   - `verify-release.py` → **HARD-GATE: PASS**（exit 0）
   - `acceptance.py --label v0.1.0-clean-checkout` → **40/40 checks PASS**（exit 0）
@@ -48,8 +36,7 @@ Release 公开资产（SHA256 见 §4）：
   - Playwright e2e（预览端口 4191）**12/12 PASS**（exit 0）
 - 落盘机器可读证据：`docs/audit/acceptance-clean-checkout.json`（overall PASS）。
 
-> 说明：首轮清洁复验中一次 npm 步骤因脚本漏设 Node PATH 而整体失败（数据门禁仍过）；
-> 已如实补跑并记录，非以失败结果充数。
+> 首轮复验时脚本未将 Node 加入 PATH，npm 步骤失败，数据检查通过。上列前端结果来自修正 PATH 后的重跑。
 
 ## 3. 生产环境复验（P2/P3）
 
@@ -93,14 +80,14 @@ b79abfe9b7f8b8cafece79b30c7c0f9969f78de2dd93831d909e67a82976dbb9  entomarium-v0.
 | CI headSha | `6d52321` | 四 job 全绿 |
 | Pages 部署 | 由 CI（`6d52321`）产出 | 生产 URL 实测 200 + 资源齐 |
 
-## 6. 本会话真实修复（非降标准换绿）
+## 6. 首发前修复的问题
 
 1. **语言切换不刷新导航文案**：`render()` 只更新 `aria-current` 不更新标签 → 修正为同步刷新（D18）。
 2. **SW 注册从不触发**：`boot()` 先 `await` 数据加载，调用 `registerSW()` 时 `load` 事件已过 → 改为就绪态判断并提前注册。
 3. **`sw.js` 用了不存在的 `Cache.cache()`**：worker 卡 `installing` 永不激活、离线失效 → 改为 `Cache.add()`（D19）。
 4. **种数 271 与 270 不一致**：生成器按 `taxon_id` 计数 → 改为按物种名计数（270）并透明发布 `species_taxa`（271）。
 5. **混淆组阈值虚标**：标签 `min_confusable(12)` 实际 `>=6` → 补齐 6 组真实 Batesian/易混对并令阈值名副其实（D13）。
-以上均为定位—修复—复测—复核闭环，未删失败测试、未降低断言、未伪造结果。
+上述修复保留原有失败用例和断言，并将易混组门槛提高到 12 组。
 
 ## 7. 已知限制（详见 `docs/audit/risks-and-limitations.md`）
 
@@ -108,10 +95,10 @@ b79abfe9b7f8b8cafece79b30c7c0f9969f78de2dd93831d909e67a82976dbb9  entomarium-v0.
 - 形态/检索/对比文字为教科书共识，标 `curated-teaching`，附可见声明。
 - 单图最强安全断言为**目级**；科为浏览元数据。
 - 12 目/270 种/389 图为**教学样本**，非权威全类群图库。
-- 二级源（BHL/Naturalis/NHM/ITIS/AntWeb）本会话受出口/TLS/Cloudflare 限制记为
+- 二级源（BHL/Naturalis/NHM/ITIS/AntWeb）当时受出口/TLS/Cloudflare 限制记为
   UNKNOWN，未纳入 v0.1 依赖；换网络需复测。
 
-## 8. v0.2.0 — Morphology 施工建议
+## 8. 首发时对 v0.2.0 Morphology 的建议
 
 - **扩充形态词表**：为 12 目补全定义性/常见非普遍/辅助三层特征矩阵，逐特征绑定证据图。
 - **诊断级配图**：按目提供同侧/腹侧/翅脉等关键视角；仍走照片级 CC 许可复核，禁 AI 重绘。
@@ -120,7 +107,4 @@ b79abfe9b7f8b8cafece79b30c7c0f9969f78de2dd93831d909e67a82976dbb9  entomarium-v0.
 - **工程**：维持 `acceptance.py` 40 项 + `verify-release` 门禁；新增按目的形态完整度门禁；
   复用本次清洁检出 + 公开资产复验 + 生产 e2e 的发行验收脚本。
 
----
-
-**最终判定：STABLE_RELEASED。** Entomarium v0.1.0 — Specimen 已正式发行、生产可用、
-可验证、可复现；证据链绑定 `v0.1.0`/`6d52321`，公开资产经重新下载与离线验收复证。
+这些建议记录了首发时的计划。后续版本的结果见[建设记录](CONSTRUCTION-REPORT.zh-CN.md)。

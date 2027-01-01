@@ -1,7 +1,7 @@
 # Morphology 形态图谱核查记录
 
-核查日为 2026-12-26 UTC。数据见 [atlas.json](../../data/morphology/atlas.json)，
-离线校验见 [atlas.py](../../pipeline/atlas.py)。本记录描述代理执行的文献比对与图像检查，
+核查日为 2026-12-26 UTC。数据见 [atlas.json](https://github.com/styayur/Entomarium/blob/v0.2.0/data/morphology/atlas.json)，
+离线校验见 [atlas.py](https://github.com/styayur/Entomarium/blob/v0.2.0/pipeline/atlas.py)。本记录描述代理执行的文献比对与图像检查，
 没有昆虫学专家签字，也不构成独立审核通过的凭证。
 
 ## 范围与数量
@@ -64,7 +64,7 @@
 
 ## 复验
 
-在仓库根目录运行以下命令。第一条输出实测计数。第二条重读带标注的全图，
+在 `v0.2.0` 的独立检出目录中安装该版依赖后，从根目录运行以下命令。第一条输出实测计数。第二条重读带标注的全图，
 校验 SHA-256，检查证据、双语字段、检索冲突、迁移边界和异常坐标等失败路径。
 这些测试不能代替逐图复核或判断资料链接当前是否仍可访问。
 

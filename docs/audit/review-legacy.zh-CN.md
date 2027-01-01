@@ -41,4 +41,4 @@
 
 ## 重现边界
 
-从仓库根目录执行 `python -m pipeline.build`、`python scripts/verify-release.py` 及 `python -m unittest discover -s tests`。构建验证同一候选集内的答案、媒体和标签引用，不能替代读取文献或观察照片。另对兼容检索做深度遍历，13 个问题与 13 个终点（含未定目）均可达且没有回环。检查了 12 张目级卡的双语列表长度及首条线索的文本唯一性。文字不同不等于自然条件下的唯一鉴定依据。
+在 `v0.2.0` 的独立检出目录中安装该版依赖后，从根目录执行 `python -m pipeline.build`、`python scripts/verify-release.py` 及 `python -m unittest discover -s tests`。构建验证同一候选集内的答案、媒体和标签引用，不能替代读取文献或观察照片。另对兼容检索做深度遍历，13 个问题与 13 个终点（含未定目）均可达且没有回环。检查了 12 张目级卡的双语列表长度及首条线索的文本唯一性。文字不同不等于自然条件下的唯一鉴定依据。

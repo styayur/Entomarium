@@ -1,20 +1,20 @@
-# Entomarium 施工记录
+# Entomarium · 从 Specimen 到 Entomogenesis
 
-本文件按各施工阶段的时间顺序记录，含当时的候选数和失败尝试。最新版本、最终复算结果和性能例外见[全周期施工报告](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md)。从 v0.1.0 起步，首个开发分支为 develop/v0.2.0-morphology。
+本页按时间记录 v0.1.0 至 v0.6.0 的候选数与失败尝试。该阶段的最终复算结果和性能例外见[周期报告](ENTOMOGENESIS-FINAL-REPORT.zh-CN.md)，后续版本见[版本记录](../CHANGELOG.md)。从 v0.1.0 起步，首个开发分支为 develop/v0.2.0-morphology。
 
 ## 基线复验
 
-2026-12-26 UTC 查询 GitHub。首发 6d52321 为 annotated tag，Stable / Latest，CI 51962968010 与 CodeQL 51962968018 成功。实际 Pages 最近部署 8864006749 来自 36d42e8，只有文档差异。保护分支需要 PR，最低批准数为零。远端另有 11 条 Dependabot 分支及 PR #1–#11，无开放 Issue，未合并这些升级。
+2026-12-26 UTC 查询 GitHub。首发附注标签 v0.1.0 指向提交 6d52321，Stable / Latest，CI 51962968010 与 CodeQL 51962968018 成功。实际 Pages 最近部署 8864006749 来自 36d42e8，只有文档差异。保护分支需要 PR，最低批准数为零。远端另有 11 条 Dependabot 分支及 PR #1–#11，无开放 Issue，未合并这些升级。
 
 全新克隆及独立工作树分开检查。Python 3.12.16、Node 26.14.0、npm 11.21.3。已提交数据离线验证 12/12，验收 40/40。四份公开资产重新下载后逐一匹配 SHA256SUMS，解包 dist 再验 40/40。类型检查、ESLint、Vitest 10/10、Vite 通过，Chromium 本地及生产各 12/12。原始 JS 35,812 字节。三次[匿名线上实验室测量](audit/performance-0.1.0-live.json)的 LCP 为 2472、3204、1024 ms，第二次超过目标。双语标题占三行，导航折行后超出固定高度，标本馆只显示前 240 张。
 
-重新执行旧生成器暴露首发报告未覆盖的缺陷。无缓存时只生成 283 道题、0 个易混组，仍退出 0。旧的 7 个同目对比题存在重复答案。历史报告保留，不用这次结果覆盖。另见[摄入审计](audit/intake-v0.2.zh-CN.md)与[图谱核查](audit/atlas.zh-CN.md)。
+重新执行旧生成器暴露首发报告未覆盖的缺陷。缺少 `data/cache/collection.json` 等缓存时，只生成 283 道题、0 个易混组。构建器虽列出 `min_confusable(12)` 失败，仍退出 0。随后运行首版 `scripts/verify-release.py` 会返回 1。请在独立副本中重现，避免覆盖标签自带的数据。旧的 7 个同目对比题存在重复答案。历史报告保留，不用这次结果覆盖。另见[摄入审计](audit/intake-v0.2.zh-CN.md)与[图谱核查](audit/atlas.zh-CN.md)。
 
 ## Morphology 检查点
 
 首轮集成的 18 个构建门禁、离线验证、45 项验收通过。305 种、108 科、264 属、653 图、12 目，87 词条、151 张图共 210 处局部标注，281 道生成题、12 组。词条中 37 个有局部配图，50 个保留文字例证。结构可见不等于可用于分类诊断。照片中 529 张 CC BY，124 张 CC0。209 种有多图，96 种仍单图。目和易混组距建议目标分别少 6 和 13。问答条数不等于逐题独立科学认证数量。
 
-恢复时以 [验收矩阵](ACCEPTANCE-MATRIX.md) 逐项复核。未完成的步骤包括最终数据复查、跨浏览器回归、独立审核、PR 及发行后的全部门禁。不得以此检查点代替最终发行报告。
+在当时的[验收矩阵](https://github.com/styayur/Entomarium/blob/v0.2.0/docs/ACCEPTANCE-MATRIX.md)中，该阶段尚未完成的步骤包括最终数据复查、跨浏览器回归、独立审核、PR 及发行后的全部门禁。不得以此检查点代替最终发行报告。
 
 
 ## 独立复核后的变更

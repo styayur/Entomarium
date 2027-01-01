@@ -1,6 +1,14 @@
 # 开放数据说明
 
-## Naturalis 0.15.0
+## 获取同一版本的数据和图片
+
+[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)随网站更新。复现实验请从同一发行页下载文件名以 `-open-data.tar.gz` 结尾的数据包及 `SHA256SUMS.txt`。先用外层清单核对下载文件的 SHA-256，再解包并按下文校验内容。
+
+- [Scientia v0.20.0](https://github.com/styayur/Entomarium/releases/tag/v0.20.0) 的数据包在 `plates/` 中提供 13 张教学图版，含 7 张 Wikimedia Commons 图片及 6 张伦敦自然历史博物馆图片。来源和许可见 `DATA-SOURCES.md`，图版元数据见 `morphology/plates.json` 和 `morphology/museum.json`。
+- [Naturalis v0.15.0](https://github.com/styayur/Entomarium/releases/tag/v0.15.0) 的数据包没有这组图版。
+- 这两版的馆藏照片均需另取同版以 `-dist.tar.gz` 结尾的应用包。`data/media.json` 中的 WebP 路径以应用包解压后的 `dist/` 目录为起点。请将两个包解压到不同目录。
+
+## 自 Naturalis 0.15.0 起的观察记录
 
 从内部快照 0.10.0 开始，api/v1/index.json 增列 occurrences.jsonld。校验 resources 中的字节数与 SHA-256 后，读取 @graph。使用 [Darwin Core 术语](https://dwc.tdwg.org/terms/)和 [JSON-LD 1.1](https://www.w3.org/TR/json-ld/) 本地上下文，无远程依赖。每个通过筛查的观察只输出一次。兼容层未声明为完整 DwC-A。
 
@@ -16,9 +24,7 @@
 
 ## 数据包与校验
 
-解包后在根目录运行 `python -I -S -B scripts/verify-open.py`。此命令使用标准库核对包内清单、分类映射、受限虫态、署名和交换文件。使用 `python -B examples/study.py` 浏览关联。外层 SHA256SUMS.txt 覆盖发行附件，内层同名文件覆盖数据包内其余资源。数据包内的 morphology/character-matrix.json 记录字符和适用范围，review/ 下的文件将视角及不确定性绑定到派生图。卵鞘和虫瘿等迹证不能证明活体虫态。独立的 countryAggregates 仅按物种和国家或地区汇总，不能关联到单条记录。
-
-[在线索引](https://styayur.github.io/Entomarium/api/v1/index.json)跟随正式部署。固定快照请从[对应发行页](https://github.com/styayur/Entomarium/releases/tag/v0.15.0)取 open-data.tar.gz 和 SHA256SUMS.txt。使用前核对整包 SHA-256，避免清单和文件同时被替换。数据包不含照片。浏览器成品和完整 WebP 在同版 dist.tar.gz 内。所有路径按解包根目录说明。
+下文的 `verify-open.py` 使用标准库核对包内清单、分类映射、受限虫态、署名和交换文件。数据包内的 `SHA256SUMS.txt` 覆盖包中其余资源。数据包内的 morphology/character-matrix.json 记录字符和适用范围，review/ 下的文件将视角及不确定性绑定到派生图。卵鞘和虫瘿等迹证不能证明活体虫态。独立的 countryAggregates 仅按物种和国家或地区汇总，不能关联到单条记录。
 
 ## 发育与系统发育增量
 
@@ -30,7 +36,7 @@
 
 ## 读取与验证
 
-Python 3.12 的标准库即可在无网络环境中执行下列两条命令。第一条核对十张数据表、图、许可、逐图署名和不同格式之间的一致性。第二条按来源观察去重计数，并演示由一张图找到被标注的结构、分级和出处。把图号换成其他 media_id 即可复用。缺少局部标注时只能列出实际可见的关联。
+进入开放数据包的解压根目录，使用 Python 3.12 标准库离线执行下列两条命令。第一条核对十张数据表、图、许可、逐图署名和不同格式之间的一致性。第二条按来源观察去重计数，并演示由一张图找到被标注的结构、分级和出处。把图号换成其他 media_id 即可复用。缺少局部标注时只能列出实际可见的关联。
 
 ```sh
 python -I -S -B scripts/verify-open.py

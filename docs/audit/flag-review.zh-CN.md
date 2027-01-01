@@ -6,7 +6,7 @@
 
 ## 范围与查询
 
-以 [taxa.jsonl](../../data/intake/taxa.jsonl) 中 `unresolved_flags > 0` 的分类节点为入口。
+以 [taxa.jsonl](https://github.com/styayur/Entomarium/blob/v0.2.0/data/intake/taxa.jsonl) 中 `unresolved_flags > 0` 的分类节点为入口。
 [官方分类 API 的六节点查询](https://api.inaturalist.org/v1/taxa/47157,47201,47208,47219,119989,633860)
 于 16:04:05 UTC 返回 HTTP 200，逐项复现名称、等级、活跃状态、非临时状态和未解决标记数。
 [官方说明](https://help.inaturalist.org/en/support/solutions/articles/151000015334-overview-on-resolving-taxon-flags)
@@ -35,7 +35,7 @@
 | [Stagmomantis carolina](https://www.inaturalist.org/taxa/119989) | [119989 · 1](https://www.inaturalist.org/taxa/119989/flags) | [1404940](https://api.gbif.org/v1/species/1404940) | 1 | 2 | 2 |
 | [Hierodula transcaucasica](https://www.inaturalist.org/taxa/633860) | [633860 · 1](https://www.inaturalist.org/taxa/633860/flags) | [4514087](https://api.gbif.org/v1/species/4514087) | 1 | 2 | 2 |
 
-将 [photos.jsonl](../../data/intake/photos.jsonl) 的 `order` 或 `taxon` 与上表节点 ID 关联。
+将 [photos.jsonl](https://github.com/styayur/Entomarium/blob/v0.2.0/data/intake/photos.jsonl) 的 `order` 或 `taxon` 与上表节点 ID 关联。
 蜜蜂的四份记录也在膜翅目中。按 ID 取并集后有 108 个种级来源节点、143 个观察、188 张图
 （141 张 CC BY，47 张 CC0）。这些数字描述依赖范围，不能当作新确认的物种数或下架数量。
 
@@ -91,7 +91,7 @@ GBIF 骨架将 [4514087](https://api.gbif.org/v1/species/4514087) 与
 
 ## 复现与后续处理
 
-本次输入为 335 条分类记录和 653 条照片记录。下列 Python 片段在仓库根目录运行，
+本次输入为 335 条分类记录和 653 条照片记录。请在 `v0.2.0` 的仓库根目录运行下列 Python 片段，
 可检查两个输入文件的 SHA-256（换行统一为 LF）并列出全部关联媒体与对应观察。
 在线复查只需以这些行中的观察 ID 替换上面的查询示例。
 
