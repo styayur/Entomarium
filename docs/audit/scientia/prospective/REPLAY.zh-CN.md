@@ -1,6 +1,6 @@
 # 补充试验复算
 
-适用于研究快照与 v0.20.0。维护者仅为 v0.20.0 豁免三项失败，复算仍返回失败。正式清单按版本重建，旧 replay.json 保留开发版摘要。请对本次生成的 local-gate-input.json 运行门禁。[预注册](plan.json)在采样前提交，基线协议在上级目录。新队列不得替换原有门禁。以下命令从仓库根目录运行。
+适用于研究快照与 [v0.20.0](https://github.com/styayur/Entomarium/releases/tag/v0.20.0)。维护者仅为 v0.20.0 豁免三项失败，复算仍返回失败。正式清单按版本重建，旧 replay.json 保留开发版摘要。请对本次生成的 local-gate-input.json 运行门禁。[预注册](plan.json)在采样前提交，[基线协议](../protocol.json)在上级目录。新队列不得替换原有门禁。以下命令从仓库根目录运行。
 
 ## 数据隔离与评估
 
@@ -8,7 +8,7 @@
 
 ```sh
 python -m pipeline.scientia_isolation
-node scripts/scientia-information.mjs
+node scripts/scientia-information.mjs > local-information.json
 node scripts/scientia-prospective.mjs > local-study.json
 node scripts/scientia-agreement.mjs > local-agreement.json
 node scripts/scientia-strata.mjs > local-strata.json
@@ -16,7 +16,7 @@ node scripts/scientia-benchmark.mjs --rc --vectors > local-gate-input.json
 node scripts/scientia-gates.mjs local-gate-input.json
 ```
 
-local-study.json 与 scores.json 比较。另两份输出分别对应 agreement.json 和 strata.json。后两项是揭晓后分析。前者检查同一面板首位名称一致性，后者仅在固定图库中按索引顺序每种选择首个符合条件的查询，排除同一观察，限制参照组的虫态、性别或属。两个查询方向分别计数，不合并个体。原协议回放含计时与内存，比较门禁 JSON 而非整份日志。本次最后一条命令预期返回非零，失败项必须与 gates.json 一致。
+将 `local-information.json` 和 `local-study.json` 分别与本目录的 `information.json` 和 `scores.json` 比较。`local-agreement.json` 和 `local-strata.json` 对应 `agreement.json` 和 `strata.json`。后两项是揭晓后分析。前者检查同一面板首位名称一致性，后者仅在固定图库中按索引顺序每种选择首个符合条件的查询，排除同一观察，限制参照组的虫态、性别或属。两个查询方向分别计数，不合并个体。原协议回放含计时与内存，比较门禁 JSON 而非整份日志。最后一条命令预期返回 1。核对输出是否与 [gates.json](gates.json) 一致，包括全部 28 项检查和 3 个失败项。若只看到断言失败或找不到文件，请检查版本与输入，不能仅凭非零退出码判定复现成功。
 
 ## 独立研究包
 
@@ -41,7 +41,7 @@ python -m pipeline.scientia_literature --treatment
 
 ## 有授权的本机重新编码
 
-网络采样会随上游变化。固定复算以封存清单为准。原始野外照片均不在归档中，也不上传到任何推理服务。只有原图与清单摘要一致时才能从像素开始。保持原有 data/cache/scope 结构。W 编号缩略图及 negative/N 编号缩略图用 pipeline.validation.quality 的项目缩略图设置编码。馆藏图片用原始 SHA-256 加 .webp 命名，最长边 960、质量 84。编码器按清单验证每个输入和权重，缺失或变更即停止。生成对照矩阵前应保留封存文件，使用独立工作副本。
+网络采样会随上游变化。固定复算以封存清单为准。原始野外照片均不在归档中，也不上传到任何推理服务。只有原图与清单摘要一致时才能从像素开始。保持原有 data/cache/scope 结构。W 编号缩略图及 negative/N 编号缩略图用 pipeline.validation.quality 的项目缩略图设置编码。馆藏图片用原始 SHA-256 加 .webp 命名，最长边 960、质量 84。编码器按清单验证每个输入和权重，缺失或变更即停止。重新编码须在完整的源码副本中进行，代码会读取 `app/public/assets/thumbs` 下的馆藏缩略图。下列命令会写入缓存，最后一条还会覆盖本目录中各模型的 `.bin` 与 `runs.json`。请保留封存文件，在独立工作副本中操作。
 
 ```sh
 python scripts/scientia-panel.py dino data/cache/scientia-dino.onnx

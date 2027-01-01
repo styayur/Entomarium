@@ -2,9 +2,9 @@
 
 > **v0.20.0 发行决定**　维护者随后授权仅本版豁免三项未通过的科学门禁。正式版重建语料并复算，28 项结果不变。[发行说明](../../../../CHANGELOG.md)记录例外。下文保留豁免前的研究判断与当时的线上状态。
 
-**BLOCKED** · 研究分支 `road/scientia` · 应用版本 `0.20.0-dev.1` · 研究起点 [e10271d](https://github.com/styayur/Entomarium/commit/e10271d)
+**研究阶段结论为 BLOCKED** · 研究分支 `road/scientia` · 应用版本 `0.20.0-dev.1` · 研究起点 [e10271d](https://github.com/styayur/Entomarium/commit/e10271d)
 
-[原协议](../protocol.json) 28 项自动检查通过 25 项。[本次门禁](gates.json)仍缺历史目级正确实答 5 例、独立科级正确实答 2 例。科级没有接受记录，条件正确率无定义。原始输入、标签、分母、打分和发行标准均保留。新队列只检验迁移能力。未创建发行 PR 或标签，也未部署到生产站点。
+[原协议](../protocol.json) 28 项自动检查通过 25 项。[本次门禁](gates.json)仍缺历史目级正确实答 5 例、独立科级正确实答 2 例。科级没有接受记录，条件正确率无定义。原始输入、标签、分母、打分和发行标准均保留。新队列只检验迁移能力。研究结束时尚未创建发行 PR 或标签，也未部署到生产站点。
 
 ## 1　研发前后与问题定位
 
@@ -28,7 +28,7 @@
 
 ## 2　知识库、字符和反例
 
-[科级证据](../../../../data/morphology/family-evidence.json)含 168 个双语术语和 86 个互异的成虫科级参考型，涉及鞘翅、双翅、半翅、膜翅、鳞翅、脉翅、蜻蜓和直翅八目。61 个与本地科名和所属目匹配，其余 25 个保留为外部参考。逐条绑定来源段落和摘要。教学检索表中的典型型态只支持比较，不能证明所有地区、虫态及近似科均已排除。
+[科级证据](../../../../data/morphology/family-evidence.json)含 168 个双语术语和 86 个互异的成虫科级参考型，涉及鞘翅、双翅、半翅、膜翅、鳞翅、脉翅、蜻蜓和直翅八目。61 个与本地科名和所属目匹配，其余 25 个保留为外部参考。逐条绑定来源段落和摘要。教学检索表中的典型形态只支持比较，不能证明所有地区、虫态及近似科均已排除。
 
 [充分组合](../../../../data/morphology/scientia-keys.json)新增平衡棒与膜翅、一对翅与舐吸式口器、翅钩与细腰、刺吸口器与交叠前翅及三角形小盾片、翅结与宽翅基五条路径。沿用 7 条限定科级组合。与原有字符矩阵、范围提示及变异描述分层存储。未把 86 条教学描述计为新增充分条件，未达到 200 组诊断或 80 科可靠实答。尚缺覆盖所有目的反例和按地域验证的雌雄、虫态分支。
 
@@ -135,16 +135,16 @@
 ## 9　工程、安全、性能和界面
 
 - [本地测试记录](checks/tests.json)中，Python 全套 146/146，Vitest 55/55，TypeScript 和 lint 通过。Playwright 最终使用 2 个工作进程，Chromium、Firefox、移动 WebKit 各 68 项，共 204/204。保留了中间失败记录。图库原有快速翻页积压请求，首次修正又造成请求被中断。最终仅对尚未发出的请求延期，并在离开视口后取消计时，已发出的请求保持。未修改断言和超时。首次语料快照检查恰有两项知识文件差异，逐项核对后更新这两项摘要。未调整协议。
-- [数据与授权验收](checks/acceptance.json) 71/71，原数据清单 25/25。3,140 张可见照片的大小图均核对字节摘要，3,113 张符合合格图标准。验收记录对应 c80310f，后续改动未涉及该静态语料。[npm 审计](checks/npm.json)的 224 个依赖报告漏洞 0。[冻结算法的 CodeQL](https://github.com/styayur/Entomarium/actions/runs/52290113826) 已通过。最新应用提交的 [CI](https://github.com/styayur/Entomarium/actions/runs/52294648003) 和 [CodeQL](https://github.com/styayur/Entomarium/actions/runs/52294228725) 在本地验收结束时仍排队，早期分支 CI 被后续同分支运行取消。 没有独立审核或完整 G1–G7 签核，不能据此判定可发行。
+- [数据与授权验收](checks/acceptance.json) 71/71，原数据清单 25/25。3,140 张存档照片的大小图均核对了字节摘要。扣除 21 张迹证或遮挡图，3,119 张可见虫体，其中 3,113 张符合合格图标准。验收记录对应 c80310f，后续改动未涉及该静态语料。[npm 审计](checks/npm.json)的 224 个依赖报告漏洞 0。[冻结算法的 CodeQL](https://github.com/styayur/Entomarium/actions/runs/52290113826) 已通过。最新应用提交的 [CI](https://github.com/styayur/Entomarium/actions/runs/52294648003) 和 [CodeQL](https://github.com/styayur/Entomarium/actions/runs/52294228725) 在本地验收结束时仍排队，早期分支 CI 被后续同分支运行取消。没有独立审核或完整 G1–G7 签核，不能据此判定可发行。
 - [浏览器审查](checks/browser.json)涵盖 12 个截图状态，未见横向溢出或页面脚本错误。各引擎键盘展开及离线检索通过。Chromium 四个页面的 axe 4.10.3 未报告违规，颜色对比项留待人工复核。抽看[科级比较](checks/family-check.png)、[桌面矩阵](checks/chromium-matrix.png)、[移动矩阵](checks/webkit-matrix.png)，固定导航改用不透明底色。浏览器模拟不能替代实体手机、辅助技术使用者和领域人员验收。
 - [本地模型验证](checks/semantic.json)覆盖错误模型拒绝、冷启动、热启动、断网重载和无外发请求。三次单次用时分别为 Chromium 9.50 / 1.37 / 1.42 秒、Firefox 1.93 / 1.43 / 1.45 秒、WebKit 1.92 / 1.96 / 1.99 秒。首次并发磁盘负载下 Chromium 曾超过 70 秒。最终引擎通过原脚本复跑，不能把单次结果当成延迟保证。Chromium 一次 JS 堆测量约 37.3 MB，完整模型峰值和显存未测。原基准 Node 融合内核 P50 / P95 为 13.03 / 16.89 毫秒，进程峰值 213,936 KiB。
 - [升级演练](checks/upgrade.json)在本机由 0.15.0 切换至 0.20.0-dev.1，核对进度、收藏、学习和会话数据，并通过断网刷新。原生产站点未改动。
 
 ## 10　开放数据与复算
 
-[复算说明](REPLAY.zh-CN.md)列出环境、样本摘要、编码约定及命令。[客户端双构建](checks/repeat.json)只复用静态语料。另在空目录执行完整 Vite 构建，与实际测试版本的 [6,323 个文件逐项比较](checks/buildmatch.json)，相对路径和 SHA-256 全部相同。按相对路径排序后的清单摘要为 `c9dc1ed5708398cdca2874936ba7a158e2f62abebcc7e5b8709b80792686a84d`。 对临时测试构建不作正式发行或可下载承诺。
+[复算说明](REPLAY.zh-CN.md)列出环境、样本摘要、编码约定及命令。[客户端双构建](checks/repeat.json)只复用静态语料。另在空目录执行完整 Vite 构建，与实际测试版本的 [6,323 个文件逐项比较](checks/buildmatch.json)，相对路径和 SHA-256 全部相同。按相对路径排序后的清单摘要为 `c9dc1ed5708398cdca2874936ba7a158e2f62abebcc7e5b8709b80792686a84d`。对临时测试构建不作正式发行或可下载承诺。
 
-[研究打包器](../../../../scripts/scientia-research.py)在独立目录中分别产生开放数据、本体和基准三个带摘要清单的归档。独立解包先核对外层及每包全部路径和摘要。开放包含 80 个文件，脚本核对 3,140 项署名、14,570 个节点与 24,843 条边。本体包含 12 个文件，知识图 5,549 个节点，其中按原门禁统计的本体 ID 为 940。基准包以已封存的相似度矩阵、观察和既有描述符复算。[归档及复算记录](checks/archives.json)对应[证据提交 7a6f9a0](https://github.com/styayur/Entomarium/commit/7a6f9a0)。同一工作树两次独立打包产生相同的三份 SHA-256。基准包 379 个文件，解包后观察隔离通过，碰撞审计、四模型统计、首位一致性、图库分层四份 JSON 均一致，原门禁仍为相同的三项失败。此报告与归档回执在打包后提交，复核该组摘要请使用证据提交及相同的换行、Python 和压缩环境。
+[研究打包器](../../../../scripts/scientia-research.py)在独立目录中分别产生开放数据、本体和基准三个带摘要清单的归档。独立解包先核对外层及每包全部路径和摘要。开放包含 80 个文件，脚本核对 3,140 项署名、14,570 个节点与 24,843 条边。本体包含 12 个文件，知识图 5,549 个节点，其中按原门禁统计的本体 ID 为 940。基准包以已封存的相似度矩阵、观察和既有描述符复算。[归档及复算记录](checks/archives.json)对应[证据提交 7a6f9a0](https://github.com/styayur/Entomarium/commit/7a6f9a0)。同一工作树两次独立打包产生相同的三份 SHA-256。该次开发快照的基准包清单列出 379 个文件，解包后观察隔离通过，碰撞审计、四模型统计、首位一致性、图库分层四份 JSON 均一致，原门禁仍为相同的三项失败。此报告与归档回执在打包后提交，复核该组摘要请使用证据提交及相同的换行、Python 和压缩环境。
 
 为保留许可与隐私边界，没有随包分发权重、野外原图、人像或上游原始文献插图。可离线复算的是已归档矩阵及决策。重新编码需要另行取得权限和摘要一致的像素及权重。NHM 授权视图只作补充证据。科研数据包与正式发布资产分开管理。
 
@@ -152,7 +152,7 @@
 
 研究阶段依次提交[预注册](https://github.com/styayur/Entomarium/commit/db31b51)、[野外与压力摘要](https://github.com/styayur/Entomarium/commit/56c081a)、[馆藏摘要](https://github.com/styayur/Entomarium/commit/1ee0980)、[影像观察](https://github.com/styayur/Entomarium/commit/285436e)、[算法冻结](https://github.com/styayur/Entomarium/commit/54afe9d)、[参考表和授权图像](https://github.com/styayur/Entomarium/commit/570980c)、[语料快照](https://github.com/styayur/Entomarium/commit/6e9bff3)、[一致性分析](https://github.com/styayur/Entomarium/commit/c80310f)与[界面和分层复核](https://github.com/styayur/Entomarium/commit/5b8dc8c)。之后的实验记录及报告见[分支提交历史](https://github.com/styayur/Entomarium/commits/road/scientia/)。
 
-未创建 v0.20.0 集成 PR，未合并、打标签、上传正式资产、更新 Latest 或触发 Pages 发布。因本轮没有发行，不存在相应的 PR 和正式 Release 链接。只读核查时 [Latest](https://github.com/styayur/Entomarium/releases/latest) 为 v0.15.0，[生产站点](https://styayur.github.io/Entomarium/) 的[公开清单](https://styayur.github.io/Entomarium/data/manifest.json)为 0.15.0。没有对未发行的 v0.20.0 宣称线上一致性。
+研究阶段结束时尚未创建 v0.20.0 集成 PR，也未合并、打标签、上传正式资产、更新 Latest 或触发 Pages 发布。后续发行依据见[正式版说明](https://github.com/styayur/Entomarium/releases/tag/v0.20.0)。当时 [Latest](https://github.com/styayur/Entomarium/releases/latest) 为 v0.15.0，[生产站点](https://styayur.github.io/Entomarium/) 的[公开清单](https://styayur.github.io/Entomarium/data/manifest.json)为 0.15.0。这次核查仅覆盖 v0.15.0 的线上状态。
 
 ## 12　下一轮研究建议
 

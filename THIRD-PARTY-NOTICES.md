@@ -66,7 +66,7 @@ The project filtered records and reduced precision to month and continent. No co
 - Collection images excluding supplementary plates: **3140**
 - License distribution: cc-by: 2579, cc0: 561
 - Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.
-- CC-BY images require the attribution shown; CC0 images are public-domain.
+- For CC BY 4.0 photos, preserve the credits, licence links and processing notes. CC0 1.0 photos also have source records.
 - Derived WebP files preserve the full frame (no cropping of diagnostic structures).
 
 ## Fonts
@@ -75,8 +75,10 @@ System fonts only (Segoe UI / system-ui sans, Georgia / Songti serif). No bundle
 
 ## Software dependencies
 
-See `app/package.json` (MIT-licensed Vite/TypeScript/Vitest/Playwright) and the Python pipeline
-(requests/imagecodecs/numpy/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.
+Vite and Vitest use the MIT licence. TypeScript and Playwright use Apache-2.0.
+In the source repository, `app/package-lock.json` lists package versions and licences.
+The Python pipeline uses Requests, imagecodecs, NumPy and jsonschema (`requirements.txt`).
+Entomarium source code is licensed under the GNU AGPL v3. Each dependency retains its own licence.
 
 ## Observation credits
 
