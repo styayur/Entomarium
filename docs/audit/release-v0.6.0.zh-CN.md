@@ -4,7 +4,7 @@
 
 [PR #18](https://github.com/styayur/Entomarium/pull/18) 末次提交 c542dba2432739becc0b2e31b65d070f5904f5c6，[CodeQL 52052031883](https://github.com/styayur/Entomarium/actions/runs/52052031883)、[CI 52052031906](https://github.com/styayur/Entomarium/actions/runs/52052031906) 成功。仓库保护规则未要求外部人工批准。自动化代理进行了交叉复核，尚无昆虫学专家签署。
 
-本轮独立代码及数据复查对照 773 个照片 ID、下载摘要、观察和许可，检查保留集与训练集在观察层面的分离，逐项核验旧题号和答案未变。按复查意见把实际下载地址与原图链接分列，并给旧检索卡补入 55 条声明链接。详见[逐项教学引文](claims-v0.6.zh-CN.md)、[审核流程](../CONTRIBUTIONS.zh-CN.md)与[重算数据](coverage.json)。
+本轮独立代码及数据复查对照 773 个照片 ID、下载摘要、观察和许可，检查保留集与训练集在观察层面的分离，逐项核验旧题号和答案未变。按复查意见把实际下载地址与原图链接分列，并给旧检索卡补入 55 条声明链接。详见[逐项教学引文](claims-v0.6.zh-CN.md)、[当版审核流程](https://github.com/styayur/Entomarium/blob/v0.6.0/docs/CONTRIBUTIONS.zh-CN.md)与[重算数据](coverage.json)。
 
 ## 清洁检出与发布
 

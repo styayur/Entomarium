@@ -1,6 +1,6 @@
-# Entomarium 全周期施工与发行总报告
+# Entomarium · v0.1.0 至 v0.6.0 开发与发行报告
 
-核验时间 2026-12-27 03:59 UTC。起点为 [v0.1.0 Specimen](https://github.com/styayur/Entomarium/tree/v0.1.0)（6d52321）。[生产工作台](https://styayur.github.io/Entomarium/#/study)、[正式发行页](https://github.com/styayur/Entomarium/releases/tag/v0.6.0)与[开放接口](https://styayur.github.io/Entomarium/api/v1/index.json)对应 v0.6.0 Entomogenesis，提交 `696c0de3ded5626991edc9b77ccb93803ba06187`。
+核验时间 2026-12-27 03:59 UTC。起点为 [v0.1.0 Specimen](https://github.com/styayur/Entomarium/tree/v0.1.0)（6d52321）。[生产工作台](https://styayur.github.io/Entomarium/#/study)、[正式发行页](https://github.com/styayur/Entomarium/releases/tag/v0.6.0)与[开放接口](https://styayur.github.io/Entomarium/api/v1/index.json)在核验时对应 v0.6.0 Entomogenesis，提交 `696c0de3ded5626991edc9b77ccb93803ba06187`。工作台和接口会随部署更新，复现时请固定同一标签和附件。
 
 五个版本均已建立独立分支，通过 PR 合并，完成附注标签、公开正式发行、Pages 部署、匿名功能测试和发行物复验。v0.6.0 核验时是 Latest。27 项整改的证据与使用边界见 C 节。**全周期签收状态为 CLOSED_WITH_ACCEPTED_EXCEPTION**（用户于 v0.6.1 明确接受 v0.2 历史公网 LCP 例外，原签收状态 BLOCKED）。v0.2 的两轮生产性能脚本均以 1 退出，不能把后续版的改进或历史包的本机复测写回当时的线上结果。下文列出该例外及恢复条件。
 
@@ -58,8 +58,8 @@
 
 [基线来源审计](audit/open-data-feasibility.zh-CN.md)、[次级来源调查](audit/secondary-sources.zh-CN.md)和[后续复测](audit/source-recheck.zh-CN.md)覆盖 iNaturalist、GBIF、Wikimedia Commons、Catalogue of Life、ITIS、Smithsonian、BHL、博物馆及文献。遇到访问限制、授权版本不明、缺少标本照片或无法明确衍生权利时保留候选。未使用生成图。新增目筛选详见[增量核查](audit/expansion-v0.4.zh-CN.md)。
 
-- 全部照片来自 iNaturalist，CC0 1.0 共 162 项，CC BY 4.0 共 611 项。已核对[逐图署名](../ATTRIBUTIONS.json)、来源、实际下载地址、原图链接及变换。时空摘录使用独立观察许可，共 314 条，其中 CC BY 215 条、CC0 99 条。图像许可不自动授予观察文字权利。
-- 采用 [Catalogue of Life 固定名录](https://doi.org/10.48580/dgyy9)核对学名和异名，保留 CC BY 4.0 引用及修改记录。科学资料以原文定位和项目撰写的教学摘要呈现。代码 AGPL-3.0，原创说明 CC BY 4.0，CC0 仅适用于项目有权释放的自有结构化部分。详见[许可清单](../app/public/api/v1/licenses.json)。
+- 全部照片来自 iNaturalist，CC0 1.0 共 162 项，CC BY 4.0 共 611 项。已核对[逐图署名](https://github.com/styayur/Entomarium/blob/v0.6.0/ATTRIBUTIONS.json)、来源、实际下载地址、原图链接及变换。时空摘录使用独立观察许可，共 314 条，其中 CC BY 215 条、CC0 99 条。图像许可不自动授予观察文字权利。
+- 采用 [Catalogue of Life 固定名录](https://doi.org/10.48580/dgyy9)核对学名和异名，保留 CC BY 4.0 引用及修改记录。科学资料以原文定位和项目撰写的教学摘要呈现。代码 AGPL-3.0，原创说明 CC BY 4.0，CC0 仅适用于项目有权释放的自有结构化部分。详见[许可清单](https://github.com/styayur/Entomarium/blob/v0.6.0/app/public/api/v1/licenses.json)。
 - 基线 389 图的输入字节曾重新下载核对。[增量准入](audit/intake-v0.2.zh-CN.md)、[多图复核](audit/intake-v0.3.zh-CN.md)、[生态核查](audit/ecology-v0.5.zh-CN.md)与[地点隐私](audit/geography-v0.5.zh-CN.md)分别留有证据。下载输入可能经过来源端缩放，摘要指实际取得的文件。
 
 ### 生产性能
@@ -99,7 +99,7 @@ v0.6 三次执行全馆分批展开，均达到 773 项列表。包含 12 次点
 
 ### P1 科学辨识与教学体验
 
-下表的浏览器实测取自 [v0.4.0 生产验收](audit/v0.4.0/production.txt)。每项流程覆盖 Chromium、Firefox 及模拟手机的 WebKit。测试文件位于 `app/tests/e2e/`，单元测试位于 `app/tests/unit/`。
+下表的早期浏览器实测取自 [v0.4.0 生产验收](audit/v0.4.0/production.txt)。工作台与知识网络等后续功能见 [v0.6.0 生产验收](audit/v0.6.0/production.txt)。每项流程覆盖 Chromium、Firefox 及模拟手机的 WebKit。测试文件位于 `app/tests/e2e/`，单元测试位于 `app/tests/unit/`。
 
 | 要求 | 实现位置 | 对应提交 | 验收方法与实测结果 | 状态 | 剩余风险 |
 |---|---|---|---|---|---|
@@ -218,4 +218,4 @@ python ../Entomarium/scripts/acceptance.py --data dist/data --assets dist --out 
 2. **分类与图像。** 固定名录仍有待核与冲突，双名冲突、同名复合群和地域用名需专业复核。未注明的阶段和性别保持未知。多图不表示同一个体，也不保证出现关键解剖面。12 组比较只覆盖指定代表型。
 3. **生态证据。** 80 个有文献资料的种集中于易查到引用的类群，月份偏向 12 月。观察地点仅到大洲。取样缺失不等于物种缺失，不能由形态、月份或观察柱状图推定原生范围和个体行为。
 4. **教学与审核。** 训练、留测按观察切分，182 与 73 次观察之间无交集。旧分类题及标本馆可展示留测材料，未见练习会排除本机已展示过的同次观察。跨设备或清除数据后无法识别先前曝光。贡献流程和回归锁无法单独证明审稿人资质。专家审定、持续巡查来源撤图及许可变化仍需长期维护。
-5. **运行环境。** 桌面 Chromium、Firefox 和模拟 iPhone 的 WebKit 不能代表所有真机。网络与滚动停留会影响图片请求数。离线保留基础数据、知识图和有限照片，缓存受浏览器配额与回收策略影响。npm ci 在新锁文件首次安装时审计为 0 项，GitHub 在 2026-12-27 03:48 UTC 仍列出 1 条中等级别的 [Pillow 告警](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)。该条目未列修复版本。仓库的 pipeline、scripts、app/src 和 tests 未查到直接调用 ImageMath。Pillow 用于离线图像处理，需持续跟踪修复版。
+5. **运行环境。** 桌面 Chromium、Firefox 和模拟 iPhone 的 WebKit 不能代表所有真机。网络与滚动停留会影响图片请求数。离线保留基础数据、知识图和有限照片，缓存受浏览器配额与回收策略影响。npm ci 在新锁文件首次安装时审计为 0 项，GitHub 在 2026-12-27 03:48 UTC 仍列出 1 条中等级别的 [Pillow 告警](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)。该条目未列修复版本。仓库的 pipeline、scripts、app/src 和 tests 未查到直接调用 ImageMath。Pillow 当时用于离线图像处理。[Naturalis v0.15.0](../SECURITY.md) 已从处理流程移除该依赖。旧标签仍保留原有依赖。

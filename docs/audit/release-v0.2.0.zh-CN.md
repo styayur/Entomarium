@@ -28,7 +28,9 @@
 
 发行和在线功能验收已完成，线上 LCP 目标尚未稳定达到。保留超标记录并带入下一版，重点减少首屏串行数据请求和随机大图等待。未将超标测量记作通过，未改动已发行的标签或附件。
 
+后续记录见[周期报告](../ENTOMOGENESIS-FINAL-REPORT.zh-CN.md)。v0.6.1 时接受了这项历史性能例外，原始失败结果不变。
+
 ## 复现
 
-从标签新建工作树。用 Python 3.12 安装 requirements.txt。按[验收矩阵](../ACCEPTANCE-MATRIX.md)依次重建、生成署名、核验并执行各级测试。在 app 中设置 PW_BASE_URL 为生产地址可运行线上套件。历史态需切回标记版本及其前一版本再执行 node upgrade.mjs 指向前版 dist。使用 scripts/package-release.py，传入新输出目录与 --sha 对应合并提交。验收文件含时间，复现时应比较结论、原始输入、公开数据及文件哈希。
+从标签新建工作树。用 Python 3.12 安装 requirements.txt。按[当版验收矩阵](https://github.com/styayur/Entomarium/blob/v0.2.0/docs/ACCEPTANCE-MATRIX.md)依次重建、生成署名、核验并执行各级测试。当时在 app 中将 PW_BASE_URL 设为生产地址运行线上套件。当前站点已更新，不能用它重测当年的线上性能。历史态需切回标记版本及其前一版本再执行 node upgrade.mjs 指向前版 dist。使用 scripts/package-release.py，传入新输出目录与 --sha 对应合并提交。验收文件含时间，复现时应比较结论、原始输入、公开数据及文件哈希。
 

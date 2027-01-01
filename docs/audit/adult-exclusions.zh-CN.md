@@ -1,6 +1,6 @@
 # v0.2 成虫辨识用图筛查
 
-2026-12-26 UTC。模型逐图检查了筛查开始时的 653 张图，其中 265 张已被题库使用。[逐图排除清单](../../data/derived/adult-exclusions.json) 以 `media_id` 为键，记录妨碍典型成虫辨识的主要原因。此项筛查未经过昆虫学专家签署。
+2026-12-26 UTC。模型逐图检查了筛查开始时的 653 张图，其中 265 张已被题库使用。[v0.2.0 逐图排除清单](https://github.com/styayur/Entomarium/blob/v0.2.0/data/derived/adult-exclusions.json) 以 `media_id` 为键，记录妨碍典型成虫辨识的主要原因。此项筛查未经过昆虫学专家签署。
 
 ## 结果
 

@@ -6,7 +6,7 @@
 
 [合并提交 0fc3ff1](https://github.com/styayur/Entomarium/commit/0fc3ff145e7533acb854c1e8a349f6779df65de4) 与 PR 的内容一致。[主线 CI](https://github.com/styayur/Entomarium/actions/runs/51981008600) 与 [主线 CodeQL](https://github.com/styayur/Entomarium/actions/runs/51981008602) 对应同一 SHA。
 
-使用 Python 3.12、Node 26.14.0，在独立克隆的全新工作树依照[验收矩阵](../ACCEPTANCE-MATRIX.md)执行。离线再生成无差异，20 项构建门禁、18 项离线验证、[48 项验收](v0.3.0/clean.json)、Python 40、TypeScript、ESLint、Vitest 12、Vite 及[三浏览器 81 项](v0.3.0/release.txt)通过。使用两套真实 dist 同源升级到 entomarium-v0.3.0-fa096e9a94079402，旧数据缓存清除，已答数保留为 1，断网刷新成功。v0.2.0 起服务工作线程接管页面时会自动刷新，测试相应去掉重复的强制导航。
+使用 Python 3.12、Node 26.14.0，在独立克隆的全新工作树依照[当版验收矩阵](https://github.com/styayur/Entomarium/blob/v0.3.0/docs/ACCEPTANCE-MATRIX.md)执行。离线再生成无差异，20 项构建门禁、18 项离线验证、[48 项验收](v0.3.0/clean.json)、Python 40、TypeScript、ESLint、Vitest 12、Vite 及[三浏览器 81 项](v0.3.0/release.txt)通过。使用两套真实 dist 同源升级到 entomarium-v0.3.0-fa096e9a94079402，旧数据缓存清除，已答数保留为 1，断网刷新成功。v0.2.0 起服务工作线程接管页面时会自动刷新，测试相应去掉重复的强制导航。
 
 ## 正式发布
 
