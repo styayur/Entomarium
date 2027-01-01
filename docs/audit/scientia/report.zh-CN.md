@@ -1,14 +1,16 @@
 # Entomarium Scientia 开发版发行核验报告
 
-## 1　BLOCKED
+> **历史报告。** 本文记录 [e10271d](https://github.com/styayur/Entomarium/tree/e10271d4b7b81c701f3ee427cf49746585f24d26) 时的开发版。后续[补充研究](prospective/report.zh-CN.md)仍有三项科学门禁未通过。维护者仅为 [v0.20.0](https://github.com/styayur/Entomarium/releases/tag/v0.20.0) 豁免这三项，未改动阈值和失败记录。请按[正式版复算说明](prospective/REPLAY.zh-CN.md)核对结果。
 
-**历史集目级实答 1/160，门槛为至少 6。独立集科级实答 0/49，门槛为至少答对 2 例且作答准确率达到 90%。** 零次作答无法计算条件准确率。初次独立测试还未达到目级覆盖下限。修复证据冲突后达到该项下限，保留初测记录。未创建集成 PR，未合并，未打正式标签，未发布或部署 Scientia。
+## 1　开发阶段的阻断结论
+
+**历史集目级实答 1/160，门槛为至少 6。独立集科级实答 0/49，门槛为至少答对 2 例且作答准确率达到 90%。** 零次作答无法计算条件准确率。初次独立测试还未达到目级覆盖下限。修复证据冲突后达到该项下限，保留初测记录。截至本轮核验，Scientia 尚未创建集成 PR，也未合并、打标签、发布或部署。
 
 [预先冻结的协议](protocol.json) · [首轮门禁](gates.json) · [修复后门禁](regate.json) · [机器检查点](checkpoint.json)。代码及评测均可审查。所有研究结论限于实测范围。
 
-## 2　可访问版本
+## 2　核验时的版本
 
-[正式版 v0.15.0](https://github.com/styayur/Entomarium/releases/tag/v0.15.0) · [GitHub Latest](https://github.com/styayur/Entomarium/releases/latest) · [生产站](https://styayur.github.io/Entomarium/) · [研发分支](https://github.com/styayur/Entomarium/tree/road/scientia)。本轮软件使用独立的 0.20.0-dev.1 缓存命名空间。
+[当时的正式版 v0.15.0](https://github.com/styayur/Entomarium/releases/tag/v0.15.0) · [GitHub Latest](https://github.com/styayur/Entomarium/releases/latest) · [生产站](https://styayur.github.io/Entomarium/) · [当时的研发快照](https://github.com/styayur/Entomarium/tree/e10271d)。Latest 与生产站会随发行更新。本轮软件使用独立的 0.20.0-dev.1 缓存命名空间。
 
 ## 3　科学数据增长
 
@@ -143,7 +145,7 @@
 
 以 [b1bd0ea](https://github.com/styayur/Entomarium/commit/b1bd0ea1fd15ad7e76233ab588b81c1b0e69d1e9) 制作本地开发归档。两次打包的六个文件摘要完全一致。逐个读取应用归档，6,280 个馆藏文件均符合摘要。对开放数据、本体和基准的内部清单分别核验 79、11、308 项。解压后的独立目录用 Node 重放，得到与 regate.json 完全相同的门禁文件。[归档大小、文件数与 SHA-256](archives.json) · [复算说明](REPLAY.zh-CN.md)。
 
-开放数据含 [Darwin Core 兼容记录](../../../app/public/api/v1/occurrences.jsonld)、JSON-LD、本体、矩阵、图节点和边、来源许可及逐条归属。图片及应用在 dist 包中。额外的前瞻性测试和本报告晚于该研发快照。没有把本地归档上传为正式附件，没有正式匿名下载或部署验收。
+开放数据含 [Darwin Core 兼容记录](../../../app/public/api/v1/occurrences.jsonld)、JSON-LD、本体、矩阵、图节点和边、来源许可及逐条归属。馆藏图及应用在 dist 包中。额外的前瞻性测试和本报告晚于该研发快照。这批开发归档未作为正式附件上传，当时也未进行正式匿名下载或部署验收。
 
 ## 17　科学限制和解除阻断所需证据
 
@@ -166,4 +168,4 @@
 
 ## 18　主线与生产一致性
 
-核验时 v0.15.0 标签对应 `6ccb8e4d6cb7ccf386f29af5c29a3233b29260cc`。主线 `72fa6e3e526e7fd5d3b678745698eabe5d52892d` 仅增加 CodeQL 工作流变更，GitHub Pages 部署 8891410269 对应同一主线提交并返回成功。[生产清单](https://styayur.github.io/Entomarium/data/manifest.json)版本仍为 0.15.0，SHA-256 为 `73c0ca3ffcfcfc3fed185b5e6d100a4bb08752a151395835056f65b4ebc4a1a7`，与冻结基线一致。研发清单 SHA-256 为 `a47039d8327eb40e2b5d320cd77f34ae6acb1791bb4929e991b28a7f4efe99cf`。没有 v0.20.0 主线、标签、正式附件或生产一致性证明。
+核验时 v0.15.0 标签对应 `6ccb8e4d6cb7ccf386f29af5c29a3233b29260cc`。主线 `72fa6e3e526e7fd5d3b678745698eabe5d52892d` 仅增加 CodeQL 工作流变更，GitHub Pages 部署 8891410269 对应同一主线提交并返回成功。[生产清单](https://styayur.github.io/Entomarium/data/manifest.json)版本仍为 0.15.0，SHA-256 为 `73c0ca3ffcfcfc3fed185b5e6d100a4bb08752a151395835056f65b4ebc4a1a7`，与冻结基线一致。研发清单 SHA-256 为 `a47039d8327eb40e2b5d320cd77f34ae6acb1791bb4929e991b28a7f4efe99cf`。截至该次核验，v0.20.0 尚未进入主线，因而也没有该版的标签、正式附件或生产一致性证明。

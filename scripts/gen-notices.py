@@ -1,8 +1,9 @@
 """Generate open-data notice artifacts from the release media corpus.
 
 Writes: ATTRIBUTIONS.json (per-image credit), THIRD-PARTY-NOTICES.md,
-DATA-SOURCES.md. All entries derive from actual media.json records — no manual
-attribution that could drift from the data.
+DATA-SOURCES.md. Collection photo credits come from media.json and the intake
+records. Observation credits come from geography.json. Check software licence
+summaries against app/package-lock.json when dependencies change.
 
 Run: python -m scripts.gen-notices   (or)  python scripts/gen-notices.py
 """
@@ -112,7 +113,7 @@ def main() -> int:
         f"- Collection images excluding supplementary plates: **{len(attributions)}**",
         f"- License distribution: " + ", ".join(f"{k}: {v}" for k, v in sorted(by_license.items())),
         "- Every image's creator, source record, original URL, download URL and rendition digests are listed in `ATTRIBUTIONS.json`.",
-        "- CC-BY images require the attribution shown; CC0 images are public-domain.",
+        "- For CC BY 4.0 photos, preserve the credits, licence links and processing notes. CC0 1.0 photos also have source records.",
         "- Derived WebP files preserve the full frame (no cropping of diagnostic structures).",
         "",
         "## Fonts",
@@ -121,8 +122,10 @@ def main() -> int:
         "",
         "## Software dependencies",
         "",
-        "See `app/package.json` (MIT-licensed Vite/TypeScript/Vitest/Playwright) and the Python pipeline",
-        "(requests/imagecodecs/numpy/jsonschema). The AGPL applies to Entomarium source, not to these dependencies.",
+        "Vite and Vitest use the MIT licence. TypeScript and Playwright use Apache-2.0.",
+        "In the source repository, `app/package-lock.json` lists package versions and licences.",
+        "The Python pipeline uses Requests, imagecodecs, NumPy and jsonschema (`requirements.txt`).",
+        "Entomarium source code is licensed under the GNU AGPL v3. Each dependency retains its own licence.",
         "",
     ]
     tp.extend(["## Observation credits",""])
