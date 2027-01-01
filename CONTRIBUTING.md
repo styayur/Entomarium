@@ -4,9 +4,9 @@ The [Chinese submission and review guide](docs/CONTRIBUTIONS.zh-CN.md) includes 
 
 ## Report a record or a correction
 
-Use the specimen, scientific correction or rights issue template. Share stable public record links and IDs. Omit exact locations, unpublished images, contact details, EXIF, raw API dumps and other sensitive information. A minimal public rights report needs only a media ID, public source and requested action. Use a private channel to a maintainer if supporting evidence is sensitive.
+Use the specimen, scientific correction or rights issue template. Share stable public record links and IDs. Omit exact locations, unpublished images, contact details, EXIF, raw API dumps and other sensitive information. A media ID is enough to flag a possible rights issue. Include the public source and requested action if known. Use a private channel to a maintainer if supporting evidence is sensitive.
 
-Keep working copies in ignored `data/cache/`. The CLI accepts a single UTF-8 JSON object up to 32 KiB with `schema_version` 1, a `kind` and an HTTPS `source`. The issue templates list the fields for each kind.
+Set up [Python dependencies](#reproduce-and-verify) before using the CLI. Keep working copies in `data/cache/`, which Git ignores. The CLI accepts a single UTF-8 JSON object up to 32 KiB with `schema_version` 1, a `kind` and an HTTPS `source`. The issue templates list the fields for each kind.
 
 ```sh
 python -m pipeline.contributions inspect data/cache/proposal.json
@@ -14,7 +14,7 @@ python -m pipeline.contributions impact med:777939133
 python -m pipeline.contributions inspect data/review/withdrawal-example.json
 ```
 
-For a new specimen, a maintainer independently collects and checks the source. Save just the returned `collection_plan` object as a line in `data/cache/plan.jsonl`. Stage it with the existing rate-limited collector. Replace the timestamp below with its printed directory name.
+For a new specimen, a maintainer independently collects and checks the source. Run `inspect` on the specimen proposal and save just the returned `record.collection_plan` object as a line in `data/cache/plan.jsonl`. Stage it with the existing rate-limited collector. Replace the timestamp below with its printed directory name.
 
 ```sh
 python -m pipeline.intake_stage --stage data/cache/plan.jsonl
@@ -33,18 +33,34 @@ Keep source under AGPL-3.0. Only project-owned structured facts can be dedicated
 
 ## Reproduce and verify
 
-Use Python 3.12 with `python -m pip install -r requirements.txt`, and the Node version in [CI](.github/workflows/ci.yml). Branch from `main`. Change reviewed inputs or the code that derives public data. Regenerate the outputs.
+Branch from `main`. Use Python 3.12 in a fresh virtual environment and the Node.js version in [CI](.github/workflows/ci.yml). From the repository root, install the Python dependencies and create the ignored working directory if needed.
+
+```sh
+python -m pip install -r requirements.txt
+python -c "from pathlib import Path; Path('data/cache').mkdir(parents=True, exist_ok=True)"
+```
+
+Edit reviewed inputs or the code that derives public data. Rebuild and verify the outputs from the repository root.
 
 ```sh
 python -m pipeline.build
 python scripts/gen-notices.py
 python scripts/verify-release.py
+python -I -S -B scripts/verify-open.py
+python -I -S -B scripts/naturalis-audit.py
 python scripts/acceptance.py --out data/cache/acceptance.json
 python -m pipeline.contributions snapshot
 python -m pipeline.contributions audit
 python -m unittest discover -s tests
+```
+
+For the app, run the frozen identification checks before testing the production build in all three browser engines.
+
+```sh
 cd app
 npm ci
+node ../scripts/identification-benchmark.mjs
+node ../scripts/scientia-check.mjs
 npx playwright install chromium firefox webkit
 npm run typecheck
 npm run lint
@@ -57,33 +73,15 @@ Compare the snapshot with `data/review/corpus.lock.json`. Review changes against
 
 Use `PW_PORT` to select a free test port. Link the evidence, coverage changes and gate results in the PR. See the [acceptance matrix](docs/ACCEPTANCE-MATRIX.md) for clean checkout, public asset and production checks.
 
-## What this project is
-
-A static, offline-capable, bilingual web game for learning insect taxonomy, built
-on real, licence-clean specimen & observation photographs. Monorepo:
-
-```
-app/        static TypeScript/Vite game (Vitest unit + Playwright e2e)
-pipeline/   reproducible data pipeline (Python 3.12, offline-runnable)
-data/       schemas, derived records, release dataset, manifests
-scripts/    acceptance / verify-release / notice generators
-docs/       audit reports, decisions, execution state, blockers, changelog
-```
-
-
-## Environment and changes
-
-Use Python 3.12 with `python -m pip install -r requirements.txt` and Node 26.14.0, matching CI. Branch from main and edit reviewed source records. Regenerate the public data, API and attribution files with the pipeline above. The main CI workflow verifies committed outputs and compares a new build with them. A changed reviewed snapshot will stop verification until its differences are reviewed and recorded.
-
 ## Non-negotiable rules
 
 - **Never fabricate** test results, species records, sources, licences or review
   evidence.
 - **Never lower a gate**, delete a failing test, or weaken an assertion to make CI
-  pass. If a gate label and threshold disagree, fix the threshold to match the
-  claim (e.g. `min_confusable(12)` truly requires 12).
-- **Licences are enforced at photo level.** Only CC0 1.0 and CC BY 4.0 may enter
-  a release; CC BY-NC / ND / SA and any unlicensed asset are excluded or
+  pass. If a label and its implementation disagree, check the documented
+  requirement and add a regression test. Keep the stricter check in place during review.
+- **Check both the photograph and the observation.** Only CC0 1.0 and CC BY 4.0
+  are accepted for new iNaturalist submissions; CC BY-NC / ND / SA and any unlicensed asset are excluded or
   quarantined. Third-party photographs keep their own licences — they are never
   swept under the AGPL source licence.
 - **No paid APIs / online LLMs** in the shipped game. **No access-control or

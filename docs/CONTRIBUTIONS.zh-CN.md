@@ -6,11 +6,11 @@
 
 公开议题只列公开资料。不要附精确位置、EXIF、原始 API 响应、未授权图片、凭据和私人联系方式。涉及隐私的证明请通过已有的非公开渠道交给维护者。仅有图片编号也可先报告疑点。维护者可以接手查找公开出处。
 
-把提案保存为 `data/cache/proposal.json`，单个 UTF-8 JSON 对象不超过 32 KiB。所有提案都填整数 `schema_version` 1、`kind` 和 HTTPS 原始出处 `source`。另填下表中相应字段。命令拒绝额外字段、重复 JSON 键、未知类型或投稿人自填的审批结果。
+先按[英文指南](../CONTRIBUTING.md#reproduce-and-verify)安装 Python 依赖并创建缓存目录。把提案保存为 `data/cache/proposal.json`，单个 UTF-8 JSON 对象不超过 32 KiB。所有提案都填整数 `schema_version` 1、`kind` 和 HTTPS 原始出处 `source`。另填下表中相应字段。命令拒绝额外字段、重复 JSON 键、未知类型或投稿人自填的审批结果。
 
 | kind | 额外字段 | 核查方法 |
 |---|---|---|
-| specimen | observation、photo、taxon、scientific_name、creator、photo_license、observation_license | 前两项为 iNaturalist 正整数编号。taxon 采用 inat 编号。source 对应原观察。独立重取来源 |
+| specimen | observation、photo、taxon、scientific_name、creator、photo_license、observation_license | 前两项为 iNaturalist 正整数编号。taxon 写作 `inat:<分类编号>`，source 写作 `https://www.inaturalist.org/observations/<观察编号>`，将尖括号及其中的文字替换为实际编号。两项许可分别核对后填 `cc-by` 或 `cc0` |
 | taxonomy | taxon、rank、current_name、proposal、authority_version、locator、competing_evidence | 当前 ID、等级和学名应与馆内索引一致。列明建议和冲突依据。缺乏对照时保留争议 |
 | morphology | trait_id、media_id、full_sha256、x、y、r、locator、name、definition、scope、limit、positive、negative | 最后六项为含 zh-CN 和 en 的对象。坐标相对解码后大图左上角，均严格在 0 到 1 之间。半径以短边为单位，严格在 0 到 0.5 之间 |
 | rights | media_id、action | action 取 credit、licence 或 withdraw。优先核查撤回与署名遗漏 |
@@ -19,7 +19,7 @@
 python -m pipeline.contributions inspect data/cache/proposal.json
 ```
 
-通过初检只会返回待审记录和摘要。程序不会跟随外部投稿链接、写入稳定数据或授予发布权限。缓存路径由 Git 忽略，生产构建只读取明确指定的冻结输入。请勿将原始投稿作为公开数据文件提交。
+通过初检只会返回待审记录和摘要。程序不会跟随外部投稿链接、写入稳定数据或授予发布权限。缓存路径由 Git 忽略，生产构建只读取明确指定的冻结输入。请勿将原始投稿作为公开数据文件提交。生态资料纠错请直接在议题中列出相关记录和引用，命令行工具不接受单独的生态提案。
 
 ## 复核照片
 
@@ -37,7 +37,7 @@ python -m pipeline.contributions inspect data/cache/proposal.json --staged data/
 ## 分类与形态补正
 
 - 保留旧名、来源版本、接受名及异名关系。标明地区、文字系统和有效性。重放祖先链、循环、跨源冲突及异名重复检查。对争议记录降低展示精度，复查受影响的生态、题目和双语索引。不得借改名增加种数。
-- 核读引用的具体章节、图号或页码，记录适用虫态、反例和观察盲点。在原图上检查半径和视角，确保标注确实落在所述结构上。词条、热点与诊断规则分开审核。图片重裁后重新定位，旧摘要会使标记失效。新词条先按辅助证据处理。检索范围扩展要另审推理和反例。
+- 核读引用的具体章节、图号或页码，记录适用虫态、反例和观察盲点。在用于标注的 WebP 大图上检查半径和视角，确保标注确实落在所述结构上。词条、热点与诊断规则分开审核。图片重裁后重新定位，旧摘要会使标记失效。新词条先按辅助证据处理。检索范围扩展要另审推理和反例。
 - 生态断言逐条说明资料中的物种、地区、虫态、时间范围和证据类型。记录点、原生或引入分布与文献范围分别审查。敏感记录隐藏地点。文献没有明确支持的关系进入隔离。
 
 ## 独立复核

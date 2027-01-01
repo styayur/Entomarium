@@ -143,7 +143,6 @@ photographs — no generative-AI animals, no fabricated data.
   `community-unverified`; morphology / key / comparison text is textbook-consensus
   and labelled `curated-teaching`.
 
-## [Unreleased]
-- v0.2.0 — **Morphology**: expanded trait vocabulary, per-order diagnostic
-  illustrations, and a full interactive dichotomous key (see
-  `docs/DELIVERY-REPORT.zh-CN.md` § v0.2 roadmap).
+### Plans recorded at the time
+
+The original [roadmap](docs/DELIVERY-REPORT.zh-CN.md) proposed a larger trait vocabulary, diagnostic illustrations and an interactive dichotomous key for Morphology. See the 0.2.0 entry above for the features delivered.
