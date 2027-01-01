@@ -1,10 +1,14 @@
-# Road to Naturalis
+# Entomarium 历史路线图
+
+下表保留各阶段的建议目标。已交付功能见[版本记录](../CHANGELOG.md)。Scientia v0.20.0 的实测结果和三项仅限该版的科学豁免见[评测报告](audit/scientia/prospective/report.zh-CN.md)。
+
+## Road to Naturalis
 
 [研发状态与基线](NATURALIS.zh-CN.md)从 v0.9.0 起算。Expansion、Diagnosis、Metamorphosis、Biogeography 和 Cognition 均为内部里程碑。v0.15.0 进入候选阶段后集中执行生产前验收。以真实审核、可复现数据和教学可用性决定发行状态。
 
 ## 历史路线 · 从形态到昆虫发生学
 
-以 v0.1.0 的 annotated tag 对应提交 6d523211dcc692c093a97d798666dba9be732870 为数据及功能基线。主分支 36d42e8 另含首发报告。后续每版从上个正式版的主分支出发，逐版独立验收。当前状态见 [施工报告](CONSTRUCTION-REPORT.zh-CN.md)。
+以 v0.1.0 的 annotated tag 对应提交 6d523211dcc692c093a97d798666dba9be732870 为数据及功能基线。主分支 36d42e8 另含首发报告。后续每版从上个正式版的主分支出发，逐版独立验收。各阶段的实测数量见[建设记录](CONSTRUCTION-REPORT.zh-CN.md)。
 
 | 版本 | 交付范围 | 目 / 种 / 图 / 词条 / 易混组 | 其他建设目标 |
 |---|---|---|---|

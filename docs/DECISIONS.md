@@ -1,4 +1,6 @@
-# Entomarium — Decision Log
+# Entomarium — Specimen v0.1.0 decision log
+
+These decisions describe the first release. The [architecture](ARCHITECTURE.md), [setup instructions](../CONTRIBUTING.md#reproduce-and-verify) and [data licence policy](DATA-LICENSE-POLICY.md) describe the current implementation. In particular, Naturalis v0.15.0 removed Pillow. The current service worker verifies selected data against a versioned manifest.
 
 | # | Decision | Rationale |
 |---|----------|-----------|

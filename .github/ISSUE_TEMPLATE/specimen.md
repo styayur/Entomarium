@@ -16,6 +16,6 @@ Only public identifiers and source links belong here. Please omit image files, p
 
 ## Intake fields
 
-If submitting JSON, supply `schema_version` 1, `kind` of `specimen`, `source`, `observation`, `photo`, `taxon`, `scientific_name`, `creator`, `photo_license` and `observation_license`. Each licence code should match the actual source. A maintainer will independently verify both rights layers and obtain any eligible renditions.
+If submitting JSON, supply `schema_version` 1, `kind` of `specimen`, `source`, `observation`, `photo`, `taxon`, `scientific_name`, `creator`, `photo_license` and `observation_license`. Use positive integers for `observation` and `photo`. Set `source` to `https://www.inaturalist.org/observations/<observation>` and `taxon` to `inat:<taxon ID>`, replacing the placeholders with the corresponding numbers. Check the two licence codes separately. The intake tool accepts `cc0` and `cc-by`. A maintainer will independently verify both rights layers and obtain any eligible renditions.
 
 See the [contribution guide](https://github.com/styayur/Entomarium/blob/main/CONTRIBUTING.md).

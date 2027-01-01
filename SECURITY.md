@@ -7,32 +7,24 @@ GitHub's ["Report a security vulnerability"](https://github.com/styayur/Entomari
 form rather than a public issue. We aim to acknowledge within 7 days and ship a
 fix for confirmed issues promptly.
 
-## Scope
+Security fixes target the [latest stable release](https://github.com/styayur/Entomarium/releases/latest). Include the affected version or commit, steps to reproduce the issue and a minimal redacted example. Omit private photographs, precise locations and credentials.
 
-Entomarium is a **static, offline-first** site with **no backend, no accounts, no
-login and no payment**. There is no server-side attack surface and no user data is
-collected or transmitted. The realistic concerns are:
+## Data on your device
 
-- **XSS via rendered content.** All data is authored by the pipeline; the app
-  HTML-escapes free-text fields (see `esc()` in the components) before injection.
-  User-supplied strings (e.g. collection search) are treated as data, never HTML.
-- **Third-party links.** Source/attribution links to iNaturalist open in new tabs
-  with `rel="noopener noreferrer"`.
-- **Service worker / cache.** The SW (`app/public/sw.js`) only precaches the
-  same-origin app shell and release data; it never stores credentials (there are
-  none) and does not proxy to third-party origins.
+Entomarium is a static site with no application backend, accounts or payments. Your browser requests the site, datasets, photographs and optional search resources from the host. Following a source or attribution link opens a third-party site. These requests are subject to the respective hosts’ privacy policies.
 
-## Data & supply-chain integrity
+- The identification key processes your photographs and optional model locally. Saving field notes excludes the photograph.
+- The browser stores preferences, favourites, practice history and progress locally. Export a backup before clearing site data. Treat exported files as personal records.
+- A service worker installs the app shell, checks selected data files against the manifest and caches a sample of photographs. It also saves recently requested WebP images and some search resources for offline use. It only handles GET requests within the app’s scope. An offline device can retain an older copy until it reconnects and updates.
 
-- Every released image carries a **SHA256** and a **perceptual hash**; the release
-  manifest publishes per-file checksums, and a `SHA256SUMS.txt` ships with the
-  GitHub Release so downloads can be independently verified.
-- **Licences are enforced at photo level**; NC/ND/SA and unlicensed assets are
-  excluded. Re-importing data must re-run `scripts/acceptance.py`.
-- Dependabot proposes npm, pip and GitHub Actions updates for review.
+## What to report
 
-## Supported versions
+Please report unsafe rendering of data or search terms, unexpected network transfers, unsafe external links, and failures to check data or replace a stale cache. Include the browser and whether the problem occurs offline. For attribution corrections and withdrawal requests, see the [contribution guide](CONTRIBUTING.md).
 
-Naturalis v0.15.0 removes Pillow from the processing pipeline and release dependencies. [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) was tracked as Dependabot alert 18 on the earlier default branch. Check the alert on the merged revision. Earlier source distributions keep their original dependency files. Build in a fresh environment with the current requirements. Record decoder tests and dependency audits independently of GitHub's alert state.
+## Data and dependencies
 
-Security fixes target the [latest stable release](https://github.com/styayur/Entomarium/releases/latest). Include the affected version or commit and a minimal, redacted example.
+- Each collection photo has a SHA-256 digest for the downloaded input, a perceptual hash and separate digests for the two WebP files. Check release downloads against `SHA256SUMS.txt` from the same release.
+- Recheck rights for each photo and observation when importing records. Run the [data verification steps](CONTRIBUTING.md#reproduce-and-verify), including `scripts/acceptance.py`.
+- Dependabot proposes npm, pip and GitHub Actions updates for review. Test decoders and audit dependencies independently of GitHub’s alert status.
+
+Naturalis v0.15.0 removed Pillow from the processing pipeline and release dependencies. Earlier distributions retain their dependency files. [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) was tracked as Dependabot alert 18 on the earlier default branch. Use a fresh environment with the current requirements.
