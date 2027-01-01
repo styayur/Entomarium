@@ -3,5 +3,5 @@
 # Re-run scripts/acceptance.py after any bump.
 requests==2.34.2
 imagecodecs==2026.11.11
-numpy==2.5.5
+numpy==2.6.0
 jsonschema==4.26.0
